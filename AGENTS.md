@@ -1,6 +1,6 @@
 # AGENTS.md — `artifactshare/skills` Development Rules
 
-This repository hosts official, MIT-licensed Agent Skills from Artifact Share.
+This repository hosts MIT-licensed Agent Skills published by Artifact Share.
 Follow these rules whenever adding a new skill, updating an existing skill, or editing the live showcase.
 
 ## 1. Distribution Targets (Always Support Both)

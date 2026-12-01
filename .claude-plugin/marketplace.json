@@ -8,7 +8,7 @@
     {
       "name": "artifactshare-skills",
       "source": "./",
-      "description": "Official Artifact Share Agent Skills — generate accessible, unslop single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups based on Japan's Digital Agency Design System (DADS) and Dashboard Practice Guidebook."
+      "description": "Agent Skills from Artifact Share — generate accessible single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups using the public design assets of Japan's Digital Agency Design System (DADS)."
     }
   ]
 }
