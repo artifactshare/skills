@@ -1,16 +1,17 @@
 # Artifact Share Agent Skills (`artifactshare/skills`)
 
-[Artifact Share](https://artifactshare.com) が提供する公式 Agent Skills コレクションです。
-第 1 弾として、デジタル庁デザインシステム（DADS）公式トークン（`@digital-go-jp/design-tokens@2.1.0`）、公式 HTML コンポーネント全 43 種（`design-system-example-components-html`）、および「ダッシュボードデザインの実践ガイドブック」2026 年版 7 色テーマに完全準拠した、日本実務向け HTML 生成スキルパック（`dads-*`）を収録しています。
+[Artifact Share](https://artifactshare.com) が公開している Agent Skills です。
 
-AI 特有の装飾過多（AI スロップ）を構造的に排除し、そのまま会議・レビュー・全社共有に出せる日本語のドキュメント・ダッシュボード・スライド・動く UI モックをゼロ依存の単一 HTML として生成します。
+いま収録しているのは `dads` スキル 1 つです。デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
 
-## ライブデモ（Artifact Share で公開中）
+装飾目的のグラデーションや過剰なシャドウ、英語の eyebrow 見出し、片側太線のカードといった AI 生成物にありがちな装飾を避けるルールをスキルに組み込んでいます。
 
-- **DADS Agent Skills ライブショーケース**：https://c3t9kij22u.artifactshare.link/
-  - ビジネス向け 4 本（KPI ダッシュボード / 議事録・決定事項 / 社内ルール・制度ガイド / 社内 MTG スライド）＋開発向け 3 本（PR レビューガイド / 動く業務 UI モック / 技術発表スライド）を 1 画面で操作し、公式 7 色パレットをリアルタイムに切り替えられます。
+## ライブデモ
 
-## インストール・対応ツール
+- **DADS スキル ショーケース**：https://c3t9kij22u.artifactshare.link/
+  - ビジネス向け 4 本（KPI ダッシュボード / 議事録・決定事項 / 社内ルール・制度ガイド / 社内 MTG スライド）と開発向け 3 本（PR レビューガイド / 動く業務 UI モック / 技術発表スライド）を 1 画面で切り替えて見られます。7 色パレットも切り替えられます。
+
+## インストール
 
 ### 1. ローカル AI ツール（Claude Code / Codex / GitHub Copilot / Cursor / Antigravity）
 
@@ -29,47 +30,49 @@ npx skills add artifactshare/skills@dads
 
 ### 2. Web / クラウド AI（`gemini.google.com` / Gemini in Chrome / Claude.ai）
 
-ローカルの Node.js を実行できない Web / クラウド AI 向けに、**スクリプト不要（`.js` ゼロ）・Markdown テンプレート同梱の `.zip` パッケージ（`dads-web.zip`）** を [GitHub Releases](https://github.com/artifactshare/skills/releases/latest) で配布しています。
-1 ファイルでドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モックの 4 種類すべてを生成できます。
+ローカルで Node.js を実行できない Web / クラウド AI 向けに、スクリプトを含まず Markdown テンプレートを同梱した `dads-web.zip` を [GitHub Releases](https://github.com/artifactshare/skills/releases/latest) で配布しています。
+1 ファイルでドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モックの 4 種類を生成できます。
 
 | サービス | 導入手順 |
 |---|---|
-| **`gemini.google.com`（Skills）** | 左メニュー「カスタマイズ（Customize）」→「Skills」→「作成 / アップロード」から `dads-web.zip` をアップロード。チャットで `/` や `@`、または「DADS で〜」と呼び出し（生成 HTML は **Canvas** で即プレビュー可能）。 |
-| **`gemini.google.com`（Gems）** | `dads-web.zip` を展開し、`SKILL.md` を「指示」に貼り、`references/*.md` を「知識」に添付して保存。**Google Drive 経由で共有リンクを発行**すれば社内全員がインストール不要で利用できます。 |
+| **`gemini.google.com`（Skills）** | 左メニュー「カスタマイズ（Customize）」→「Skills」→「作成 / アップロード」から `dads-web.zip` をアップロード。チャットで `/` や `@`、または「DADS で〜」と呼び出し（生成 HTML は **Canvas** でプレビューできます）。 |
+| **`gemini.google.com`（Gems）** | `dads-web.zip` を展開し、`SKILL.md` を「指示」に貼り、`references/*.md` を「知識」に添付して保存。Google Drive で共有リンクを発行すれば、ほかの人もインストールなしで使えます。 |
 | **Gemini in Chrome** | `chrome://skills` から展開したフォルダをインポート（実行スクリプトを含まないため制限に抵触しません）。 |
 | **Claude.ai（Web）** | Projects のカスタム指示・ナレッジ、または Skills に `.zip` / 展開ファイルをアップロードして利用できます。 |
 
-## 同梱スキル一覧
+## 同梱スキル
 
-| スキル | 引数 / モード | 用途・主な機能 |
+| スキル | 引数 | 用途 |
 |---|---|---|
-| [`dads`](skills/dads/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | デジタル庁デザインシステム（DADS）公開 MIT アセットに基づく単一 HTML 生成。スクロール連動目次ドキュメント、7 色 KPI ダッシュボード、16:9 印刷対応スライド、全 43 コンポーネントによる動く業務 UI モックを 1 スキルで網羅。 |
+| [`dads`](skills/dads/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | DADS の公開アセットを使った単一 HTML の生成。引数か依頼内容で用途を切り替えます。<br>`doc`：技術検討書、PR レビューガイド、社内ルール・ガイド、議事録、報告書<br>`dashboard`：KPI 定点モニター、月次・日次分析、売上・進捗ダッシュボード<br>`slides`：経営会議・定例スライド、技術発表、企画提案（16:9・PDF 印刷対応）<br>`mockup`：業務画面プロトタイプ、申請フォーム、管理画面の動く UI モック |
+
+フロー図・構成図・シーケンス図などの図解と、宣言的に書ける SVG チャート 7 種も使えます（[references/diagrams-and-charts.md](skills/dads/references/diagrams-and-charts.md)）。
 
 ## 特徴
 
-- **完全自己完結パッケージ**：各スキルは `scripts/bundle.mjs` と公式アセットを同梱しているため、単体インストールしても外部依存なしで動作します。
-- **自動ツリーシェイク**：本文 HTML で使われた `.dads-*` クラスを検出し、必要な公式コンポーネント CSS だけを単一 HTML へバンドルします。
-- **チーム・プロジェクト単位のテーマ上書き**：`--palette`（公式 7 色）および `--theme custom.css` で自社ブランドカラーやロゴを上書きできます。
-- **Artifact Share との親和性**：生成した単一 HTML はローカルで完結して動作しますが、[Artifact Share](https://artifactshare.com)（`as` CLI / MCP）と組み合わせることで、デプロイなしで社内限定 URL 共有・スマホ確認・コメント回収・同じ URL でのバージョン更新まで一貫して回せます。
+- **自己完結パッケージ**：スキルは `scripts/bundle.mjs` と DADS のアセットを同梱しているため、単体でインストールしても外部依存なしで動作します。
+- **使うコンポーネントだけをバンドル**：本文 HTML で使われた `.dads-*` クラスを検出し、必要なコンポーネント CSS だけを単一 HTML に含めます。
+- **テーマの上書き**：`--palette`（7 色）と `--theme custom.css` で、自社のブランドカラーやロゴに合わせられます。
+- **Artifact Share との組み合わせ**：生成した単一 HTML はローカルだけで動きます。[Artifact Share](https://artifactshare.com)（`artifactshare` CLI / MCP）で公開すると、限定 URL での共有、スマホでの確認、コメントの回収、同じ URL での更新ができます。
 
 ## 開発・検証
 
 ```sh
-npm run sync:official   # デジタル庁公式 3 資産を vendor/ へ同期
-npm run build:skills    # 全 4 スキルを自己完結パッケージへビルド
-npm run build:web       # Web / クラウド AI 向けスクリプトなし .zip を dist/web-skills/ へ生成
-npm run build:samples   # サンプル HTML を生成
+npm run sync:official   # デジタル庁が公開する 3 つのアセットを vendor/ へ同期
+npm run build:skills    # skills/dads を自己完結パッケージとしてビルド
+npm run build:web       # Web / クラウド AI 向けのスクリプトなし .zip を dist/web-skills/ へ生成
+npm run build:samples   # サンプル HTML とショーケースを生成
 npm run validate        # ドリフト検証 + ユニットテスト
 ```
 
-## 謝辞・出典・ライセンス（デジタル庁デザインシステムへのリスペクト）
+## 出典・ライセンス
 
-本リポジトリの `dads-*` スキルパックは、デジタル庁がオープンに公開・保守されている以下の優れたデザイン資産とガイドラインに深く敬意を表し、それぞれのライセンスに従って利用・同梱しています。アクセシブルで読みやすい日本語 Web の基盤を整備・公開してくださったデジタル庁および関係者の皆さまに感謝いたします。
+`dads` スキルは、デジタル庁が公開している次のアセットを、それぞれのライセンスに従って利用・同梱しています。
 
 - **[@digital-go-jp/design-tokens](https://www.npmjs.com/package/@digital-go-jp/design-tokens)**（v2.1.0）— MIT License（`vendor/dads-design-tokens/LICENSE` 同梱）
 - **[digital-go-jp/design-system-example-components-html](https://github.com/digital-go-jp/design-system-example-components-html)**（全 43 コンポーネント）— MIT License（`vendor/dads-components/LICENSE` 同梱）
-- **[digital-go-jp/policy-dashboard-assets](https://github.com/digital-go-jp/policy-dashboard-assets)**（「ダッシュボードデザインの実践ガイドブック」および 2026 年版 7 色デザインテンプレート）
+- **[digital-go-jp/policy-dashboard-assets](https://github.com/digital-go-jp/policy-dashboard-assets)**（「ダッシュボードデザインの実践ガイドブック」と 7 色デザインテンプレート）
 
-> 本リポジトリは Artifact Share が公開する独立したオープンソースプロジェクトであり、デジタル庁の公式提供・推奨物ではありません。
+本リポジトリは Artifact Share が公開する独立したプロジェクトで、デジタル庁が提供・推奨するものではありません。
 
-本リポジトリ独自のコード・ドキュメント・スキル定義は **MIT License**（[LICENSE](LICENSE)）のもとで公開しています。
+本リポジトリ独自のコード・ドキュメント・スキル定義は **MIT License**（[LICENSE](LICENSE)）で公開しています。
