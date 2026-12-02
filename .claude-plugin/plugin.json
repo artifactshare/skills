@@ -8,6 +8,6 @@
   },
   "license": "MIT",
   "skills": [
-    "skills/dads"
+    "./skills/dads"
   ]
 }
