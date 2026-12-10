@@ -83,15 +83,29 @@ function generateCatalogMarkdown(manifest, componentsSrcDir) {
   return lines.join('\n');
 }
 
-function packComponents(manifest, componentsSrcDir) {
-  const packed = manifest.map((comp) => ({
-    name: comp.name,
-    classes: comp.classes,
-    css: comp.css.map((file) => ({
+function requiredValues(name, css, attrs) {
+  const ownCss = css.filter(({ file }) => !file.endsWith('.stories.css')).map(({ text }) => text).join('\n');
+  return Object.fromEntries(
+    attrs.map((attr) => {
+      const selector = new RegExp(`\\.dads-${name}\\[${attr}="([^"]+)"\\]`, 'g');
+      const values = [...new Set([...ownCss.matchAll(selector)].map((m) => m[1]))];
+      if (!values.length) throw new Error(`component-requirements.json: ${name} CSS has no .dads-${name}[${attr}="..."] selector`);
+      return [attr, values];
+    }),
+  );
+}
+
+function packComponents(manifest, componentsSrcDir, requirements) {
+  const unknown = Object.keys(requirements).filter((name) => !manifest.some((comp) => comp.name === name));
+  if (unknown.length) throw new Error(`component-requirements.json names unknown components: ${unknown.join(', ')}`);
+  const packed = manifest.map((comp) => {
+    const css = comp.css.map((file) => ({
       file,
       text: fs.readFileSync(path.join(componentsSrcDir, comp.name, file), 'utf8'),
-    })),
-  }));
+    }));
+    const required = requirements[comp.name] && requiredValues(comp.name, css, requirements[comp.name]);
+    return { name: comp.name, classes: comp.classes, required, css };
+  });
   return `${JSON.stringify(packed, null, 2)}\n`;
 }
 
@@ -142,6 +156,7 @@ function main() {
   const componentsSrcDir = path.join(rootDir, 'vendor', 'dads-components');
   const manifestPath = path.join(componentsSrcDir, 'manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const requirements = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'component-requirements.json'), 'utf8'));
   const catalogMd = generateCatalogMarkdown(manifest, componentsSrcDir);
 
   for (const skill of SKILLS) {
@@ -158,7 +173,7 @@ function main() {
         path.join(skillDir, 'assets', `type-${type}.css`),
       );
     }
-    syncText(packComponents(manifest, componentsSrcDir), path.join(skillDir, 'assets', 'components.json'));
+    syncText(packComponents(manifest, componentsSrcDir, requirements), path.join(skillDir, 'assets', 'components.json'));
     if (checkMode && fs.existsSync(assetsDir)) {
       for (const file of listFiles(assetsDir)) {
         const full = path.join(assetsDir, file);

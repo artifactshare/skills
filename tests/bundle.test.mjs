@@ -344,3 +344,40 @@ test('bundler warns when a chip label lacks a valid data-style or data-color', (
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('bundler warns once per component whose root element lacks a required attribute value', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-required-'));
+  const warnings = (body) => {
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-mock-shell">${body}</main>`);
+    const { stderr } = spawnSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'mockup', '--input', 'body.html', '--output', 'out.html'],
+      { cwd: tmpDir, encoding: 'utf8' },
+    );
+    return stderr.split('\n').filter((line) => line.startsWith('[anti-slop]'));
+  };
+  const radio = (attrs) =>
+    `<label class="dads-radio"${attrs}><span class="dads-radio__radio"><input class="dads-radio__input" type="radio" name="r" /></span><span class="dads-radio__label">はい</span></label>`;
+  try {
+    const radioWarnings = warnings(radio('') + radio(' data-size="xl"') + radio(' data-size="md"'));
+    assert.equal(radioWarnings.length, 1, radioWarnings.join('\n'));
+    assert.match(radioWarnings[0], /\bdads-radio\b.*data-size \(sm \| md \| lg\).*\b2\b.*without the DADS look/);
+
+    const buttonWarnings = warnings('<button type="button" class="dads-button" data-type="solid-fill">保存</button>');
+    assert.equal(buttonWarnings.length, 1, buttonWarnings.join('\n'));
+    assert.match(buttonWarnings[0], /\bdads-button\b.*data-type \(solid-fill \| outline \| text\).*data-size \(lg \| md \| sm \| xs\).*\b1\b/);
+
+    assert.deepEqual(
+      warnings(`
+        <button type="button" class="dads-button" data-type="outline" data-size="md">キャンセル</button>
+        ${radio(' data-size="md"')}
+        <label class="dads-checkbox" data-size="sm"><span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" /></span><span class="dads-checkbox__label">同意する</span></label>
+        <ul><li class="dads-resource-list" data-style="frame">資料</li></ul>
+      `),
+      [],
+    );
+    assert.deepEqual(warnings('<span class="dads-radio__label">ラベルだけ</span>'), []);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

@@ -111,26 +111,37 @@ function checkAntiSlop(bodyHtml, components) {
       'dads-select__select hides the native arrow (appearance: none); wrap in .dads-select__control with .dads-select__chevron.',
     );
   }
-  const chipWarning = checkChipLabels(bodyHtml, components);
-  if (chipWarning) warnings.push(chipWarning);
-  return warnings;
+  return [...warnings, ...checkRequiredAttributes(bodyHtml, components)];
 }
 
-function checkChipLabels(bodyHtml, components) {
-  const css = components.find((c) => c.name === 'chip-label')?.css.map((f) => f.text).join('\n') ?? '';
-  const variants = (attr) =>
-    new Set([...css.matchAll(new RegExp(`\\.dads-chip-label\\[${attr}="([^"]+)"\\]`, 'g'))].map((m) => m[1]));
-  const allowed = { 'data-style': variants('data-style'), 'data-color': variants('data-color') };
-  const missing = new Set();
-  let count = 0;
-  for (const [tag] of bodyHtml.matchAll(/<[a-z][^>]*\bclass\s*=\s*"(?:[^"]*\s)?dads-chip-label(?:\s[^"]*)?"[^>]*>/gi)) {
-    const bad = Object.keys(allowed).filter((attr) => !allowed[attr].has(tag.match(new RegExp(`\\b${attr}\\s*=\\s*"([^"]*)"`))?.[1]));
-    if (!bad.length) continue;
-    count += 1;
-    for (const attr of bad) missing.add(attr);
-  }
-  if (!count) return null;
-  return `dads-chip-label needs data-style (${[...allowed['data-style']].join(' | ')}) and data-color (${[...allowed['data-color']].join(' | ')}); ${count} chip(s) have no valid ${[...missing].join(' or ')} and render as plain text.`;
+function startTagAttributes(html) {
+  return [...html.matchAll(/<[a-z][^>]*>/gi)].map(
+    ([tag]) =>
+      new Map(
+        [...tag.matchAll(/\s([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)].map(
+          ([, name, doubleQuoted, singleQuoted, bare]) => [name.toLowerCase(), doubleQuoted ?? singleQuoted ?? bare ?? ''],
+        ),
+      ),
+  );
+}
+
+function checkRequiredAttributes(bodyHtml, components) {
+  const elements = startTagAttributes(bodyHtml);
+  return components.flatMap(({ name, required }) => {
+    if (!required) return [];
+    const root = `dads-${name}`;
+    const rules = Object.entries(required);
+    const isValid = (attrs, [attr, values]) => values.includes(attrs.get(attr));
+    const wrong = elements.filter(
+      (attrs) => attrs.get('class')?.split(/\s+/).includes(root) && !rules.every((rule) => isValid(attrs, rule)),
+    );
+    if (!wrong.length) return [];
+    const needs = rules.map(([attr, values]) => `${attr} (${values.join(' | ')})`).join(' and ');
+    const missing = rules.filter((rule) => wrong.some((attrs) => !isValid(attrs, rule))).map(([attr]) => attr);
+    return [
+      `${root} needs ${needs}; ${wrong.length} element(s) have no valid ${missing.join(' or ')} and render without the DADS look.`,
+    ];
+  });
 }
 
 function detectUsedComponents(bodyHtml, manifest, mode) {
