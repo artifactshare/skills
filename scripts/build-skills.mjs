@@ -22,8 +22,10 @@ const SKILLS = [
 ];
 
 const drifts = [];
+const expected = new Set();
 
 function syncFile(srcPath, destPath) {
+  expected.add(destPath);
   const srcContent = fs.readFileSync(srcPath);
   if (checkMode) {
     if (!fs.existsSync(destPath) || !fs.readFileSync(destPath).equals(srcContent)) {
@@ -36,6 +38,7 @@ function syncFile(srcPath, destPath) {
 }
 
 function syncText(content, destPath) {
+  expected.add(destPath);
   const buf = Buffer.from(content, 'utf8');
   if (checkMode) {
     if (!fs.existsSync(destPath) || !fs.readFileSync(destPath).equals(buf)) {
@@ -63,6 +66,25 @@ function generateCatalogMarkdown(manifest) {
   }
   lines.push('');
   return lines.join('\n');
+}
+
+function packComponents(manifest, componentsSrcDir) {
+  const packed = manifest.map((comp) => ({
+    name: comp.name,
+    classes: comp.classes,
+    css: comp.css.map((file) => ({
+      file,
+      text: fs.readFileSync(path.join(componentsSrcDir, comp.name, file), 'utf8'),
+    })),
+  }));
+  return `${JSON.stringify(packed, null, 2)}\n`;
+}
+
+function listFiles(dir) {
+  return fs
+    .readdirSync(dir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(dir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));
 }
 
 function validateSkillMd(skillDir, expectedName) {
@@ -109,6 +131,8 @@ function main() {
 
   for (const skill of SKILLS) {
     const skillDir = path.join(rootDir, 'skills', skill.name);
+    const assetsDir = path.join(skillDir, 'assets');
+    if (!checkMode) fs.rmSync(assetsDir, { recursive: true, force: true });
     syncFile(bundlerPath, path.join(skillDir, 'scripts', 'bundle.mjs'));
     syncFile(tokensPath, path.join(skillDir, 'assets', 'tokens.css'));
     syncFile(semanticPath, path.join(skillDir, 'assets', 'dads-semantic.css'));
@@ -119,13 +143,11 @@ function main() {
         path.join(skillDir, 'assets', `type-${type}.css`),
       );
     }
-    syncFile(manifestPath, path.join(skillDir, 'assets', 'components', 'manifest.json'));
-    for (const comp of manifest) {
-      for (const cssFile of comp.css) {
-        syncFile(
-          path.join(componentsSrcDir, comp.name, cssFile),
-          path.join(skillDir, 'assets', 'components', comp.name, cssFile),
-        );
+    syncText(packComponents(manifest, componentsSrcDir), path.join(skillDir, 'assets', 'components.json'));
+    if (checkMode && fs.existsSync(assetsDir)) {
+      for (const file of listFiles(assetsDir)) {
+        const full = path.join(assetsDir, file);
+        if (!expected.has(full)) drifts.push(`${path.relative(rootDir, full)} (stale)`);
       }
     }
     syncText(catalogMd, path.join(skillDir, 'references', 'components-catalog.md'));

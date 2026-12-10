@@ -241,7 +241,7 @@ function generateHtmlShell(skill) {
     execFileSync(
       'node',
       [
-        path.join(rootDir, 'src', 'bundle.mjs'),
+        path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'),
         '--type',
         skill.type,
         '--palette',

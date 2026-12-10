@@ -2,8 +2,8 @@
 /**
  * Portable DADS Single-File HTML Bundler (with 43-Component Tree-Shaking)
  *
- * Works both inside a standalone installed skill directory (skills/<name>/scripts/bundle.mjs)
- * and from the repository source tree (src/bundle.mjs).
+ * Runs from an installed skill directory (skills/<name>/scripts/bundle.mjs) and reads
+ * everything from ../assets. `npm run build:skills` writes that directory from src/ and vendor/.
  *
  * Usage:
  *   node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html
@@ -28,19 +28,7 @@ const VALID_PALETTES = new Set([
   'solid-gray',
 ]);
 
-function resolveAssetRoot() {
-  // 1. Standalone skill layout: skills/<name>/scripts/bundle.mjs -> skills/<name>/assets
-  const skillAssets = path.resolve(__dirname, '..', 'assets');
-  if (fs.existsSync(path.join(skillAssets, 'tokens.css'))) {
-    return { mode: 'skill', dir: skillAssets };
-  }
-  // 2. Repository layout: src/bundle.mjs -> repo root
-  const repoRoot = path.resolve(__dirname, '..');
-  if (fs.existsSync(path.join(repoRoot, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css'))) {
-    return { mode: 'repo', dir: repoRoot };
-  }
-  throw new Error('Could not locate DADS assets (tokens.css). Run `npm run sync:official` or `npm run build:skills`.');
-}
+const ASSET_DIR = path.resolve(__dirname, '..', 'assets');
 
 function parseArgs(argv) {
   const args = {
@@ -688,52 +676,21 @@ function main() {
     process.exit(1);
   }
 
-  const root = resolveAssetRoot();
-  const tokensCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'tokens.css')
-      : path.join(root.dir, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css');
-  const semanticCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'dads-semantic.css')
-      : path.join(root.dir, 'src', 'dads-semantic.css');
-  const vizCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'dads-viz.css')
-      : path.join(root.dir, 'src', 'dads-viz.css');
-  const typeCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, `type-${args.type}.css`)
-      : path.join(root.dir, 'src', 'types', `${args.type}.css`);
-  const componentsBaseDir =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'components')
-      : path.join(root.dir, 'vendor', 'dads-components');
-
-  const officialTokensCss = fs.readFileSync(tokensCssPath, 'utf8');
-  const semanticCss = fs.readFileSync(semanticCssPath, 'utf8');
-  const vizCss = fs.existsSync(vizCssPath) ? fs.readFileSync(vizCssPath, 'utf8') : '';
-  const typeCss = fs.readFileSync(typeCssPath, 'utf8');
+  const readAsset = (name) => fs.readFileSync(path.join(ASSET_DIR, name), 'utf8');
+  const officialTokensCss = readAsset('tokens.css');
+  const semanticCss = readAsset('dads-semantic.css');
+  const vizCss = readAsset('dads-viz.css');
+  const typeCss = readAsset(`type-${args.type}.css`);
   const themeCss = args.theme ? fs.readFileSync(args.theme, 'utf8') : '';
   const rawBodyHtml = fs.readFileSync(args.input, 'utf8');
   const bodyHtml = expandDeclarativeCharts(rawBodyHtml);
   const extraJs = args.script ? fs.readFileSync(args.script, 'utf8') : '';
 
-  const manifestPath = path.join(componentsBaseDir, 'manifest.json');
-  const manifest = fs.existsSync(manifestPath)
-    ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
-    : [];
-  const usedComponents = detectUsedComponents(bodyHtml, manifest, args.components);
-
-  const componentCssBlocks = [];
-  for (const comp of usedComponents) {
-    for (const cssFile of comp.css) {
-      const full = path.join(componentsBaseDir, comp.name, cssFile);
-      if (fs.existsSync(full)) {
-        componentCssBlocks.push(`/* DADS component: ${comp.name}/${cssFile} */\n${fs.readFileSync(full, 'utf8')}`);
-      }
-    }
-  }
+  const components = JSON.parse(readAsset('components.json'));
+  const usedComponents = detectUsedComponents(bodyHtml, components, args.components);
+  const componentCssBlocks = usedComponents.flatMap((comp) =>
+    comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
+  );
 
   for (const w of checkAntiSlop(bodyHtml)) {
     console.warn(`[anti-slop] ${w}`);
