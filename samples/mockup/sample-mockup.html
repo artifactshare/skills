@@ -3024,37 +3024,37 @@ body {
         <text x="516" y="125" font-size="12.5" font-weight="700" fill="#1a1a1c">4,950円</text></svg></div></div>
       <div class="dads-mock-panel">
         <div class="dads-table" data-size="dense" data-row-hover-highlight style="width: 100%">
-          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" style="width: 100%" data-cell-border="bottom">
-            <thead>
-              <tr>
-                <th class="dads-table__col-header">ツール名</th>
-                <th class="dads-table__col-header">申請部署</th>
-                <th class="dads-table__col-header">申請者</th>
-                <th class="dads-table__col-header" data-num>月額（税込）</th>
-                <th class="dads-table__col-header">ステータス</th>
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" style="width: 100%" data-cell-border="bottom" data-stack role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="dads-table__col-header" role="columnheader">ツール名</th>
+                <th class="dads-table__col-header" role="columnheader">申請部署</th>
+                <th class="dads-table__col-header" role="columnheader">申請者</th>
+                <th class="dads-table__col-header" data-num role="columnheader">月額（税込）</th>
+                <th class="dads-table__col-header" role="columnheader">ステータス</th>
               </tr>
             </thead>
-            <tbody id="mock-list-body">
-              <tr>
-                <td>GitHub Copilot Enterprise</td>
-                <td>プロダクト開発部</td>
-                <td>佐藤 健</td>
-                <td data-num>¥6,200</td>
-                <td><span class="dads-badge dads-badge--success">承認済み</span></td>
+            <tbody id="mock-list-body" role="rowgroup">
+              <tr role="row">
+                <td role="cell" data-label="ツール名">GitHub Copilot Enterprise</td>
+                <td role="cell" data-label="申請部署">プロダクト開発部</td>
+                <td role="cell" data-label="申請者">佐藤 健</td>
+                <td data-num role="cell" data-label="月額（税込）">¥6,200</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--success">承認済み</span></td>
               </tr>
-              <tr>
-                <td>Figma Organization（5 席追加）</td>
-                <td>グロース・マーケ部</td>
-                <td>鈴木 花子</td>
-                <td data-num>¥22,000</td>
-                <td><span class="dads-badge dads-badge--warning">決裁待ち</span></td>
+              <tr role="row">
+                <td role="cell" data-label="ツール名">Figma Organization（5 席追加）</td>
+                <td role="cell" data-label="申請部署">グロース・マーケ部</td>
+                <td role="cell" data-label="申請者">鈴木 花子</td>
+                <td data-num role="cell" data-label="月額（税込）">¥22,000</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--warning">決裁待ち</span></td>
               </tr>
-              <tr>
-                <td>Slack Business+（部署追加）</td>
-                <td>プロダクト開発部</td>
-                <td>高橋 誠</td>
-                <td data-num>¥14,400</td>
-                <td><span class="dads-badge dads-badge--success">承認済み</span></td>
+              <tr role="row">
+                <td role="cell" data-label="ツール名">Slack Business+（部署追加）</td>
+                <td role="cell" data-label="申請部署">プロダクト開発部</td>
+                <td role="cell" data-label="申請者">高橋 誠</td>
+                <td data-num role="cell" data-label="月額（税込）">¥14,400</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--success">承認済み</span></td>
               </tr>
             </tbody>
           </table></div>
