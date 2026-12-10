@@ -20,6 +20,14 @@ test('all 43 official DADS components are synced in vendor manifest', () => {
   }
 });
 
+test('components catalog copies each upstream spec, such as the radio data-size values, without links to upstream files', () => {
+  const catalog = fs.readFileSync(path.join(rootDir, 'skills', 'dads', 'references', 'components-catalog.md'), 'utf8');
+  const radio = catalog.split(/^### /m).find((section) => section.startsWith('`radio`'));
+  assert.ok(radio, 'catalog has a `radio` entry');
+  assert.match(radio, /^\|\s*`data-size`\s*\|\s*`sm`, `md`, `lg`\s*\|/m);
+  assert.doesNotMatch(catalog, /\]\((?!https?:\/\/)/);
+});
+
 test('all 7 official 2026 dashboard themes are synced', () => {
   const summary = JSON.parse(
     fs.readFileSync(path.join(rootDir, 'vendor', 'policy-dashboard-themes', 'palettes.summary.json'), 'utf8'),

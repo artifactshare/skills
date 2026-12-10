@@ -50,12 +50,23 @@ function syncText(content, destPath) {
   fs.writeFileSync(destPath, buf);
 }
 
-function generateCatalogMarkdown(manifest) {
+function readSpecSection(mdPath) {
+  const [, afterHeading] = fs.readFileSync(mdPath, 'utf8').split(/^## 仕様\n/m);
+  if (afterHeading === undefined) return '';
+  return afterHeading
+    .split(/^## /m)[0]
+    .replace(/^(#{3,}) /gm, (_, hashes) => `${'#'.repeat(Math.min(hashes.length + 1, 6))} `)
+    .replace(/\[([^\]]+)\]\((?!https?:\/\/)[^)]*\)/g, '$1')
+    .trim();
+}
+
+function generateCatalogMarkdown(manifest, componentsSrcDir) {
   const lines = [
     '# DADS Component Catalog (Auto-generated)',
     '',
     'Below are all 43 components from `digital-go-jp/design-system-example-components-html` (MIT).',
     'Any `.dads-*` class used in your body HTML is automatically detected and tree-shaken into the single HTML output by `scripts/bundle.mjs`.',
+    'The table lists the main classes. The `Attributes and markup` section below copies each component\'s upstream spec: the attributes it reads, such as `data-size` and `data-type`, their values, and its markup rules. Components without an upstream spec have no entry there.',
     '',
     '| Component | Primary CSS Classes |',
     '|---|---|',
@@ -64,7 +75,11 @@ function generateCatalogMarkdown(manifest) {
     const sampleClasses = comp.classes.slice(0, 4).map((c) => `\`.${c}\``).join(', ');
     lines.push(`| \`${comp.name}\` | ${sampleClasses || '—'} |`);
   }
-  lines.push('');
+  lines.push('', '## Attributes and markup', '');
+  for (const comp of manifest) {
+    const spec = readSpecSection(path.join(componentsSrcDir, comp.name, `${comp.name}.md`));
+    if (spec) lines.push(`### \`${comp.name}\``, '', spec, '');
+  }
   return lines.join('\n');
 }
 
@@ -127,7 +142,7 @@ function main() {
   const componentsSrcDir = path.join(rootDir, 'vendor', 'dads-components');
   const manifestPath = path.join(componentsSrcDir, 'manifest.json');
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  const catalogMd = generateCatalogMarkdown(manifest);
+  const catalogMd = generateCatalogMarkdown(manifest, componentsSrcDir);
 
   for (const skill of SKILLS) {
     const skillDir = path.join(rootDir, 'skills', skill.name);
