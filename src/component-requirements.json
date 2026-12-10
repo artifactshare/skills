@@ -1,0 +1,7 @@
+{
+  "button": ["data-type", "data-size"],
+  "checkbox": ["data-size"],
+  "radio": ["data-size"],
+  "chip-label": ["data-style", "data-color"],
+  "resource-list": ["data-style"]
+}

@@ -80,6 +80,34 @@ Always wrap `<select>` in `.dads-select__control` and include `.dads-select__che
 </label>
 ```
 
+## Radio (`radio`)
+
+Group the options in a `<fieldset>` and name the group with its `<legend>`. Set `data-size` on every `.dads-radio`. Without it the control falls back to the 13px browser radio, and `scripts/bundle.mjs` warns.
+
+`data-size`: `sm` | `md` | `lg`
+
+```html
+<fieldset class="dads-form-control-label" data-size="md">
+  <legend class="dads-form-control-label__legend">
+    <span class="dads-form-control-label__label">連絡方法</span>
+  </legend>
+  <div class="dads-form-control-label__field">
+    <label class="dads-radio" data-size="md">
+      <span class="dads-radio__radio">
+        <input class="dads-radio__input" type="radio" name="contact" value="email" checked />
+      </span>
+      <span class="dads-radio__label">メール</span>
+    </label>
+    <label class="dads-radio" data-size="md">
+      <span class="dads-radio__radio">
+        <input class="dads-radio__input" type="radio" name="contact" value="phone" />
+      </span>
+      <span class="dads-radio__label">電話</span>
+    </label>
+  </div>
+</fieldset>
+```
+
 ## Chip Label (`chip-label`)
 
 Always set both `data-style` and `data-color`. Without them the chip has no border, background, or color and renders as plain text. `scripts/bundle.mjs` warns when either is missing or not one of the values below.
