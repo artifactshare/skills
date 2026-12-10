@@ -5,10 +5,11 @@
  * Checks across Desktop (1440x900) and Mobile (390x844, isMobile: true):
  *   - 0 console.error / pageerror
  *   - 0 <iframe> elements (Artifact Share CSP compliance)
- *   - 0 horizontal overflow (scrollWidth <= innerWidth) across ALL tabs & ALL slides
+ *   - 0 horizontal overflow (scrollWidth <= clientWidth) across ALL tabs & ALL slides
  *   - 0 card overflow outside slide boundaries on mobile
  *   - Desktop single-scroll check (no double scrollbar)
  *   - Install modal open/close & 7-palette switching
+ * And every bundled sample (samples/<type>/sample-*.html) at 390px: 0 horizontal overflow.
  */
 
 import fs from 'node:fs';
@@ -91,7 +92,7 @@ async function auditViewport(browser, label, options) {
     for (let s = 1; s <= steps; s += 1) {
       await page.waitForTimeout(60);
       const layout = await page.evaluate((name) => {
-        const vw = window.innerWidth;
+        const vw = document.documentElement.clientWidth;
         const docW = document.documentElement.scrollWidth;
         const cardClip = [];
         const activeSlide = document.querySelector(
@@ -115,7 +116,7 @@ async function auditViewport(browser, label, options) {
       const stepTag = slideCount > 0 ? `${demo} slide ${s}/${slideCount}` : demo;
       assertCheck(
         layout.docW <= layout.vw,
-        `[${label}] ${stepTag}: horizontal overflow (scrollWidth=${layout.docW} > innerWidth=${layout.vw})`,
+        `[${label}] ${stepTag}: horizontal overflow (scrollWidth=${layout.docW} > clientWidth=${layout.vw})`,
       );
       assertCheck(
         layout.cardClip.length === 0,
@@ -142,7 +143,7 @@ async function auditViewport(browser, label, options) {
   await page.waitForTimeout(80);
   const modalState = await page.evaluate(() => ({
     open: Boolean(document.getElementById('install-dialog')?.open),
-    vw: window.innerWidth,
+    vw: document.documentElement.clientWidth,
     docW: document.documentElement.scrollWidth,
   }));
   assertCheck(modalState.open, `[${label}] install modal failed to open`);
@@ -155,6 +156,32 @@ async function auditViewport(browser, label, options) {
   assertCheck(errors.length === 0, `[${label}] console/page errors: ${errors.join('; ')}`);
   await page.close();
   console.log(`OK: [${label}] audited ${base.demos.length} demos (all slides, palette, modal)`);
+}
+
+async function auditSamples(browser) {
+  const files = fs
+    .readdirSync(path.join(rootDir, 'samples'), { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .flatMap((dir) =>
+      fs
+        .readdirSync(path.join(rootDir, 'samples', dir.name))
+        .filter((name) => /^sample-.+\.html$/.test(name))
+        .map((name) => path.join(rootDir, 'samples', dir.name, name)),
+    );
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+  for (const file of files) {
+    await page.goto(pathToFileURL(file).href);
+    const { docW, vw } = await page.evaluate(() => ({
+      docW: document.documentElement.scrollWidth,
+      vw: document.documentElement.clientWidth,
+    }));
+    assertCheck(
+      docW <= vw,
+      `[mobile-390] ${path.relative(rootDir, file)}: horizontal overflow (scrollWidth=${docW} > clientWidth=${vw})`,
+    );
+  }
+  await page.close();
+  console.log(`OK: [mobile-390] audited ${files.length} bundled samples`);
 }
 
 async function main() {
@@ -170,6 +197,7 @@ async function main() {
       viewport: { width: 390, height: 844 },
       isMobile: true,
     });
+    await auditSamples(browser);
   } finally {
     await browser.close();
   }
