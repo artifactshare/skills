@@ -248,3 +248,68 @@ test('bundler runs from a working directory with relative paths and keeps every 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('bundler labels each cell of a 3+ column table so it can stack into cards on a phone, and leaves other tables scrolling', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-table-stack-'));
+  try {
+    const bodyPath = path.join(tmpDir, 'body.html');
+    const outPath = path.join(tmpDir, 'out.html');
+    fs.writeFileSync(
+      bodyPath,
+      `<main class="dads-doc">
+        <table class="dads-doc-table">
+          <thead><tr><th>作業</th><th>担当
+            者</th><th>R&amp;D 期限</th><th><span>状態</span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A</th><td>佐藤</td><td>12/03</td><td><span class="dads-badge">進行中</span></td></tr>
+            <tr><td>B</td><td>高橋</td><td>12/09</td><td>完了</td></tr>
+          </tbody>
+        </table>
+        <table class="dads-doc-table"><thead><tr><th>項目</th><th>値</th></tr></thead><tbody><tr><td>x</td><td>1</td></tr></tbody></table>
+        <table class="dads-doc-table"><thead><tr><th>a</th><th>b</th><th>c</th></tr></thead><tbody><tr><td colspan="2">x</td><td>y</td></tr></tbody></table>
+        <div class="dads-table-wrap"><table class="dads-doc-table"><thead><tr><th>p</th><th>q</th><th>r</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>3</td></tr></tbody></table></div>
+      </main>`,
+    );
+    execFileSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'doc', '--input', bodyPath, '--output', outPath],
+      { stdio: 'pipe' },
+    );
+    const html = fs.readFileSync(outPath, 'utf8');
+    const body = html.slice(html.indexOf('<body>'));
+    const tags = (fragment, name) => fragment.match(new RegExp(`<${name}\\b[^>]*>`, 'g')) || [];
+    const attr = (tag, name) => {
+      const m = tag.match(new RegExp(`\\s${name}(?:="([^"]*)")?(?=[\\s>])`));
+      return m ? (m[1] ?? '') : undefined;
+    };
+    const wraps = body.split(/<div class="dads-table-wrap"/).slice(1);
+    assert.equal(wraps.length, 4, 'every table sits in exactly one .dads-table-wrap');
+
+    const [cards, twoColumns, spanned, preWrapped] = wraps.map((w) => w.slice(0, w.indexOf('</table>')));
+    const [table] = tags(cards, 'table');
+    assert.equal(attr(table, 'data-stack'), '');
+    assert.equal(attr(table, 'role'), 'table');
+    assert.deepEqual([...tags(cards, 'thead'), ...tags(cards, 'tbody')].map((t) => attr(t, 'role')), ['rowgroup', 'rowgroup']);
+    assert.deepEqual(tags(cards, 'tr').map((t) => attr(t, 'role')), ['row', 'row', 'row']);
+    const head = cards.slice(0, cards.indexOf('</thead>'));
+    const rows = cards.slice(cards.indexOf('</thead>')).split('</tr>').slice(0, 2);
+    assert.deepEqual(tags(head, 'th').map((t) => attr(t, 'role')), Array(4).fill('columnheader'));
+    for (const row of rows) {
+      const cells = row.match(/<t[hd]\b[^>]*>/g);
+      assert.deepEqual(cells.map((t) => attr(t, 'data-label')), ['作業', '担当 者', 'R&amp;D 期限', '状態']);
+    }
+    assert.deepEqual(rows[0].match(/<t[hd]\b[^>]*>/g).map((t) => attr(t, 'role')), ['rowheader', 'cell', 'cell', 'cell']);
+    assert.deepEqual(rows[1].match(/<t[hd]\b[^>]*>/g).map((t) => attr(t, 'role')), ['cell', 'cell', 'cell', 'cell']);
+
+    for (const plain of [twoColumns, spanned]) {
+      assert.equal(attr(tags(plain, 'table')[0], 'data-stack'), undefined);
+      assert.doesNotMatch(plain, /data-label|role="cell"/);
+    }
+
+    assert.match(preWrapped, /^><table /, 'the author wrap is kept as is, with no second wrap inside');
+    assert.equal(attr(tags(preWrapped, 'table')[0], 'data-stack'), '');
+    assert.deepEqual(tags(preWrapped, 'td').map((t) => attr(t, 'data-label')), ['p', 'q', 'r']);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

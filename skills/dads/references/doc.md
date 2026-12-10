@@ -22,7 +22,9 @@ DADS トークン・43 コンポーネントと日本語タイポグラフィ（
 
 ## 表
 
-表は `.dads-table-wrap` で包む。列が多い表や長い語を含む表でも、スマホ幅では表の中だけが横にスクロールし、ページ全体ははみ出さない。`role="region"`・`aria-label`・`tabindex="0"` を付け、キーボードでもスクロールできるようにする。包み忘れた表は `scripts/bundle.mjs` が包む。
+表は `.dads-table-wrap` で包む。`role="region"`・`aria-label`・`tabindex="0"` を付け、キーボードでもスクロールできるようにする。包み忘れた表は `scripts/bundle.mjs` が包む。
+
+3 列以上で、`<thead>` の見出し行が 1 行だけで、`colspan`・`rowspan` を使わない表は、幅 600px 以下で 1 行ずつのカードになる。先頭のセルがカードの見出しになり、残りのセルは左に列見出し、右に値を並べて表示する。列見出しは `scripts/bundle.mjs` が各セルに写す。それ以外の表は、スマホ幅では表の中だけが横にスクロールし、ページ全体ははみ出さない。
 
 ```html
 <div class="dads-table-wrap" role="region" aria-label="案の比較" tabindex="0">

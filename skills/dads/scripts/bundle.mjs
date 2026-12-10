@@ -661,6 +661,47 @@ function expandDeclarativeCharts(html) {
   });
 }
 
+function parseTable(table) {
+  const inner = table.slice(table.indexOf('>') + 1);
+  const thead = inner.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1] ?? '';
+  const headRows = thead.match(/<tr\b/gi) ?? [];
+  const headers = [...thead.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)(?=<\/?t[hdr]\b|$)/gi)].map((m) =>
+    m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+  );
+  const stackable =
+    headRows.length === 1 &&
+    headers.length >= 3 &&
+    !/<(?:table|tfoot)\b/i.test(inner) &&
+    !/<t[hd]\b[^>]*\s(?:colspan|rowspan)\s*=/i.test(inner);
+  return { headers, stackable };
+}
+
+function stackTable(table) {
+  const { headers, stackable } = parseTable(table);
+  if (!stackable) return table;
+  let inHead = false;
+  let col = 0;
+  return table.replace(/<(\/?)(table|thead|tbody|tr|th|td)\b([^>]*)>/gi, (tag, close, name, attrs) => {
+    const el = name.toLowerCase();
+    if (close) {
+      if (el === 'thead') inHead = false;
+      return tag;
+    }
+    if (el === 'table') return `<${name}${attrs} data-stack role="table">`;
+    if (el === 'thead' || el === 'tbody') {
+      inHead = el === 'thead';
+      return `<${name}${attrs} role="rowgroup">`;
+    }
+    if (el === 'tr') {
+      col = 0;
+      return `<${name}${attrs} role="row">`;
+    }
+    if (inHead) return el === 'th' ? `<${name}${attrs} role="columnheader">` : tag;
+    const label = (headers[col++] ?? '').replaceAll('"', '&quot;');
+    return `<${name}${attrs} role="${el === 'th' ? 'rowheader' : 'cell'}" data-label="${label}">`;
+  });
+}
+
 function wrapBareTables(html) {
   const wrapOpen = /<div\s+class="[^"]*\bdads-table-wrap\b[^"]*"[^>]*>\s*$/;
   let out = '';
@@ -678,7 +719,7 @@ function wrapBareTables(html) {
     if (depth > 0) continue;
     const end = m.index + m[0].length;
     const before = html.slice(last, openAt);
-    const table = html.slice(openAt, end);
+    const table = stackTable(html.slice(openAt, end));
     out += wrapOpen.test(before) ? before + table : `${before}<div class="dads-table-wrap" role="region" aria-label="表" tabindex="0">${table}</div>`;
     last = end;
   }

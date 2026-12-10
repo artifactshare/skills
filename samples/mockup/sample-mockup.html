@@ -572,6 +572,68 @@ table :is(td, th)[data-num] {
   overflow-x: auto;
 }
 
+@media (max-width: 600px) {
+  table[data-stack] {
+    display: block;
+    background: none;
+  }
+
+  table[data-stack] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table[data-stack] > tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  table[data-stack] > tbody > tr:not([hidden]) {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid var(--color-neutral-solid-gray-420);
+    border-radius: var(--border-radius-8);
+    background: var(--dads-bg-surface);
+  }
+
+  table[data-stack] > tbody > tr > [data-label] {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  table[data-stack] > tbody > tr > [data-label] + [data-label] {
+    margin-top: 4px;
+  }
+
+  table[data-stack] > tbody > tr > [data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: table-cell;
+    width: 7em;
+    padding-right: 8px;
+    font-weight: var(--font-weight-700);
+    color: var(--dads-text-muted);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child {
+    font-weight: var(--font-weight-700);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child::before {
+    content: none;
+  }
+}
+
 /* Shorthand DADS Chip Badge (8px radius) */
 .dads-badge {
   display: inline-flex;
@@ -3024,37 +3086,37 @@ body {
         <text x="516" y="125" font-size="12.5" font-weight="700" fill="#1a1a1c">4,950円</text></svg></div></div>
       <div class="dads-mock-panel">
         <div class="dads-table" data-size="dense" data-row-hover-highlight style="width: 100%">
-          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" style="width: 100%" data-cell-border="bottom">
-            <thead>
-              <tr>
-                <th class="dads-table__col-header">ツール名</th>
-                <th class="dads-table__col-header">申請部署</th>
-                <th class="dads-table__col-header">申請者</th>
-                <th class="dads-table__col-header" data-num>月額（税込）</th>
-                <th class="dads-table__col-header">ステータス</th>
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" style="width: 100%" data-cell-border="bottom" data-stack role="table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th class="dads-table__col-header" role="columnheader">ツール名</th>
+                <th class="dads-table__col-header" role="columnheader">申請部署</th>
+                <th class="dads-table__col-header" role="columnheader">申請者</th>
+                <th class="dads-table__col-header" data-num role="columnheader">月額（税込）</th>
+                <th class="dads-table__col-header" role="columnheader">ステータス</th>
               </tr>
             </thead>
-            <tbody id="mock-list-body">
-              <tr>
-                <td>GitHub Copilot Enterprise</td>
-                <td>プロダクト開発部</td>
-                <td>佐藤 健</td>
-                <td data-num>¥6,200</td>
-                <td><span class="dads-badge dads-badge--success">承認済み</span></td>
+            <tbody id="mock-list-body" role="rowgroup">
+              <tr role="row">
+                <td role="cell" data-label="ツール名">GitHub Copilot Enterprise</td>
+                <td role="cell" data-label="申請部署">プロダクト開発部</td>
+                <td role="cell" data-label="申請者">佐藤 健</td>
+                <td data-num role="cell" data-label="月額（税込）">¥6,200</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--success">承認済み</span></td>
               </tr>
-              <tr>
-                <td>Figma Organization（5 席追加）</td>
-                <td>グロース・マーケ部</td>
-                <td>鈴木 花子</td>
-                <td data-num>¥22,000</td>
-                <td><span class="dads-badge dads-badge--warning">決裁待ち</span></td>
+              <tr role="row">
+                <td role="cell" data-label="ツール名">Figma Organization（5 席追加）</td>
+                <td role="cell" data-label="申請部署">グロース・マーケ部</td>
+                <td role="cell" data-label="申請者">鈴木 花子</td>
+                <td data-num role="cell" data-label="月額（税込）">¥22,000</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--warning">決裁待ち</span></td>
               </tr>
-              <tr>
-                <td>Slack Business+（部署追加）</td>
-                <td>プロダクト開発部</td>
-                <td>高橋 誠</td>
-                <td data-num>¥14,400</td>
-                <td><span class="dads-badge dads-badge--success">承認済み</span></td>
+              <tr role="row">
+                <td role="cell" data-label="ツール名">Slack Business+（部署追加）</td>
+                <td role="cell" data-label="申請部署">プロダクト開発部</td>
+                <td role="cell" data-label="申請者">高橋 誠</td>
+                <td data-num role="cell" data-label="月額（税込）">¥14,400</td>
+                <td role="cell" data-label="ステータス"><span class="dads-badge dads-badge--success">承認済み</span></td>
               </tr>
             </tbody>
           </table></div>
@@ -3132,6 +3194,13 @@ body {
     badge.textContent = autoApprove ? '少額枠・即時承認' : '決裁待ち';
     statusTd.appendChild(badge);
     tr.appendChild(statusTd);
+
+    const headers = tbody.closest('table')?.querySelectorAll('thead th') ?? [];
+    tr.setAttribute('role', 'row');
+    Array.from(tr.children).forEach((td, i) => {
+      td.setAttribute('role', 'cell');
+      td.setAttribute('data-label', headers[i]?.textContent.trim() ?? '');
+    });
 
     tbody.prepend(tr);
 
