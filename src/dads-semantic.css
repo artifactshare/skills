@@ -337,12 +337,10 @@ table :is(td, th)[data-num] {
   overflow-x: auto;
 }
 
-/* bundle.mjs marks tables with 3+ columns, one header row and no spans as data-stack and
-   copies each header into data-label. On a phone each body row becomes a card of
-   "header: value" lines, with the first cell as the card title. */
 @media (max-width: 600px) {
   table[data-stack] {
     display: block;
+    background: none;
   }
 
   table[data-stack] > thead {
