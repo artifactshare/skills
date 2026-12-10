@@ -85,7 +85,7 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-function checkAntiSlop(bodyHtml) {
+function checkAntiSlop(bodyHtml, components) {
   const warnings = [];
   if (/border-(left|right|top)\s*:\s*[3-9]\d*px/i.test(bodyHtml)) {
     warnings.push(
@@ -111,7 +111,37 @@ function checkAntiSlop(bodyHtml) {
       'dads-select__select hides the native arrow (appearance: none); wrap in .dads-select__control with .dads-select__chevron.',
     );
   }
-  return warnings;
+  return [...warnings, ...checkRequiredAttributes(bodyHtml, components)];
+}
+
+function startTagAttributes(html) {
+  return [...html.matchAll(/<[a-z][^>]*>/gi)].map(
+    ([tag]) =>
+      new Map(
+        [...tag.matchAll(/\s([^\s"'=<>/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g)].map(
+          ([, name, doubleQuoted, singleQuoted, bare]) => [name.toLowerCase(), doubleQuoted ?? singleQuoted ?? bare ?? ''],
+        ),
+      ),
+  );
+}
+
+function checkRequiredAttributes(bodyHtml, components) {
+  const elements = startTagAttributes(bodyHtml);
+  return components.flatMap(({ name, required }) => {
+    if (!required) return [];
+    const root = `dads-${name}`;
+    const rules = Object.entries(required);
+    const isValid = (attrs, [attr, values]) => values.includes(attrs.get(attr));
+    const wrong = elements.filter(
+      (attrs) => attrs.get('class')?.split(/\s+/).includes(root) && !rules.every((rule) => isValid(attrs, rule)),
+    );
+    if (!wrong.length) return [];
+    const needs = rules.map(([attr, values]) => `${attr} (${values.join(' | ')})`).join(' and ');
+    const missing = rules.filter((rule) => wrong.some((attrs) => !isValid(attrs, rule))).map(([attr]) => attr);
+    return [
+      `${root} needs ${needs}; ${wrong.length} element(s) have no valid ${missing.join(' or ')} and render without the DADS look.`,
+    ];
+  });
 }
 
 function detectUsedComponents(bodyHtml, manifest, mode) {
@@ -757,7 +787,7 @@ function main() {
     comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
   );
 
-  for (const w of checkAntiSlop(bodyHtml)) {
+  for (const w of checkAntiSlop(bodyHtml, components)) {
     console.warn(`[anti-slop] ${w}`);
   }
 

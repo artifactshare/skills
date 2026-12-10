@@ -40,6 +40,19 @@
     "classes": [
       "dads-button"
     ],
+    "required": {
+      "data-type": [
+        "solid-fill",
+        "outline",
+        "text"
+      ],
+      "data-size": [
+        "lg",
+        "md",
+        "sm",
+        "xs"
+      ]
+    },
     "css": [
       {
         "file": "button.css",
@@ -124,6 +137,13 @@
     "classes": [
       "dads-checkbox"
     ],
+    "required": {
+      "data-size": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
     "css": [
       {
         "file": "checkbox.css",
@@ -136,6 +156,27 @@
     "classes": [
       "dads-chip-label"
     ],
+    "required": {
+      "data-style": [
+        "text",
+        "outlined",
+        "filled-1",
+        "filled-2"
+      ],
+      "data-color": [
+        "gray",
+        "blue",
+        "light-blue",
+        "cyan",
+        "green",
+        "lime",
+        "yellow",
+        "orange",
+        "red",
+        "magenta",
+        "purple"
+      ]
+    },
     "css": [
       {
         "file": "chip-label.css",
@@ -448,6 +489,13 @@
     "classes": [
       "dads-radio"
     ],
+    "required": {
+      "data-size": [
+        "sm",
+        "md",
+        "lg"
+      ]
+    },
     "css": [
       {
         "file": "radio.css",
@@ -460,6 +508,12 @@
     "classes": [
       "dads-resource-list"
     ],
+    "required": {
+      "data-style": [
+        "list",
+        "frame"
+      ]
+    },
     "css": [
       {
         "file": "resource-list.css",

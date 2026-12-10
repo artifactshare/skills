@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -18,6 +18,14 @@ test('all 43 official DADS components are synced in vendor manifest', () => {
   for (const required of ['button', 'input-text', 'select', 'checkbox', 'table', 'notification-banner', 'accordion', 'tab']) {
     assert.ok(names.has(required), `Missing required official component: ${required}`);
   }
+});
+
+test('components catalog copies each upstream spec, such as the radio data-size values, without links to upstream files', () => {
+  const catalog = fs.readFileSync(path.join(rootDir, 'skills', 'dads', 'references', 'components-catalog.md'), 'utf8');
+  const radio = catalog.split(/^### /m).find((section) => section.startsWith('`radio`'));
+  assert.ok(radio, 'catalog has a `radio` entry');
+  assert.match(radio, /^\|\s*`data-size`\s*\|\s*`sm`, `md`, `lg`\s*\|/m);
+  assert.doesNotMatch(catalog, /\]\((?!https?:\/\/)/);
 });
 
 test('all 7 official 2026 dashboard themes are synced', () => {
@@ -309,6 +317,66 @@ test('bundler labels each cell of a 3+ column table so it can stack into cards o
     assert.match(preWrapped, /^><table /, 'the author wrap is kept as is, with no second wrap inside');
     assert.equal(attr(tags(preWrapped, 'table')[0], 'data-stack'), '');
     assert.deepEqual(tags(preWrapped, 'td').map((t) => attr(t, 'data-label')), ['p', 'q', 'r']);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('bundler warns when a chip label lacks a valid data-style or data-color', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-chip-'));
+  const bundle = (body) => {
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-doc">${body}</main>`);
+    return spawnSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'doc', '--input', 'body.html', '--output', 'out.html'],
+      { cwd: tmpDir, encoding: 'utf8' },
+    ).stderr;
+  };
+  try {
+    assert.match(bundle('<span class="dads-chip-label">新機能</span>'), /\[anti-slop\].*dads-chip-label.*data-style.*data-color/);
+    assert.match(bundle('<span class="dads-chip-label" data-style="solid" data-color="blue">新機能</span>'), /\[anti-slop\].*dads-chip-label/);
+    assert.match(bundle('<span class="dads-chip-label" data-style="outlined">新機能</span>'), /\[anti-slop\].*dads-chip-label.*data-color/);
+    assert.doesNotMatch(
+      bundle('<span class="dads-chip-label" data-style="outlined" data-color="blue"><svg class="dads-chip-label__icon"></svg>新機能</span>'),
+      /dads-chip-label/,
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('bundler warns once per component whose root element lacks a required attribute value', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-required-'));
+  const warnings = (body) => {
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-mock-shell">${body}</main>`);
+    const { stderr } = spawnSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'mockup', '--input', 'body.html', '--output', 'out.html'],
+      { cwd: tmpDir, encoding: 'utf8' },
+    );
+    return stderr.split('\n').filter((line) => line.startsWith('[anti-slop]'));
+  };
+  const radio = (attrs) =>
+    `<label class="dads-radio"${attrs}><span class="dads-radio__radio"><input class="dads-radio__input" type="radio" name="r" /></span><span class="dads-radio__label">はい</span></label>`;
+  try {
+    const radioWarnings = warnings(radio('') + radio(' data-size="xl"') + radio(' data-size="md"'));
+    assert.equal(radioWarnings.length, 1, radioWarnings.join('\n'));
+    assert.match(radioWarnings[0], /\bdads-radio\b.*data-size \(sm \| md \| lg\).*\b2\b.*without the DADS look/);
+
+    const buttonWarnings = warnings('<button type="button" class="dads-button" data-type="solid-fill">保存</button>');
+    assert.equal(buttonWarnings.length, 1, buttonWarnings.join('\n'));
+    assert.match(buttonWarnings[0], /\bdads-button\b.*data-type \(solid-fill \| outline \| text\).*data-size \(lg \| md \| sm \| xs\).*\b1\b/);
+
+    assert.deepEqual(
+      warnings(`
+        <button type="button" class="dads-button" data-type="outline" data-size="md">キャンセル</button>
+        ${radio(' data-size="md"')}
+        <label class="dads-checkbox" data-size="sm"><span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" /></span><span class="dads-checkbox__label">同意する</span></label>
+        <ul><li class="dads-resource-list" data-style="frame">資料</li></ul>
+      `),
+      [],
+    );
+    assert.deepEqual(warnings('<span class="dads-radio__label">ラベルだけ</span>'), []);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
