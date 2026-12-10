@@ -19,6 +19,7 @@ DADS トークン・43 コンポーネントと日本語タイポグラフィ（
 - コールアウトは均一 `3px` 枠線＋白背景（`.dads-callout`）を使う。
 - PR 解説や設計書で図解（処理フロー・Before/After・影響範囲マップ・シーケンス・ミニ Diff）やグラフを入れる場合は [diagrams-and-charts.md](diagrams-and-charts.md) の共通パーツ・宣言的 SVG チャートを使う。
 - ルート要素は `<main class="dads-doc">...</main>` とする。
+- 状態や分類を示すチップ（`.dads-chip-label`）には、必ず `data-style` と `data-color` を付ける。付けないと枠も色もないただの文字になる。書き方は [component-snippets.md](component-snippets.md) の Chip Label を見る。チップを見出しの上に置かない。
 
 ## 表
 

@@ -85,7 +85,7 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-function checkAntiSlop(bodyHtml) {
+function checkAntiSlop(bodyHtml, components) {
   const warnings = [];
   if (/border-(left|right|top)\s*:\s*[3-9]\d*px/i.test(bodyHtml)) {
     warnings.push(
@@ -111,7 +111,26 @@ function checkAntiSlop(bodyHtml) {
       'dads-select__select hides the native arrow (appearance: none); wrap in .dads-select__control with .dads-select__chevron.',
     );
   }
+  const chipWarning = checkChipLabels(bodyHtml, components);
+  if (chipWarning) warnings.push(chipWarning);
   return warnings;
+}
+
+function checkChipLabels(bodyHtml, components) {
+  const css = components.find((c) => c.name === 'chip-label')?.css.map((f) => f.text).join('\n') ?? '';
+  const variants = (attr) =>
+    new Set([...css.matchAll(new RegExp(`\\.dads-chip-label\\[${attr}="([^"]+)"\\]`, 'g'))].map((m) => m[1]));
+  const allowed = { 'data-style': variants('data-style'), 'data-color': variants('data-color') };
+  const missing = new Set();
+  let count = 0;
+  for (const [tag] of bodyHtml.matchAll(/<[a-z][^>]*\bclass\s*=\s*"(?:[^"]*\s)?dads-chip-label(?:\s[^"]*)?"[^>]*>/gi)) {
+    const bad = Object.keys(allowed).filter((attr) => !allowed[attr].has(tag.match(new RegExp(`\\b${attr}\\s*=\\s*"([^"]*)"`))?.[1]));
+    if (!bad.length) continue;
+    count += 1;
+    for (const attr of bad) missing.add(attr);
+  }
+  if (!count) return null;
+  return `dads-chip-label needs data-style (${[...allowed['data-style']].join(' | ')}) and data-color (${[...allowed['data-color']].join(' | ')}); ${count} chip(s) have no valid ${[...missing].join(' or ')} and render as plain text.`;
 }
 
 function detectUsedComponents(bodyHtml, manifest, mode) {
@@ -757,7 +776,7 @@ function main() {
     comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
   );
 
-  for (const w of checkAntiSlop(bodyHtml)) {
+  for (const w of checkAntiSlop(bodyHtml, components)) {
     console.warn(`[anti-slop] ${w}`);
   }
 
