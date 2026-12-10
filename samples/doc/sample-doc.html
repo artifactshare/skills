@@ -567,6 +567,73 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+.dads-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  table[data-stack] {
+    display: block;
+    background: none;
+  }
+
+  table[data-stack] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table[data-stack] > tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  table[data-stack] > tbody > tr:not([hidden]) {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid var(--color-neutral-solid-gray-420);
+    border-radius: var(--border-radius-8);
+    background: var(--dads-bg-surface);
+  }
+
+  table[data-stack] > tbody > tr > [data-label] {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  table[data-stack] > tbody > tr > [data-label] + [data-label] {
+    margin-top: 4px;
+  }
+
+  table[data-stack] > tbody > tr > [data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: table-cell;
+    width: 7em;
+    padding-right: 8px;
+    font-weight: var(--font-weight-700);
+    color: var(--dads-text-muted);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child {
+    font-weight: var(--font-weight-700);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child::before {
+    content: none;
+  }
+}
+
 /* Shorthand DADS Chip Badge (8px radius) */
 .dads-badge {
   display: inline-flex;
@@ -784,6 +851,7 @@ table :is(td, th)[data-num] {
 
 .dads-compare-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1462,7 +1530,6 @@ table :is(td, th)[data-num] {
 }
 
 .dads-table-wrap {
-  overflow-x: auto;
   margin: 16px 0;
 }
 
@@ -1645,39 +1712,39 @@ pre {
   <section class="dads-section">
     <h2>2. 比較マトリクス</h2>
     <div class="dads-table-wrap">
-      <table class="dads-doc-table">
-        <thead>
-          <tr>
-            <th>評価軸</th>
-            <th class="is-recommended">案 A：内蔵インデックス（推奨）</th>
-            <th>案 B：外部検索 SaaS</th>
-            <th>案 C：DB LIKE 検索</th>
+      <table class="dads-doc-table" data-stack role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">評価軸</th>
+            <th class="is-recommended" role="columnheader">案 A：内蔵インデックス（推奨）</th>
+            <th role="columnheader">案 B：外部検索 SaaS</th>
+            <th role="columnheader">案 C：DB LIKE 検索</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><strong>月額原価（100社規模）</strong></td>
-            <td class="is-recommended" data-num>約 ¥1,200</td>
-            <td data-num>約 ¥45,000〜</td>
-            <td data-num>約 ¥800</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="評価軸"><strong>月額原価（100社規模）</strong></td>
+            <td class="is-recommended" data-num role="cell" data-label="案 A：内蔵インデックス（推奨）">約 ¥1,200</td>
+            <td data-num role="cell" data-label="案 B：外部検索 SaaS">約 ¥45,000〜</td>
+            <td data-num role="cell" data-label="案 C：DB LIKE 検索">約 ¥800</td>
           </tr>
-          <tr>
-            <td><strong>権限境界の担保</strong></td>
-            <td class="is-recommended"><span class="dads-badge dads-badge--success">高い</span> 同一境界内で完結</td>
-            <td><span class="dads-badge dads-badge--warning">要注意</span> 同期ズレ対策が必要</td>
-            <td><span class="dads-badge dads-badge--success">高い</span></td>
+          <tr role="row">
+            <td role="cell" data-label="評価軸"><strong>権限境界の担保</strong></td>
+            <td class="is-recommended" role="cell" data-label="案 A：内蔵インデックス（推奨）"><span class="dads-badge dads-badge--success">高い</span> 同一境界内で完結</td>
+            <td role="cell" data-label="案 B：外部検索 SaaS"><span class="dads-badge dads-badge--warning">要注意</span> 同期ズレ対策が必要</td>
+            <td role="cell" data-label="案 C：DB LIKE 検索"><span class="dads-badge dads-badge--success">高い</span></td>
           </tr>
-          <tr>
-            <td><strong>検索速度（10万件）</strong></td>
-            <td class="is-recommended">50ms 未満</td>
-            <td>30ms 未満</td>
-            <td>1,500ms 以上（実用困難）</td>
+          <tr role="row">
+            <td role="cell" data-label="評価軸"><strong>検索速度（10万件）</strong></td>
+            <td class="is-recommended" role="cell" data-label="案 A：内蔵インデックス（推奨）">50ms 未満</td>
+            <td role="cell" data-label="案 B：外部検索 SaaS">30ms 未満</td>
+            <td role="cell" data-label="案 C：DB LIKE 検索">1,500ms 以上（実用困難）</td>
           </tr>
-          <tr>
-            <td><strong>運用・監視負荷</strong></td>
-            <td class="is-recommended">既存監視に統合</td>
-            <td>別障害点・鍵管理が増加</td>
-            <td>なし</td>
+          <tr role="row">
+            <td role="cell" data-label="評価軸"><strong>運用・監視負荷</strong></td>
+            <td class="is-recommended" role="cell" data-label="案 A：内蔵インデックス（推奨）">既存監視に統合</td>
+            <td role="cell" data-label="案 B：外部検索 SaaS">別障害点・鍵管理が増加</td>
+            <td role="cell" data-label="案 C：DB LIKE 検索">なし</td>
           </tr>
         </tbody>
       </table>

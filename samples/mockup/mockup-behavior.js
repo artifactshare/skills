@@ -43,6 +43,13 @@
     statusTd.appendChild(badge);
     tr.appendChild(statusTd);
 
+    const headers = tbody.closest('table')?.querySelectorAll('thead th') ?? [];
+    tr.setAttribute('role', 'row');
+    Array.from(tr.children).forEach((td, i) => {
+      td.setAttribute('role', 'cell');
+      td.setAttribute('data-label', headers[i]?.textContent.trim() ?? '');
+    });
+
     tbody.prepend(tr);
 
     if (countBadge) {

@@ -10,6 +10,7 @@ body {
 .dads-mock-shell {
   min-height: 100vh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
 }
 
@@ -26,6 +27,7 @@ body {
 
 .dads-mock-brand {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   font-size: var(--font-size-18);
@@ -132,6 +134,9 @@ body {
 @media (max-width: 760px) {
   .dads-mock-form-grid {
     grid-template-columns: 1fr;
+  }
+  .dads-mock-topbar {
+    padding: 12px 16px;
   }
   .dads-mock-main {
     padding: 20px 16px 48px;

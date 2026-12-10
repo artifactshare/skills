@@ -2,8 +2,8 @@
 /**
  * Portable DADS Single-File HTML Bundler (with 43-Component Tree-Shaking)
  *
- * Works both inside a standalone installed skill directory (skills/<name>/scripts/bundle.mjs)
- * and from the repository source tree (src/bundle.mjs).
+ * Runs from an installed skill directory (skills/<name>/scripts/bundle.mjs) and reads
+ * everything from ../assets. `npm run build:skills` writes that directory from src/ and vendor/.
  *
  * Usage:
  *   node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html
@@ -28,19 +28,7 @@ const VALID_PALETTES = new Set([
   'solid-gray',
 ]);
 
-function resolveAssetRoot() {
-  // 1. Standalone skill layout: skills/<name>/scripts/bundle.mjs -> skills/<name>/assets
-  const skillAssets = path.resolve(__dirname, '..', 'assets');
-  if (fs.existsSync(path.join(skillAssets, 'tokens.css'))) {
-    return { mode: 'skill', dir: skillAssets };
-  }
-  // 2. Repository layout: src/bundle.mjs -> repo root
-  const repoRoot = path.resolve(__dirname, '..');
-  if (fs.existsSync(path.join(repoRoot, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css'))) {
-    return { mode: 'repo', dir: repoRoot };
-  }
-  throw new Error('Could not locate DADS assets (tokens.css). Run `npm run sync:official` or `npm run build:skills`.');
-}
+const ASSET_DIR = path.resolve(__dirname, '..', 'assets');
 
 function parseArgs(argv) {
   const args = {
@@ -673,6 +661,71 @@ function expandDeclarativeCharts(html) {
   });
 }
 
+function parseTable(table) {
+  const inner = table.slice(table.indexOf('>') + 1);
+  const thead = inner.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1] ?? '';
+  const headRows = thead.match(/<tr\b/gi) ?? [];
+  const headers = [...thead.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)(?=<\/?t[hdr]\b|$)/gi)].map((m) =>
+    m[1].replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(),
+  );
+  const stackable =
+    headRows.length === 1 &&
+    headers.length >= 3 &&
+    !/<(?:table|tfoot)\b/i.test(inner) &&
+    !/<t[hd]\b[^>]*\s(?:colspan|rowspan)\s*=/i.test(inner);
+  return { headers, stackable };
+}
+
+function stackTable(table) {
+  const { headers, stackable } = parseTable(table);
+  if (!stackable) return table;
+  let inHead = false;
+  let col = 0;
+  return table.replace(/<(\/?)(table|thead|tbody|tr|th|td)\b([^>]*)>/gi, (tag, close, name, attrs) => {
+    const el = name.toLowerCase();
+    if (close) {
+      if (el === 'thead') inHead = false;
+      return tag;
+    }
+    if (el === 'table') return `<${name}${attrs} data-stack role="table">`;
+    if (el === 'thead' || el === 'tbody') {
+      inHead = el === 'thead';
+      return `<${name}${attrs} role="rowgroup">`;
+    }
+    if (el === 'tr') {
+      col = 0;
+      return `<${name}${attrs} role="row">`;
+    }
+    if (inHead) return el === 'th' ? `<${name}${attrs} role="columnheader">` : tag;
+    const label = (headers[col++] ?? '').replaceAll('"', '&quot;');
+    return `<${name}${attrs} role="${el === 'th' ? 'rowheader' : 'cell'}" data-label="${label}">`;
+  });
+}
+
+function wrapBareTables(html) {
+  const wrapOpen = /<div\s+class="[^"]*\bdads-table-wrap\b[^"]*"[^>]*>\s*$/;
+  let out = '';
+  let last = 0;
+  let depth = 0;
+  let openAt = 0;
+  for (const m of html.matchAll(/<(\/?)table\b[^>]*>/gi)) {
+    if (!m[1]) {
+      if (depth === 0) openAt = m.index;
+      depth += 1;
+      continue;
+    }
+    if (depth === 0) continue;
+    depth -= 1;
+    if (depth > 0) continue;
+    const end = m.index + m[0].length;
+    const before = html.slice(last, openAt);
+    const table = stackTable(html.slice(openAt, end));
+    out += wrapOpen.test(before) ? before + table : `${before}<div class="dads-table-wrap" role="region" aria-label="表" tabindex="0">${table}</div>`;
+    last = end;
+  }
+  return out + html.slice(last);
+}
+
 function main() {
   const args = parseArgs(process.argv);
   if (!VALID_TYPES.has(args.type)) {
@@ -688,52 +741,21 @@ function main() {
     process.exit(1);
   }
 
-  const root = resolveAssetRoot();
-  const tokensCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'tokens.css')
-      : path.join(root.dir, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css');
-  const semanticCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'dads-semantic.css')
-      : path.join(root.dir, 'src', 'dads-semantic.css');
-  const vizCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'dads-viz.css')
-      : path.join(root.dir, 'src', 'dads-viz.css');
-  const typeCssPath =
-    root.mode === 'skill'
-      ? path.join(root.dir, `type-${args.type}.css`)
-      : path.join(root.dir, 'src', 'types', `${args.type}.css`);
-  const componentsBaseDir =
-    root.mode === 'skill'
-      ? path.join(root.dir, 'components')
-      : path.join(root.dir, 'vendor', 'dads-components');
-
-  const officialTokensCss = fs.readFileSync(tokensCssPath, 'utf8');
-  const semanticCss = fs.readFileSync(semanticCssPath, 'utf8');
-  const vizCss = fs.existsSync(vizCssPath) ? fs.readFileSync(vizCssPath, 'utf8') : '';
-  const typeCss = fs.readFileSync(typeCssPath, 'utf8');
+  const readAsset = (name) => fs.readFileSync(path.join(ASSET_DIR, name), 'utf8');
+  const officialTokensCss = readAsset('tokens.css');
+  const semanticCss = readAsset('dads-semantic.css');
+  const vizCss = readAsset('dads-viz.css');
+  const typeCss = readAsset(`type-${args.type}.css`);
   const themeCss = args.theme ? fs.readFileSync(args.theme, 'utf8') : '';
   const rawBodyHtml = fs.readFileSync(args.input, 'utf8');
-  const bodyHtml = expandDeclarativeCharts(rawBodyHtml);
+  const bodyHtml = wrapBareTables(expandDeclarativeCharts(rawBodyHtml));
   const extraJs = args.script ? fs.readFileSync(args.script, 'utf8') : '';
 
-  const manifestPath = path.join(componentsBaseDir, 'manifest.json');
-  const manifest = fs.existsSync(manifestPath)
-    ? JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
-    : [];
-  const usedComponents = detectUsedComponents(bodyHtml, manifest, args.components);
-
-  const componentCssBlocks = [];
-  for (const comp of usedComponents) {
-    for (const cssFile of comp.css) {
-      const full = path.join(componentsBaseDir, comp.name, cssFile);
-      if (fs.existsSync(full)) {
-        componentCssBlocks.push(`/* DADS component: ${comp.name}/${cssFile} */\n${fs.readFileSync(full, 'utf8')}`);
-      }
-    }
-  }
+  const components = JSON.parse(readAsset('components.json'));
+  const usedComponents = detectUsedComponents(bodyHtml, components, args.components);
+  const componentCssBlocks = usedComponents.flatMap((comp) =>
+    comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
+  );
 
   for (const w of checkAntiSlop(bodyHtml)) {
     console.warn(`[anti-slop] ${w}`);

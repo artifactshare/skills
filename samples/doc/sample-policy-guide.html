@@ -567,6 +567,73 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+.dads-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  table[data-stack] {
+    display: block;
+    background: none;
+  }
+
+  table[data-stack] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table[data-stack] > tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  table[data-stack] > tbody > tr:not([hidden]) {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid var(--color-neutral-solid-gray-420);
+    border-radius: var(--border-radius-8);
+    background: var(--dads-bg-surface);
+  }
+
+  table[data-stack] > tbody > tr > [data-label] {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  table[data-stack] > tbody > tr > [data-label] + [data-label] {
+    margin-top: 4px;
+  }
+
+  table[data-stack] > tbody > tr > [data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: table-cell;
+    width: 7em;
+    padding-right: 8px;
+    font-weight: var(--font-weight-700);
+    color: var(--dads-text-muted);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child {
+    font-weight: var(--font-weight-700);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child::before {
+    content: none;
+  }
+}
+
 /* Shorthand DADS Chip Badge (8px radius) */
 .dads-badge {
   display: inline-flex;
@@ -784,6 +851,7 @@ table :is(td, th)[data-num] {
 
 .dads-compare-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -1620,7 +1688,6 @@ table :is(td, th)[data-num] {
 }
 
 .dads-table-wrap {
-  overflow-x: auto;
   margin: 16px 0;
 }
 
@@ -1878,39 +1945,39 @@ pre {
       現在、情報システム部でセキュリティ審査を通過し、社内利用を許可しているツールは以下の通りです。リストにないツールを業務利用したい場合は、必ず事前に申請してください。
     </p>
     <div class="dads-table-wrap">
-      <table class="dads-doc-table">
-        <thead>
-          <tr>
-            <th>ツール名</th>
-            <th>対象者</th>
-            <th>社内機密の入力</th>
-            <th>利用申請</th>
+      <table class="dads-doc-table" data-stack role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader">ツール名</th>
+            <th role="columnheader">対象者</th>
+            <th role="columnheader">社内機密の入力</th>
+            <th role="columnheader">利用申請</th>
           </tr>
         </thead>
-        <tbody>
-          <tr>
-            <td><strong>Claude Enterprise / Claude Code</strong></td>
-            <td>全社員・開発者</td>
-            <td><span class="dads-badge dads-badge--success">可（個人情報除く）</span></td>
-            <td>ポータルから申請（即時発行）</td>
+        <tbody role="rowgroup">
+          <tr role="row">
+            <td role="cell" data-label="ツール名"><strong>Claude Enterprise / Claude Code</strong></td>
+            <td role="cell" data-label="対象者">全社員・開発者</td>
+            <td role="cell" data-label="社内機密の入力"><span class="dads-badge dads-badge--success">可（個人情報除く）</span></td>
+            <td role="cell" data-label="利用申請">ポータルから申請（即時発行）</td>
           </tr>
-          <tr>
-            <td><strong>ChatGPT Enterprise</strong></td>
-            <td>全社員</td>
-            <td><span class="dads-badge dads-badge--success">可（個人情報除く）</span></td>
-            <td>入社時自動付与</td>
+          <tr role="row">
+            <td role="cell" data-label="ツール名"><strong>ChatGPT Enterprise</strong></td>
+            <td role="cell" data-label="対象者">全社員</td>
+            <td role="cell" data-label="社内機密の入力"><span class="dads-badge dads-badge--success">可（個人情報除く）</span></td>
+            <td role="cell" data-label="利用申請">入社時自動付与</td>
           </tr>
-          <tr>
-            <td><strong>GitHub Copilot Enterprise</strong></td>
-            <td>開発・QA 部門</td>
-            <td><span class="dads-badge dads-badge--success">可（社内リポ限定）</span></td>
-            <td>ポータルから申請（即時発行）</td>
+          <tr role="row">
+            <td role="cell" data-label="ツール名"><strong>GitHub Copilot Enterprise</strong></td>
+            <td role="cell" data-label="対象者">開発・QA 部門</td>
+            <td role="cell" data-label="社内機密の入力"><span class="dads-badge dads-badge--success">可（社内リポ限定）</span></td>
+            <td role="cell" data-label="利用申請">ポータルから申請（即時発行）</td>
           </tr>
-          <tr>
-            <td><strong>個人契約・無料版 AI サービス</strong></td>
-            <td>—</td>
-            <td><span class="dads-badge dads-badge--error">全面禁止</span></td>
-            <td>業務利用不可</td>
+          <tr role="row">
+            <td role="cell" data-label="ツール名"><strong>個人契約・無料版 AI サービス</strong></td>
+            <td role="cell" data-label="対象者">—</td>
+            <td role="cell" data-label="社内機密の入力"><span class="dads-badge dads-badge--error">全面禁止</span></td>
+            <td role="cell" data-label="利用申請">業務利用不可</td>
           </tr>
         </tbody>
       </table>
