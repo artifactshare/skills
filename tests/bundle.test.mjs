@@ -212,3 +212,39 @@ test('bundler expands all 7 declarative SVG chart types and includes dads-viz.cs
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('bundler runs from a working directory with relative paths and keeps every table inside a scroll box', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-table-wrap-'));
+  try {
+    const workDir = path.join(tmpDir, 'files');
+    fs.mkdirSync(workDir);
+    fs.writeFileSync(
+      path.join(workDir, 'body.html'),
+      `<main class="dads-doc">
+        <table class="dads-doc-table"><tr><td>bare</td></tr></table>
+        <div class="dads-table-wrap"><table class="dads-doc-table"><tr><td>wrapped</td></tr></table></div>
+        <div class="dads-table"><table class="dads-table__table"><tr><td><table><tr><td>nested</td></tr></table></td></tr></table></div>
+      </main>`,
+    );
+    execFileSync(
+      'node',
+      [
+        path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'),
+        '--type',
+        'doc',
+        '--input',
+        'body.html',
+        '--output',
+        'output.html',
+      ],
+      { cwd: workDir, stdio: 'pipe' },
+    );
+    const html = fs.readFileSync(path.join(workDir, 'output.html'), 'utf8');
+    const body = html.slice(html.indexOf('<body>'));
+    assert.equal((body.match(/class="dads-table-wrap"/g) || []).length, 3);
+    assert.match(body, /<div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-doc-table"><tr><td>bare/);
+    assert.match(body, /<div class="dads-table"><div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table">/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

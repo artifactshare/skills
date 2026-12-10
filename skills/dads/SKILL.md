@@ -4,7 +4,7 @@ description: デジタル庁デザインシステム（DADS）の公開 MIT ア�
 license: MIT
 metadata:
   author: artifactshare
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # dads — DADS ベースの単一 HTML 生成スキル（ドキュメント・ダッシュボード・スライド・UI モック）
@@ -50,3 +50,5 @@ node scripts/bundle.mjs \
   [--theme custom.css] \
   [--script behavior.js]
 ```
+
+- 標準エラーに `[anti-slop]` の警告が出たら、本文を直してから出力を使う。本文は書き終えてから一度にバンドルし、細かい修正ごとに実行し直さない。

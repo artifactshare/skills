@@ -567,6 +567,11 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+.dads-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
 /* Shorthand DADS Chip Badge (8px radius) */
 .dads-badge {
   display: inline-flex;
@@ -3013,7 +3018,7 @@ body {
         <text x="516" y="125" font-size="12.5" font-weight="700" fill="#1a1a1c">4,950円</text></svg></div></div>
       <div class="dads-mock-panel">
         <div class="dads-table" data-size="dense" data-row-hover-highlight style="width: 100%">
-          <table class="dads-table__table" style="width: 100%" data-cell-border="bottom">
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" style="width: 100%" data-cell-border="bottom">
             <thead>
               <tr>
                 <th class="dads-table__col-header">ツール名</th>
@@ -3046,7 +3051,7 @@ body {
                 <td><span class="dads-badge dads-badge--success">承認済み</span></td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
       </div>
     </section>

@@ -661,6 +661,30 @@ function expandDeclarativeCharts(html) {
   });
 }
 
+function wrapBareTables(html) {
+  const wrapOpen = /<div\s+class="[^"]*\bdads-table-wrap\b[^"]*"[^>]*>\s*$/;
+  let out = '';
+  let last = 0;
+  let depth = 0;
+  let openAt = 0;
+  for (const m of html.matchAll(/<(\/?)table\b[^>]*>/gi)) {
+    if (!m[1]) {
+      if (depth === 0) openAt = m.index;
+      depth += 1;
+      continue;
+    }
+    if (depth === 0) continue;
+    depth -= 1;
+    if (depth > 0) continue;
+    const end = m.index + m[0].length;
+    const before = html.slice(last, openAt);
+    const table = html.slice(openAt, end);
+    out += wrapOpen.test(before) ? before + table : `${before}<div class="dads-table-wrap" role="region" aria-label="表" tabindex="0">${table}</div>`;
+    last = end;
+  }
+  return out + html.slice(last);
+}
+
 function main() {
   const args = parseArgs(process.argv);
   if (!VALID_TYPES.has(args.type)) {
@@ -683,7 +707,7 @@ function main() {
   const typeCss = readAsset(`type-${args.type}.css`);
   const themeCss = args.theme ? fs.readFileSync(args.theme, 'utf8') : '';
   const rawBodyHtml = fs.readFileSync(args.input, 'utf8');
-  const bodyHtml = expandDeclarativeCharts(rawBodyHtml);
+  const bodyHtml = wrapBareTables(expandDeclarativeCharts(rawBodyHtml));
   const extraJs = args.script ? fs.readFileSync(args.script, 'utf8') : '';
 
   const components = JSON.parse(readAsset('components.json'));

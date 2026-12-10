@@ -20,6 +20,24 @@ DADS トークン・43 コンポーネントと日本語タイポグラフィ（
 - PR 解説や設計書で図解（処理フロー・Before/After・影響範囲マップ・シーケンス・ミニ Diff）やグラフを入れる場合は [diagrams-and-charts.md](diagrams-and-charts.md) の共通パーツ・宣言的 SVG チャートを使う。
 - ルート要素は `<main class="dads-doc">...</main>` とする。
 
+## 表
+
+表は `.dads-table-wrap` で包む。列が多い表や長い語を含む表でも、スマホ幅では表の中だけが横にスクロールし、ページ全体ははみ出さない。`role="region"`・`aria-label`・`tabindex="0"` を付け、キーボードでもスクロールできるようにする。包み忘れた表は `scripts/bundle.mjs` が包む。
+
+```html
+<div class="dads-table-wrap" role="region" aria-label="案の比較" tabindex="0">
+  <table class="dads-doc-table">
+    <thead>
+      <tr><th scope="col">観点</th><th scope="col" class="is-recommended">A：既存 API を拡張（推奨）</th><th scope="col">B：新しい API を追加</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">移行コスト</th><td class="is-recommended">小</td><td>中</td></tr>
+      <tr><th scope="row">既存利用者への影響</th><td class="is-recommended">なし</td><td>移行の案内が必要</td></tr>
+    </tbody>
+  </table>
+</div>
+```
+
 ## バンドル例
 
 ```sh
