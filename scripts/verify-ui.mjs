@@ -9,13 +9,15 @@
  *   - 0 card overflow outside slide boundaries on mobile
  *   - Desktop single-scroll check (no double scrollbar)
  *   - Install modal open/close & 7-palette switching
- * And every bundled sample (samples/<type>/sample-*.html) at 390px: 0 horizontal overflow.
+ * And every bundled sample (samples/<type>/sample-*.html) and starter template
+ * (skills/<starter>/references/template.html) at 390px: 0 horizontal overflow.
  */
 
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { STARTER_SKILLS } from './build-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -167,7 +169,8 @@ async function auditSamples(browser) {
         .readdirSync(path.join(rootDir, 'samples', dir.name))
         .filter((name) => /^sample-.+\.html$/.test(name))
         .map((name) => path.join(rootDir, 'samples', dir.name, name)),
-    );
+    )
+    .concat(STARTER_SKILLS.map((name) => path.join(rootDir, 'skills', name, 'references', 'template.html')));
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
   for (const file of files) {
     await page.goto(pathToFileURL(file).href);
@@ -181,7 +184,7 @@ async function auditSamples(browser) {
     );
   }
   await page.close();
-  console.log(`OK: [mobile-390] audited ${files.length} bundled samples`);
+  console.log(`OK: [mobile-390] audited ${files.length} bundled samples and starter templates`);
 }
 
 async function main() {

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{会議名}} 議事録 {{YYYY-MM-DD}}</title>
+<style>
+/* ===== 会社に合わせて変える所：ここから ===== */
+:root {
+  --brand: #0f766e;          /* 会社の基本色 */
+  --ink: #1f2937;            /* 本文の文字色 */
+  --muted: #4b5563;          /* 補足の文字色 */
+  --line: #d1d5db;           /* 罫線 */
+  --surface: #ffffff;        /* 紙の色 */
+  --surface-alt: #f3f4f6;    /* 表の見出し・決定事項の背景 */
+  --font-body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --font-size: 16px;
+  --page-width: 820px;
+}
+/* ===== 会社に合わせて変える所：ここまで ===== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: var(--font-size); line-height: 1.8; overflow-wrap: anywhere; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 8px; }
+.brand { font-weight: 700; color: var(--brand); font-size: 14px; }
+.brand img { height: 28px; width: auto; }
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 6px 0 0; }
+h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+.decisions { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px 12px 36px; margin: 0; }
+.decisions li + li { margin-top: 6px; }
+.why { display: block; color: var(--muted); font-size: 14px; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--surface-alt); white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.issues { padding-left: 20px; }
+.issues li + li { margin-top: 10px; }
+.label { font-weight: 700; }
+@media (max-width: 768px) {
+  .page { padding: 20px 16px 48px; }
+  h1 { font-size: 1.35rem; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 6px; }
+}
+@media print { .page { max-width: none; padding: 0; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <!-- ロゴ枠：社名テキストを書き換えるか、data: URL の <img> に差し替える -->
+    <div class="brand">{{COMPANY_NAME}}</div>
+    <h1>{{会議名}} 議事録</h1>
+  </header>
+
+  <main>
+    <section aria-labelledby="h-when">
+      <h2 id="h-when">日時・場所</h2>
+      <dl class="facts">
+        <dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜{{15:00}}</dd>
+        <dt>場所</dt><dd>{{会議室名 / オンライン}}</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-who">
+      <h2 id="h-who">参加者</h2>
+      <dl class="facts">
+        <dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd>
+        <dt>欠席</dt><dd>{{氏名 / なし}}</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="h-decided">
+      <h2 id="h-decided">決定事項</h2>
+      <ol class="decisions">
+        <li>{{〜とする。}}<span class="why">理由：{{1 行}}</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-todo">
+      <h2 id="h-todo">ToDo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">内容</th><th scope="col">担当</th><th scope="col">期限</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>{{〜する}}</td><td class="nowrap">{{氏名}}</td><td class="nowrap">{{YYYY-MM-DD}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-issues">
+      <h2 id="h-issues">論点</h2>
+      <ul class="issues">
+        <li><span class="label">論点：</span>{{決まらなかったこと}}<br>
+          <span class="label">意見：</span>{{賛成側の意見}} / {{反対側の意見}}<br>
+          <span class="label">未決の理由：</span>{{例：費用の見積もり待ち}}</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-next">
+      <h2 id="h-next">次回</h2>
+      <dl class="facts">
+        <dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜</dd>
+        <dt>議題</dt><dd>{{議題}}</dd>
+        <dt>準備</dt><dd>{{それまでに用意するもの / なし}}</dd>
+      </dl>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -3,9 +3,11 @@
  * Build script-free Web / Cloud AI skill packages (.zip) under dist/web-skills/
  * for gemini.google.com (Skills & Gems), Gemini in Chrome, and Claude.ai.
  *
- * Each .zip has:
+ * dads-web.zip has:
  *   - SKILL.md at the archive root (uppercase, YAML frontmatter)
  *   - references/*.md containing pre-bundled DADS HTML/CSS/runtime templates
+ * <starter>-web.zip (one per STARTER_SKILLS entry) copies skills/<starter>/ without scripts/.
+ * Every .zip has
  *   - ZERO executable scripts (.js/.py/.sh) and ZERO OS metadata (.DS_Store/__MACOSX)
  */
 
@@ -15,6 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
+import { STARTER_SKILLS } from './build-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -360,11 +363,34 @@ function main() {
     });
   }
 
-  const zipBuf = createZipBuffer(allInOneEntries);
-  const zipPath = path.join(outDir, 'dads-web.zip');
+  writeZip('dads-web.zip', allInOneEntries);
+
+  for (const name of STARTER_SKILLS) {
+    writeZip(`${name}-web.zip`, starterEntries(name));
+  }
+}
+
+const SCRIPT_FILE = /\.(js|mjs|cjs|py|sh)$/i;
+const OS_METADATA = /(^|\/)(\.DS_Store|__MACOSX)(\/|$)/;
+
+// Web / cloud AI cannot run scripts: drop scripts/ and any script file; SKILL.md carries the by-hand fallback.
+function starterEntries(name) {
+  const skillDir = path.join(rootDir, 'skills', name);
+  return fs
+    .readdirSync(skillDir, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => path.relative(skillDir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
+    .filter((rel) => !rel.startsWith('scripts/') && !SCRIPT_FILE.test(rel) && !OS_METADATA.test(rel))
+    .sort((a, b) => (a === 'SKILL.md' ? -1 : b === 'SKILL.md' ? 1 : a.localeCompare(b)))
+    .map((rel) => ({ name: rel, content: fs.readFileSync(path.join(skillDir, rel)) }));
+}
+
+function writeZip(fileName, entries) {
+  const zipBuf = createZipBuffer(entries);
+  const zipPath = path.join(outDir, fileName);
   fs.writeFileSync(zipPath, zipBuf);
   console.log(
-    `Built ${path.relative(rootDir, zipPath)} (${(zipBuf.length / 1024).toFixed(1)} KB, ${allInOneEntries.length} files, 0 scripts)`,
+    `Built ${path.relative(rootDir, zipPath)} (${(zipBuf.length / 1024).toFixed(1)} KB, ${entries.length} files, 0 scripts)`,
   );
 }
 

@@ -11,7 +11,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -20,6 +20,9 @@ const checkMode = process.argv.includes('--check');
 const SKILLS = [
   { name: 'dads', types: ['doc', 'dashboard', 'slides', 'mockup'] },
 ];
+
+// Hand-written starter skills: no build step, only SKILL.md frontmatter & link validation.
+export const STARTER_SKILLS = ['standard-doc', 'meeting-minutes', 'monthly-report'];
 
 const drifts = [];
 const expected = new Set();
@@ -197,12 +200,15 @@ function main() {
   for (const skill of SKILLS) {
     validateSkillMd(path.join(rootDir, 'skills', skill.name), skill.name);
   }
+  for (const name of STARTER_SKILLS) {
+    validateSkillMd(path.join(rootDir, 'skills', name), name);
+  }
 
   console.log(
     checkMode
-      ? `Validated ${SKILLS.length} standalone skill packages (0 drift, all frontmatter & links OK).`
+      ? `Validated ${SKILLS.length + STARTER_SKILLS.length} standalone skill packages (0 drift, all frontmatter & links OK).`
       : `Built ${SKILLS.length} standalone skill packages (each with ${manifest.length} official DADS components).`,
   );
 }
 
-main();
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) main();

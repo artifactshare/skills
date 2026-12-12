@@ -2,7 +2,9 @@
 
 [Artifact Share](https://artifactshare.com) が公開している Agent Skills です。
 
-いま収録しているのは `dads` スキル 1 つです。デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
+収録しているのは、デジタル庁デザインシステムを使う `dads` スキルと、会社が自社の標準に書き換えて使うスターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）です。
+
+`dads` スキルは、デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
 
 装飾目的のグラデーションや過剰なシャドウ、英語の eyebrow 見出し、片側太線のカードといった AI 生成物にありがちな装飾を避けるルールをスキルに組み込んでいます。
 
@@ -23,6 +25,7 @@ npx skills add artifactshare/skills
 
 ```sh
 npx skills add artifactshare/skills@dads
+npx skills add artifactshare/skills@monthly-report
 ```
 
 - **Claude Code Plugin Marketplace**：`/plugin marketplace add artifactshare/skills`
@@ -32,6 +35,7 @@ npx skills add artifactshare/skills@dads
 
 ローカルで Node.js を実行できない Web / クラウド AI 向けに、スクリプトを含まず Markdown テンプレートを同梱した `dads-web.zip` を [GitHub Releases](https://github.com/artifactshare/skills/releases/latest) で配布しています。
 1 ファイルでドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モックの 4 種類を生成できます。
+スターターも同じ場所に `standard-doc-web.zip` / `meeting-minutes-web.zip` / `monthly-report-web.zip` として置いています（`monthly-report` の Web 版はスクリプトを含まず、前月比を手で計算する手順で動きます）。
 
 | サービス | 導入手順 |
 |---|---|
@@ -48,6 +52,16 @@ npx skills add artifactshare/skills@dads
 
 フロー図・構成図・シーケンス図などの図解と、宣言的に書ける SVG チャート 7 種も使えます（[references/diagrams-and-charts.md](skills/dads/references/diagrams-and-charts.md)）。
 
+### スターター（会社に合わせて書き換えて使う）
+
+各スキルの `SKILL.md` にある「会社に合わせて変える所」と `references/template.html` 先頭の CSS 変数を書き換えると、自社の標準になります。フォルダごとコピーして使えます（例：`https://github.com/artifactshare/skills/tree/main/skills/standard-doc`）。
+
+| スキル | 用途 |
+|---|---|
+| [`standard-doc`](skills/standard-doc/SKILL.md) | 社内標準 HTML 資料。報告書・提案書・手順ガイドを、自社の色・フォント・ロゴ・見出しと表のルール・表記ルールで単一 HTML にする |
+| [`meeting-minutes`](skills/meeting-minutes/SKILL.md) | 議事録。日時・参加者・決定事項・ToDo（担当・期限）・論点・次回の固定の章立てで、決定と議論を書き分ける |
+| [`monthly-report`](skills/monthly-report/SKILL.md) | 月次レポート。指標 CSV から同梱の Node スクリプト（依存なし）で前月比を計算し、表と所見をまとめる。スクリプトを実行できない環境では手計算の手順に従う |
+
 ## 特徴
 
 - **自己完結パッケージ**：スキルは `scripts/bundle.mjs` と DADS のアセットを同梱しているため、単体でインストールしても外部依存なしで動作します。
@@ -59,7 +73,7 @@ npx skills add artifactshare/skills@dads
 
 ```sh
 npm run sync:official   # デジタル庁が公開する 3 つのアセットを vendor/ へ同期
-npm run build:skills    # skills/dads を自己完結パッケージとしてビルド
+npm run build:skills    # skills/dads を自己完結パッケージとしてビルド（スターターは SKILL.md を検証）
 npm run build:web       # Web / クラウド AI 向けのスクリプトなし .zip を dist/web-skills/ へ生成
 npm run build:samples   # サンプル HTML とショーケースを生成
 npm run validate        # ドリフト検証 + ユニットテスト
@@ -74,5 +88,7 @@ npm run validate        # ドリフト検証 + ユニットテスト
 - **[digital-go-jp/policy-dashboard-assets](https://github.com/digital-go-jp/policy-dashboard-assets)**（「ダッシュボードデザインの実践ガイドブック」と 7 色デザインテンプレート）
 
 本リポジトリは Artifact Share が公開する独立したプロジェクトで、デジタル庁が提供・推奨するものではありません。
+
+スターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）は外部のアセットを含みません。
 
 本リポジトリ独自のコード・ドキュメント・スキル定義は **MIT License**（[LICENSE](LICENSE)）で公開しています。
