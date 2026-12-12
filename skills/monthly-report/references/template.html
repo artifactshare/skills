@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{YYYY-MM}} 月次レポート</title>
+<style>
+/* ===== 会社に合わせて変える所：ここから ===== */
+:root {
+  --brand: #1e40af;          /* 会社の基本色 */
+  --ink: #1f2937;            /* 本文の文字色 */
+  --muted: #4b5563;          /* 補足の文字色 */
+  --line: #d1d5db;           /* 罫線 */
+  --surface: #ffffff;        /* 紙の色 */
+  --surface-alt: #f3f4f6;    /* 表の見出し・要旨の背景 */
+  --font-body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --font-size: 16px;
+  --page-width: 880px;
+}
+/* ===== 会社に合わせて変える所：ここまで ===== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: var(--font-size); line-height: 1.8; overflow-wrap: anywhere; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 32px 20px 64px; }
+header { border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 24px; }
+.brand { font-weight: 700; color: var(--brand); font-size: 14px; }
+.brand img { height: 28px; width: auto; }
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 6px 0 4px; }
+.meta { color: var(--muted); font-size: 14px; margin: 0; }
+h2 { font-size: 1.2rem; margin: 36px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.summary { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
+.summary h2 { margin-top: 0; border: 0; }
+.note { color: var(--muted); font-size: 14px; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 8px 0 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--surface-alt); white-space: nowrap; }
+tbody th { font-weight: 400; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.mom-summary { padding-left: 20px; }
+@media (max-width: 768px) {
+  .page { padding: 20px 16px 48px; }
+  h1 { font-size: 1.35rem; }
+  table { font-size: 14px; }
+  th, td { padding: 6px 8px; }
+}
+@media print { .page { max-width: none; padding: 0; } table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <!-- ロゴ枠：社名テキストを書き換えるか、data: URL の <img> に差し替える -->
+    <div class="brand">{{COMPANY_NAME}}</div>
+    <h1>{{YYYY-MM}} 月次レポート</h1>
+    <p class="meta">作成日 {{YYYY-MM-DD}}・作成者 {{氏名}}・対象 {{部門 / 事業}}</p>
+  </header>
+
+  <main>
+    <section class="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary">要旨</h2>
+      <p>{{今月の結論を 3 行以内。一番大きい変化から}}</p>
+    </section>
+
+    <!-- 主要指標：scripts/monthly-changes.mjs の出力（<section class="mom">…</section>）をここに埋め込む -->
+    {{MOM_FRAGMENT}}
+
+    <section aria-labelledby="h-findings">
+      <h2 id="h-findings">所見</h2>
+      <h3>{{注目する変化（例：新規顧客が前月比 -29.4%）}}</h3>
+      <p>{{何が起きたか・理由（分かる範囲）・影響}}</p>
+    </section>
+
+    <section aria-labelledby="h-next">
+      <h2 id="h-next">来月の対応</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">対応</th><th scope="col">担当</th><th scope="col">期限</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>{{〜する}}</td><td class="nowrap">{{氏名}}</td><td class="nowrap">{{YYYY-MM-DD}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

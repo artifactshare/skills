@@ -127,7 +127,7 @@ test('doc bundler injects scroll-spy TOC runtime and supports all 7 palettes', (
 test('web skill builder produces valid script-free zip archives with root SKILL.md', () => {
   execFileSync('node', [path.join(rootDir, 'scripts', 'build-web-skills.mjs')], { stdio: 'pipe' });
   const webDir = path.join(rootDir, 'dist', 'web-skills');
-  const expected = ['dads-web.zip'];
+  const expected = ['dads-web.zip', 'standard-doc-web.zip', 'meeting-minutes-web.zip', 'monthly-report-web.zip'];
   for (const zipName of expected) {
     const zipPath = path.join(webDir, zipName);
     assert.ok(fs.existsSync(zipPath), `Missing web zip: ${zipName}`);
@@ -135,6 +135,9 @@ test('web skill builder produces valid script-free zip archives with root SKILL.
       .trim()
       .split('\n');
     assert.ok(listing.includes('SKILL.md'), `${zipName} must have SKILL.md at root`);
+    if (zipName !== 'dads-web.zip') {
+      assert.ok(listing.includes('references/template.html'), `${zipName} must carry references/template.html`);
+    }
     for (const entry of listing) {
       assert.doesNotMatch(entry, /\.(js|mjs|cjs|py|sh)$/i, `${zipName} must not contain script: ${entry}`);
       assert.doesNotMatch(entry, /\.DS_Store|__MACOSX/, `${zipName} must not contain OS metadata: ${entry}`);

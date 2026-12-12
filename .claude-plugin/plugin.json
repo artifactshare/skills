@@ -8,6 +8,9 @@
   },
   "license": "MIT",
   "skills": [
-    "./skills/dads"
+    "./skills/dads",
+    "./skills/standard-doc",
+    "./skills/meeting-minutes",
+    "./skills/monthly-report"
   ]
 }

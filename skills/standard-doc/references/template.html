@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<style>
+/* ===== 会社に合わせて変える所：ここから ===== */
+:root {
+  --brand: #1d4ed8;          /* 会社の基本色（見出しの線・リンク） */
+  --brand-ink: #ffffff;      /* 基本色の上に載せる文字色 */
+  --ink: #1f2937;            /* 本文の文字色 */
+  --muted: #4b5563;          /* 補足の文字色 */
+  --line: #d1d5db;           /* 罫線 */
+  --surface: #ffffff;        /* 紙の色 */
+  --surface-alt: #f3f4f6;    /* 表の見出し・注記の背景 */
+  --font-body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  --font-size: 16px;
+  --line-height: 1.8;
+  --page-width: 820px;
+}
+/* ===== 会社に合わせて変える所：ここまで ===== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+.page { max-width: var(--page-width); margin: 0 auto; padding: 32px 20px 64px; }
+.doc-header { border-bottom: 2px solid var(--brand); padding-bottom: 16px; margin-bottom: 24px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--brand); font-size: 14px; }
+.brand img { height: 28px; width: auto; }
+.doc-type { display: inline-block; margin-top: 12px; padding: 2px 10px; border-radius: 4px; background: var(--brand); color: var(--brand-ink); font-size: 13px; }
+h1 { font-size: 1.75rem; line-height: 1.4; margin: 8px 0 12px; }
+h2 { font-size: 1.3rem; line-height: 1.5; margin: 40px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; color: var(--muted); font-size: 14px; }
+.meta dt { font-weight: 700; }
+.meta dd { margin: 0; }
+.summary { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; }
+.summary h2 { margin-top: 0; border: 0; font-size: 1.1rem; }
+.note { color: var(--muted); font-size: 14px; }
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+thead th { background: var(--surface-alt); white-space: nowrap; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+a { color: var(--brand); }
+footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+@media (max-width: 768px) {
+  .page { padding: 20px 16px 48px; }
+  h1 { font-size: 1.45rem; }
+  .meta { grid-template-columns: 1fr; }
+  .meta dd { margin-bottom: 4px; }
+}
+@media print {
+  .page { max-width: none; padding: 0; }
+  h2 { break-after: avoid; }
+  table { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="doc-header">
+    <!-- ロゴ枠：社名テキストを書き換えるか、<img src="data:image/svg+xml;base64,..." alt="社名"> に差し替える -->
+    <div class="brand">{{COMPANY_NAME}}</div>
+    <span class="doc-type">{{DOC_TYPE}}</span>
+    <h1>{{TITLE}}</h1>
+    <dl class="meta">
+      <dt>作成日</dt><dd>{{YYYY-MM-DD}}</dd>
+      <dt>作成者</dt><dd>{{AUTHOR}}</dd>
+      <dt>対象</dt><dd>{{AUDIENCE}}</dd>
+    </dl>
+  </header>
+
+  <main>
+    <section class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">要旨</h2>
+      <p>{{結論を 3 行以内で}}</p>
+    </section>
+
+    <section>
+      <h2>1. {{章の見出し（内容を言い切る）}}</h2>
+      <p>{{本文}}</p>
+      <div class="table-wrap">
+        <table>
+          <caption>{{表の題名}}</caption>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col" class="num">件数（件）</th><th scope="col">備考</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>{{項目}}</td><td class="num">1,250</td><td>{{備考}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">出典：{{出典}}</p>
+    </section>
+
+    <section>
+      <h2>2. {{章の見出し}}</h2>
+      <h3>{{節の見出し}}</h3>
+      <ol>
+        <li>{{手順や論点}}</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>{{COMPANY_NAME}}・{{取り扱い区分（例：社外秘）}}</footer>
+</div>
+</body>
+</html>
