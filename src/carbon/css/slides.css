@@ -59,7 +59,6 @@
 .cj-slide .cds--list--ordered {
   display: grid;
   gap: var(--cds-spacing-04);
-  padding-inline-start: var(--cds-spacing-05);
 }
 
 .cj-slide--cover {

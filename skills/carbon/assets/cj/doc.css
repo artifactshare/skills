@@ -105,11 +105,6 @@
   margin-block-start: 0;
 }
 
-.cj-doc .cds--list--unordered,
-.cj-doc .cds--list--ordered {
-  padding-inline-start: var(--cds-spacing-05);
-}
-
 .cj-doc .cds--list__item + .cds--list__item {
   margin-block-start: var(--cds-spacing-03);
 }
