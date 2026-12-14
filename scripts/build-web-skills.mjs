@@ -6,6 +6,11 @@
  * dads-web.zip has:
  *   - SKILL.md at the archive root (uppercase, YAML frontmatter)
  *   - references/*.md containing pre-bundled DADS HTML/CSS/runtime templates
+ * carbon-web.zip has:
+ *   - SKILL.md at the archive root (from src/carbon/web/SKILL.md)
+ *   - references/template-<type>.md: a finished body example and the full HTML shell, both made
+ *     by the carbon bundler, so a web AI copies Carbon markup instead of running a script
+ *   - references/charts.md, icons.md, components.md and the Carbon LICENSE files
  * <starter>-web.zip (one per STARTER_SKILLS entry) copies skills/<starter>/ without scripts/.
  * Every .zip has
  *   - ZERO executable scripts (.js/.py/.sh) and ZERO OS metadata (.DS_Store/__MACOSX)
@@ -18,6 +23,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { STARTER_SKILLS } from './build-skills.mjs';
+import { bundle } from '../skills/carbon/scripts/bundle.mjs';
+import { expandCharts } from '../skills/carbon/scripts/charts.mjs';
+import { parseCss, stylesheetClasses } from '../skills/carbon/scripts/css.mjs';
+import { expandIcons } from '../skills/carbon/scripts/markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -364,10 +373,197 @@ function main() {
   }
 
   writeZip('dads-web.zip', allInOneEntries);
+  writeZip('carbon-web.zip', carbonWebEntries());
 
   for (const name of STARTER_SKILLS) {
     writeZip(`${name}-web.zip`, starterEntries(name));
   }
+}
+
+// ---- carbon-web.zip -------------------------------------------------------------------------
+
+const carbonSrc = path.join(rootDir, 'src', 'carbon');
+const carbonSkill = path.join(rootDir, 'skills', 'carbon');
+
+const CARBON_WEB_TYPES = [
+  {
+    type: 'doc',
+    title: '報告書・提案書・議事録・社内ガイド',
+    charts: true,
+    components: ['Link', 'List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Accordion', 'Data table', 'Progress indicator', 'Structured list'],
+    rules: [
+      '`h1` は 1 つ。章は `section.cj-section > h2`、節は `h3`。章が 2 つ以上なら、例のとおり目次（`nav.cj-toc` と、見出しの下の Accordion の目次）を書き、各 `h2` に `id` を付ける。',
+      'リスト、表、目次、グリッドの列のクラスは例のとおりに書く。表は `div.cds--data-table-content` で包み、見出しが 1 行で 3 列以上の表には `data-stack` と各セルの `data-label` を付ける。',
+      '報告書は結論のリード文から、提案書は判断してほしいことから、議事録は決まったことから書く。',
+    ],
+  },
+  {
+    type: 'dashboard',
+    title: '月次 KPI ダッシュボード',
+    charts: true,
+    components: ['Link', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Select', 'Date picker', 'Progress bar'],
+    rules: [
+      'Tile はすべて `cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-N` にし、1 行の N の合計を 16 にする。',
+      'KPI の増減には矢印のアイコンと符号付きの数字を書き、良い・悪いは Icon indicator で言葉と一緒に示す。',
+      '表は Tile に入れず、`cds--data-table-container` をそのままグリッドの列にする。',
+      'Content switcher の `aria-controls` に切り替える panel の id を空白区切りで書き、2 つ目以降の panel に `hidden` を付ける。',
+    ],
+  },
+  {
+    type: 'slides',
+    title: '会議スライド（16:9）',
+    charts: true,
+    components: ['List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Progress indicator'],
+    rules: [
+      '1 枚を `section.cj-slide` で書く。表紙は `cj-slide--cover cds--g100`。`h1` は表紙だけ、2 枚目からは言いたいことを 1 文で `h2` に書く。',
+      '各スライドの `aria-roledescription`・`aria-label`・下のフッター（題とページ番号）と、最後の `nav.cj-deck__nav` は、例のとおりに書く。全体を `main.cj-deck` で包む。',
+      '列は `cj-cols--2`、`cj-cols--3`、`cj-cols--wide-left`。大きな数字は `cj-stat__value` と `cj-stat__label`。',
+    ],
+  },
+  {
+    type: 'mockup',
+    title: '業務画面のモック',
+    charts: false,
+    components: ['Button', 'Link', 'List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Text input', 'Select', 'Text area', 'Checkbox', 'Radio button', 'Date picker', 'Toggle', 'Breadcrumb', 'Progress indicator'],
+    rules: [
+      'Carbon の UI shell（Header、Side nav、`main.cds--content`）の中に、`div.cj-page` で画面を組む。',
+      'Tabs の `aria-controls` に panel の id を書き、2 つ目以降の panel に `hidden` を付ける。',
+      '動きを足す `<script>` は、`document.createElement` と `textContent` で要素を作り、通信しない。',
+    ],
+  },
+];
+
+const ICONS_AT_20 = ['menu', 'notification', 'user--avatar', 'switcher', 'help', 'checkmark--filled', 'error--filled', 'warning--filled', 'information--filled'];
+
+function carbonAssets() {
+  const read = (...parts) => fs.readFileSync(path.join(carbonSkill, 'assets', ...parts), 'utf8');
+  return {
+    icons: JSON.parse(read('carbon-icons', 'icons.json')).icons,
+    palettes: JSON.parse(read('carbon-charts', 'palettes.json')),
+    base: parseCss(read('cj', 'base.css')),
+    types: Object.fromEntries(CARBON_WEB_TYPES.map(({ type }) => [type, parseCss(read('cj', `${type}.css`))])),
+  };
+}
+
+// The html blocks of components.md, each named by the "## Name" heading or "**Name**" line above it.
+function componentBlocks() {
+  const markdown = fs.readFileSync(path.join(carbonSrc, 'references', 'components.md'), 'utf8');
+  const blocks = [];
+  let name = '';
+  for (const part of markdown.split(/(```html\n[\s\S]*?```)/)) {
+    if (part.startsWith('```html')) blocks.push({ name, html: part.slice(8, -3).replaceAll('…', '') });
+    else for (const m of part.matchAll(/^(?:## |\*\*)(.+?)(?:\*\*)?$/gm)) name = m[1];
+  }
+  return blocks;
+}
+const chartExamples = () => JSON.parse(fs.readFileSync(path.join(carbonSrc, 'web', 'chart-examples.json'), 'utf8'));
+const chartBlock = ({ kind, spec }) => `<div data-chart="${kind}"><script type="application/json">${JSON.stringify(spec)}</script></div>`;
+const bodyOf = (html) => html.slice(html.indexOf('>', html.indexOf('<body')) + 1, html.indexOf('\n<script>')).trim();
+
+// The template's CSS covers every class of its type: the example, every documented component,
+// every chart kind, and every class the cj layer styles.
+function carbonTemplate({ type }, assets) {
+  const example = fs.readFileSync(path.join(carbonSrc, 'web', `example-${type}.html`), 'utf8');
+  const finished = bodyOf(bundle({ type, title: '{{TITLE}}', body: example }).html);
+  const entry = CARBON_WEB_TYPES.find((t) => t.type === type);
+  const blocks = componentBlocks().filter((b) => entry.components.some((name) => b.name.startsWith(name)));
+  const missing = entry.components.filter((name) => !blocks.some((b) => b.name.startsWith(name)));
+  if (missing.length) throw new Error(`components.md has no html block for: ${missing.join(', ')}`);
+  const charts = entry.charts ? chartExamples().map(chartBlock).join('\n') : '';
+  const cjClasses = [...stylesheetClasses(assets.base), ...stylesheetClasses(assets.types[type])].filter((c) => c.startsWith('cj-')).join(' ');
+  const coverage = `${example}\n${blocks.map((b) => b.html).join('\n')}\n${charts}\n<div class="${cjClasses}"></div>`;
+  const full = bundle({ type, title: '{{TITLE}}', body: coverage }).html;
+  const shell = full.replace(bodyOf(full), '<!-- CONTENT_HERE -->');
+  return { finished, shell };
+}
+
+function carbonTemplateMarkdown(entry, { finished, shell }) {
+  return `# carbon ${entry.title}（Web / クラウド AI 版）
+
+下の HTML は、ローカル版のバンドラー（\`scripts/bundle.mjs --type ${entry.type} --theme white\`）が作ったもの。\`<style>\` は IBM Carbon Design System の公式 CSS（Apache-2.0）から、この種類の文書で使うクラスの規則だけを取り出してある。
+
+## 書き方
+
+${entry.rules.map((rule) => `- ${rule}`).join('\n')}
+- \`<style>\` と \`<script>\` は省いたり書き換えたりしない。\`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` だけを置き換える。
+- アイコンは \`icons.md\` の完成形を写す。${entry.charts ? 'グラフは `charts.md` の完成形を写す。' : 'このテンプレートにはグラフの CSS が入っていない。グラフが要る画面は dashboard のテンプレートで作る。'}
+- このテンプレートの CSS で使える Carbon の部品（\`components.md\`）：${entry.components.join('、')}。ほかの部品のクラスは CSS がないので使わない。
+
+## 本文の完成形の例
+
+\`\`\`html
+${finished}
+\`\`\`
+
+## 完全な HTML テンプレート
+
+\`\`\`html
+${shell.trim()}
+\`\`\`
+`;
+}
+
+function carbonChartsMarkdown(assets) {
+  const sections = chartExamples().map((example) => {
+    const { html } = expandCharts(chartBlock(example), { type: 'doc', theme: 'white', palettes: assets.palettes });
+    return `## ${example.heading}\n\n\`\`\`html\n${expandIcons(html, assets.icons).html}\n\`\`\`\n`;
+  });
+  return `# carbon グラフの完成形（Web / クラウド AI 版）
+
+ローカル版のバンドラーが Carbon Charts の CSS とパレットで描いた静的な SVG。グラフを入れるときは、いちばん近い例を写して、題・項目名・値・座標だけを替える。
+
+## 替え方
+
+- **色はクラスで決まる。** 系列の色は \`fill-N-1-i\`（線は \`stroke-N-1-i\`、凡例は \`background-N-1-i\`）。N は系列の数（6 以上は 14）、i は 1 から数えた系列の番号。色の値を書かない。
+- **縦の位置。** 縦の軸のグラフ（doc の高さ 240）では、値 v の y は \`10 + (1 − v ÷ 上端) × 204\`。上端は最大値の 1.1 倍。目盛りの数字と横のグリッド線も同じ式で置く。棒の \`height\` は \`214 − y\`（0 の線は y = 214）。
+- **横の位置。** n 個の項目の i 番目（0 から）の中心は \`(i + 0.5) ÷ n × 100%\`。棒は中心から \`transform="translate(−幅の半分,0)"\` でずらす。棒の幅は最大 16。
+- **折れ線。** 線の \`d\` は横 1000 の座標（\`(i + 0.5) ÷ n × 1000\`）、点の \`cx\` は % で書く。
+- **データ表。** 各グラフの最後の \`div.cj-chart__table\` の表も、同じ値に書き替える。「データ表」ボタンで開き、読み上げソフトはこの表を読む。
+- **凡例。** 系列が 1 つなら凡例を書かない。
+- 棒・面は必ず 0 から描く。状態の色（赤・黄・緑）を系列に使わない。
+
+${sections.join('\n')}`;
+}
+
+function carbonIconsMarkdown(assets) {
+  const line = (name, size) => `- \`${name}\`（${size}）: \`${expandIcons(`<svg data-icon="${name}" width="${size}" height="${size}"></svg>`, assets.icons).html}\``;
+  const names = Object.keys(assets.icons);
+  return `# carbon アイコン（Web / クラウド AI 版）
+
+@carbon/icons（Apache-2.0）の形。そのまま写す。部品に付けるときは \`class\` を足す（例：\`class="cds--btn__icon"\`）。意味を持つアイコンには \`aria-hidden="true"\` の代わりに \`role="img"\` と \`<title>\` を入れる。
+
+## 16px
+
+${names.map((name) => line(name, 16)).join('\n')}
+
+## 20px（Header、Inline notification）
+
+${ICONS_AT_20.map((name) => line(name, 20)).join('\n')}
+`;
+}
+
+function carbonWebEntries() {
+  const assets = carbonAssets();
+  const components = fs
+    .readFileSync(path.join(carbonSrc, 'references', 'components.md'), 'utf8')
+    .replace(
+      /^# .*\n/,
+      (title) =>
+        `${title}\n> Web 版の注意：\`<svg data-icon="…">\` は \`icons.md\` の完成形に置き換えて書く。「バンドラーが」とある処理は、テンプレートの「本文の完成形の例」のとおりに自分で書く。\n`,
+    );
+  return [
+    { name: 'SKILL.md', content: fs.readFileSync(path.join(carbonSrc, 'web', 'SKILL.md')) },
+    ...CARBON_WEB_TYPES.map((entry) => ({
+      name: `references/template-${entry.type}.md`,
+      content: carbonTemplateMarkdown(entry, carbonTemplate(entry, assets)),
+    })),
+    { name: 'references/charts.md', content: carbonChartsMarkdown(assets) },
+    { name: 'references/icons.md', content: carbonIconsMarkdown(assets) },
+    { name: 'references/components.md', content: components },
+    { name: 'LICENSES/carbon-styles.txt', content: fs.readFileSync(path.join(carbonSkill, 'assets', 'carbon-styles', 'LICENSE')) },
+    { name: 'LICENSES/carbon-charts.md', content: fs.readFileSync(path.join(carbonSkill, 'assets', 'carbon-charts', 'LICENSE.md')) },
+    { name: 'LICENSES/carbon-icons.txt', content: fs.readFileSync(path.join(carbonSkill, 'assets', 'carbon-icons', 'LICENSE')) },
+  ];
 }
 
 const SCRIPT_FILE = /\.(js|mjs|cjs|py|sh)$/i;

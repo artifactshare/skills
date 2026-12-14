@@ -129,6 +129,35 @@ bundle('dads', [
   mockupOut,
 ]);
 
+// carbon: one sample per document pattern, white theme, plus the dashboard in g100.
+// Each samples/carbon/body-<body>.html becomes samples/carbon/sample-<name>.html.
+const CARBON_SAMPLES = [
+  { name: 'report', type: 'doc', title: '2026年度 上期 営業活動報告書' },
+  { name: 'proposal', type: 'doc', title: '経費精算システムの刷新についてのご提案' },
+  { name: 'minutes', type: 'doc', title: '第12回 業務改善委員会 議事録' },
+  { name: 'guide', type: 'doc', title: '在宅勤務の手引き（2026年版）' },
+  { name: 'dashboard', type: 'dashboard', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
+  { name: 'dashboard-g100', body: 'dashboard', type: 'dashboard', theme: 'g100', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
+  { name: 'slides', type: 'slides', title: '下期の営業施策と追加投資のお願い' },
+  { name: 'mockup', type: 'mockup', title: '経費・稟議の申請（業務画面モック）', script: 'mockup-behavior.js' },
+];
+const carbonDir = path.join(rootDir, 'samples', 'carbon');
+for (const sample of CARBON_SAMPLES) {
+  bundle('carbon', [
+    '--type',
+    sample.type,
+    '--theme',
+    sample.theme ?? 'white',
+    '--title',
+    sample.title,
+    '--input',
+    path.join(carbonDir, `body-${sample.body ?? sample.name}.html`),
+    ...(sample.script ? ['--script', path.join(carbonDir, sample.script)] : []),
+    '--output',
+    path.join(carbonDir, `sample-${sample.name}.html`),
+  ]);
+}
+
 // Assemble single-page (no-iframe, CSP-safe) showcase in samples/showcase/dist/index.html
 const showcaseDist = path.join(rootDir, 'samples', 'showcase', 'dist');
 fs.rmSync(showcaseDist, { recursive: true, force: true });

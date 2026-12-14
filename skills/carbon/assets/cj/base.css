@@ -1,0 +1,352 @@
+/*
+ * cj: what Carbon does not specify for Japanese business documents, built from Carbon tokens only.
+ * Japanese line breaking, the IBM Plex Sans JP font stack, the phone layout of data tables,
+ * and the layout around static charts. Every color, size and space is a --cds-* token.
+ */
+
+:root {
+  --cj-font-sans: 'IBM Plex Sans', 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  --cj-font-condensed: 'IBM Plex Sans Condensed', 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  --cj-font-mono: 'IBM Plex Mono', 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, ui-monospace, monospace;
+}
+
+body,
+.cds--content-switcher-btn,
+input[type=number] {
+  font-family: var(--cj-font-sans);
+}
+
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--cj-font-mono);
+}
+
+/* The hidden attribute wins over component display rules, so a script can hide any Carbon component. */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  text-autospace: normal;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title {
+  font-feature-settings: "liga" 1, "palt" 1;
+  text-wrap: balance;
+}
+
+/* Carbon data table: numbers right-aligned in tabular figures; phone layout stacks rows. */
+.cds--data-table .cj-num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.cds--data-table th.cj-num .cds--table-header-label {
+  text-align: end;
+}
+
+/* Carbon's data table has no footer row; a total row reads as part of the table, in primary text. */
+.cds--data-table tfoot :is(td, th) {
+  border-block-start: 1px solid var(--cds-border-strong);
+  background-color: var(--cds-layer);
+  color: var(--cds-text-primary);
+  font-weight: 600;
+}
+
+/* A <caption> reads like the title of Carbon's table container. */
+.cds--data-table caption:not(.cds--visually-hidden) {
+  padding: var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-06);
+  background-color: var(--cds-layer);
+  caption-side: top;
+  color: var(--cds-text-primary);
+  font-size: var(--cds-heading-03-font-size);
+  font-weight: var(--cds-heading-03-font-weight);
+  line-height: var(--cds-heading-03-line-height);
+  text-align: start;
+}
+
+/* A Carbon select in a table toolbar sits on the toolbar's row with the toolbar's padding. */
+.cds--toolbar-content > .cds--form-item {
+  flex: 0 1 auto;
+  justify-content: center;
+  padding-inline: var(--cds-spacing-05);
+}
+
+.cds--data-table-content:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: -2px;
+}
+
+@media (max-width: 37.5rem) {
+  .cds--data-table[data-stack] thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cds--data-table[data-stack],
+  .cds--data-table[data-stack] caption,
+  .cds--data-table[data-stack] :is(tbody, tfoot),
+  .cds--data-table[data-stack] :is(tbody, tfoot) tr {
+    display: block;
+    width: 100%;
+  }
+
+  .cds--data-table[data-stack] :is(tbody, tfoot) tr {
+    height: auto;
+    padding-block: var(--cds-spacing-03);
+    border-block-end: 1px solid var(--cds-border-subtle);
+  }
+
+  .cds--data-table[data-stack] :is(tbody, tfoot) tr :is(td, th) {
+    display: grid;
+    height: auto;
+    padding: var(--cds-spacing-02) var(--cds-spacing-05);
+    border: 0;
+    grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr);
+    column-gap: var(--cds-spacing-04);
+    text-align: start;
+    white-space: normal;
+  }
+
+  .cds--data-table[data-stack] :is(tbody, tfoot) :is(td, th) > * {
+    justify-self: start;
+  }
+
+  .cds--data-table[data-stack] tr > [data-label]::before {
+    color: var(--cds-text-secondary);
+    content: attr(data-label);
+    font-size: var(--cds-label-01-font-size);
+    line-height: var(--cds-body-compact-01-line-height);
+  }
+
+  .cds--data-table[data-stack] tr > :first-child {
+    font-size: var(--cds-heading-compact-01-font-size);
+    font-weight: var(--cds-heading-compact-01-font-weight);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cds--data-table[data-stack] tr > :first-child::before {
+    content: none;
+  }
+}
+
+/* Static charts. Carbon Charts CSS styles the marks; this lays out the parts around them. */
+.cj-chart {
+  min-width: 0;
+  height: auto;
+  margin: 0;
+  container-type: inline-size;
+}
+
+.cj-chart .cds--cc--chart-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cds-spacing-05);
+}
+
+.cj-chart__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cds-spacing-05);
+}
+
+.cj-chart .cds--cc--title p.title {
+  overflow: visible;
+  padding-right: 0;
+  line-height: var(--cds-heading-compact-02-line-height);
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.cj-chart__toggle {
+  flex: none;
+  margin-block: calc(-1 * var(--cds-spacing-03));
+}
+
+.cj-chart__plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.cj-chart__plot--dual {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.cj-chart__plot--values {
+  grid-template-columns: auto minmax(0, 1fr) var(--cj-value-room, 0);
+}
+
+.cj-chart__stretch {
+  overflow: visible;
+}
+
+.cj-chart__graph,
+.cj-chart__axis {
+  display: block;
+  overflow: visible;
+}
+
+.cj-chart__axis-titles {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--cds-spacing-05);
+  margin-block-end: calc(-1 * var(--cds-spacing-03));
+}
+
+.cds--cc--chart-wrapper p.cj-chart__axis-title {
+  color: var(--cds-text-primary);
+  font-weight: 600;
+  line-height: var(--cds-label-01-line-height);
+}
+
+.cj-chart__axis-title--bottom {
+  text-align: center;
+}
+
+.cds--cc--chart-wrapper text.cj-chart__value {
+  fill: var(--cds-text-primary);
+}
+
+/* Labels drawn over marks keep a thin outline in the plot color so they stay legible. */
+.cds--cc--chart-wrapper text:is(.cj-chart__value, .cj-chart__target-label) {
+  paint-order: stroke;
+  stroke: var(--cds-grid-bg);
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.cds--cc--threshold.cj-chart__target line.threshold-line {
+  stroke: var(--cds-text-primary);
+}
+
+.cds--cc--chart-wrapper text.cj-chart__target-label {
+  fill: var(--cds-text-primary);
+  font-weight: 600;
+}
+
+.cj-chart__donut-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cds-spacing-07);
+}
+
+.cj-chart__donut {
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
+.cds--cc--chart-wrapper text.donut-figure {
+  fill: var(--cds-text-primary);
+  font-family: var(--cds-charts-font-family);
+}
+
+.cj-chart__note {
+  margin-block-start: var(--cds-spacing-03);
+  color: var(--cds-text-secondary);
+  font-size: var(--cds-helper-text-01-font-size);
+  line-height: var(--cds-helper-text-01-line-height);
+}
+
+.cj-chart__table .cds--data-table-content {
+  max-height: 20rem;
+}
+
+.cj-meter__title,
+.cj-meter__bar {
+  display: block;
+  overflow: visible;
+}
+
+.cj-meter__bar {
+  margin-block-start: var(--cds-spacing-03);
+}
+
+.cj-meter__divider {
+  fill: var(--cds-background);
+}
+
+.cds--cc--chart-wrapper p.cj-meter__helper {
+  margin-block-start: var(--cds-spacing-03);
+}
+
+/* A chart on a tile: its plot backdrop takes the tile's layer, as grid-bg does on the page. */
+.cds--tile .cds--chart-holder {
+  --cds-grid-bg: var(--cds-layer);
+}
+
+.cds--tile .cj-meter__divider {
+  fill: var(--cds-layer);
+}
+
+.cds--tile .cds--cc--meter rect.container {
+  fill: var(--cds-layer-accent);
+}
+
+.cj-sparkline {
+  height: auto;
+}
+
+.cj-sparkline svg {
+  display: block;
+}
+
+.cds--chart-holder {
+  --cds-charts-font-family: var(--cj-font-sans);
+  --cds-charts-font-family-condensed: var(--cj-font-condensed);
+}
+
+@container (width < 30rem) {
+  .cj-tick--minor {
+    display: none;
+  }
+
+  .cj-bars {
+    scale: var(--cj-bars-narrow, 1) 1;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@media print {
+  html {
+    print-color-adjust: exact;
+  }
+
+  .cj-chart__toggle,
+  .cj-toc,
+  .cj-toc-accordion {
+    display: none;
+  }
+
+  .cds--accordion__wrapper {
+    display: block;
+    max-block-size: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .cj-chart,
+  .cds--tile,
+  .cds--data-table tr {
+    break-inside: avoid;
+  }
+}
