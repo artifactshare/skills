@@ -55,17 +55,23 @@ Tabs のボタンの `aria-controls` に panel の id を書き、2 つ目以降
 - フォームは `<form class="cj-form" novalidate>` で包む。幅は 40rem までになる。
 - 2 つの項目を横に並べるときは `div.cj-form__row.cj-form__row--2` で包む。幅 768px 以下では縦に並ぶ。
 - 必須の項目は、ラベルに「（必須）」と書く。
-- 入力の誤りは Carbon の invalid の形で示す。エラーの文と警告アイコンを最初から書いて `hidden` にしておき、スクリプトで出し入れする。
+- 入力の誤りは Carbon の invalid の形で示す。エラーの文と警告アイコンを最初から書いて `hidden` にしておき、スクリプトで出し入れする。エラーのあいだは、Carbon と同じく補足の文（helper text）を隠し、エラーの文だけを出す。
 
 ```js
 const setInvalid = (id, invalid) => {
   const wrapper = document.getElementById(`${id}-wrapper`);
   const input = document.getElementById(id);
+  const error = document.getElementById(`${id}-error`);
+  const helper = document.getElementById(`${id}-helper`);
   if (invalid) wrapper.setAttribute('data-invalid', 'true');
   else wrapper.removeAttribute('data-invalid');
   input.classList.toggle('cds--text-input--invalid', invalid);
   input.setAttribute('aria-invalid', String(invalid));
-  document.getElementById(`${id}-error`).hidden = !invalid;
+  if (helper) helper.hidden = invalid;
+  if (invalid) input.setAttribute('aria-describedby', error.id);
+  else if (helper) input.setAttribute('aria-describedby', helper.id);
+  else input.removeAttribute('aria-describedby');
+  error.hidden = !invalid;
   wrapper.querySelector('.cds--text-input__invalid-icon').toggleAttribute('hidden', !invalid);
   return invalid;
 };

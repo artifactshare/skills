@@ -978,15 +978,20 @@ html{print-color-adjust:exact}
   document.getElementById('to-new').addEventListener('click', () => document.getElementById('tab-new').click());
 
   // Carbon の入力エラー表示: 枠に data-invalid、入力欄に cds--text-input--invalid、エラー文と警告アイコンを出す。
+  // エラーのあいだは、Carbon と同じく補足の文（helper text）をエラー文に置き換える。
   const setInvalid = (id, invalid) => {
     const wrapper = document.getElementById(`${id}-wrapper`);
     const input = document.getElementById(id);
     const error = document.getElementById(`${id}-error`);
+    const helper = document.getElementById(`${id}-helper`);
     if (invalid) wrapper.setAttribute('data-invalid', 'true');
     else wrapper.removeAttribute('data-invalid');
     input.classList.toggle('cds--text-input--invalid', invalid);
     input.setAttribute('aria-invalid', String(invalid));
-    if (invalid) input.setAttribute('aria-describedby', `${id}-error`);
+    if (helper) helper.hidden = invalid;
+    if (invalid) input.setAttribute('aria-describedby', error.id);
+    else if (helper) input.setAttribute('aria-describedby', helper.id);
+    else input.removeAttribute('aria-describedby');
     error.hidden = !invalid;
     wrapper.querySelector('.cds--text-input__invalid-icon').toggleAttribute('hidden', !invalid);
     return invalid;
