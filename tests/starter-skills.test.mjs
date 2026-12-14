@@ -96,6 +96,25 @@ test('meeting minutes put the meeting facts in the title block and decisions fir
   assert.deepEqual(h2s, ['決定事項', 'ToDo', '前回 ToDo の状況', '論点', '次回']);
 });
 
+test('templates and samples use only the status and handling words in style-rules.md', () => {
+  const rules = fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'style-rules.md'), 'utf8');
+  const words = (label) => rules.match(new RegExp(`^- ${label}：(.+)$`, 'm'))[1].split('・');
+  const status = words('状態');
+  const handling = words('取り扱い');
+  const memo = `状態は「${status.join('・')}」、取り扱いは「${handling.join('・')}」`;
+  for (const name of STARTER_SKILLS) {
+    const html = fs.readFileSync(path.join(skillDir(name), 'references', 'template.html'), 'utf8');
+    assert.ok(html.includes(memo), `${name}: template.html must list the same words as style-rules.md`);
+  }
+  for (const file of fs.readdirSync(STARTER_SAMPLES_DIR)) {
+    const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, file), 'utf8');
+    const dd = (label) => html.match(new RegExp(`<dt>${label}</dt><dd>([^<]+)</dd>`))?.[1];
+    assert.ok(handling.includes(dd('取り扱い')), `${file}: 取り扱い must be one of ${handling}`);
+    const state = dd('状態') ?? dd('版')?.match(/（(.+)）/)?.[1];
+    assert.ok(status.includes(state), `${file}: 状態 must be one of ${status}`);
+  }
+});
+
 test('showcase samples are finished documents', () => {
   for (const file of fs.readdirSync(STARTER_SAMPLES_DIR)) {
     const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, file), 'utf8');

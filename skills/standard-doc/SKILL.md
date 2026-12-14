@@ -15,7 +15,7 @@ metadata:
 
 このスキルはスターター。次を自社の内容に書き換えると、そのまま社内標準になる。
 
-1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数（基本色 1 色、文字色、罫線、背景、フォント）。ロゴは `.brand` の中を `<img src="data:image/svg+xml;base64,..." alt="社名">` にする（高さ 28px で表示）。
+1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数（基本色 1 色、文字色、罫線、背景、フォント）。ロゴは `.brand` の記入メモのとおり `data:` URL の画像にする（社名の文字を残すなら `alt=""`、画像だけなら `alt="社名"`）。
 2. **章立て**：`references/skeleton-*.html` の 3 つ。自社でよく作る資料の骨組みを足し、使わないものを消す。下の表も合わせる。
 3. **書き方**：[references/style-rules.md](references/style-rules.md) の表記ルール。
 

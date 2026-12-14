@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja" style="--print-label: '{{社名}}・{{取り扱い区分}}・{{部門}} 月次レポート {{YYYY-MM}}'">
+<html lang="ja" style="--print-label: '{{社名}}・{{取り扱い}}・{{部門}} 月次レポート {{YYYY-MM}}'">
+<!-- 記入メモ：--print-label は印刷したときに各ページの左下に出る文字（Chrome・Edge など Chromium 系のブラウザだけ）。中の文字に ' があれば \' に、" があれば &quot; にする -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,16 +150,17 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 <div class="page">
   <header class="doc-head">
     <div class="doc-head-top">
-      <!-- 記入メモ：ロゴ枠。社名の文字のままか、<img src="data:image/svg+xml;base64,..." alt="社名"> に差し替える -->
+      <!-- 記入メモ：ロゴ枠。文字の社名だけならこのまま。ロゴ画像を足すなら <img src="data:image/svg+xml;base64,..." alt=""><span>社名</span>（社名の文字が残るので alt は空）、画像だけにするなら alt="社名"。base64 は base64 < logo.svg | tr -d '\n' で作る -->
       <div class="brand">{{社名}}</div>
       <span class="doc-type">月次レポート</span>
     </div>
     <h1>{{部門}} 月次レポート {{YYYY-MM}}</h1>
+    <!-- 記入メモ：状態は「下書き・確認待ち・確定」、取り扱いは「社外秘・社内限り・公開」のどれかを書く -->
     <dl class="doc-meta">
       <div><dt>作成日</dt><dd>{{YYYY-MM-DD}}</dd></div>
       <div><dt>作成者</dt><dd>{{部署 氏名}}</dd></div>
-      <div><dt>版</dt><dd>{{1.0（確認待ち / 確定）}}</dd></div>
-      <div><dt>取り扱い</dt><dd>{{社外秘 / 社内限り}}</dd></div>
+      <div><dt>版</dt><dd>{{1.0}}（{{状態}}）</dd></div>
+      <div><dt>取り扱い</dt><dd>{{取り扱い}}</dd></div>
     </dl>
   </header>
 
@@ -192,7 +194,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
     </section>
   </main>
 
-  <footer class="doc-foot">{{社名}}・{{取り扱い区分}}</footer>
+  <footer class="doc-foot">{{社名}}・{{取り扱い}}</footer>
 </div>
 </body>
 </html>

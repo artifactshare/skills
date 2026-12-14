@@ -15,7 +15,7 @@ metadata:
 
 このスキルはスターター。次を自社の内容に書き換えると、そのまま社内標準になる。
 
-1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数。ロゴは `.brand` の中を `data:` URL の `<img>` にする。
+1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数。ロゴは `.brand` の記入メモのとおり `data:` URL の画像にする（社名の文字を残すなら `alt=""`、画像だけなら `alt="社名"`）。
 2. **追う指標**：[references/metrics.json](references/metrics.json)。指標ごとに次を書く。
    - `name`：CSV の見出しの、単位を除いた部分（`売上（万円）` なら `売上`）
    - `unit`：単位

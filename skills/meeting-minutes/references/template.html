@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja" style="--print-label: '{{社名}}・{{取り扱い区分}}・{{会議名}} 議事録 {{YYYY-MM-DD}}'">
+<html lang="ja" style="--print-label: '{{社名}}・{{取り扱い}}・{{会議名}} 議事録 {{YYYY-MM-DD}}'">
+<!-- 記入メモ：--print-label は印刷したときに各ページの左下に出る文字（Chrome・Edge など Chromium 系のブラウザだけ）。中の文字に ' があれば \' に、" があれば &quot; にする -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,19 +150,20 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 <div class="page">
   <header class="doc-head">
     <div class="doc-head-top">
-      <!-- 記入メモ：ロゴ枠。社名の文字のままか、<img src="data:image/svg+xml;base64,..." alt="社名"> に差し替える -->
+      <!-- 記入メモ：ロゴ枠。文字の社名だけならこのまま。ロゴ画像を足すなら <img src="data:image/svg+xml;base64,..." alt=""><span>社名</span>（社名の文字が残るので alt は空）、画像だけにするなら alt="社名"。base64 は base64 < logo.svg | tr -d '\n' で作る -->
       <div class="brand">{{社名}}</div>
       <span class="doc-type">議事録</span>
     </div>
     <h1>{{会議名}}</h1>
+    <!-- 記入メモ：状態は「下書き・確認待ち・確定」、取り扱いは「社外秘・社内限り・公開」のどれかを書く -->
     <dl class="doc-meta">
       <div><dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜{{15:00}}</dd></div>
       <div><dt>場所</dt><dd>{{会議室名 / オンライン}}</dd></div>
       <div class="wide"><dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd></div>
       <div class="wide"><dt>欠席</dt><dd>{{氏名 / なし}}</dd></div>
       <div><dt>確認者</dt><dd>{{氏名}}</dd></div>
-      <div><dt>状態</dt><dd>{{確認待ち / 確定}}</dd></div>
-      <div><dt>取り扱い</dt><dd>{{社外秘 / 社内限り}}</dd></div>
+      <div><dt>状態</dt><dd>{{状態}}</dd></div>
+      <div><dt>取り扱い</dt><dd>{{取り扱い}}</dd></div>
     </dl>
   </header>
 
@@ -222,7 +224,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
     </section>
   </main>
 
-  <footer class="doc-foot">{{社名}}・{{取り扱い区分}}・記録 {{氏名}}</footer>
+  <footer class="doc-foot">{{社名}}・{{取り扱い}}・記録 {{氏名}}</footer>
 </div>
 </body>
 </html>

@@ -15,7 +15,7 @@ metadata:
 
 このスキルはスターター。次を自社の決まりに書き換えると、そのまま社内標準になる。
 
-1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数。ロゴは `.brand` の中を `data:` URL の `<img>` にする。
+1. **見た目**：[references/template.html](references/template.html) の `<style>` 先頭、「会社に合わせて変える所」の変数。ロゴは `.brand` の記入メモのとおり `data:` URL の画像にする（社名の文字を残すなら `alt=""`、画像だけなら `alt="社名"`）。
 2. **章立て**：テンプレートの `<main>` の章。社内で必須の章（例：「共有事項」「リスク」）を足す。
 3. **書き方**：下の「書き分け」。期限の書き方（既定は `YYYY-MM-DD`）もここで変える。
 
