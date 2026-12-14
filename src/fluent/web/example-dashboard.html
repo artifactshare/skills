@@ -1,0 +1,71 @@
+<div class="fj-dash">
+<header class="fj-dash__header">
+  <div class="fj-dash__heading">
+    <h1>ダッシュボードの題</h1>
+    <p class="fj-dash__meta">2026年11月分・12月3日更新・金額の単位は百万円</p>
+  </div>
+  <div class="fj-dash__toolbar">
+    <div class="fui-Field">
+      <span class="fui-Label fui-Field__label" id="unit-label">グラフの集計単位</span>
+      <div class="fui-TabList" role="tablist" aria-labelledby="unit-label">
+        <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="true" tabindex="0" aria-controls="panel-month"><span class="fui-Tab__content">月次</span></button>
+        <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="false" tabindex="-1" aria-controls="panel-quarter"><span class="fui-Tab__content">四半期</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="fj-dash__grid">
+  <section class="fui-Card fui-Card--large fj-kpi" aria-labelledby="kpi-1">
+    <h2 class="fj-kpi__label" id="kpi-1">売上高</h2>
+    <p class="fj-kpi__value">238<span class="fj-kpi__unit">百万円</span></p>
+    <p class="fj-kpi__delta"><svg data-icon="arrow_trending" width="16"></svg>前月比 +5.3%</p>
+    <span class="fui-Badge fui-Badge--tint fui-Badge--success"><span class="fui-Badge__icon"><svg data-icon="checkmark_circle_filled" width="1em"></svg></span>計画 230 を達成</span>
+    <div data-chart="sparkline"><script type="application/json">{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "6月から11月の売上高 202、208、214、231、226、238 百万円"}</script></div>
+  </section>
+  <section class="fui-Card fui-Card--large fj-kpi" aria-labelledby="kpi-2">
+    <h2 class="fj-kpi__label" id="kpi-2">新規受注</h2>
+    <p class="fj-kpi__value">8<span class="fj-kpi__unit">件</span></p>
+    <p class="fj-kpi__delta"><svg data-icon="arrow_trending_down" width="16"></svg>前月比 −2件</p>
+    <span class="fui-Badge fui-Badge--tint fui-Badge--warning"><span class="fui-Badge__icon"><svg data-icon="warning_filled" width="1em"></svg></span>計画 11件に届かず</span>
+    <div data-chart="sparkline"><script type="application/json">{"values": [6, 7, 8, 6, 10, 8], "ariaLabel": "6月から11月の新規受注 6、7、8、6、10、8 件"}</script></div>
+  </section>
+  <section class="fui-Card fui-Card--large fj-kpi" aria-labelledby="kpi-3">
+    <h2 class="fj-kpi__label" id="kpi-3">解約率</h2>
+    <p class="fj-kpi__value">1.9<span class="fj-kpi__unit">%</span></p>
+    <p class="fj-kpi__delta"><svg data-icon="arrow_trending" width="16"></svg>前月比 +0.4pt</p>
+    <span class="fui-Badge fui-Badge--tint fui-Badge--danger"><span class="fui-Badge__icon"><svg data-icon="error_circle_filled" width="1em"></svg></span>上限 1.5% を超過</span>
+    <div data-chart="sparkline"><script type="application/json">{"values": [1.2, 1.3, 1.4, 1.4, 1.5, 1.9], "ariaLabel": "6月から11月の解約率 1.2、1.3、1.4、1.4、1.5、1.9 %"}</script></div>
+  </section>
+  <section class="fui-Card fui-Card--large fj-kpi" aria-labelledby="kpi-4">
+    <h2 class="fj-kpi__label" id="kpi-4">問い合わせ</h2>
+    <p class="fj-kpi__value">170<span class="fj-kpi__unit">件</span></p>
+    <p class="fj-kpi__delta"><svg data-icon="arrow_trending" width="16"></svg>前月比 +9件</p>
+    <span class="fui-Badge fui-Badge--tint fui-Badge--informative"><span class="fui-Badge__icon"><svg data-icon="info_filled" width="1em"></svg></span>目標なし</span>
+    <div data-chart="sparkline"><script type="application/json">{"values": [120, 132, 128, 150, 161, 170], "ariaLabel": "6月から11月の問い合わせ 120、132、128、150、161、170 件"}</script></div>
+  </section>
+
+  <section class="fui-Card fui-Card--large fj-span-6">
+    <div id="panel-month" role="tabpanel" aria-label="月次"><!-- 月次のグラフ（charts.md の完成形。題の aria-level は 2） --></div>
+    <div id="panel-quarter" role="tabpanel" aria-label="四半期" hidden><!-- 四半期のグラフ --></div>
+  </section>
+  <section class="fui-Card fui-Card--large fj-span-6"><!-- グラフ --></section>
+  <section class="fui-Card fui-Card--large fj-span-4 fj-dash__stack"><!-- メーターを 2 つ縦に重ねる --></section>
+
+  <section class="fui-Card fui-Card--large fj-span-12" aria-labelledby="table-title">
+    <div class="fj-tile__header">
+      <div>
+        <h2 class="fj-tile__title" id="table-title">担当者別の実績（11月）</h2>
+        <p class="fj-tile__description">2人を表示しています</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>担当者</th><th>部門</th><th>売上高（百万円）</th><th>状況</th></tr></thead>
+      <tbody>
+        <tr><td><div class="fui-TableCellLayout"><div class="fui-TableCellLayout__media"><span class="fui-Avatar fui-Avatar--24 fui-Avatar--colorful" data-name="佐藤 健" aria-hidden="true"></span></div><div class="fui-TableCellLayout__content"><span class="fui-TableCellLayout__main">佐藤 健</span></div></div></td><td>東日本</td><td>38</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--success"><span class="fui-Badge__icon"><svg data-icon="checkmark_circle_filled" width="1em"></svg></span>達成</span></td></tr>
+        <tr><td><div class="fui-TableCellLayout"><div class="fui-TableCellLayout__media"><span class="fui-Avatar fui-Avatar--24 fui-Avatar--colorful" data-name="山本 彩" aria-hidden="true"></span></div><div class="fui-TableCellLayout__content"><span class="fui-TableCellLayout__main">山本 彩</span></div></div></td><td>西日本</td><td>24</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--danger"><span class="fui-Badge__icon"><svg data-icon="error_circle_filled" width="1em"></svg></span>要対応</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+</div>

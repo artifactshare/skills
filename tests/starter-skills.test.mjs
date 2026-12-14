@@ -45,7 +45,8 @@ test('distributed skill scripts read no environment and open no network', () => 
   for (const entry of fs.readdirSync(path.join(rootDir, 'skills'), { withFileTypes: true })) {
     const scriptsDir = path.join(rootDir, 'skills', entry.name, 'scripts');
     if (!entry.isDirectory() || !fs.existsSync(scriptsDir)) continue;
-    for (const file of fs.readdirSync(scriptsDir)) {
+    for (const file of fs.readdirSync(scriptsDir, { recursive: true })) {
+      if (!fs.statSync(path.join(scriptsDir, file)).isFile()) continue;
       const text = fs.readFileSync(path.join(scriptsDir, file), 'utf8');
       const match = text.match(forbidden);
       assert.equal(match, null, `Forbidden pattern "${match?.[0]}" in skills/${entry.name}/scripts/${file}`);

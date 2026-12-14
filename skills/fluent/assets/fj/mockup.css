@@ -1,0 +1,250 @@
+/* mockup: a business screen in the shape of a Microsoft 365 web app: a 48px app header, the Fluent
+   Nav (NavDrawer) on the left and the content on colorNeutralBackground1. The header and the Nav
+   share colorNeutralBackground4, the Nav's own background. From the x-large breakpoint (1024px)
+   the Nav is an inline drawer; below it the header's menu button opens it over the page as an
+   overlay drawer (shadow64 on a colorBackgroundOverlay backdrop), as Fluent's responsive Nav
+   example does. The page scrolls as one document. */
+
+.fj-shell {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+/* Skip link: out of view until a keyboard user reaches it, then a primary Button over the start of
+   the header. Fluent UI has no skip-link component, so this one is a Button. */
+.fj-shell__skip {
+  position: fixed;
+  z-index: 6;
+  inset-block-start: var(--spacingVerticalS);
+  inset-inline-start: var(--spacingHorizontalS);
+}
+
+.fj-shell__skip:not(:focus) {
+  transform: translateY(calc(-100% - var(--spacingVerticalXXL)));
+}
+
+/* Above the header: Fluent's focus style puts a focused Button at z-index 1. */
+.fj-shell__skip:is(:focus, :focus-visible) {
+  z-index: 6;
+}
+
+.fj-shell__header {
+  position: sticky;
+  z-index: 3;
+  display: flex;
+  height: 3rem;
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  padding-inline: var(--spacingHorizontalS) var(--spacingHorizontalL);
+  background-color: var(--colorNeutralBackground4);
+  inset-block-start: 0;
+}
+
+.fj-shell__title {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: var(--spacingHorizontalS);
+  margin-inline-start: var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  white-space: nowrap;
+}
+
+.fj-shell__title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fj-shell__org {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+}
+
+.fj-shell__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  margin-inline-start: auto;
+}
+
+.fj-shell__body {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+}
+
+.fj-shell__nav {
+  position: fixed;
+  z-index: 5;
+  display: none;
+  max-width: calc(100vw - 3rem);
+  flex-direction: column;
+  box-shadow: var(--shadow64);
+  inset: 0 auto 0 0;
+  overflow-y: auto;
+}
+
+.fj-shell__backdrop {
+  position: fixed;
+  z-index: 4;
+  display: none;
+  background-color: var(--colorBackgroundOverlay);
+  inset: 0;
+}
+
+.fj-shell--nav-open .fj-shell__nav,
+.fj-shell--nav-open .fj-shell__backdrop {
+  display: flex;
+}
+
+.fj-shell__main {
+  min-width: 0;
+  flex: 1;
+  padding: var(--spacingVerticalXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) * 2);
+  background-color: var(--colorNeutralBackground1);
+}
+
+.fj-page {
+  display: grid;
+  max-width: 80rem;
+  gap: var(--spacingVerticalXL);
+}
+
+.fj-page > * {
+  min-width: 0;
+}
+
+.fj-page__header {
+  display: grid;
+  gap: var(--spacingVerticalS);
+}
+
+/* title3 */
+.fj-page__header h1 {
+  font-size: var(--fontSizeBase600);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase600);
+}
+
+.fj-page__description {
+  max-width: 42rem;
+  color: var(--colorNeutralForeground2);
+}
+
+/* subtitle1 */
+.fj-page h2 {
+  font-size: var(--fontSizeBase500);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-panel {
+  display: grid;
+  gap: var(--spacingVerticalL);
+}
+
+.fj-panel > * {
+  min-width: 0;
+}
+
+.fj-section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacingVerticalXS) var(--spacingHorizontalL);
+}
+
+.fj-section__count {
+  color: var(--colorNeutralForeground2);
+}
+
+/* A Toolbar that wraps on a narrow screen instead of hiding its items. */
+.fj-page .fui-Toolbar {
+  flex-wrap: wrap;
+  gap: var(--spacingVerticalS) var(--spacingHorizontalS);
+  padding-inline: 0;
+}
+
+.fj-page .fui-Toolbar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fj-toolbar__search {
+  flex: 1 1 16rem;
+}
+
+.fj-toolbar__search .fui-Input {
+  width: 100%;
+}
+
+.fj-toolbar__end {
+  margin-inline-start: auto;
+}
+
+.fj-form {
+  display: grid;
+  max-width: 40rem;
+  gap: var(--spacingVerticalL);
+}
+
+.fj-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacingVerticalL) var(--spacingHorizontalL);
+}
+
+.fj-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalS);
+  padding-block-start: var(--spacingVerticalS);
+}
+
+.fj-body--mockup .fui-Badge {
+  white-space: nowrap;
+}
+
+@media (min-width: 48.0625rem) {
+  .fj-shell__main {
+    padding: var(--spacingVerticalXXL) var(--spacingHorizontalXXXL) calc(var(--spacingVerticalXXXL) * 2);
+  }
+
+  .fj-form__row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* x-large (1024px): the Nav is an inline drawer beside the content. */
+@media (min-width: 64rem) {
+  .fj-shell__menu {
+    display: none;
+  }
+
+  /* The drawer's own menu button closes the overlay; inline, it keeps its place but is not shown. */
+  .fj-shell__close {
+    visibility: hidden;
+  }
+
+  .fj-shell__nav,
+  .fj-shell--nav-open .fj-shell__nav {
+    position: sticky;
+    z-index: auto;
+    display: flex;
+    height: calc(100dvh - 3rem);
+    max-width: none;
+    flex: none;
+    box-shadow: none;
+    inset: 3rem auto auto;
+  }
+
+  .fj-shell--nav-open .fj-shell__backdrop {
+    display: none;
+  }
+}

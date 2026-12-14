@@ -1,0 +1,90 @@
+<div class="fj-shell">
+  <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">本文へ移動</a>
+  <header class="fj-shell__header">
+    <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
+    <p class="fj-shell__title"><span>システム名</span><span class="fj-shell__org">部署名</span></p>
+    <div class="fj-shell__actions">
+      <button type="button" class="fui-Button fui-Button--subtle" aria-label="お知らせ"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></button>
+      <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="鈴木 一郎"></span>
+    </div>
+  </header>
+  <div class="fj-shell__body">
+    <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="メインメニュー">
+      <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="メニューを閉じる" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
+      <div class="fui-NavDrawerBody">
+        <a href="#" class="fui-NavItem" aria-current="page"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>一覧</a>
+        <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
+        <div class="fui-Divider fui-NavDivider" role="separator"></div>
+        <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
+      </div>
+    </nav>
+    <div class="fj-shell__backdrop"></div>
+    <main id="main-content" class="fj-shell__main">
+      <div class="fj-page">
+        <div class="fj-page__header">
+          <nav aria-label="パンくずリスト">
+            <ol class="fui-Breadcrumb__list">
+              <li class="fui-BreadcrumbItem"><a href="#" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">ホーム</a></li>
+              <li class="fui-BreadcrumbDivider" aria-hidden="true"></li>
+              <li class="fui-BreadcrumbItem"><a href="#" class="fui-Button fui-Button--subtle fui-BreadcrumbButton" aria-current="page">画面の題</a></li>
+            </ol>
+          </nav>
+          <h1>画面の題</h1>
+          <p class="fj-page__description">この画面でできることを 1〜2 文で書きます。</p>
+        </div>
+
+        <div role="tablist" class="fui-TabList" aria-label="表示の切り替え">
+          <button type="button" role="tab" id="tab-list" class="fui-Tab" aria-controls="panel-list" aria-selected="true" tabindex="0"><span class="fui-Tab__icon"><svg data-icon="task_list_ltr" width="20"></svg></span><span class="fui-Tab__content">一覧</span></button>
+          <button type="button" role="tab" id="tab-new" class="fui-Tab" aria-controls="panel-new" aria-selected="false" tabindex="-1"><span class="fui-Tab__icon"><svg data-icon="add" width="20"></svg></span><span class="fui-Tab__content">新規</span></button>
+        </div>
+
+        <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="fj-panel">
+          <section class="fj-panel" aria-labelledby="list-title">
+            <div class="fj-section__header">
+              <h2 id="list-title">一覧の題</h2>
+              <p class="fj-section__count">1件を表示しています</p>
+            </div>
+            <div role="toolbar" class="fui-Toolbar" aria-label="一覧の操作">
+              <div class="fj-toolbar__search">
+                <label for="search" class="fj-visually-hidden">一覧を絞り込む</label>
+                <span class="fui-Input"><span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span><input id="search" class="fui-Input__input" type="search" autocomplete="off" placeholder="件名で絞り込み" /></span>
+              </div>
+              <button type="button" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規</button>
+            </div>
+            <table>
+              <thead><tr><th>番号</th><th>件名</th><th>金額</th><th>状況</th></tr></thead>
+              <tbody>
+                <tr><td>A-1001</td><td>件名</td><td>38,420円</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">審査中</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="fj-panel" hidden>
+          <form class="fj-form" novalidate>
+            <h2>新規の入力</h2>
+            <div class="fj-form__row fj-form__row--2">
+              <div class="fui-Field">
+                <label for="kind" class="fui-Label fui-Field__label">種別</label>
+                <span class="fui-Select"><select id="kind" class="fui-Select__select"><option>経費精算</option><option>出張</option></select><span class="fui-Select__icon"></span></span>
+              </div>
+              <div class="fui-Field">
+                <label for="date" class="fui-Label fui-Field__label">利用日</label>
+                <span class="fui-Input"><input id="date" class="fui-Input__input" type="text" placeholder="例：2026/12/14" /><span class="fui-Input__contentAfter"><svg data-icon="calendar_ltr" width="20"></svg></span></span>
+              </div>
+            </div>
+            <div class="fui-Field">
+              <label for="subject" class="fui-Label fui-Field__label">件名<span class="fui-Label__required" aria-hidden="true">*</span></label>
+              <span class="fui-Input"><input id="subject" class="fui-Input__input" type="text" required aria-required="true" aria-describedby="subject-hint" /></span>
+              <div class="fui-Field__hint" id="subject-hint">補足の文</div>
+            </div>
+            <div class="fj-form__actions">
+              <button type="submit" class="fui-Button fui-Button--primary">送信する</button>
+              <button type="button" class="fui-Button">下書き保存</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

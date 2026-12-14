@@ -1,8 +1,9 @@
-/* 16:9 deck: one slide at a time above 768px, scaled from its 1280x720 design size;
-   every slide stacked on a phone. Keys: arrows, PageUp/PageDown, Space, Home, End. #3 opens slide 3. */
-(() => {
-  const deck = document.querySelector('.cj-deck');
-  const slides = Array.from(document.querySelectorAll('.cj-slide'));
+/* 16:9 deck shared by the design-system skills: one slide at a time above 768px, scaled from its
+   1280x720 design size; every slide stacked on a phone. Keys: arrows, PageUp/PageDown, Space,
+   Home, End. #3 opens slide 3. `p` is the skill's class prefix (cj, fj). */
+function cjDeck(p) {
+  const deck = document.querySelector(`.${p}-deck`);
+  const slides = Array.from(document.querySelectorAll(`.${p}-slide`));
   if (!deck || !slides.length) return;
   const counter = document.querySelector('[data-slide-counter]');
   const bar = document.querySelector('[data-slide-progress]');
@@ -13,13 +14,13 @@
   const fit = () => {
     const stage = deck.getBoundingClientRect();
     const scale = Math.min(stage.width / 1280, stage.height / 720);
-    deck.style.setProperty('--cj-scale', String(Math.max(0.1, scale)));
+    deck.style.setProperty(`--${p}-scale`, String(Math.max(0.1, scale)));
   };
 
   const show = (next) => {
     index = Math.max(0, Math.min(slides.length - 1, next));
     slides.forEach((slide, i) => {
-      slide.classList.toggle('cj-slide--current', i === index);
+      slide.classList.toggle(`${p}-slide--current`, i === index);
       slide.setAttribute('aria-hidden', String(i !== index && wide.matches));
     });
     if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
@@ -46,4 +47,4 @@
   });
   fit();
   show(Number.parseInt(location.hash.slice(1), 10) - 1 || 0);
-})();
+}

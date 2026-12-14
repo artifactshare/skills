@@ -1,0 +1,284 @@
+/*
+ * fj: what Fluent 2 does not specify for Japanese business documents, built from Fluent tokens only.
+ * The page root as FluentProvider styles it, Microsoft's Japanese font stack, Japanese line breaking,
+ * the slot behavior Fluent UI React adds in script, and the phone layout of tables.
+ * Every color, size, space, radius and shadow is a Fluent token.
+ */
+
+/* Microsoft's Japanese UI fonts first, as @fluentui/theme (Fluent UI React v8, createFontStyles for "ja")
+   writes them, then the Fluent 2 base stack. Hiragino is added for macOS and iOS, where Microsoft's
+   list would otherwise fall to Osaka. Segoe UI and Yu Gothic UI are not bundled: the page uses
+   the fonts the reader's device has. */
+[data-fluent-theme] {
+  --fontFamilyBase: 'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif;
+}
+
+/* FluentProvider's root (useFluentProviderStyles): text body1 in colorNeutralForeground1 on colorNeutralBackground1. */
+html {
+  background-color: var(--colorNeutralBackground1);
+  color-scheme: light;
+}
+
+html[data-fluent-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightRegular);
+  line-height: var(--lineHeightBase300);
+  text-align: start;
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-wrap: break-word;
+  text-autospace: normal;
+}
+
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
+}
+
+:where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+/* A nested theme zone, as a nested FluentProvider: its own background and text color. */
+[data-fluent-theme] [data-fluent-theme] {
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+}
+
+/* The hidden attribute wins over component display rules, so a script can hide any component. */
+[hidden] {
+  display: none !important;
+}
+
+.fj-visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Icons: bundleIcon in @fluentui/react-icons shows the regular glyph and hides the filled one until
+   the component (a selected tab or nav item) shows it. */
+.fui-Icon-filled {
+  display: none;
+}
+
+.fui-Icon-regular {
+  display: inline;
+}
+
+svg[fill="currentColor"] {
+  flex-shrink: 0;
+}
+
+/* Accordion: the chevron turns 90 degrees when open (useAccordionHeader, transform 200ms ease-out). */
+.fui-AccordionHeader__expandIcon > svg {
+  transition: transform var(--durationNormal) ease-out;
+}
+
+.fui-AccordionHeader__button[aria-expanded="true"] .fui-AccordionHeader__expandIcon > svg {
+  transform: rotate(90deg);
+}
+
+/* A header that wraps (a long Japanese question on a phone) gets spacingVerticalS above and below,
+   so its lines do not run into the next header. One line stays inside Fluent's 44px min-height. */
+.fui-AccordionHeader__button {
+  padding-block: var(--spacingVerticalS);
+}
+
+/* Checkbox: Fluent UI React renders the checkmark only while checked. */
+.fui-Checkbox:not(:has(> .fui-Checkbox__input:checked)) > .fui-Checkbox__indicator > svg {
+  visibility: hidden;
+}
+
+/* Field: the label slot is a Label; the control fills the field's width. */
+.fui-Field > :is(.fui-Input, .fui-Textarea, .fui-Select) {
+  width: 100%;
+}
+
+/* Lists in running text: Fluent styles none, so they keep the browser's markers with body spacing. */
+:where(ul, ol):not([class]) {
+  padding-inline-start: 1.5em;
+}
+
+:where(ul, ol):not([class]) > li + li {
+  margin-block-start: var(--spacingVerticalS);
+}
+
+:where(ul, ol):not([class]) > li::marker {
+  color: var(--colorNeutralForeground3);
+}
+
+/* Inline code reads in the monospace token. */
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--fontFamilyMonospace);
+}
+
+/* Tables: a region that scrolls sideways when the table is wider than the page. */
+.fj-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.fj-table:focus-visible {
+  border-radius: var(--borderRadiusMedium);
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
+  outline-offset: calc(var(--strokeWidthThick) * -1);
+}
+
+/* Fluent tables fix their column widths (table-layout: fixed) and size them with column sizing in
+   script. A static page sizes columns to their content instead. */
+.fui-Table {
+  table-layout: auto;
+}
+
+/* Wrapped cell text keeps some vertical space; one line still sits in the 44px row (34px small),
+   because the height counts the padding. Header labels wrap inside the 32px header button. */
+.fui-TableCell {
+  box-sizing: border-box;
+  padding-block: var(--spacingVerticalS);
+}
+
+.fui-TableHeaderCell {
+  padding-block: var(--spacingVerticalXS);
+}
+
+.fui-Table caption:not(.fj-visually-hidden) {
+  padding-block-end: var(--spacingVerticalS);
+  caption-side: top;
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  text-align: start;
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
+}
+
+.fui-Table .fj-num {
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.fui-Table th.fj-num .fui-TableHeaderCell__button {
+  justify-content: flex-end;
+}
+
+/* Body rows that are row headers (<th scope="row">) read like the first cell, not like a column header. */
+.fui-TableBody .fui-TableHeaderCell,
+.fj-table__foot .fui-TableHeaderCell {
+  text-align: start;
+}
+
+/* A total row: Fluent has no table footer, so it reads as the table's last row in semibold. */
+.fj-table__foot .fui-TableRow {
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-table__foot .fui-TableRow,
+.fj-table__foot .fui-TableRow:hover {
+  background-color: transparent;
+}
+
+@media (max-width: 37.5rem) {
+  .fui-Table[data-stack] thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .fui-Table[data-stack],
+  .fui-Table[data-stack] caption,
+  .fui-Table[data-stack] :is(tbody, tfoot),
+  .fui-Table[data-stack] :is(tbody, tfoot) tr {
+    display: block;
+    width: 100%;
+  }
+
+  .fui-Table[data-stack] :is(tbody, tfoot) tr {
+    padding-block: var(--spacingVerticalS);
+  }
+
+  .fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th) {
+    display: grid;
+    height: auto;
+    padding: var(--spacingVerticalXXS) var(--spacingHorizontalS);
+    grid-template-columns: minmax(5.5rem, 38%) minmax(0, 1fr);
+    column-gap: var(--spacingHorizontalM);
+    text-align: start;
+    white-space: normal;
+  }
+
+  .fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th) > * {
+    justify-self: start;
+  }
+
+  .fui-Table[data-stack] tr > [data-label]::before {
+    color: var(--colorNeutralForeground3);
+    content: attr(data-label);
+    font-size: var(--fontSizeBase200);
+    line-height: var(--lineHeightBase300);
+  }
+
+  .fui-Table[data-stack] tr > :first-child {
+    font-weight: var(--fontWeightSemibold);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fui-Table[data-stack] tr > :first-child::before {
+    content: none;
+  }
+}
+
+/* KPI figures and other numbers line up in tabular figures. */
+.fj-num,
+.fj-kpi__value,
+.fj-stat__value {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  html {
+    print-color-adjust: exact;
+  }
+
+  .fj-chart__toggle,
+  .fj-toc,
+  .fj-toc-accordion {
+    display: none;
+  }
+
+  .fj-chart,
+  .fui-Card,
+  .fui-TableRow,
+  .fui-MessageBar {
+    break-inside: avoid;
+  }
+
+  .fui-Card {
+    box-shadow: none;
+    outline: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  }
+}

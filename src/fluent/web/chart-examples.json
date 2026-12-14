@@ -1,0 +1,13 @@
+[
+  { "heading": "棒（縦・1 系列）", "kind": "bar", "spec": { "title": "月別の売上高（百万円）", "labels": ["4月", "5月", "6月"], "series": [{ "name": "売上高", "values": [190, 196, 202] }], "categoryTitle": "月" } },
+  { "heading": "集合棒（計画と実績）", "kind": "bar", "spec": { "title": "部門別の新規受注（件）", "labels": ["東日本", "西日本", "法人"], "series": [{ "name": "計画", "values": [5, 3, 3] }, { "name": "実績", "values": [4, 2, 2] }], "unit": "件", "categoryTitle": "部門" } },
+  { "heading": "積み上げ棒", "kind": "bar", "spec": { "title": "月別の売上高の内訳（百万円）", "stacked": true, "labels": ["4月", "5月", "6月"], "series": [{ "name": "既存顧客", "values": [166, 170, 174] }, { "name": "新規顧客", "values": [24, 26, 28] }], "categoryTitle": "月" } },
+  { "heading": "横棒", "kind": "bar", "spec": { "title": "商品別の売上高（百万円）", "horizontal": true, "labels": ["クラウド会計", "勤怠管理", "経費精算"], "series": [{ "name": "売上高", "values": [78, 61, 47] }], "categoryTitle": "商品" } },
+  { "heading": "折れ線（目標線つき）", "kind": "line", "spec": { "title": "経路別の商談化率（%）", "labels": ["4月", "5月", "6月"], "series": [{ "name": "紹介", "values": [30, 31, 29] }, { "name": "Web問い合わせ", "values": [17, 18, 19] }], "unit": "%", "target": { "value": 25, "label": "目標 25%" }, "categoryTitle": "月" } },
+  { "heading": "面", "kind": "area", "spec": { "title": "問い合わせ件数（件）", "labels": ["4月", "5月", "6月"], "series": [{ "name": "問い合わせ件数", "values": [120, 132, 128] }], "unit": "件", "categoryTitle": "月" } },
+  { "heading": "棒と折れ線（右に第 2 軸）", "kind": "combo", "spec": { "title": "売上高と粗利率", "labels": ["4月", "5月", "6月"], "bars": [{ "name": "売上高（百万円）", "values": [190, 196, 202] }], "lines": [{ "name": "粗利率（%）", "values": [39.6, 40.4, 41.0] }], "yTitle": "百万円", "y2Title": "%", "unit2": "%", "includeZero": false, "categoryTitle": "月" } },
+  { "heading": "ドーナツ", "kind": "donut", "spec": { "title": "進行中の商談 96件の段階", "items": [{ "label": "初回面談", "value": 42 }, { "label": "提案", "value": 28 }, { "label": "見積", "value": 17 }, { "label": "最終交渉", "value": 9 }], "unit": "件", "centerLabel": "件", "categoryTitle": "段階" } },
+  { "heading": "メーター", "kind": "meter", "spec": { "title": "年間売上目標の達成率", "label": "達成率", "value": 62, "max": 100, "unit": "%", "peak": 67, "peakLabel": "11月末の計画", "status": "warning", "statusLabel": "計画を5pt下回る" } },
+  { "heading": "比例メーター", "kind": "meter", "spec": { "title": "営業担当の稼働時間", "label": "稼働時間", "items": [{ "label": "商談", "value": 420 }, { "label": "移動", "value": 160 }, { "label": "社内事務", "value": 220 }], "total": 880, "unit": "時間", "categoryTitle": "内訳" } },
+  { "heading": "スパークライン", "kind": "sparkline", "spec": { "values": [202, 208, 214, 231, 226, 238], "ariaLabel": "6月から11月の売上高 202、208、214、231、226、238 百万円" } }
+]

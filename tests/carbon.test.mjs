@@ -7,7 +7,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { SKILLS } from '../scripts/build-skills.mjs';
 import { antiSlop, bundle } from '../skills/carbon/scripts/bundle.mjs';
-import { parseCss, shakeCss } from '../skills/carbon/scripts/css.mjs';
+import { parseCss, shakeCss } from '../skills/carbon/scripts/shared/css.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skillDir = path.join(rootDir, 'skills', 'carbon');
@@ -177,7 +177,7 @@ test('the new carbon sources and shipped files contain no security scanner trigg
   const forbidden = /\b(innerHTML|outerHTML|postMessage|eval|child_process)\b|new\s+Function\s*\(|addEventListener\s*\(\s*['"]message['"]|\bfetch\s*\(/;
   const network = /process\.env|['"](node:)?(http|https|http2|net|tls|dgram|dns)['"]|\bfetch\s*\(|\bXMLHttpRequest\b|\bWebSocket\b/;
   const files = [
-    ...['src/carbon', 'skills/carbon', 'samples/carbon'].filter((dir) => fs.existsSync(path.join(rootDir, dir))).flatMap((dir) =>
+    ...['src/carbon', 'src/shared', 'skills/carbon', 'samples/carbon'].filter((dir) => fs.existsSync(path.join(rootDir, dir))).flatMap((dir) =>
       fs
         .readdirSync(path.join(rootDir, dir), { recursive: true })
         .filter((file) => /\.(js|mjs|cjs|html)$/.test(file))

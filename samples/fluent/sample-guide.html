@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ja" data-fluent-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>在宅勤務の手引き（2026年版）</title>
+<style>
+/* Microsoft Fluent 2: @fluentui/tokens and the Fluent UI React v9 component styles (MIT), only the rules this page uses. */
+[data-fluent-theme="light"]{--borderRadiusMedium:4px;--fontSizeBase200:12px;--fontSizeBase300:14px;--fontSizeBase400:16px;--fontSizeBase500:20px;--fontSizeBase600:24px;--fontSizeHero800:32px;--lineHeightBase200:16px;--lineHeightBase300:20px;--lineHeightBase400:22px;--lineHeightBase500:28px;--lineHeightBase600:32px;--lineHeightHero800:40px;--fontFamilyBase:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;--fontFamilyMonospace:Consolas, 'Courier New', Courier, monospace;--fontWeightRegular:400;--fontWeightSemibold:600;--strokeWidthThin:1px;--strokeWidthThick:2px;--spacingHorizontalXS:4px;--spacingHorizontalS:8px;--spacingHorizontalMNudge:10px;--spacingHorizontalM:12px;--spacingHorizontalL:16px;--spacingHorizontalXXL:24px;--spacingHorizontalXXXL:32px;--spacingVerticalXXS:2px;--spacingVerticalXS:4px;--spacingVerticalS:8px;--spacingVerticalMNudge:10px;--spacingVerticalM:12px;--spacingVerticalL:16px;--spacingVerticalXXL:24px;--spacingVerticalXXXL:32px;--durationNormal:200ms;--colorNeutralForeground1:#242424;--colorNeutralForeground1Hover:#242424;--colorNeutralForeground1Pressed:#242424;--colorNeutralForeground2:#424242;--colorNeutralForeground3:#616161;--colorNeutralForegroundDisabled:#bdbdbd;--colorBrandForegroundLink:#115ea3;--colorBrandForegroundLinkHover:#0f548c;--colorBrandForegroundLinkPressed:#0c3b5e;--colorNeutralForeground2Link:#424242;--colorNeutralForeground2LinkHover:#242424;--colorNeutralForeground2LinkPressed:#242424;--colorNeutralBackground1:#ffffff;--colorNeutralBackground3:#f5f5f5;--colorSubtleBackground:transparent;--colorSubtleBackgroundHover:#f5f5f5;--colorSubtleBackgroundPressed:#e0e0e0;--colorTransparentBackground:transparent;--colorNeutralStroke1:#d1d1d1;--colorNeutralStroke2:#e0e0e0;--colorStrokeFocus2:#000000;--colorStatusDangerBackground1:#fdf3f4;--colorStatusDangerForeground1:#b10e1c;--colorStatusDangerBorder1:#eeacb2}
+.fui-Link{background-color:transparent;box-sizing:border-box;color:var(--colorBrandForegroundLink);cursor:pointer;display:inline;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);margin:0;padding:0;overflow:inherit;text-align:left;text-decoration-line:none;text-decoration-thickness:var(--strokeWidthThin);text-overflow:inherit;user-select:text}
+.fui-Link:focus-visible{outline-style:none}
+.fui-Link:hover{text-decoration-line:underline;color:var(--colorBrandForegroundLinkHover)}
+.fui-Link:active{text-decoration-line:underline;color:var(--colorBrandForegroundLinkPressed)}
+.fui-Link:focus-visible{text-decoration-color:var(--colorStrokeFocus2);text-decoration-line:underline;text-decoration-style:double;outline-style:none}
+.fui-Link:where([href]){font-size:inherit}
+.fui-Link:where(:is(button)){border-style:none}
+.fui-Link:where(.fui-Link--subtle){color:var(--colorNeutralForeground2Link)}
+.fui-Link:where(.fui-Link--subtle):hover{text-decoration-line:underline;color:var(--colorNeutralForeground2LinkHover)}
+.fui-Link:where(.fui-Link--subtle):active{text-decoration-line:underline;color:var(--colorNeutralForeground2LinkPressed)}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])){text-decoration-line:none;color:var(--colorNeutralForegroundDisabled);cursor:not-allowed}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):hover{text-decoration-line:none;color:var(--colorNeutralForegroundDisabled)}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):active{text-decoration-line:none;color:var(--colorNeutralForegroundDisabled)}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])){color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):hover{color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):active{color:GrayText}
+}
+.fui-MessageBar{white-space:nowrap;display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:1fr;grid-template-areas:"icon body secondaryActions actions";padding-left:var(--spacingHorizontalM);border:var(--strokeWidthThin) solid var(--colorNeutralStroke1);border-radius:var(--borderRadiusMedium);align-items:center;min-height:36px;box-sizing:border-box;background-color:var(--colorNeutralBackground3)}
+.fui-MessageBar:where(.fui-MessageBar--multiline){white-space:normal;align-items:start;padding-top:var(--spacingVerticalMNudge);grid-template-columns:auto 1fr auto;grid-template-areas:"icon body actions" "secondaryActions secondaryActions secondaryActions"}
+.fui-MessageBar:where(.fui-MessageBar--error){background-color:var(--colorStatusDangerBackground1);border-color:var(--colorStatusDangerBorder1)}
+.fui-MessageBar__icon{grid-area:icon;font-size:var(--fontSizeBase500);margin-right:var(--spacingHorizontalS);color:var(--colorNeutralForeground3);display:flex;align-items:center}
+:where(.fui-MessageBar.fui-MessageBar--error) .fui-MessageBar__icon{color:var(--colorStatusDangerForeground1)}
+.fui-MessageBarBody{font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);grid-area:body;padding-right:var(--spacingHorizontalM)}
+.fui-MessageBarTitle{font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase300)}
+.fui-MessageBarTitle::after{content:" "}
+.fui-Table{border-collapse:collapse;background-color:var(--colorSubtleBackground)}
+.fui-Table{display:table;vertical-align:middle;width:100%;table-layout:fixed}
+.fui-TableHeader{display:table-row-group}
+.fui-TableBody{display:table-row-group}
+.fui-TableRow{color:var(--colorNeutralForeground1);box-sizing:border-box}
+.fui-TableRow:focus-visible{outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableRow:where(:not(.fui-TableHeader *)):active{background-color:var(--colorSubtleBackgroundPressed);color:var(--colorNeutralForeground1Pressed)}
+.fui-TableRow:where(:not(.fui-TableHeader *)):hover{background-color:var(--colorSubtleBackgroundHover);color:var(--colorNeutralForeground1Hover)}
+@media (forced-colors: active){
+.fui-TableRow:where(:not(.fui-TableHeader *)):hover{color:Highlight;border-color:Highlight}
+}
+.fui-TableRow:where(:not(.fui-TableRow--small,.fui-TableRow--extra-small)){border-bottom:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.fui-TableRow{display:table-row}
+.fui-TableCell{position:relative;padding:0px var(--spacingHorizontalS)}
+.fui-TableCell:focus-visible{outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableCell{display:table-cell;vertical-align:middle}
+.fui-TableCell:where(:not(.fui-TableCell--small,.fui-TableCell--extra-small)){height:44px}
+.fui-TableHeaderCell{font-weight:var(--fontWeightRegular);padding:0px var(--spacingHorizontalS);position:relative}
+.fui-TableHeaderCell:focus-within:has(:focus-visible){outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableHeaderCell:where([aria-sort]):hover{color:var(--colorNeutralForeground1Hover);background-color:var(--colorSubtleBackgroundHover)}
+.fui-TableHeaderCell:where([aria-sort]):active{color:var(--colorNeutralForeground1Pressed);background-color:var(--colorSubtleBackgroundPressed)}
+.fui-TableHeaderCell{display:table-cell;vertical-align:middle}
+.fui-TableHeaderCell__button{resize:horizontal;box-sizing:content-box;background-color:inherit;color:inherit;font-family:inherit;font-size:inherit;line-height:normal;overflow:visible;padding:0;border:none;text-align:unset}
+.fui-TableHeaderCell__button{position:relative;width:100%;display:flex;flex-grow:1;height:100%;align-items:center;gap:var(--spacingHorizontalXS);min-height:32px;flex:1 1 0px;outline-style:none}
+:where(.fui-TableHeaderCell[aria-sort]) .fui-TableHeaderCell__button{cursor:pointer}
+.fui-AccordionHeader{color:var(--colorNeutralForeground1);background-color:var(--colorTransparentBackground);margin:0;border-radius:var(--borderRadiusMedium)}
+.fui-AccordionHeader:where(:has(> .fui-AccordionHeader__button:disabled)){background-image:none;color:var(--colorNeutralForegroundDisabled)}
+.fui-AccordionHeader__button{box-sizing:content-box;background-color:inherit;color:inherit;font-family:inherit;font-size:inherit;line-height:normal;overflow:visible;padding:0;-webkit-appearance:button;text-align:unset}
+.fui-AccordionHeader__button{position:relative;width:100%;border-width:0;padding:0 var(--spacingHorizontalM) 0 var(--spacingHorizontalMNudge);min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);box-sizing:border-box}
+.fui-AccordionHeader__button:focus{outline-style:none}
+.fui-AccordionHeader__button:focus-visible{outline-style:none}
+.fui-AccordionHeader__button:focus-visible{border-color:transparent}
+@media (forced-colors: active){
+.fui-AccordionHeader__button:focus-visible::after{border-color:Highlight}
+}
+.fui-AccordionHeader__button:focus-visible::after{content:"";position:absolute;pointer-events:none;z-index:1;border:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium);top:calc(2px * -1);right:calc(2px * -1);bottom:calc(2px * -1);left:calc(2px * -1)}
+:where(.fui-AccordionHeader.fui-AccordionHeader--large) .fui-AccordionHeader__button{line-height:var(--lineHeightBase400);font-size:var(--fontSizeBase400)}
+:where(.fui-AccordionHeader:has(> .fui-AccordionHeader__button:disabled)) .fui-AccordionHeader__button{cursor:not-allowed}
+.fui-AccordionHeader__expandIcon{height:100%;display:flex;align-items:center;line-height:var(--lineHeightBase500);font-size:var(--fontSizeBase500)}
+:where(.fui-AccordionHeader:not(.fui-AccordionHeader--end)) .fui-AccordionHeader__expandIcon{padding-right:var(--spacingHorizontalS)}
+.fui-AccordionPanel{margin:0 var(--spacingHorizontalM)}
+[data-fluent-theme]{--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
+html{background-color:var(--colorNeutralBackground1);color-scheme:light}
+body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote){margin:0}
+:where(h1, h2, h3, h4, h5, h6){font-feature-settings:"palt" 1;text-wrap:balance}
+:where(button, input, select, textarea){font-family:inherit}
+[data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
+[hidden]{display:none !important}
+svg[fill="currentColor"]{flex-shrink:0}
+.fui-AccordionHeader__expandIcon > svg{transition:transform var(--durationNormal) ease-out}
+.fui-AccordionHeader__button[aria-expanded="true"] .fui-AccordionHeader__expandIcon > svg{transform:rotate(90deg)}
+.fui-AccordionHeader__button{padding-block:var(--spacingVerticalS)}
+:where(ul, ol):not([class]){padding-inline-start:1.5em}
+:where(ul, ol):not([class]) > li + li{margin-block-start:var(--spacingVerticalS)}
+:where(ul, ol):not([class]) > li::marker{color:var(--colorNeutralForeground3)}
+code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
+.fj-table{max-width:100%;overflow-x:auto}
+.fj-table:focus-visible{border-radius:var(--borderRadiusMedium);outline:var(--strokeWidthThick) solid var(--colorStrokeFocus2);outline-offset:calc(var(--strokeWidthThick) * -1)}
+.fui-Table{table-layout:auto}
+.fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
+.fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
+.fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
+.fui-TableBody .fui-TableHeaderCell{text-align:start}
+@media (max-width: 37.5rem){
+.fui-Table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.fui-Table[data-stack],.fui-Table[data-stack] caption,.fui-Table[data-stack] :is(tbody, tfoot),.fui-Table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
+.fui-Table[data-stack] :is(tbody, tfoot) tr{padding-block:var(--spacingVerticalS)}
+.fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th){display:grid;height:auto;padding:var(--spacingVerticalXXS) var(--spacingHorizontalS);grid-template-columns:minmax(5.5rem, 38%) minmax(0, 1fr);column-gap:var(--spacingHorizontalM);text-align:start;white-space:normal}
+.fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th) > *{justify-self:start}
+.fui-Table[data-stack] tr > [data-label]::before{color:var(--colorNeutralForeground3);content:attr(data-label);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase300)}
+.fui-Table[data-stack] tr > :first-child{font-weight:var(--fontWeightSemibold);grid-template-columns:minmax(0, 1fr)}
+.fui-Table[data-stack] tr > :first-child::before{content:none}
+}
+.fj-num{font-variant-numeric:tabular-nums}
+@media print{
+html{print-color-adjust:exact}
+.fj-toc,.fj-toc-accordion{display:none}
+.fui-TableRow,.fui-MessageBar{break-inside:avoid}
+}
+.fj-doc-layout{box-sizing:border-box;max-width:76rem;margin-inline:auto;padding:var(--spacingVerticalXXXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) * 2)}
+.fj-doc{min-width:0;max-width:45rem;margin-inline:auto}
+.fj-doc :where(p:not([class]), li){font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
+.fj-doc__header{padding-block-end:var(--spacingVerticalXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2);margin-block-end:var(--spacingVerticalXXXL)}
+.fj-doc__header h1{font-size:var(--fontSizeHero800);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightHero800)}
+.fj-doc__lead{margin-block-start:var(--spacingVerticalL);color:var(--colorNeutralForeground2);font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase600)}
+.fj-doc__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacingVerticalS) var(--spacingHorizontalXXL);margin-block-start:var(--spacingVerticalL)}
+.fj-doc__meta > div{display:flex;align-items:baseline;gap:var(--spacingHorizontalS)}
+.fj-doc__meta dt{color:var(--colorNeutralForeground3);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase200)}
+.fj-doc__meta dd{margin:0;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
+.fj-section + .fj-section{margin-block-start:calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL))}
+.fj-section > h2{margin-block-end:var(--spacingVerticalL);font-size:var(--fontSizeBase600);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase600);scroll-margin-block-start:var(--spacingVerticalXXL)}
+.fj-doc h3:not(.fui-AccordionHeader){margin-block:var(--spacingVerticalXXL) var(--spacingVerticalS);font-size:var(--fontSizeBase500);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase500)}
+.fj-doc h2 + h3{margin-block-start:0}
+.fj-section > * + *{margin-block-start:var(--spacingVerticalM)}
+.fj-section > * + :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards),.fj-section > :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards) + *{margin-block-start:var(--spacingVerticalXXL)}
+.fj-section > h2 + *{margin-block-start:0}
+.fj-toc{position:sticky;display:none;align-self:start;inset-block-start:var(--spacingVerticalXXL)}
+.fj-toc__title{margin-block-end:var(--spacingVerticalS);color:var(--colorNeutralForeground3);font-size:var(--fontSizeBase200);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase200)}
+.fj-toc__list{display:grid;gap:var(--spacingVerticalS);margin:0;padding:0;list-style:none}
+.fj-toc__list .fui-Link{font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
+.fj-toc__list .fui-Link[aria-current]{color:var(--colorNeutralForeground1);font-weight:var(--fontWeightSemibold)}
+.fj-toc-accordion{margin-block-end:var(--spacingVerticalXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.fj-toc-accordion .fui-AccordionPanel{padding-block-end:var(--spacingVerticalM)}
+.fj-doc__header:has(+ .fj-toc-accordion){margin-block-end:0;border-block-end:0}
+@media (min-width: 66rem){
+.fj-doc-layout--toc{display:grid;grid-template-columns:13rem minmax(0, 45rem);justify-content:center;gap:var(--spacingHorizontalXXXL) calc(var(--spacingHorizontalXXXL) * 2)}
+.fj-doc-layout--toc .fj-doc{margin-inline:0}
+.fj-toc{display:block}
+.fj-toc-accordion{display:none}
+.fj-doc__header:has(+ .fj-toc-accordion){margin-block-end:var(--spacingVerticalXXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+}
+</style>
+</head>
+<body class="fj-body fj-body--doc">
+<div class="fj-doc-layout fj-doc-layout--toc"><nav class="fj-toc" aria-label="目次"><p class="fj-toc__title">目次</p><ol class="fj-toc__list"><li><a class="fui-Link fui-Link--subtle" href="#section-1">始める前に</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-2">勤務時間と連絡</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-3">情報の扱い</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-4">費用の補助</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-5">よくある質問</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-6">問い合わせ先</a></li></ol></nav><main class="fj-doc">
+  <header class="fj-doc__header">
+    <h1>在宅勤務の手引き（2026年版）</h1>
+    <p class="fj-doc__lead">在宅勤務を始める前の申請、勤務中の連絡、情報の扱い、費用の補助をまとめました。2027年1月1日から、この手引きのとおりに運用します。</p>
+    <dl class="fj-doc__meta">
+      <div><dt>発行</dt><dd>人事部</dd></div>
+      <div><dt>改訂日</dt><dd>2026年12月15日</dd></div>
+      <div><dt>対象</dt><dd>正社員、契約社員</dd></div>
+    </dl>
+  </header><div class="fui-Accordion fj-toc-accordion"><div class="fui-AccordionItem"><div class="fui-AccordionHeader" role="heading" aria-level="2"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="fj-toc-panel"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>目次</button></div><div class="fui-AccordionPanel" id="fj-toc-panel" role="region" hidden><ol class="fj-toc__list"><li><a class="fui-Link fui-Link--subtle" href="#section-1">始める前に</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-2">勤務時間と連絡</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-3">情報の扱い</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-4">費用の補助</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-5">よくある質問</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-6">問い合わせ先</a></li></ol></div></div></div>
+
+  <section class="fj-section">
+    <h2 id="section-1">始める前に</h2>
+    <p>在宅勤務は、入社 3か月を過ぎた人が週 3日まで選べます。初めての人は、次の順に手続きをしてください。</p>
+    <ol>
+      <li>上長と、在宅勤務にする曜日と仕事の内容を話し合う。</li>
+      <li>人事システムの「在宅勤務の申請」から申請する。</li>
+      <li>情報システム部から届く案内に沿って、会社の端末に VPN を設定する。</li>
+      <li>オンラインの研修「在宅勤務と情報の扱い」（20分）を受ける。</li>
+    </ol>
+    <p>申請から承認までは、通常 3営業日です。</p>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-2">勤務時間と連絡</h2>
+    <p>勤務時間の決まりは出社した日と同じです。始業と終業は、勤怠システムで打刻してください。</p>
+    <div class="fj-table" role="region" aria-label="在宅勤務の日の連絡のしかた" tabindex="0"><table class="fui-Table" data-stack>
+      <caption>在宅勤務の日の連絡のしかた</caption>
+      <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">場面</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">連絡の方法</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">連絡先</div></th></tr></thead>
+      <tbody class="fui-TableBody">
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="場面">始業と終業</td><td class="fui-TableCell" data-label="連絡の方法">勤怠システムで打刻</td><td class="fui-TableCell" data-label="連絡先">—</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="場面">1時間以上の中抜け</td><td class="fui-TableCell" data-label="連絡の方法">チャットで事前に連絡</td><td class="fui-TableCell" data-label="連絡先">上長</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="場面">体調不良で休む</td><td class="fui-TableCell" data-label="連絡の方法">始業前に電話かチャット</td><td class="fui-TableCell" data-label="連絡先">上長</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="場面">端末の故障や紛失</td><td class="fui-TableCell" data-label="連絡の方法">すぐに電話</td><td class="fui-TableCell" data-label="連絡先">情報システム部（内線 2200）</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-3">情報の扱い</h2>
+    <div class="fui-MessageBar fui-MessageBar--error fui-MessageBar--multiline">
+      <span class="fui-MessageBar__icon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.88 1.88a3 3 0 0 1 4.24 0l6 6a3 3 0 0 1 0 4.24l-6 6a3 3 0 0 1-4.24 0l-6-6a3 3 0 0 1 0-4.24zM13.1 6.9a.5.5 0 0 0-.7 0L10 9.3 7.6 6.9a.5.5 0 0 0-.7.7L9.3 10l-2.4 2.4a.5.5 0 0 0 .7.7l2.4-2.4 2.4 2.4a.5.5 0 0 0 .7-.7L10.7 10l2.4-2.4a.5.5 0 0 0 0-.7"/></svg></span>
+      <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">私物の端末で社内の情報を扱わないでください</span>私物のパソコンやスマートフォンへの保存、転送、印刷はすべて禁止です。</div>
+    </div>
+    <ul>
+      <li>カフェや電車など、人の目がある場所では顧客の情報を画面に出さないでください。</li>
+      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、終わったら会社で廃棄してください。</li>
+      <li>オンライン会議では、背景に書類やホワイトボードが映らないようにしてください。</li>
+    </ul>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-4">費用の補助</h2>
+    <p>在宅勤務の日がある月は、次の補助を給与と一緒に支払います。申請は不要です。</p>
+    <div class="fj-table" role="region" aria-label="在宅勤務の補助" tabindex="0"><table class="fui-Table" data-stack>
+      <caption>在宅勤務の補助</caption>
+      <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">補助</div></th><th class="fui-TableHeaderCell fj-num" scope="col"><div class="fui-TableHeaderCell__button">金額</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">条件</div></th></tr></thead>
+      <tbody class="fui-TableBody">
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="補助">通信費</td><td class="fui-TableCell fj-num" data-label="金額">5,000円／月</td><td class="fui-TableCell" data-label="条件">在宅勤務の日が月 1日以上</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="補助">光熱費</td><td class="fui-TableCell fj-num" data-label="金額">200円／日</td><td class="fui-TableCell" data-label="条件">在宅勤務の日数分</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="補助">机や椅子の購入</td><td class="fui-TableCell fj-num" data-label="金額">30,000円まで</td><td class="fui-TableCell" data-label="条件">入社後 1回、領収書を経費精算で申請</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-5">よくある質問</h2>
+    <div class="fui-Accordion">
+      <div class="fui-AccordionItem">
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-1"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>実家や旅行先で働いてもよいですか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-1" role="region" hidden><p>国内で、情報の扱いのルールを守れる場所なら認めます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p></div>
+      </div>
+      <div class="fui-AccordionItem">
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-2"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>在宅勤務の曜日を途中で変えられますか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-2" role="region" hidden><p>上長と話し合ったうえで、前の週の金曜日までに人事システムで変更してください。月の途中でも変えられます。</p></div>
+      </div>
+      <div class="fui-AccordionItem">
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-3"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>VPN につながらないときはどうすればよいですか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-3" role="region" hidden><p>端末を再起動しても直らなければ、情報システム部（内線 2200）に電話してください。つながるまでの時間は勤務時間として扱います。</p></div>
+      </div>
+      <div class="fui-AccordionItem">
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-4"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>子どもの送り迎えで中抜けしてもよいですか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-4" role="region" hidden><p>できます。1時間以上抜けるときは事前に上長へ連絡し、勤怠システムで中抜けの時間を入力してください。</p></div>
+      </div>
+      <div class="fui-AccordionItem">
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-5"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>机や椅子の補助は、もう持っている物にも出ますか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-5" role="region" hidden><p>出ません。2027年1月1日以降に買った物が対象です。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-6">問い合わせ先</h2>
+    <p>手続きと補助は人事部（内線 1300）、端末と VPN は情報システム部（内線 2200）にお問い合わせください。</p>
+  </section>
+</main></div>
+
+<script>
+(() => {
+/* Static-page behavior shared by the design-system skills: accordions, tab lists and content
+   switchers, and the chart data-table button. Each skill calls cjDisclosure with the classes its
+   design system toggles. No network, no HTML strings. */
+function cjDisclosure(c) {
+  document.querySelectorAll(c.accordionButton).forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      if (c.accordionItem) button.closest(c.accordionItem)?.classList.toggle(c.accordionOpen, open);
+      if (c.hidePanels) {
+        const panel = document.getElementById(button.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !open;
+      }
+    });
+  });
+
+  const selectedClass = (tab) => (c.tabSelected || []).find(([match]) => !match || tab.classList.contains(match))?.[1];
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const selected = selectedClass(t);
+        if (selected) t.classList.toggle(selected, on);
+        (t.getAttribute('aria-controls') || '').split(/\s+/).forEach((id) => {
+          const panel = id && document.getElementById(id);
+          if (panel) panel.hidden = !on;
+        });
+      });
+      if (focus) tab.focus();
+      list.dispatchEvent(new CustomEvent('cj-select', { bubbles: true, detail: { tab } }));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-table-toggle]').forEach((button) => {
+    const table = document.getElementById(button.getAttribute('aria-controls') || '');
+    if (!table) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      table.classList.toggle(c.visuallyHidden, !open);
+    });
+  });
+}
+
+/* Fluent's part of the page behavior: which Fluent UI classes the shared accordion, tab and
+   data-table runtime toggles, and the app shell's navigation drawer on narrow screens.
+   Fluent UI reads selection from aria-selected and aria-expanded, so tabs and accordions
+   need no extra classes. No network, no HTML strings. */
+cjDisclosure({
+  accordionButton: '.fui-AccordionHeader__button',
+  hidePanels: true,
+  visuallyHidden: 'fj-visually-hidden',
+});
+
+// Below 1024px the Nav is an overlay drawer: the header's menu button opens it, and the button in
+// its NavDrawerHeader, the backdrop and Escape close it. Focus moves into the drawer and back.
+document.querySelectorAll('.fj-shell').forEach((shell) => {
+  const buttons = Array.from(shell.querySelectorAll('[data-nav-toggle]'));
+  const nav = shell.querySelector('.fj-shell__nav');
+  if (!buttons.length || !nav) return;
+  const opener = buttons.find((button) => !nav.contains(button)) ?? buttons[0];
+  const isOpen = () => shell.classList.contains('fj-shell--nav-open');
+  const setOpen = (open) => {
+    shell.classList.toggle('fj-shell--nav-open', open);
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(open)));
+    if (open) nav.querySelector('button, a[href]')?.focus();
+    else if (nav.contains(document.activeElement)) opener.focus();
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => setOpen(!isOpen())));
+  shell.querySelector('.fj-shell__backdrop')?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    opener.focus();
+  });
+});
+
+// The table of contents beside a document marks the section being read with
+// aria-current="location": the last section whose heading has passed the top quarter of the window.
+document.querySelectorAll('.fj-toc').forEach((toc) => {
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))));
+  if (!links.length || targets.some((target) => !target)) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = window.innerHeight / 4;
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= line) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+});
+
+})();
+</script>
+</body>
+</html>

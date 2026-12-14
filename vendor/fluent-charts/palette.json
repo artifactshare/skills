@@ -1,0 +1,196 @@
+{
+  "source": "@fluentui/react-charts@9.3.30 lib/utilities/colors.js",
+  "note": "getNextColor(i) gives qualitative[i % 40]; semantic colors are for status only.",
+  "qualitative": [
+    {
+      "light": "#637cef",
+      "dark": "#637cef"
+    },
+    {
+      "light": "#e3008c",
+      "dark": "#e3008c"
+    },
+    {
+      "light": "#2aa0a4",
+      "dark": "#2aa0a4"
+    },
+    {
+      "light": "#9373c0",
+      "dark": "#9373c0"
+    },
+    {
+      "light": "#13a10e",
+      "dark": "#13a10e"
+    },
+    {
+      "light": "#3a96dd",
+      "dark": "#3a96dd"
+    },
+    {
+      "light": "#ca5010",
+      "dark": "#ca5010"
+    },
+    {
+      "light": "#57811b",
+      "dark": "#57811b"
+    },
+    {
+      "light": "#b146c2",
+      "dark": "#b146c2"
+    },
+    {
+      "light": "#ae8c00",
+      "dark": "#ae8c00"
+    },
+    {
+      "light": "#3c51b4",
+      "dark": "#93a4f4"
+    },
+    {
+      "light": "#ad006a",
+      "dark": "#ee5fb7"
+    },
+    {
+      "light": "#026467",
+      "dark": "#4cb4b7"
+    },
+    {
+      "light": "#674c8c",
+      "dark": "#a083c9"
+    },
+    {
+      "light": "#0e7a0b",
+      "dark": "#27ac22"
+    },
+    {
+      "light": "#2c72a8",
+      "dark": "#4fa1e1"
+    },
+    {
+      "light": "#9a3d0c",
+      "dark": "#d77440"
+    },
+    {
+      "light": "#405f14",
+      "dark": "#73aa24"
+    },
+    {
+      "light": "#863593",
+      "dark": "#c36bd1"
+    },
+    {
+      "light": "#6d5700",
+      "dark": "#d0b232"
+    },
+    {
+      "light": "#4f6bed",
+      "dark": "#4f6bed"
+    },
+    {
+      "light": "#ea38a6",
+      "dark": "#ea38a6"
+    },
+    {
+      "light": "#038387",
+      "dark": "#038387"
+    },
+    {
+      "light": "#8764b8",
+      "dark": "#8764b8"
+    },
+    {
+      "light": "#11910d",
+      "dark": "#11910d"
+    },
+    {
+      "light": "#3487c7",
+      "dark": "#3487c7"
+    },
+    {
+      "light": "#d06228",
+      "dark": "#d06228"
+    },
+    {
+      "light": "#689920",
+      "dark": "#689920"
+    },
+    {
+      "light": "#ba58c9",
+      "dark": "#ba58c9"
+    },
+    {
+      "light": "#937700",
+      "dark": "#c19c00"
+    },
+    {
+      "light": "#2c3c85",
+      "dark": "#c8d1fa"
+    },
+    {
+      "light": "#7f004e",
+      "dark": "#f7adda"
+    },
+    {
+      "light": "#02494c",
+      "dark": "#9bd9db"
+    },
+    {
+      "light": "#4c3867",
+      "dark": "#b29ad4"
+    },
+    {
+      "light": "#0b5a08",
+      "dark": "#a7e3a5"
+    },
+    {
+      "light": "#20547c",
+      "dark": "#83bdeb"
+    },
+    {
+      "light": "#712d09",
+      "dark": "#df8e64"
+    },
+    {
+      "light": "#23330b",
+      "dark": "#a4cc6c"
+    },
+    {
+      "light": "#63276d",
+      "dark": "#cf87da"
+    },
+    {
+      "light": "#3a2f00",
+      "dark": "#dac157"
+    }
+  ],
+  "semantic": {
+    "info": {
+      "light": "#015cda",
+      "dark": "#015cda"
+    },
+    "disabled": {
+      "light": "#dbdbdb",
+      "dark": "#4d4d4d"
+    },
+    "highError": {
+      "light": "#6e0811",
+      "dark": "#cc2635"
+    },
+    "error": {
+      "light": "#c50f1f",
+      "dark": "#dc626d"
+    },
+    "warning": {
+      "light": "#f7630c",
+      "dark": "#f87528"
+    },
+    "success": {
+      "light": "#107c10",
+      "dark": "#54b054"
+    },
+    "highSuccess": {
+      "light": "#094509",
+      "dark": "#218c21"
+    }
+  }
+}

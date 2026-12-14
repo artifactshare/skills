@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ja" data-fluent-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>経費精算システムの刷新についてのご提案</title>
+<style>
+/* Microsoft Fluent 2: @fluentui/tokens and the Fluent UI React v9 component styles (MIT), only the rules this page uses. */
+[data-fluent-theme="light"]{--borderRadiusSmall:2px;--borderRadiusMedium:4px;--fontSizeBase200:12px;--fontSizeBase300:14px;--fontSizeBase400:16px;--fontSizeBase500:20px;--fontSizeBase600:24px;--fontSizeHero800:32px;--lineHeightBase200:16px;--lineHeightBase300:20px;--lineHeightBase400:22px;--lineHeightBase500:28px;--lineHeightBase600:32px;--lineHeightHero800:40px;--fontFamilyBase:'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;--fontFamilyMonospace:Consolas, 'Courier New', Courier, monospace;--fontWeightRegular:400;--fontWeightSemibold:600;--strokeWidthThin:1px;--strokeWidthThick:2px;--spacingHorizontalXS:4px;--spacingHorizontalSNudge:6px;--spacingHorizontalS:8px;--spacingHorizontalMNudge:10px;--spacingHorizontalM:12px;--spacingHorizontalL:16px;--spacingHorizontalXL:20px;--spacingHorizontalXXL:24px;--spacingHorizontalXXXL:32px;--spacingVerticalXXS:2px;--spacingVerticalXS:4px;--spacingVerticalS:8px;--spacingVerticalMNudge:10px;--spacingVerticalM:12px;--spacingVerticalL:16px;--spacingVerticalXXL:24px;--spacingVerticalXXXL:32px;--durationFaster:100ms;--durationNormal:200ms;--curveEasyEase:cubic-bezier(0.33,0,0.67,1);--colorNeutralForeground1:#242424;--colorNeutralForeground1Hover:#242424;--colorNeutralForeground1Pressed:#242424;--colorNeutralForeground2:#424242;--colorNeutralForeground2Hover:#242424;--colorNeutralForeground2Pressed:#242424;--colorNeutralForeground2BrandHover:#0f6cbd;--colorNeutralForeground2BrandPressed:#115ea3;--colorNeutralForeground3:#616161;--colorNeutralForegroundDisabled:#bdbdbd;--colorBrandForegroundLink:#115ea3;--colorBrandForegroundLinkHover:#0f548c;--colorBrandForegroundLinkPressed:#0c3b5e;--colorNeutralForeground2Link:#424242;--colorNeutralForeground2LinkHover:#242424;--colorNeutralForeground2LinkPressed:#242424;--colorNeutralBackground1:#ffffff;--colorNeutralBackground1Hover:#f5f5f5;--colorNeutralBackground1Pressed:#e0e0e0;--colorNeutralBackground3:#f5f5f5;--colorSubtleBackground:transparent;--colorSubtleBackgroundHover:#f5f5f5;--colorSubtleBackgroundPressed:#e0e0e0;--colorTransparentBackground:transparent;--colorNeutralBackgroundDisabled:#f0f0f0;--colorNeutralStroke1:#d1d1d1;--colorNeutralStroke1Hover:#c7c7c7;--colorNeutralStroke1Pressed:#b3b3b3;--colorNeutralStroke2:#e0e0e0;--colorNeutralStrokeDisabled:#e0e0e0;--colorTransparentStroke:transparent;--colorStrokeFocus2:#000000;--colorStatusWarningBackground1:#fff9f5;--colorStatusWarningForeground3:#bc4b09;--colorStatusWarningBorder1:#fdcfb4}
+.fui-Button{align-items:center;box-sizing:border-box;display:inline-flex;justify-content:center;text-decoration-line:none;vertical-align:middle;margin:0;overflow:hidden;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);border:var(--strokeWidthThin) solid var(--colorNeutralStroke1);font-family:var(--fontFamilyBase);outline-style:none;padding:5px var(--spacingHorizontalM);min-width:96px;border-radius:var(--borderRadiusMedium);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase300);transition-duration:var(--durationFaster);transition-property:background, border, color;transition-timing-function:var(--curveEasyEase)}
+.fui-Button:hover{background-color:var(--colorNeutralBackground1Hover);border-color:var(--colorNeutralStroke1Hover);color:var(--colorNeutralForeground1Hover);cursor:pointer}
+.fui-Button:hover:active,.fui-Button:active:focus-visible{background-color:var(--colorNeutralBackground1Pressed);border-color:var(--colorNeutralStroke1Pressed);color:var(--colorNeutralForeground1Pressed);outline-style:none}
+@media screen and (prefers-reduced-motion: reduce){
+.fui-Button{transition-duration:0.01ms}
+}
+@media (forced-colors: active){
+.fui-Button:focus{border-color:ButtonText}
+}
+@media (forced-colors: active){
+.fui-Button:hover{background-color:HighlightText;border-color:Highlight;color:Highlight;forced-color-adjust:none}
+}
+@media (forced-colors: active){
+.fui-Button:hover:active,.fui-Button:active:focus-visible{background-color:HighlightText;border-color:Highlight;color:Highlight;forced-color-adjust:none}
+}
+.fui-Button:focus-visible{border-color:var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium);border-width:1px;outline:var(--strokeWidthThick) solid var(--colorTransparentStroke);box-shadow:0 0 0 var(--strokeWidthThin) var(--colorStrokeFocus2) inset;z-index:1}
+@supports (-moz-appearance:button){
+.fui-Button:focus-visible{box-shadow:0 0 0 calc(var(--strokeWidthThin) + 0.25px) var(--colorStrokeFocus2) inset}
+}
+.fui-Button:where(.fui-Button--subtle){background-color:var(--colorSubtleBackground);border-color:transparent;color:var(--colorNeutralForeground2)}
+.fui-Button:where(.fui-Button--subtle):hover{background-color:var(--colorSubtleBackgroundHover);border-color:transparent;color:var(--colorNeutralForeground2Hover)}
+.fui-Button:where(.fui-Button--subtle):hover .fui-Button__icon{color:var(--colorNeutralForeground2BrandHover)}
+.fui-Button:where(.fui-Button--subtle):hover:active,.fui-Button:where(.fui-Button--subtle):active:focus-visible{background-color:var(--colorSubtleBackgroundPressed);border-color:transparent;color:var(--colorNeutralForeground2Pressed)}
+.fui-Button:where(.fui-Button--subtle):hover:active .fui-Button__icon,.fui-Button:where(.fui-Button--subtle):active:focus-visible .fui-Button__icon{color:var(--colorNeutralForeground2BrandPressed)}
+@media (forced-colors: active){
+.fui-Button:where(.fui-Button--subtle):hover{color:Highlight}
+}
+@media (forced-colors: active){
+.fui-Button:where(.fui-Button--subtle):hover .fui-Button__icon{color:Highlight}
+}
+@media (forced-colors: active){
+.fui-Button:where(.fui-Button--subtle):hover:active,.fui-Button:where(.fui-Button--subtle):active:focus-visible{color:Highlight}
+}
+@media (forced-colors: active){
+.fui-Button:where(.fui-Button--subtle):hover:active .fui-Button__icon,.fui-Button:where(.fui-Button--subtle):active:focus-visible .fui-Button__icon{color:Highlight}
+}
+.fui-Button:where(.fui-Button--small){min-width:64px;padding:3px var(--spacingHorizontalS);border-radius:var(--borderRadiusMedium);font-size:var(--fontSizeBase200);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase200)}
+.fui-Button:where(:has(> .fui-Button__icon).fui-Button--small){padding-bottom:1px;padding-top:1px}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])){background-color:var(--colorNeutralBackgroundDisabled);border-color:var(--colorNeutralStrokeDisabled);color:var(--colorNeutralForegroundDisabled);cursor:not-allowed}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])) .fui-Button__icon{color:var(--colorNeutralForegroundDisabled)}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover{background-color:var(--colorNeutralBackgroundDisabled);border-color:var(--colorNeutralStrokeDisabled);color:var(--colorNeutralForegroundDisabled);cursor:not-allowed}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover .fui-Button__icon{color:var(--colorNeutralForegroundDisabled)}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover:active,.fui-Button:where(:is(:disabled,[aria-disabled="true"])):active:focus-visible{background-color:var(--colorNeutralBackgroundDisabled);border-color:var(--colorNeutralStrokeDisabled);color:var(--colorNeutralForegroundDisabled);cursor:not-allowed}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover:active .fui-Button__icon,.fui-Button:where(:is(:disabled,[aria-disabled="true"])):active:focus-visible .fui-Button__icon{color:var(--colorNeutralForegroundDisabled)}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])){background-color:ButtonFace;border-color:GrayText;color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])) .fui-Button__icon{color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):focus{border-color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover{background-color:ButtonFace;border-color:GrayText;color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover .fui-Button__icon{color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover:active,.fui-Button:where(:is(:disabled,[aria-disabled="true"])):active:focus-visible{background-color:ButtonFace;border-color:GrayText;color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Button:where(:is(:disabled,[aria-disabled="true"])):hover:active .fui-Button__icon,.fui-Button:where(:is(:disabled,[aria-disabled="true"])):active:focus-visible .fui-Button__icon{color:GrayText}
+}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"]).fui-Button--subtle){background-color:var(--colorTransparentBackground);border-color:transparent}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"]).fui-Button--subtle):hover{background-color:var(--colorTransparentBackground);border-color:transparent}
+.fui-Button:where(:is(:disabled,[aria-disabled="true"]).fui-Button--subtle):hover:active,.fui-Button:where(:is(:disabled,[aria-disabled="true"]).fui-Button--subtle):active:focus-visible{background-color:var(--colorTransparentBackground);border-color:transparent}
+.fui-Button:where(.fui-Button--small):focus-visible{border-radius:var(--borderRadiusSmall)}
+.fui-Button:where(:has(> .fui-Button__icon):not(:has(> :not(.fui-Button__icon))):not(.fui-Button--small,.fui-Button--large)){padding:5px;min-width:32px;max-width:32px}
+.fui-Button:where(:has(> .fui-Button__icon):not(:has(> :not(.fui-Button__icon))).fui-Button--small){padding:1px;min-width:24px;max-width:24px}
+.fui-Button__icon{align-items:center;display:inline-flex;justify-content:center;font-size:20px;height:20px;width:20px;--fui-Button__icon--spacing:var(--spacingHorizontalSNudge)}
+:where(.fui-Button:not(:not(:has(> :not(.fui-Button__icon)))):not(.fui-Button--after)) .fui-Button__icon{margin-right:var(--fui-Button__icon--spacing)}
+:where(.fui-Button.fui-Button--small) .fui-Button__icon{font-size:20px;height:20px;width:20px;--fui-Button__icon--spacing:var(--spacingHorizontalXS)}
+.fui-Link{background-color:transparent;box-sizing:border-box;color:var(--colorBrandForegroundLink);cursor:pointer;display:inline;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);margin:0;padding:0;overflow:inherit;text-align:left;text-decoration-line:none;text-decoration-thickness:var(--strokeWidthThin);text-overflow:inherit;user-select:text}
+.fui-Link:focus-visible{outline-style:none}
+.fui-Link:hover{text-decoration-line:underline;color:var(--colorBrandForegroundLinkHover)}
+.fui-Link:active{text-decoration-line:underline;color:var(--colorBrandForegroundLinkPressed)}
+.fui-Link:focus-visible{text-decoration-color:var(--colorStrokeFocus2);text-decoration-line:underline;text-decoration-style:double;outline-style:none}
+.fui-Link:where([href]){font-size:inherit}
+.fui-Link:where(:is(button)){border-style:none}
+.fui-Link:where(.fui-Link--subtle){color:var(--colorNeutralForeground2Link)}
+.fui-Link:where(.fui-Link--subtle):hover{text-decoration-line:underline;color:var(--colorNeutralForeground2LinkHover)}
+.fui-Link:where(.fui-Link--subtle):active{text-decoration-line:underline;color:var(--colorNeutralForeground2LinkPressed)}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])){text-decoration-line:none;color:var(--colorNeutralForegroundDisabled);cursor:not-allowed}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):hover{text-decoration-line:none;color:var(--colorNeutralForegroundDisabled)}
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):active{text-decoration-line:none;color:var(--colorNeutralForegroundDisabled)}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])){color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):hover{color:GrayText}
+}
+@media (forced-colors: active){
+.fui-Link:where(:is(:disabled,[aria-disabled="true"])):active{color:GrayText}
+}
+.fui-MessageBar{white-space:nowrap;display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:1fr;grid-template-areas:"icon body secondaryActions actions";padding-left:var(--spacingHorizontalM);border:var(--strokeWidthThin) solid var(--colorNeutralStroke1);border-radius:var(--borderRadiusMedium);align-items:center;min-height:36px;box-sizing:border-box;background-color:var(--colorNeutralBackground3)}
+.fui-MessageBar:where(.fui-MessageBar--multiline){white-space:normal;align-items:start;padding-top:var(--spacingVerticalMNudge);grid-template-columns:auto 1fr auto;grid-template-areas:"icon body actions" "secondaryActions secondaryActions secondaryActions"}
+.fui-MessageBar:where(.fui-MessageBar--warning){background-color:var(--colorStatusWarningBackground1);border-color:var(--colorStatusWarningBorder1)}
+.fui-MessageBar__icon{grid-area:icon;font-size:var(--fontSizeBase500);margin-right:var(--spacingHorizontalS);color:var(--colorNeutralForeground3);display:flex;align-items:center}
+:where(.fui-MessageBar.fui-MessageBar--warning) .fui-MessageBar__icon{color:var(--colorStatusWarningForeground3)}
+.fui-MessageBarBody{font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);grid-area:body;padding-right:var(--spacingHorizontalM)}
+.fui-MessageBarTitle{font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase300)}
+.fui-MessageBarTitle::after{content:" "}
+.fui-Table{border-collapse:collapse;background-color:var(--colorSubtleBackground)}
+.fui-Table{display:table;vertical-align:middle;width:100%;table-layout:fixed}
+.fui-TableHeader{display:table-row-group}
+.fui-TableBody{display:table-row-group}
+.fui-TableRow{color:var(--colorNeutralForeground1);box-sizing:border-box}
+.fui-TableRow:focus-visible{outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableRow:where(:not(.fui-TableHeader *)):active{background-color:var(--colorSubtleBackgroundPressed);color:var(--colorNeutralForeground1Pressed)}
+.fui-TableRow:where(:not(.fui-TableHeader *)):hover{background-color:var(--colorSubtleBackgroundHover);color:var(--colorNeutralForeground1Hover)}
+@media (forced-colors: active){
+.fui-TableRow:where(:not(.fui-TableHeader *)):hover{color:Highlight;border-color:Highlight}
+}
+.fui-TableRow:where(:not(.fui-TableRow--small,.fui-TableRow--extra-small)){border-bottom:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.fui-TableRow:where(.fui-TableRow--small){border-bottom:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.fui-TableRow{display:table-row}
+.fui-TableCell{position:relative;padding:0px var(--spacingHorizontalS)}
+.fui-TableCell:focus-visible{outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableCell{display:table-cell;vertical-align:middle}
+.fui-TableCell:where(:not(.fui-TableCell--small,.fui-TableCell--extra-small)){height:44px}
+.fui-TableCell:where(.fui-TableCell--small){height:34px}
+.fui-TableHeaderCell{font-weight:var(--fontWeightRegular);padding:0px var(--spacingHorizontalS);position:relative}
+.fui-TableHeaderCell:focus-within:has(:focus-visible){outline:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium)}
+.fui-TableHeaderCell:where([aria-sort]):hover{color:var(--colorNeutralForeground1Hover);background-color:var(--colorSubtleBackgroundHover)}
+.fui-TableHeaderCell:where([aria-sort]):active{color:var(--colorNeutralForeground1Pressed);background-color:var(--colorSubtleBackgroundPressed)}
+.fui-TableHeaderCell{display:table-cell;vertical-align:middle}
+.fui-TableHeaderCell__button{resize:horizontal;box-sizing:content-box;background-color:inherit;color:inherit;font-family:inherit;font-size:inherit;line-height:normal;overflow:visible;padding:0;border:none;text-align:unset}
+.fui-TableHeaderCell__button{position:relative;width:100%;display:flex;flex-grow:1;height:100%;align-items:center;gap:var(--spacingHorizontalXS);min-height:32px;flex:1 1 0px;outline-style:none}
+:where(.fui-TableHeaderCell[aria-sort]) .fui-TableHeaderCell__button{cursor:pointer}
+.fui-AccordionHeader{color:var(--colorNeutralForeground1);background-color:var(--colorTransparentBackground);margin:0;border-radius:var(--borderRadiusMedium)}
+.fui-AccordionHeader:where(:has(> .fui-AccordionHeader__button:disabled)){background-image:none;color:var(--colorNeutralForegroundDisabled)}
+.fui-AccordionHeader__button{box-sizing:content-box;background-color:inherit;color:inherit;font-family:inherit;font-size:inherit;line-height:normal;overflow:visible;padding:0;-webkit-appearance:button;text-align:unset}
+.fui-AccordionHeader__button{position:relative;width:100%;border-width:0;padding:0 var(--spacingHorizontalM) 0 var(--spacingHorizontalMNudge);min-height:44px;display:flex;align-items:center;cursor:pointer;font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);box-sizing:border-box}
+.fui-AccordionHeader__button:focus{outline-style:none}
+.fui-AccordionHeader__button:focus-visible{outline-style:none}
+.fui-AccordionHeader__button:focus-visible{border-color:transparent}
+@media (forced-colors: active){
+.fui-AccordionHeader__button:focus-visible::after{border-color:Highlight}
+}
+.fui-AccordionHeader__button:focus-visible::after{content:"";position:absolute;pointer-events:none;z-index:1;border:2px solid var(--colorStrokeFocus2);border-radius:var(--borderRadiusMedium);top:calc(2px * -1);right:calc(2px * -1);bottom:calc(2px * -1);left:calc(2px * -1)}
+:where(.fui-AccordionHeader:has(> .fui-AccordionHeader__button:disabled)) .fui-AccordionHeader__button{cursor:not-allowed}
+.fui-AccordionHeader__expandIcon{height:100%;display:flex;align-items:center;line-height:var(--lineHeightBase500);font-size:var(--fontSizeBase500)}
+:where(.fui-AccordionHeader:not(.fui-AccordionHeader--end)) .fui-AccordionHeader__expandIcon{padding-right:var(--spacingHorizontalS)}
+.fui-AccordionPanel{margin:0 var(--spacingHorizontalM)}
+.fui-Button__icon{font-size:var(--fui-Breadcrumb--icon-size);height:var(--fui-Breadcrumb--icon-size);line-height:var(--fui-Breadcrumb--icon-line-height);width:var(--fui-Breadcrumb--icon-size);margin-right:var(--spacingHorizontalXS)}
+[data-fluent-theme]{--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
+html{background-color:var(--colorNeutralBackground1);color-scheme:light}
+body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
+:where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote){margin:0}
+:where(h1, h2, h3, h4, h5, h6){font-feature-settings:"palt" 1;text-wrap:balance}
+:where(button, input, select, textarea){font-family:inherit}
+[data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
+[hidden]{display:none !important}
+.fj-visually-hidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+svg[fill="currentColor"]{flex-shrink:0}
+.fui-AccordionHeader__expandIcon > svg{transition:transform var(--durationNormal) ease-out}
+.fui-AccordionHeader__button[aria-expanded="true"] .fui-AccordionHeader__expandIcon > svg{transform:rotate(90deg)}
+.fui-AccordionHeader__button{padding-block:var(--spacingVerticalS)}
+:where(ul, ol):not([class]){padding-inline-start:1.5em}
+:where(ul, ol):not([class]) > li + li{margin-block-start:var(--spacingVerticalS)}
+:where(ul, ol):not([class]) > li::marker{color:var(--colorNeutralForeground3)}
+code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
+.fj-table{max-width:100%;overflow-x:auto}
+.fj-table:focus-visible{border-radius:var(--borderRadiusMedium);outline:var(--strokeWidthThick) solid var(--colorStrokeFocus2);outline-offset:calc(var(--strokeWidthThick) * -1)}
+.fui-Table{table-layout:auto}
+.fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
+.fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
+.fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
+.fui-TableBody .fui-TableHeaderCell,.fj-table__foot .fui-TableHeaderCell{text-align:start}
+.fj-table__foot .fui-TableRow{border-block-start:var(--strokeWidthThin) solid var(--colorNeutralStroke1);font-weight:var(--fontWeightSemibold)}
+.fj-table__foot .fui-TableRow,.fj-table__foot .fui-TableRow:hover{background-color:transparent}
+@media (max-width: 37.5rem){
+.fui-Table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.fui-Table[data-stack],.fui-Table[data-stack] caption,.fui-Table[data-stack] :is(tbody, tfoot),.fui-Table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
+.fui-Table[data-stack] :is(tbody, tfoot) tr{padding-block:var(--spacingVerticalS)}
+.fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th){display:grid;height:auto;padding:var(--spacingVerticalXXS) var(--spacingHorizontalS);grid-template-columns:minmax(5.5rem, 38%) minmax(0, 1fr);column-gap:var(--spacingHorizontalM);text-align:start;white-space:normal}
+.fui-Table[data-stack] :is(tbody, tfoot) tr :is(td, th) > *{justify-self:start}
+.fui-Table[data-stack] tr > [data-label]::before{color:var(--colorNeutralForeground3);content:attr(data-label);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase300)}
+.fui-Table[data-stack] tr > :first-child{font-weight:var(--fontWeightSemibold);grid-template-columns:minmax(0, 1fr)}
+.fui-Table[data-stack] tr > :first-child::before{content:none}
+}
+.fj-num{font-variant-numeric:tabular-nums}
+@media print{
+html{print-color-adjust:exact}
+.fj-chart__toggle,.fj-toc,.fj-toc-accordion{display:none}
+.fj-chart,.fui-TableRow,.fui-MessageBar{break-inside:avoid}
+}
+.fj-chart{display:flex;min-width:0;flex-direction:column;gap:var(--spacingVerticalM);margin:0;container-type:inline-size;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
+.fj-chart__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacingHorizontalM)}
+.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);font-feature-settings:"palt" 1;text-wrap:balance}
+.fj-chart__toggle{flex:none;margin-block:calc(-1 * var(--spacingVerticalXS))}
+.fj-chart__plot{display:grid;grid-template-columns:auto minmax(0, 1fr)}
+.fj-chart__plot--values{grid-template-columns:auto minmax(0, 1fr) var(--fj-value-room, 0)}
+.fj-chart__graph,.fj-chart__axis,.fj-chart__stretch{display:block;overflow:visible}
+.fj-chart__axis text,.fj-chart__xaxis text{fill:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase200);font-weight:var(--fontWeightSemibold)}
+.fj-chart__grid line,.fj-chart__tick{stroke:var(--colorNeutralForeground1);stroke-opacity:0.2;stroke-width:1px;shape-rendering:crispEdges}
+.fj-chart__value{fill:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase200);font-weight:var(--fontWeightSemibold)}
+.fj-chart__line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:4px;vector-effect:non-scaling-stroke}
+.fj-chart__value{paint-order:stroke;stroke:var(--fj-chart-surface, var(--colorNeutralBackground1));stroke-linejoin:round;stroke-width:3px}
+.fj-legends{display:flex;flex-wrap:wrap;margin-block-start:calc(var(--spacingVerticalS) - var(--spacingVerticalM));margin-inline:calc(var(--spacingHorizontalXL) - 8px) 0}
+.fj-legend{display:flex;align-items:center;padding:8px;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase200)}
+.fj-legend__shape{flex:none;margin-inline-end:8px}
+.fj-chart__note{color:var(--colorNeutralForeground3);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase200)}
+.fj-chart__table{max-height:20rem;overflow:auto}
+.fj-doc-layout{box-sizing:border-box;max-width:76rem;margin-inline:auto;padding:var(--spacingVerticalXXXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) * 2)}
+.fj-doc{min-width:0;max-width:45rem;margin-inline:auto}
+.fj-doc :where(p:not([class]), li){font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
+.fj-doc__header{padding-block-end:var(--spacingVerticalXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2);margin-block-end:var(--spacingVerticalXXXL)}
+.fj-doc__header h1{font-size:var(--fontSizeHero800);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightHero800)}
+.fj-doc__lead{margin-block-start:var(--spacingVerticalL);color:var(--colorNeutralForeground2);font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase600)}
+.fj-doc__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacingVerticalS) var(--spacingHorizontalXXL);margin-block-start:var(--spacingVerticalL)}
+.fj-doc__meta > div{display:flex;align-items:baseline;gap:var(--spacingHorizontalS)}
+.fj-doc__meta dt{color:var(--colorNeutralForeground3);font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase200)}
+.fj-doc__meta dd{margin:0;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
+.fj-section + .fj-section{margin-block-start:calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL))}
+.fj-section > h2{margin-block-end:var(--spacingVerticalL);font-size:var(--fontSizeBase600);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase600);scroll-margin-block-start:var(--spacingVerticalXXL)}
+.fj-doc h3:not(.fui-AccordionHeader){margin-block:var(--spacingVerticalXXL) var(--spacingVerticalS);font-size:var(--fontSizeBase500);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase500)}
+.fj-doc h2 + h3{margin-block-start:0}
+.fj-section > * + *{margin-block-start:var(--spacingVerticalM)}
+.fj-section > * + :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards),.fj-section > :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards) + *{margin-block-start:var(--spacingVerticalXXL)}
+.fj-section > h2 + *{margin-block-start:0}
+.fj-doc__footer{padding-block-start:var(--spacingVerticalL);border-block-start:var(--strokeWidthThin) solid var(--colorNeutralStroke2);margin-block-start:calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL));color:var(--colorNeutralForeground3)}
+.fj-doc .fj-doc__footer p{font-size:var(--fontSizeBase200);line-height:var(--lineHeightBase200)}
+.fj-toc{position:sticky;display:none;align-self:start;inset-block-start:var(--spacingVerticalXXL)}
+.fj-toc__title{margin-block-end:var(--spacingVerticalS);color:var(--colorNeutralForeground3);font-size:var(--fontSizeBase200);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase200)}
+.fj-toc__list{display:grid;gap:var(--spacingVerticalS);margin:0;padding:0;list-style:none}
+.fj-toc__list .fui-Link{font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
+.fj-toc__list .fui-Link[aria-current]{color:var(--colorNeutralForeground1);font-weight:var(--fontWeightSemibold)}
+.fj-toc-accordion{margin-block-end:var(--spacingVerticalXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.fj-toc-accordion .fui-AccordionPanel{padding-block-end:var(--spacingVerticalM)}
+.fj-doc__header:has(+ .fj-toc-accordion){margin-block-end:0;border-block-end:0}
+@media (min-width: 66rem){
+.fj-doc-layout--toc{display:grid;grid-template-columns:13rem minmax(0, 45rem);justify-content:center;gap:var(--spacingHorizontalXXXL) calc(var(--spacingHorizontalXXXL) * 2)}
+.fj-doc-layout--toc .fj-doc{margin-inline:0}
+.fj-toc{display:block}
+.fj-toc-accordion{display:none}
+.fj-doc__header:has(+ .fj-toc-accordion){margin-block-end:var(--spacingVerticalXXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+}
+</style>
+</head>
+<body class="fj-body fj-body--doc">
+<div class="fj-doc-layout fj-doc-layout--toc"><nav class="fj-toc" aria-label="目次"><p class="fj-toc__title">目次</p><ol class="fj-toc__list"><li><a class="fui-Link fui-Link--subtle" href="#section-1">ご判断いただきたいこと</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-2">いまの課題</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-3">提案の内容</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-4">費用</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-5">効果</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-6">進め方</a></li></ol></nav><main class="fj-doc">
+  <header class="fj-doc__header">
+    <h1>経費精算システムの刷新についてのご提案</h1>
+    <p class="fj-doc__lead">紙と表計算ソフトで回している経費精算を、クラウドの精算サービスに切り替えます。初期費用 680万円、年額 420万円で、経理と申請者の作業を年 3,100時間減らし、2年目の途中で投資を回収できます。</p>
+    <dl class="fj-doc__meta">
+      <div><dt>提出先</dt><dd>2026年12月 経営会議</dd></div>
+      <div><dt>提案</dt><dd>管理本部 経理部・情報システム部</dd></div>
+      <div><dt>提出日</dt><dd>2026年12月2日</dd></div>
+    </dl>
+  </header><div class="fui-Accordion fj-toc-accordion"><div class="fui-AccordionItem"><div class="fui-AccordionHeader" role="heading" aria-level="2"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="fj-toc-panel"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>目次</button></div><div class="fui-AccordionPanel" id="fj-toc-panel" role="region" hidden><ol class="fj-toc__list"><li><a class="fui-Link fui-Link--subtle" href="#section-1">ご判断いただきたいこと</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-2">いまの課題</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-3">提案の内容</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-4">費用</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-5">効果</a></li><li><a class="fui-Link fui-Link--subtle" href="#section-6">進め方</a></li></ol></div></div></div>
+
+  <section class="fj-section">
+    <h2 id="section-1">ご判断いただきたいこと</h2>
+    <ol>
+      <li>クラウド精算サービスの導入（初期費用 680万円、年額 420万円）を承認するか</li>
+      <li>2027年4月の全社切り替えに向けて、1月から経理部 2名を準備に充てるか</li>
+    </ol>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-2">いまの課題</h2>
+    <p>経費精算は月 2,600件あり、1件あたり申請から支払いまで平均 9日かかっています。時間がかかっているのは、紙の領収書の確認と、会計システムへの手入力です。</p>
+    <figure class="fj-chart fj-chart--hbar" aria-labelledby="chart-1-title"><div class="fj-chart__header"><p class="fj-chart__title" id="chart-1-title" role="heading" aria-level="3">1件の精算にかかる作業時間（分）</p><button type="button" class="fui-Button fui-Button--subtle fui-Button--small fj-chart__toggle" aria-expanded="false" aria-controls="chart-1-table" data-table-toggle><span class="fui-Button__icon"><svg fill="currentColor" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5zM6 13h4v-2H6zm-1-2H3v.5c0 .83.67 1.5 1.5 1.5H5zm1-1h4V6H6zM5 6H3v4h2zm1-1h4V3H6zM5 3h-.5C3.67 3 3 3.67 3 4.5V5h2zm8 3h-2v4h2zm0 5h-2v2h.5c.83 0 1.5-.67 1.5-1.5zm0-6v-.5c0-.83-.67-1.5-1.5-1.5H11v2z"/></svg></span><span>データ表</span></button></div><div class="fj-chart__plot fj-chart__plot--values" style="--fj-value-room:37px"><svg class="fj-chart__axis fj-chart__axis--left" width="132" height="192" aria-hidden="true"><text x="120" y="16" dy="0.32em" text-anchor="end">領収書の確認</text><text x="120" y="48" dy="0.32em" text-anchor="end">会計システムへの入力</text><text x="120" y="80" dy="0.32em" text-anchor="end">申請書の作成</text><text x="120" y="112" dy="0.32em" text-anchor="end">差し戻しの対応</text><text x="120" y="144" dy="0.32em" text-anchor="end">承認</text></svg><svg class="fj-chart__graph" width="100%" height="192" aria-hidden="true"><g class="fj-chart__grid"><line x1="0%" x2="0%" y1="0" y2="160"></line><line x1="33.333%" x2="33.333%" y1="0" y2="160"></line><line x1="66.667%" x2="66.667%" y1="0" y2="160"></line><line x1="100%" x2="100%" y1="0" y2="160"></line></g><rect x="0%" width="93.333%" y="8" height="16" rx="3" fill="#637cef"></rect><text class="fj-chart__value" x="93.333%" y="16" dx="6" dy="0.32em">14分</text><rect x="0%" width="73.333%" y="40" height="16" rx="3" fill="#637cef"></rect><text class="fj-chart__value" x="73.333%" y="48" dx="6" dy="0.32em">11分</text><rect x="0%" width="60%" y="72" height="16" rx="3" fill="#637cef"></rect><text class="fj-chart__value" x="60%" y="80" dx="6" dy="0.32em">9分</text><rect x="0%" width="40%" y="104" height="16" rx="3" fill="#637cef"></rect><text class="fj-chart__value" x="40%" y="112" dx="6" dy="0.32em">6分</text><rect x="0%" width="20%" y="136" height="16" rx="3" fill="#637cef"></rect><text class="fj-chart__value" x="20%" y="144" dx="6" dy="0.32em">3分</text><g class="fj-chart__xaxis"><text x="0%" y="170" dy="0.71em" text-anchor="middle">0</text><text x="33.333%" y="170" dy="0.71em" text-anchor="middle">5</text><text x="66.667%" y="170" dy="0.71em" text-anchor="middle">10</text><text x="100%" y="170" dy="0.71em" text-anchor="middle">15</text></g></svg></div><div class="fj-chart__table fj-visually-hidden" id="chart-1-table"><div class="fj-table" role="region" aria-label="1件の精算にかかる作業時間（分）のデータ" tabindex="0"><table class="fui-Table" data-size="small"><caption class="fj-visually-hidden">1件の精算にかかる作業時間（分）のデータ</caption><thead class="fui-TableHeader"><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">作業</div></th><th class="fj-num fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">作業時間</div></th></tr></thead><tbody class="fui-TableBody"><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row">領収書の確認</th><td class="fui-TableCell fui-TableCell--small fj-num">14分</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row">会計システムへの入力</th><td class="fui-TableCell fui-TableCell--small fj-num">11分</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row">申請書の作成</th><td class="fui-TableCell fui-TableCell--small fj-num">9分</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row">差し戻しの対応</th><td class="fui-TableCell fui-TableCell--small fj-num">6分</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row">承認</th><td class="fui-TableCell fui-TableCell--small fj-num">3分</td></tr></tbody></table></div></div><figcaption class="fj-chart__note">経理部の作業記録（2026年9月の 400件）から計算</figcaption></figure>
+    <ul>
+      <li>領収書の金額と申請の金額が合わず、差し戻しが月 310件あります。</li>
+      <li>電子帳簿保存法の要件を満たすため、紙の原本を 7年間保管しています。保管費用は年 60万円です。</li>
+      <li>出張の多い営業部では、精算のために月 2時間ほど事務作業をしています。</li>
+    </ul>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-3">提案の内容</h2>
+    <p>スマートフォンで撮った領収書から金額と日付を読み取り、会計システムへ自動で連携するクラウド精算サービスを導入します。候補 3社を比べ、会計システムとの連携実績と費用から B社を推します。</p>
+    <h3>導入でなくなる作業</h3>
+    <ul>
+      <li>紙の領収書の回収と保管（電子保存に切り替え）</li>
+      <li>会計システムへの手入力（仕訳を自動で連携）</li>
+      <li>交通費の運賃確認（乗換案内のデータと照合）</li>
+    </ul>
+    <div class="fui-MessageBar fui-MessageBar--warning fui-MessageBar--multiline">
+      <span class="fui-MessageBar__icon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zM10 12.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5m0-6.25a.5.5 0 0 0-.5.5v4a.5.5 0 0 0 1 0V7a.5.5 0 0 0-.5-.5"/></svg></span>
+      <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">切り替えの前に決めること</span>勘定科目と部門コードの対応表を 2月末までに確定させる必要があります。遅れると 4月の切り替えに間に合いません。</div>
+    </div>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-4">費用</h2>
+    <p>初年度は初期費用と年額の合計 1,100万円です。2年目からは年額 420万円だけになります。</p>
+    <div class="fj-table" role="region" aria-label="導入にかかる費用（税抜）" tabindex="0"><table class="fui-Table" data-stack>
+      <caption>導入にかかる費用（税抜）</caption>
+      <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">費目</div></th><th class="fui-TableHeaderCell fj-num" scope="col"><div class="fui-TableHeaderCell__button">初期費用（万円）</div></th><th class="fui-TableHeaderCell fj-num" scope="col"><div class="fui-TableHeaderCell__button">年額（万円）</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">内容</div></th></tr></thead>
+      <tbody class="fui-TableBody">
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="費目">サービス利用料</td><td class="fui-TableCell fj-num" data-label="初期費用（万円）">—</td><td class="fui-TableCell fj-num" data-label="年額（万円）">360</td><td class="fui-TableCell" data-label="内容">利用者 600名分</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="費目">会計システムとの連携</td><td class="fui-TableCell fj-num" data-label="初期費用（万円）">280</td><td class="fui-TableCell fj-num" data-label="年額（万円）">60</td><td class="fui-TableCell" data-label="内容">仕訳の自動連携と保守</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="費目">初期設定と移行</td><td class="fui-TableCell fj-num" data-label="初期費用（万円）">250</td><td class="fui-TableCell fj-num" data-label="年額（万円）">—</td><td class="fui-TableCell" data-label="内容">勘定科目、承認経路、過去データ</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="費目">社内向けの説明会</td><td class="fui-TableCell fj-num" data-label="初期費用（万円）">150</td><td class="fui-TableCell fj-num" data-label="年額（万円）">—</td><td class="fui-TableCell" data-label="内容">全拠点で 12回</td></tr>
+      </tbody>
+      <tfoot class="fj-table__foot"><tr class="fui-TableRow"><td class="fui-TableCell" data-label="費目">合計</td><td class="fui-TableCell fj-num" data-label="初期費用（万円）">680</td><td class="fui-TableCell fj-num" data-label="年額（万円）">420</td><td class="fui-TableCell" data-label="内容"></td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-5">効果</h2>
+    <p>作業時間は年 3,100時間減ります。人件費に直すと年 930万円です。紙の保管費用 60万円もなくなるため、累計の効果は 2年目の途中で累計の費用を上回ります。</p>
+    <figure class="fj-chart fj-chart--line" aria-labelledby="chart-2-title"><div class="fj-chart__header"><p class="fj-chart__title" id="chart-2-title" role="heading" aria-level="3">累計の費用と効果（万円）</p><button type="button" class="fui-Button fui-Button--subtle fui-Button--small fj-chart__toggle" aria-expanded="false" aria-controls="chart-2-table" data-table-toggle><span class="fui-Button__icon"><svg fill="currentColor" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M2 4.5A2.5 2.5 0 0 1 4.5 2h7A2.5 2.5 0 0 1 14 4.5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 2 11.5zM6 13h4v-2H6zm-1-2H3v.5c0 .83.67 1.5 1.5 1.5H5zm1-1h4V6H6zM5 6H3v4h2zm1-1h4V3H6zM5 3h-.5C3.67 3 3 3.67 3 4.5V5h2zm8 3h-2v4h2zm0 5h-2v2h.5c.83 0 1.5-.67 1.5-1.5zm0-6v-.5c0-.83-.67-1.5-1.5-1.5H11v2z"/></svg></span><span>データ表</span></button></div><div class="fj-chart__plot"><svg class="fj-chart__axis fj-chart__axis--left" width="45" height="240" aria-hidden="true"><text x="33" y="208" dy="0.32em" text-anchor="end">0</text><text x="33" y="170" dy="0.32em" text-anchor="end">1,000</text><text x="33" y="132" dy="0.32em" text-anchor="end">2,000</text><text x="33" y="94" dy="0.32em" text-anchor="end">3,000</text><text x="33" y="56" dy="0.32em" text-anchor="end">4,000</text><text x="33" y="18" dy="0.32em" text-anchor="end">5,000</text></svg><svg class="fj-chart__graph" width="100%" height="240" aria-hidden="true"><g class="fj-chart__grid"><line x1="0" x2="100%" y1="208" y2="208"></line><line x1="0" x2="100%" y1="170" y2="170"></line><line x1="0" x2="100%" y1="132" y2="132"></line><line x1="0" x2="100%" y1="94" y2="94"></line><line x1="0" x2="100%" y1="56" y2="56"></line><line x1="0" x2="100%" y1="18" y2="18"></line></g><svg class="fj-chart__stretch" viewBox="0 0 1000 240" preserveAspectRatio="none" width="100%" height="240"><path class="fj-chart__line" d="M100,166.2L300,150.24L500,134.28L700,118.32L900,102.36" stroke="#637cef"></path><path class="fj-chart__line" d="M100,179.88L300,142.26L500,104.64L700,67.02L900,29.4" stroke="#e3008c"></path></svg><g class="fj-chart__xaxis"><g><line class="fj-chart__tick" x1="10%" x2="10%" y1="208" y2="214"></line><text x="10%" y="224" dy="0.71em" text-anchor="middle">1年目</text></g><g><line class="fj-chart__tick" x1="30%" x2="30%" y1="208" y2="214"></line><text x="30%" y="224" dy="0.71em" text-anchor="middle">2年目</text></g><g><line class="fj-chart__tick" x1="50%" x2="50%" y1="208" y2="214"></line><text x="50%" y="224" dy="0.71em" text-anchor="middle">3年目</text></g><g><line class="fj-chart__tick" x1="70%" x2="70%" y1="208" y2="214"></line><text x="70%" y="224" dy="0.71em" text-anchor="middle">4年目</text></g><g><line class="fj-chart__tick" x1="90%" x2="90%" y1="208" y2="214"></line><text x="90%" y="224" dy="0.71em" text-anchor="middle">5年目</text></g></g></svg></div><div class="fj-legends" role="list" aria-label="凡例"><div class="fj-legend" role="listitem"><svg class="fj-legend__shape" width="14" height="14" aria-hidden="true"><rect x="0" y="0" width="14" height="14" fill="#637cef"></rect></svg><span class="fj-legend__text">累計の費用</span></div><div class="fj-legend" role="listitem"><svg class="fj-legend__shape" width="14" height="14" aria-hidden="true"><rect x="0" y="0" width="14" height="14" fill="#e3008c"></rect></svg><span class="fj-legend__text">累計の効果</span></div></div><div class="fj-chart__table fj-visually-hidden" id="chart-2-table"><div class="fj-table" role="region" aria-label="累計の費用と効果（万円）のデータ" tabindex="0"><table class="fui-Table" data-size="small" data-stack><caption class="fj-visually-hidden">累計の費用と効果（万円）のデータ</caption><thead class="fui-TableHeader"><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">年</div></th><th class="fj-num fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">累計の費用</div></th><th class="fj-num fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">累計の効果</div></th></tr></thead><tbody class="fui-TableBody"><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row" data-label="年">1年目</th><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の費用">1,100万円</td><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の効果">740万円</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row" data-label="年">2年目</th><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の費用">1,520万円</td><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の効果">1,730万円</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row" data-label="年">3年目</th><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の費用">1,940万円</td><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の効果">2,720万円</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row" data-label="年">4年目</th><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の費用">2,360万円</td><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の効果">3,710万円</td></tr><tr class="fui-TableRow fui-TableRow--small"><th class="fui-TableCell fui-TableCell--small" scope="row" data-label="年">5年目</th><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の費用">2,780万円</td><td class="fui-TableCell fui-TableCell--small fj-num" data-label="累計の効果">4,700万円</td></tr></tbody></table></div></div><figcaption class="fj-chart__note">1年目の効果は、切り替え後の 9か月分で計算</figcaption></figure>
+  </section>
+
+  <section class="fj-section">
+    <h2 id="section-6">進め方</h2>
+    <div class="fj-table" role="region" aria-label="2027年4月の切り替えまでの予定" tabindex="0"><table class="fui-Table" data-stack>
+      <caption>2027年4月の切り替えまでの予定</caption>
+      <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">時期</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">やること</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">担当</div></th></tr></thead>
+      <tbody class="fui-TableBody">
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="時期">2027年1月</td><td class="fui-TableCell" data-label="やること">契約、勘定科目と承認経路の設計</td><td class="fui-TableCell" data-label="担当">経理部</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="時期">2月</td><td class="fui-TableCell" data-label="やること">会計システムとの連携の設定と試験</td><td class="fui-TableCell" data-label="担当">情報システム部</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="時期">3月</td><td class="fui-TableCell" data-label="やること">営業部で先行して利用、説明会</td><td class="fui-TableCell" data-label="担当">経理部・営業部</td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="時期">4月</td><td class="fui-TableCell" data-label="やること">全社で切り替え、紙の申請を終了</td><td class="fui-TableCell" data-label="担当">経理部</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer class="fj-doc__footer">
+    <p>費用は B社の 2026年11月時点の見積もりです。作業時間の削減は、B社の導入事例と経理部の作業記録から試算しました。</p>
+  </footer>
+</main></div>
+
+<script>
+(() => {
+/* Static-page behavior shared by the design-system skills: accordions, tab lists and content
+   switchers, and the chart data-table button. Each skill calls cjDisclosure with the classes its
+   design system toggles. No network, no HTML strings. */
+function cjDisclosure(c) {
+  document.querySelectorAll(c.accordionButton).forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      if (c.accordionItem) button.closest(c.accordionItem)?.classList.toggle(c.accordionOpen, open);
+      if (c.hidePanels) {
+        const panel = document.getElementById(button.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !open;
+      }
+    });
+  });
+
+  const selectedClass = (tab) => (c.tabSelected || []).find(([match]) => !match || tab.classList.contains(match))?.[1];
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const selected = selectedClass(t);
+        if (selected) t.classList.toggle(selected, on);
+        (t.getAttribute('aria-controls') || '').split(/\s+/).forEach((id) => {
+          const panel = id && document.getElementById(id);
+          if (panel) panel.hidden = !on;
+        });
+      });
+      if (focus) tab.focus();
+      list.dispatchEvent(new CustomEvent('cj-select', { bubbles: true, detail: { tab } }));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-table-toggle]').forEach((button) => {
+    const table = document.getElementById(button.getAttribute('aria-controls') || '');
+    if (!table) return;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      table.classList.toggle(c.visuallyHidden, !open);
+    });
+  });
+}
+
+/* Fluent's part of the page behavior: which Fluent UI classes the shared accordion, tab and
+   data-table runtime toggles, and the app shell's navigation drawer on narrow screens.
+   Fluent UI reads selection from aria-selected and aria-expanded, so tabs and accordions
+   need no extra classes. No network, no HTML strings. */
+cjDisclosure({
+  accordionButton: '.fui-AccordionHeader__button',
+  hidePanels: true,
+  visuallyHidden: 'fj-visually-hidden',
+});
+
+// Below 1024px the Nav is an overlay drawer: the header's menu button opens it, and the button in
+// its NavDrawerHeader, the backdrop and Escape close it. Focus moves into the drawer and back.
+document.querySelectorAll('.fj-shell').forEach((shell) => {
+  const buttons = Array.from(shell.querySelectorAll('[data-nav-toggle]'));
+  const nav = shell.querySelector('.fj-shell__nav');
+  if (!buttons.length || !nav) return;
+  const opener = buttons.find((button) => !nav.contains(button)) ?? buttons[0];
+  const isOpen = () => shell.classList.contains('fj-shell--nav-open');
+  const setOpen = (open) => {
+    shell.classList.toggle('fj-shell--nav-open', open);
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(open)));
+    if (open) nav.querySelector('button, a[href]')?.focus();
+    else if (nav.contains(document.activeElement)) opener.focus();
+  };
+  buttons.forEach((button) => button.addEventListener('click', () => setOpen(!isOpen())));
+  shell.querySelector('.fj-shell__backdrop')?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    setOpen(false);
+    opener.focus();
+  });
+});
+
+// The table of contents beside a document marks the section being read with
+// aria-current="location": the last section whose heading has passed the top quarter of the window.
+document.querySelectorAll('.fj-toc').forEach((toc) => {
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))));
+  if (!links.length || targets.some((target) => !target)) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = window.innerHeight / 4;
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= line) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+});
+
+})();
+</script>
+</body>
+</html>

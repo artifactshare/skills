@@ -1,0 +1,467 @@
+/* slides: Fluent 2 has no slide component. This 16:9 deck is built from Fluent tokens only, laid
+   out like a PowerPoint slide on its gray work area: a colorNeutralBackground1 slide with shadow4
+   on colorNeutralBackground3. Above 768px one 1280x720 slide shows at a time, scaled to the window
+   by the deck runtime. At 768px and below every slide stacks in one column and the page scrolls.
+   Print puts one slide on a page. Type: largeTitle on the cover, title1 for slide titles, title3
+   for column headings and subtitle1's 20px for running text; display for the cover title. */
+
+html:has(.fj-body--slides),
+.fj-body--slides {
+  background-color: var(--colorNeutralBackground3);
+}
+
+.fj-deck {
+  display: grid;
+  gap: var(--spacingVerticalS);
+  padding-block: var(--spacingVerticalS);
+}
+
+.fj-slide {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacingVerticalXL);
+  padding: var(--spacingVerticalXXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL));
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground1);
+}
+
+.fj-slide :where(h1, h2, h3) {
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* title2 */
+.fj-slide h1 {
+  font-size: var(--fontSizeHero700);
+  line-height: var(--lineHeightHero700);
+}
+
+/* title3 */
+.fj-slide h2 {
+  font-size: var(--fontSizeBase600);
+  line-height: var(--lineHeightBase600);
+}
+
+/* subtitle1 */
+.fj-slide h3 {
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-slide :where(p:not([class]), li) {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-slide .fj-slide__lead {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase500);
+}
+
+/* The grid gap alone spaces the items. It stays smaller than the gap between the blocks of a
+   column, so a paragraph after a list does not read as one more item. */
+.fj-slide :where(ul, ol):not([class]) {
+  display: grid;
+  gap: var(--spacingVerticalS);
+}
+
+.fj-slide :where(ul, ol):not([class]) > li + li {
+  margin-block-start: 0;
+}
+
+.fj-slide--cover {
+  justify-content: flex-end;
+  gap: var(--spacingVerticalL);
+  padding-block: calc(var(--spacingVerticalXXXL) * 2) var(--spacingVerticalXXXL);
+}
+
+.fj-slide__meta {
+  color: var(--colorNeutralForeground2);
+}
+
+.fj-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacingVerticalXXL) var(--spacingHorizontalXXL);
+  align-items: start;
+}
+
+.fj-cols > * {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+}
+
+.fj-cols > .fui-Card {
+  gap: var(--spacingVerticalM);
+}
+
+.fj-stat__value {
+  font-size: var(--fontSizeHero800);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightHero800);
+  overflow-wrap: anywhere;
+}
+
+/* The unit after a number (億円, 件, %) is smaller than the number. */
+.fj-stat__unit {
+  margin-inline-start: var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-stat__label {
+  color: var(--colorNeutralForeground2);
+}
+
+/* A source or as-of note: not the slide's point. caption1 in colorNeutralForeground3. */
+.fj-slide .fj-slide__note {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+/* A number at the foot of a Card lines up with the other Cards' numbers. */
+.fj-slide .fui-Card > .fj-stat__value {
+  margin-block-start: auto;
+  padding-block-start: var(--spacingVerticalM);
+}
+
+/* Steps in time order. Fluent 2 has no stepper, so this is a plain ordered list: a numbered
+   circle in colorNeutralStroke1, a connecting line in colorNeutralStroke2, and the current step
+   in the brand color with a Badge that names it. */
+.fj-steps {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  counter-reset: fj-step;
+  list-style: none;
+}
+
+.fj-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: var(--spacingVerticalXXS) var(--spacingHorizontalM);
+  padding-block-end: var(--spacingVerticalXL);
+  counter-increment: fj-step;
+}
+
+.fj-steps__item::before {
+  display: grid;
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: var(--strokeWidthThin) solid var(--colorNeutralStroke1);
+  border-radius: var(--borderRadiusCircular);
+  background-color: var(--colorNeutralBackground1);
+  color: var(--colorNeutralForeground2);
+  content: counter(fj-step);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  grid-row: 1 / span 2;
+  line-height: var(--lineHeightBase300);
+  place-items: center;
+}
+
+.fj-steps__item:not(:last-child)::after {
+  position: absolute;
+  width: var(--strokeWidthThin);
+  background-color: var(--colorNeutralStroke2);
+  content: "";
+  inset-block: 1.75rem 0;
+  inset-inline-start: calc(0.875rem - var(--strokeWidthThin) / 2);
+}
+
+.fj-steps__item[aria-current]::before {
+  border-color: transparent;
+  background-color: var(--colorCompoundBrandBackground);
+  color: var(--colorNeutralForegroundOnBrand);
+}
+
+.fj-steps__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingHorizontalS);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-steps__when {
+  grid-column: 2;
+  color: var(--colorNeutralForeground2);
+}
+
+.fj-slide__footer {
+  position: absolute;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalL);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  inset-block-end: var(--spacingVerticalL);
+  inset-inline: var(--spacingHorizontalL);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-deck__nav {
+  display: none;
+}
+
+@media (min-width: 48.0625rem) {
+  html:has(.fj-body--slides),
+  .fj-body--slides {
+    overflow: hidden;
+    height: 100%;
+  }
+
+  /* The work area around the slide, as in PowerPoint's normal view. */
+  .fj-deck {
+    position: fixed;
+    display: block;
+    padding: 0;
+    inset: var(--spacingVerticalXL) var(--spacingHorizontalXL) calc(3rem + var(--spacingVerticalXL));
+  }
+
+  .fj-slide {
+    position: absolute;
+    display: none;
+    box-sizing: border-box;
+    width: 1280px;
+    height: 720px;
+    gap: var(--spacingVerticalXXL);
+    padding: calc(var(--spacingVerticalXXXL) * 2) calc(var(--spacingHorizontalXXXL) * 2) calc(var(--spacingVerticalXXXL) * 3);
+    box-shadow: var(--shadow4);
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    transform: translate(-50%, -50%) scale(var(--fj-scale, 1));
+  }
+
+  .fj-slide--current {
+    display: flex;
+  }
+
+  /* largeTitle */
+  .fj-slide h1 {
+    font-size: var(--fontSizeHero900);
+    line-height: var(--lineHeightHero900);
+  }
+
+  /* display on the cover: the one hero line of the deck */
+  .fj-slide--cover h1 {
+    font-size: var(--fontSizeHero1000);
+    line-height: var(--lineHeightHero1000);
+  }
+
+  /* title1 */
+  .fj-slide h2 {
+    font-size: var(--fontSizeHero800);
+    line-height: var(--lineHeightHero800);
+  }
+
+  /* title3 */
+  .fj-slide h3 {
+    font-size: var(--fontSizeBase600);
+    line-height: var(--lineHeightBase600);
+  }
+
+  .fj-slide :where(p:not([class]), li),
+  .fj-slide .fj-slide__lead {
+    font-size: var(--fontSizeBase500);
+    line-height: var(--lineHeightBase600);
+  }
+
+  .fj-slide :where(ul, ol):not([class]) {
+    gap: var(--spacingVerticalM);
+  }
+
+  .fj-slide--cover {
+    gap: var(--spacingVerticalXL);
+    padding-block: calc(var(--spacingVerticalXXXL) * 2) calc(var(--spacingVerticalXXXL) * 3);
+  }
+
+  .fj-slide--cover .fj-slide__lead {
+    font-size: var(--fontSizeBase600);
+    line-height: var(--lineHeightBase600);
+  }
+
+  .fj-slide .fj-slide__meta,
+  .fj-slide .fj-stat__label {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase500);
+  }
+
+  /* Body copy follows the title; only a row of Cards grows to the foot of the slide, with the
+     heading at the Card's top and the big number at its foot. */
+  .fj-slide__body {
+    min-height: 0;
+  }
+
+  /* Blocks in a column sit one step farther apart than list items (M), as on a phone (M and S). */
+  .fj-cols > * {
+    gap: var(--spacingVerticalL);
+  }
+
+  .fj-slide__body:has(> .fui-Card) {
+    flex: 1;
+  }
+
+  .fj-slide__body.fj-cols:has(> .fui-Card) {
+    align-items: stretch;
+  }
+
+  .fj-slide .fui-Card {
+    padding: var(--spacingVerticalXXL);
+  }
+
+  /* display, the largest step of the Fluent type ramp, for one number on a Card */
+  .fj-slide .fui-Card > .fj-stat__value {
+    font-size: var(--fontSizeHero1000);
+    line-height: var(--lineHeightHero1000);
+  }
+
+  .fj-slide .fui-Card .fj-stat__unit {
+    font-size: var(--fontSizeHero700);
+    line-height: var(--lineHeightHero700);
+  }
+
+  .fj-slide .fj-slide__note {
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+  }
+
+  /* Read from across a meeting room: tables and charts one step up the ramp (body1 to subtitle2,
+     caption1 to body1). The chart bundler sizes its label room for these. */
+  .fj-slide .fui-Table {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+  }
+
+  .fj-slide .fj-chart {
+    font-size: var(--fontSizeBase400);
+    line-height: var(--lineHeightBase400);
+  }
+
+  .fj-slide .fj-chart__title,
+  .fj-slide .fui-Table caption:not(.fj-visually-hidden) {
+    font-size: var(--fontSizeBase500);
+    line-height: var(--lineHeightBase500);
+  }
+
+  .fj-slide :is(.fj-chart__axis, .fj-chart__xaxis) text,
+  .fj-slide :is(.fj-chart__value, .fj-chart__arc-label, .fj-chart__target-label),
+  .fj-slide .fj-chart__axis-title,
+  .fj-slide .fj-legend {
+    font-size: var(--fontSizeBase300);
+  }
+
+  .fj-cols--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fj-cols--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fj-cols--wide-left {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .fj-slide .fj-stat__value {
+    font-size: var(--fontSizeHero900);
+    line-height: var(--lineHeightHero900);
+  }
+
+  .fj-steps__item {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding-block-end: var(--spacingVerticalXXL);
+  }
+
+  .fj-steps__item::before {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--fontSizeBase400);
+  }
+
+  .fj-steps__item:not(:last-child)::after {
+    inset-block-start: 2rem;
+    inset-inline-start: calc(1rem - var(--strokeWidthThin) / 2);
+  }
+
+  .fj-slide__footer {
+    font-size: var(--fontSizeBase300);
+    inset-block-end: var(--spacingVerticalXXXL);
+    inset-inline: calc(var(--spacingHorizontalXXXL) * 2);
+    line-height: var(--lineHeightBase300);
+  }
+
+  .fj-deck__nav {
+    position: fixed;
+    display: flex;
+    height: 3rem;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: flex-end;
+    padding-inline: var(--spacingHorizontalL);
+    border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+    background-color: var(--colorNeutralBackground1);
+    gap: var(--spacingHorizontalS);
+    inset: auto 0 0;
+  }
+
+  .fj-deck__progress {
+    position: absolute;
+    inset: -1px 0 auto;
+  }
+
+  .fj-deck__progress .fui-ProgressBar__bar {
+    width: 100%;
+    transform-origin: left center;
+    transition: transform var(--durationNormal) var(--curveEasyEase);
+  }
+
+  .fj-deck__counter {
+    min-width: 4.5rem;
+    color: var(--colorNeutralForeground2);
+    font-size: var(--fontSizeBase300);
+    line-height: var(--lineHeightBase300);
+    text-align: center;
+  }
+}
+
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  html:has(.fj-body--slides),
+  .fj-body--slides {
+    overflow: visible;
+    height: auto;
+  }
+
+  .fj-deck {
+    position: static;
+    display: block;
+    padding: 0;
+  }
+
+  .fj-slide {
+    position: relative;
+    display: flex;
+    width: 1280px;
+    height: 720px;
+    box-shadow: none;
+    break-after: page;
+    inset: auto;
+    transform: none;
+  }
+
+  .fj-deck__nav {
+    display: none;
+  }
+}

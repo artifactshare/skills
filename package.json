@@ -4,10 +4,11 @@
   "private": false,
   "type": "module",
   "license": "MIT",
-  "description": "Agent Skills from Artifact Share — generate accessible single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups using the public design assets of Japan's Digital Agency Design System (DADS) or the IBM Carbon Design System.",
+  "description": "Agent Skills from Artifact Share — generate accessible single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups using the public design assets of Japan's Digital Agency Design System (DADS), the IBM Carbon Design System, or Microsoft Fluent 2 (independent; not affiliated with IBM or Microsoft).",
   "scripts": {
     "sync:official": "node scripts/sync-official.mjs",
     "sync:carbon": "node scripts/sync-carbon.mjs",
+    "sync:fluent": "node scripts/sync-fluent.mjs",
     "build:skills": "node scripts/build-skills.mjs",
     "build:web": "node scripts/build-web-skills.mjs",
     "build:samples": "node scripts/build-samples.mjs",

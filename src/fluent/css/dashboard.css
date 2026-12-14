@@ -1,0 +1,220 @@
+/* dashboard: a page header with the filters, then KPI cards and chart cards on a 12-column grid.
+   The page sits on colorNeutralBackground2 so the filled Cards (colorNeutralBackground1 and
+   shadow4) stand out, as Card's filled appearance expects. Columns follow the Fluent 2 web
+   breakpoints: one column up to 768px, two KPI cards a row on a tablet, and the authored spans
+   from the x-large breakpoint (1024px). */
+
+html:has(.fj-body--dashboard),
+.fj-body--dashboard {
+  background-color: var(--colorNeutralBackground2);
+}
+
+.fj-dash {
+  box-sizing: border-box;
+  display: grid;
+  max-width: 90rem;
+  gap: var(--spacingVerticalXXL);
+  margin-inline: auto;
+  padding: var(--spacingVerticalXXL) var(--spacingHorizontalL) var(--spacingVerticalXXXL);
+}
+
+.fj-dash > * {
+  min-width: 0;
+}
+
+.fj-dash__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacingVerticalL) var(--spacingHorizontalXXL);
+}
+
+.fj-dash__header > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* title3 on a phone, title2 from 42rem */
+.fj-dash__heading h1 {
+  font-size: var(--fontSizeBase600);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase600);
+}
+
+.fj-dash__meta {
+  margin-block-start: var(--spacingVerticalXS);
+  color: var(--colorNeutralForeground2);
+}
+
+.fj-dash__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+
+.fj-dash__toolbar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fj-dash__toolbar .fui-Field:has(.fui-Select) {
+  inline-size: 12rem;
+}
+
+.fj-dash__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacingVerticalL) var(--spacingHorizontalL);
+}
+
+.fj-dash__grid > * {
+  min-width: 0;
+}
+
+/* A card that holds two charts one above the other. */
+.fj-dash__stack {
+  gap: var(--spacingVerticalXXL);
+}
+
+/* A card that is a section: its heading, a line of context, and the filter on the right. */
+.fj-tile__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacingVerticalM) var(--spacingHorizontalL);
+}
+
+.fj-tile__header > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* subtitle1 */
+.fj-tile__title {
+  font-size: var(--fontSizeBase500);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-tile__description {
+  margin-block-start: var(--spacingVerticalXXS);
+  color: var(--colorNeutralForeground2);
+}
+
+/* KPI card: the label, the number in title1, the change against last month, the status Badge and
+   a Sparkline. */
+.fj-kpi {
+  gap: var(--spacingVerticalS);
+}
+
+.fj-kpi__label {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase300);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase300);
+}
+
+.fj-kpi__value {
+  font-size: var(--fontSizeHero800);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightHero800);
+  white-space: nowrap;
+}
+
+.fj-kpi__unit {
+  margin-inline-start: var(--spacingHorizontalXS);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+}
+
+.fj-kpi__delta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-kpi__delta svg {
+  color: var(--colorNeutralForeground3);
+}
+
+.fj-kpi > .fui-Badge {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.fj-kpi > .fj-sparkline {
+  margin-block-start: auto;
+  padding-block-start: var(--spacingVerticalS);
+}
+
+@media (min-width: 42rem) {
+  .fj-dash__heading h1 {
+    font-size: var(--fontSizeHero700);
+    line-height: var(--lineHeightHero700);
+  }
+}
+
+@media (min-width: 48.0625rem) {
+  .fj-dash {
+    padding: var(--spacingVerticalXXXL) var(--spacingHorizontalXXXL) calc(var(--spacingVerticalXXXL) * 2);
+  }
+
+  .fj-dash__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fj-dash__grid > :not(.fj-kpi) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* x-large (1024px): the spans the author chose */
+@media (min-width: 64rem) {
+  .fj-dash__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .fj-dash__grid > .fj-kpi,
+  .fj-dash__grid > :not(.fj-kpi) {
+    grid-column: span 6;
+  }
+
+  .fj-dash__grid > .fj-kpi {
+    grid-column: span 3;
+  }
+
+  .fj-dash__grid > .fj-span-3 {
+    grid-column: span 3;
+  }
+
+  .fj-dash__grid > .fj-span-4 {
+    grid-column: span 4;
+  }
+
+  .fj-dash__grid > .fj-span-5 {
+    grid-column: span 5;
+  }
+
+  .fj-dash__grid > .fj-span-6 {
+    grid-column: span 6;
+  }
+
+  .fj-dash__grid > .fj-span-7 {
+    grid-column: span 7;
+  }
+
+  .fj-dash__grid > .fj-span-8 {
+    grid-column: span 8;
+  }
+
+  .fj-dash__grid > .fj-span-12 {
+    grid-column: 1 / -1;
+  }
+}

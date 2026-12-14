@@ -1,0 +1,315 @@
+/*
+ * Static charts in the anatomy of Fluent UI React Charts v9 (@fluentui/react-charts, MIT).
+ * Each rule names the upstream style it follows; the marks get their colors from the
+ * DataVizPalette in the SVG itself.
+ */
+
+.fj-chart {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacingVerticalM);
+  margin: 0;
+  container-type: inline-size;
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fj-chart__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalM);
+}
+
+/* The chart's name, as the title of a Card header: subtitle2. It is a heading (role="heading"),
+   so it breaks lines as the h1 to h6 do. */
+.fj-chart__title {
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase400);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase400);
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
+}
+
+.fj-chart__toggle {
+  flex: none;
+  margin-block: calc(-1 * var(--spacingVerticalXS));
+}
+
+.fj-chart__plot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.fj-chart__plot--dual {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.fj-chart__plot--values {
+  grid-template-columns: auto minmax(0, 1fr) var(--fj-value-room, 0);
+}
+
+.fj-chart__graph,
+.fj-chart__axis,
+.fj-chart__stretch {
+  display: block;
+  overflow: visible;
+}
+
+/* useCartesianChartStyles xAxis / yAxis: text caption2Strong in colorNeutralForeground1.
+   Japanese labels are set one step up, at caption1Strong (12px), because 10px kanji are hard to read. */
+.fj-chart__axis text,
+.fj-chart__xaxis text {
+  fill: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Tick and grid lines: colorNeutralForeground1 at opacity 0.2, 1px. The axis domain line is hidden. */
+.fj-chart__grid line,
+.fj-chart__tick {
+  stroke: var(--colorNeutralForeground1);
+  stroke-opacity: 0.2;
+  stroke-width: 1px;
+  shape-rendering: crispEdges;
+}
+
+/* getAxisTitleStyle: caption2Strong; set at caption1Strong like the tick labels. */
+.fj-chart__axis-titles {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalM);
+  margin-block-end: calc(-1 * var(--spacingVerticalS));
+}
+
+.fj-chart__axis-title {
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-chart__axis-title--bottom {
+  text-align: center;
+}
+
+/* getBarLabelStyle: caption1Strong in colorNeutralForeground1. */
+.fj-chart__value,
+.fj-chart__arc-label {
+  fill: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* LineChart: 4px lines with round caps and joins (DEFAULT_LINE_STROKE_SIZE); AreaChart: 3px. */
+.fj-chart__line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+
+.fj-chart__line--area {
+  stroke-width: 3px;
+}
+
+/* A goal line. Fluent charts draw none; this one is a neutral dashed line with its label,
+   so it never borrows a status or series color. */
+.fj-chart__target line {
+  stroke: var(--colorNeutralForeground2);
+  stroke-dasharray: 4 4;
+  stroke-width: 1px;
+}
+
+.fj-chart__target-label {
+  fill: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+}
+
+/* Labels over marks keep a thin outline in the surface color so grid lines do not cross them. */
+.fj-chart__value,
+.fj-chart__target-label {
+  paint-order: stroke;
+  stroke: var(--fj-chart-surface, var(--colorNeutralBackground1));
+  stroke-linejoin: round;
+  stroke-width: 3px;
+}
+
+.fui-Card .fj-chart {
+  --fj-chart-surface: var(--colorNeutralBackground1);
+}
+
+/* Legends (useLegendsStyles): 8px padding per legend, a 12px shape with a 1px border 8px before
+   the text, text caption1 in colorNeutralForeground1. Cartesian legends sit 8px under the plot,
+   20px in (useCartesianChartStyles legendContainer); the donut's are centered 16px under it. */
+.fj-legends {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block-start: calc(var(--spacingVerticalS) - var(--spacingVerticalM));
+  margin-inline: calc(var(--spacingHorizontalXL) - 8px) 0;
+}
+
+.fj-legends--centered {
+  justify-content: center;
+  margin-block-start: calc(var(--spacingVerticalL) - var(--spacingVerticalM));
+  margin-inline: 0;
+}
+
+.fj-legend {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-legend__shape {
+  flex: none;
+  margin-inline-end: 8px;
+}
+
+/* DonutChart: the total inside the ring in title2 (usePieStyles insideDonutString). */
+.fj-chart__donut-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.fj-chart__donut {
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+}
+
+.fj-chart__donut-value {
+  fill: var(--colorNeutralForeground1);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase600);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-chart__donut-label {
+  fill: var(--colorNeutralForeground2);
+  font-family: var(--fontFamilyBase);
+  font-size: var(--fontSizeBase200);
+}
+
+.fj-chart__note {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-chart__table {
+  max-height: 20rem;
+  overflow: auto;
+}
+
+/* HorizontalBarChart (useHorizontalBarChartStyles): title caption1 on the left, the value in
+   body1Strong with " / total" in body1 on the right, then the 12px bar. */
+.fj-meter__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacingHorizontalM);
+  margin-block-end: 5px;
+  color: var(--colorNeutralForeground1);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-meter__value {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.fj-meter__value b {
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-meter__bar {
+  display: block;
+  overflow: visible;
+}
+
+/* The benchmark: a triangle 8px wide and 7px tall in colorPaletteBlueBorderActive above the bar. */
+.fj-meter__benchmark {
+  position: relative;
+  height: 7px;
+  margin-block: -3px 3px;
+}
+
+.fj-meter__triangle {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  border-block-start: 7px solid var(--colorPaletteBlueBorderActive);
+}
+
+.fj-meter__triangle--key {
+  position: static;
+  display: inline-block;
+}
+
+.fj-meter__helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingVerticalXS) var(--spacingHorizontalL);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-meter__target,
+.fj-meter__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacingHorizontalXS);
+}
+
+/* Status: the DataVizPalette's semantic color always comes with an icon and a word. */
+.fj-meter__status {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-meter__status--success svg {
+  color: var(--colorStatusSuccessForeground1);
+}
+
+.fj-meter__status--warning svg {
+  color: var(--colorStatusWarningForeground1);
+}
+
+.fj-meter__status--danger svg {
+  color: var(--colorStatusDangerForeground1);
+}
+
+/* Sparkline: 80x20 (useSparklineStyles). */
+.fj-sparkline {
+  display: block;
+  overflow: visible;
+}
+
+@container (width < 30rem) {
+  .fj-tick--minor {
+    display: none;
+  }
+
+  .fj-bars {
+    scale: var(--fj-bars-narrow, 1) 1;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@fluentui/tokens",
+  "version": "1.0.0-alpha.25",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/microsoft/fluentui"
+  }
+}

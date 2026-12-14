@@ -1,0 +1,216 @@
+/* doc: a reading page in one column, like a Word or Loop page. Fluent's type ramp sets the headings;
+   running Japanese text is set at fontSizeBase400 on lineHeightBase500 (16/28), because body1's
+   20px leading is too tight for Japanese paragraphs. */
+
+.fj-doc-layout {
+  box-sizing: border-box;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: var(--spacingVerticalXXXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) * 2);
+}
+
+.fj-doc {
+  min-width: 0;
+  max-width: 45rem;
+  margin-inline: auto;
+}
+
+.fj-doc :where(p:not([class]), li) {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-doc__header {
+  padding-block-end: var(--spacingVerticalXXL);
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  margin-block-end: var(--spacingVerticalXXXL);
+}
+
+/* title1 at every width: one clear step above the title3 section headings. */
+.fj-doc__header h1 {
+  font-size: var(--fontSizeHero800);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightHero800);
+}
+
+/* The lead: subtitle1's size and leading in regular weight, in colorNeutralForeground2. */
+.fj-doc__lead {
+  margin-block-start: var(--spacingVerticalL);
+  color: var(--colorNeutralForeground2);
+  font-size: var(--fontSizeBase500);
+  line-height: var(--lineHeightBase600);
+}
+
+.fj-doc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacingVerticalS) var(--spacingHorizontalXXL);
+  margin-block-start: var(--spacingVerticalL);
+}
+
+.fj-doc__meta > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacingHorizontalS);
+}
+
+.fj-doc__meta dt {
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-doc__meta dd {
+  margin: 0;
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+.fj-section + .fj-section {
+  margin-block-start: calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL));
+}
+
+/* title3 */
+.fj-section > h2 {
+  margin-block-end: var(--spacingVerticalL);
+  font-size: var(--fontSizeBase600);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase600);
+  scroll-margin-block-start: var(--spacingVerticalXXL);
+}
+
+/* subtitle1 (an AccordionHeader rendered as h3 keeps Fluent's own type) */
+.fj-doc h3:not(.fui-AccordionHeader) {
+  margin-block: var(--spacingVerticalXXL) var(--spacingVerticalS);
+  font-size: var(--fontSizeBase500);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase500);
+}
+
+.fj-doc h2 + h3 {
+  margin-block-start: 0;
+}
+
+.fj-section > * + * {
+  margin-block-start: var(--spacingVerticalM);
+}
+
+.fj-section > * + :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards),
+.fj-section > :is(.fj-chart, .fj-table, .fui-Accordion, .fui-Card, .fui-MessageBar, .fj-cards) + * {
+  margin-block-start: var(--spacingVerticalXXL);
+}
+
+.fj-section > h2 + * {
+  margin-block-start: 0;
+}
+
+.fj-doc .fui-Card > :is(h3, h4):first-child {
+  margin-block-start: 0;
+}
+
+.fj-doc .fui-Card h3 {
+  font-size: var(--fontSizeBase400);
+  line-height: var(--lineHeightBase400);
+}
+
+/* Cards side by side, one column below 48rem. */
+.fj-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacingHorizontalL);
+}
+
+.fj-doc__footer {
+  padding-block-start: var(--spacingVerticalL);
+  border-block-start: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  margin-block-start: calc(var(--spacingVerticalXXXL) + var(--spacingVerticalL));
+  color: var(--colorNeutralForeground3);
+}
+
+.fj-doc .fj-doc__footer p {
+  font-size: var(--fontSizeBase200);
+  line-height: var(--lineHeightBase200);
+}
+
+/* Table of contents: a sticky list of subtle links beside the text on wide screens. */
+.fj-toc {
+  position: sticky;
+  display: none;
+  align-self: start;
+  inset-block-start: var(--spacingVerticalXXL);
+}
+
+.fj-toc__title {
+  margin-block-end: var(--spacingVerticalS);
+  color: var(--colorNeutralForeground3);
+  font-size: var(--fontSizeBase200);
+  font-weight: var(--fontWeightSemibold);
+  line-height: var(--lineHeightBase200);
+}
+
+.fj-toc__list {
+  display: grid;
+  gap: var(--spacingVerticalS);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fj-toc__list .fui-Link {
+  font-size: var(--fontSizeBase300);
+  line-height: var(--lineHeightBase300);
+}
+
+/* The section being read: the runtime marks its link with aria-current, shown the way a selected
+   NavItem names itself (semibold, colorNeutralForeground1) without a side bar. */
+.fj-toc__list .fui-Link[aria-current] {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
+.fj-toc-accordion {
+  margin-block-end: var(--spacingVerticalXXL);
+  border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+}
+
+.fj-toc-accordion .fui-AccordionPanel {
+  padding-block-end: var(--spacingVerticalM);
+}
+
+.fj-doc__header:has(+ .fj-toc-accordion) {
+  margin-block-end: 0;
+  border-block-end: 0;
+}
+
+@media (min-width: 48rem) {
+  .fj-cards {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+}
+
+@media (min-width: 66rem) {
+  .fj-doc-layout--toc {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 45rem);
+    justify-content: center;
+    gap: var(--spacingHorizontalXXXL) calc(var(--spacingHorizontalXXXL) * 2);
+  }
+
+  .fj-doc-layout--toc .fj-doc {
+    margin-inline: 0;
+  }
+
+  .fj-toc {
+    display: block;
+  }
+
+  .fj-toc-accordion {
+    display: none;
+  }
+
+  .fj-doc__header:has(+ .fj-toc-accordion) {
+    margin-block-end: var(--spacingVerticalXXXL);
+    border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
+  }
+}

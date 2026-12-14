@@ -12,7 +12,7 @@
  * And every bundled sample (samples/<type>/sample-*.html, including the starter showcase samples in
  * samples/starters/) and starter template
  * (skills/<starter>/references/template.html) at 390px: 0 horizontal overflow.
- * And every carbon sample (samples/carbon/sample-*.html) at 1440, 768 and 390:
+ * And every carbon and fluent sample (samples/carbon/sample-*.html, samples/fluent/sample-*.html) at 1440, 768 and 390:
  *   - 0 console.error / pageerror, 0 iframes, 0 horizontal overflow
  *   - multi-column grids (dashboard tiles, slide columns, form rows) in 1 column at 768px and below
  *   - every slide (1 through N) fits its 1280x720 frame on desktop and the phone width on mobile
@@ -194,9 +194,40 @@ async function auditSamples(browser) {
   console.log(`OK: [mobile-390] audited ${files.length} bundled samples and starter templates`);
 }
 
-const carbonDir = path.join(rootDir, 'samples', 'carbon');
+// The design-system skills (carbon, fluent) share one audit. Each entry names its samples folder,
+// its class prefix and the parts its behavior checks click.
+const DESIGN_SYSTEMS = [
+  {
+    name: 'carbon',
+    dir: path.join(rootDir, 'samples', 'carbon'),
+    prefix: 'cj',
+    grids: '.cj-dash__grid, .cj-cols, .cj-form__row--2',
+    hidden: 'cds--visually-hidden',
+    switcher: '.cds--content-switcher-btn:nth-child(2)',
+    menu: {
+      open: '.cds--header__menu-toggle',
+      panel: '.cds--side-nav',
+      close: '.cds--side-nav__overlay',
+      wait: 400, // Carbon animates the side nav width
+    },
+  },
+  {
+    name: 'fluent',
+    dir: path.join(rootDir, 'samples', 'fluent'),
+    prefix: 'fj',
+    grids: '.fj-dash__grid, .fj-cols, .fj-form__row--2, .fj-cards',
+    hidden: 'fj-visually-hidden',
+    switcher: '.fj-dash__toolbar .fui-Tab:nth-child(2)',
+    menu: {
+      open: '.fj-shell__menu',
+      panel: '.fj-shell__nav',
+      close: '.fj-shell__backdrop',
+      wait: 0,
+    },
+  },
+];
 
-async function carbonPage(browser, file, options) {
+async function samplePage(browser, file, options) {
   const page = await browser.newPage({ deviceScaleFactor: 1, ...options });
   const errors = [];
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
@@ -211,10 +242,10 @@ async function carbonPage(browser, file, options) {
 }
 
 // Overflow, iframes, and the columns of every multi-column grid (one column at 768px and below).
-async function carbonLayout(page) {
-  return page.evaluate(() => {
+async function sampleLayout(page, ds) {
+  return page.evaluate((selector) => {
     const vw = document.documentElement.clientWidth;
-    const grids = [...document.querySelectorAll('.cj-dash__grid, .cj-cols, .cj-form__row--2')].map((grid) => {
+    const grids = [...document.querySelectorAll(selector)].map((grid) => {
       const lefts = new Set(
         [...grid.children]
           .filter((child) => child.getClientRects().length && getComputedStyle(child).display !== 'none')
@@ -223,57 +254,61 @@ async function carbonLayout(page) {
       return { name: grid.className, columns: lefts.size };
     });
     return { vw, docW: document.documentElement.scrollWidth, iframes: document.querySelectorAll('iframe').length, grids };
-  });
+  }, ds.grids);
 }
 
 // A slide's content stays inside the slide: nothing past its right or bottom edge.
-async function slideOverflow(page, index) {
-  return page.evaluate((i) => {
-    const slide = document.querySelectorAll('.cj-slide')[i];
-    const box = slide.getBoundingClientRect();
-    const scale = box.width / slide.offsetWidth || 1;
-    const out = [...slide.querySelectorAll('*')]
-      .filter((el) => el.getClientRects().length && !el.closest('.cds--visually-hidden'))
-      .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ r }) => r.width > 0 && (r.right > box.right + 1 || r.bottom > box.bottom + 1 || r.left < box.left - 1))
-      .map(({ el, r }) => `${el.tagName.toLowerCase()}.${String(el.className.baseVal ?? el.className).split(' ')[0]} (${Math.round(r.right - box.right)}, ${Math.round(r.bottom - box.bottom)})`);
-    return {
-      width: Math.round(box.width / scale),
-      height: Math.round(box.height / scale),
-      scroll: slide.scrollHeight > slide.clientHeight + 1 || slide.scrollWidth > slide.clientWidth + 1,
-      out: out.slice(0, 3),
-    };
-  }, index);
+async function slideOverflow(page, ds, index) {
+  return page.evaluate(
+    ([i, prefix, hidden]) => {
+      const slide = document.querySelectorAll(`.${prefix}-slide`)[i];
+      const box = slide.getBoundingClientRect();
+      const scale = box.width / slide.offsetWidth || 1;
+      const out = [...slide.querySelectorAll('*')]
+        .filter((el) => el.getClientRects().length && !el.closest(`.${hidden}`))
+        .map((el) => ({ el, r: el.getBoundingClientRect() }))
+        .filter(({ r }) => r.width > 0 && (r.right > box.right + 1 || r.bottom > box.bottom + 1 || r.left < box.left - 1))
+        .map(({ el, r }) => `${el.tagName.toLowerCase()}.${String(el.className.baseVal ?? el.className).split(' ')[0]} (${Math.round(r.right - box.right)}, ${Math.round(r.bottom - box.bottom)})`);
+      return {
+        width: Math.round(box.width / scale),
+        height: Math.round(box.height / scale),
+        scroll: slide.scrollHeight > slide.clientHeight + 1 || slide.scrollWidth > slide.clientWidth + 1,
+        out: out.slice(0, 3),
+      };
+    },
+    [index, ds.prefix, ds.hidden],
+  );
 }
 
-async function auditCarbon(browser) {
-  const files = fs.readdirSync(carbonDir).filter((name) => /^sample-.+\.html$/.test(name));
-  assertCheck(files.length >= 8, `[carbon] expected >= 8 samples, found ${files.length}`);
+async function auditDesignSystem(browser, ds) {
+  const files = fs.readdirSync(ds.dir).filter((name) => /^sample-.+\.html$/.test(name));
+  assertCheck(files.length >= 8, `[${ds.name}] expected >= 8 samples, found ${files.length}`);
   const viewports = [
     ['desktop-1440', { viewport: { width: 1440, height: 900 } }],
     ['tablet-768', { viewport: { width: 768, height: 1024 }, isMobile: true }],
     ['mobile-390', { viewport: { width: 390, height: 844 }, isMobile: true }],
   ];
+  const slideClass = `${ds.prefix}-slide`;
   let slideChecks = 0;
   for (const name of files) {
     for (const [label, options] of viewports) {
-      const tag = `[carbon ${label}] ${name}`;
-      const { page, errors } = await carbonPage(browser, path.join(carbonDir, name), options);
-      const layout = await carbonLayout(page);
+      const tag = `[${ds.name} ${label}] ${name}`;
+      const { page, errors } = await samplePage(browser, path.join(ds.dir, name), options);
+      const layout = await sampleLayout(page, ds);
       assertCheck(layout.iframes === 0, `${tag}: ${layout.iframes} iframes`);
       assertCheck(layout.docW <= layout.vw, `${tag}: horizontal overflow (scrollWidth=${layout.docW} > clientWidth=${layout.vw})`);
       if (options.viewport.width <= 768) {
         for (const grid of layout.grids) assertCheck(grid.columns <= 1, `${tag}: ${grid.name} has ${grid.columns} columns at ${options.viewport.width}px`);
       }
 
-      const slides = await page.evaluate(() => document.querySelectorAll('.cj-slide').length);
+      const slides = await page.evaluate((cls) => document.querySelectorAll(`.${cls}`).length, slideClass);
       for (let i = 0; i < slides; i += 1) {
         if (!options.isMobile) {
           await page.keyboard.press(i === 0 ? 'Home' : 'ArrowRight');
-          const shown = await page.evaluate(() => [...document.querySelectorAll('.cj-slide')].findIndex((s) => s.classList.contains('cj-slide--current')));
+          const shown = await page.evaluate((cls) => [...document.querySelectorAll(`.${cls}`)].findIndex((s) => s.classList.contains(`${cls}--current`)), slideClass);
           assertCheck(shown === i, `${tag}: arrow key showed slide ${shown + 1}, expected ${i + 1}`);
         }
-        const fit = await slideOverflow(page, i);
+        const fit = await slideOverflow(page, ds, i);
         if (!options.isMobile) assertCheck(fit.width === 1280 && fit.height === 720, `${tag} slide ${i + 1}: frame is ${fit.width}x${fit.height}, expected 1280x720`);
         assertCheck(!fit.scroll && fit.out.length === 0, `${tag} slide ${i + 1}/${slides}: content overflows the slide ${fit.out.join(', ')}`);
         slideChecks += 1;
@@ -283,38 +318,37 @@ async function auditCarbon(browser) {
         assertCheck(single, `${tag}: desktop deck scrolls the page (double scroll)`);
       }
 
-      if (label === 'desktop-1440') await carbonBehavior(page, name, tag);
+      if (label === 'desktop-1440') await sampleBehavior(page, ds, name, tag);
       if (label === 'mobile-390' && name === 'sample-mockup.html') {
-        await page.click('.cds--header__menu-toggle');
-        await page.waitForTimeout(400); // Carbon animates the side nav width
-        const open = await page.evaluate(() => document.querySelector('.cds--side-nav').getBoundingClientRect().width > 200);
-        assertCheck(open, `${tag}: the menu button does not open the side nav`);
-        await page.click('.cds--side-nav__overlay', { position: { x: 360, y: 400 } });
-        await page.waitForTimeout(400);
-        const closed = await page.evaluate(() => document.querySelector('.cds--side-nav').getBoundingClientRect().width < 1);
-        assertCheck(closed, `${tag}: the overlay does not close the side nav`);
+        const width = (selector) => page.evaluate((s) => document.querySelector(s).getBoundingClientRect().width, selector);
+        await page.click(ds.menu.open);
+        if (ds.menu.wait) await page.waitForTimeout(ds.menu.wait);
+        assertCheck((await width(ds.menu.panel)) > 200, `${tag}: the menu button does not open the navigation`);
+        await page.click(ds.menu.close, { position: { x: 360, y: 400 } });
+        if (ds.menu.wait) await page.waitForTimeout(ds.menu.wait);
+        assertCheck((await width(ds.menu.panel)) < 1, `${tag}: the backdrop does not close the navigation`);
       }
       assertCheck(errors.length === 0, `${tag}: console/page errors: ${errors.join('; ')}`);
       await page.close();
     }
   }
-  console.log(`OK: [carbon] audited ${files.length} samples at 1440, 768 and 390 (${slideChecks} slide checks)`);
+  console.log(`OK: [${ds.name}] audited ${files.length} samples at 1440, 768 and 390 (${slideChecks} slide checks)`);
 }
 
-async function carbonBehavior(page, name, tag) {
+async function sampleBehavior(page, ds, name, tag) {
   const toggle = page.locator('[data-table-toggle]:visible').first();
   if (await toggle.count()) {
     await toggle.click();
-    const shown = await toggle.evaluate((button) => {
+    const shown = await toggle.evaluate((button, hidden) => {
       const table = document.getElementById(button.getAttribute('aria-controls'));
-      return button.getAttribute('aria-expanded') === 'true' && !table.classList.contains('cds--visually-hidden');
-    });
+      return button.getAttribute('aria-expanded') === 'true' && !table.classList.contains(hidden);
+    }, ds.hidden);
     assertCheck(shown, `${tag}: the データ表 button does not show the chart's table`);
   }
   if (name.startsWith('sample-dashboard')) {
-    await page.click('.cds--content-switcher-btn:nth-child(2)');
+    await page.click(ds.switcher);
     const switched = await page.evaluate(() => !document.getElementById('trend-month').checkVisibility() && document.getElementById('trend-quarter').checkVisibility());
-    assertCheck(switched, `${tag}: the content switcher does not swap the panels`);
+    assertCheck(switched, `${tag}: the month / quarter switcher does not swap the panels`);
     await page.selectOption('#dept', '法人');
     const rows = await page.evaluate(() => [...document.querySelectorAll('#people tr')].filter((row) => !row.hidden).length);
     assertCheck(rows === 2, `${tag}: the department filter shows ${rows} rows, expected 2`);
@@ -354,7 +388,7 @@ async function main() {
       isMobile: true,
     });
     await auditSamples(browser);
-    await auditCarbon(browser);
+    for (const ds of DESIGN_SYSTEMS) await auditDesignSystem(browser, ds);
   } finally {
     await browser.close();
   }
