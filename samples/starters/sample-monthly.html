@@ -108,6 +108,71 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .rating-worse, .rating-better, .rating-notable { font-weight: 700; }
 .rating-worse { color: var(--bad, var(--ink)); }
 
+/* 流れ図：番号つきの手順を矢印でつなぐ。縦に積み、番号は枠の左に置く。横 769px 以上で 3 段以下のときだけ横に並べる
+   （4 段以上を横に並べると枠が狭く、言葉の途中で折り返すため）。文字は AI が書き、位置は CSS が決める */
+.flow { display: flex; flex-direction: column; gap: 22px; margin: 12px 0 20px; padding: 0; list-style: none; counter-reset: flow; }
+.flow > li { display: flex; flex-direction: column; min-width: 0; margin: 0; counter-increment: flow; }
+.flow > li > p { position: relative; flex: 1 1 auto; min-width: 0; margin: 0; padding: 12px 14px 12px 52px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; word-break: auto-phrase; }
+.flow > li > p::before { content: counter(flow); position: absolute; top: 11px; left: 14px; display: flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--brand-tint); color: var(--brand); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.flow > li > p > b { display: block; margin-bottom: 2px; }
+/* 矢印は枠の外、間のすきまの中央に出す（上 7px + 高さ 8px − 下 15px = 0 なので、すきまは 22px のまま） */
+.flow > li:not(:last-child)::after { content: ""; flex: none; align-self: center; width: 0; height: 0; margin: 7px 0 -15px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--muted); }
+@media (min-width: 769px) {
+  .flow:not(:has(> li:nth-child(4))) { flex-direction: row; gap: 28px; }
+  .flow:not(:has(> li:nth-child(4))) > li { flex: 1 1 0; flex-direction: row; align-items: center; }
+  .flow:not(:has(> li:nth-child(4))) > li > p { align-self: stretch; padding: 12px 14px; }
+  .flow:not(:has(> li:nth-child(4))) > li > p::before { position: static; margin-bottom: 8px; }
+  /* 横に並べるときは右向き（左 10px + 幅 8px − 右 18px = 0 なので、どの枠も同じ幅になる） */
+  .flow:not(:has(> li:nth-child(4))) > li:not(:last-child)::after { margin: 0 -18px 0 10px; border: 6px solid transparent; border-right: 0; border-left: 8px solid var(--muted); }
+}
+
+/* グラフ：棒・線・点は SVG、指標名・値・月は HTML の文字。色はトークンから取り、白黒で印刷しても当月が濃く残る */
+.chart-guide { margin: 16px 0 8px; }
+.charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 28px; }
+.chart { margin: 0; min-width: 0; }
+.chart figcaption { font-size: 0.875rem; line-height: 1.5; }
+.chart-name { display: block; font-weight: 700; }
+.chart-value { display: block; font-variant-numeric: tabular-nums; }
+.chart svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
+.chart .mark { fill: color-mix(in srgb, var(--brand) 30%, var(--surface)); }
+.chart .mark-now { fill: var(--brand); }
+.chart .mark-bad { fill: var(--bad, var(--brand)); }
+.chart circle.mark-now { stroke: var(--surface); stroke-width: 1.5; }
+.chart .axis { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.chart .grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+.chart .trend-line { fill: none; stroke: color-mix(in srgb, var(--brand) 55%, var(--surface)); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.chart-ticks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 4px; color: var(--muted); font-size: 0.75rem; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
+.chart-ticks .now { color: var(--ink); font-weight: 700; }
+/* 目盛りの文字は折り返さず、目盛りの幅より長ければ中央からはみ出させる。1 月の下の年は次の行に置く（当月の年は右端をそろえる） */
+.chart-ticks > span { position: relative; display: flex; justify-content: center; white-space: nowrap; }
+.chart-ticks:has(.tick-year) { padding-bottom: 1.4em; }
+.chart-ticks .tick-year { position: absolute; top: 100%; color: var(--muted); font-weight: 400; }
+.chart-ticks .now .tick-year { right: 0; }
+.chart-scale { margin: 2px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+
+/* 回収のグラフ（standard-doc の scripts/payback-chart.mjs が描く）：累積費用は破線、累積効果は実線。
+   文字は HTML で、SVG の中の位置（--x・--y の割合）に置く。線の名前と値はグラフの右の欄に、
+   累積効果は線の端の上、累積費用は線の端の下に置く（上の端にあっても欄からはみ出さず、2 つが重ならない） */
+.chart-wide { margin: 16px 0 20px; }
+.chart-plot { display: grid; grid-template-columns: minmax(0, 1fr) var(--end-width, 4em); column-gap: 6px; margin-top: 16px; }
+.chart-plot > svg, .chart-marks { grid-area: 1 / 1; }
+.chart-plot > svg { margin-top: 0; }
+.chart-ends { grid-area: 1 / 2; }
+.chart-plot > .chart-ticks { grid-column: 1; }
+.chart-marks, .chart-ends { position: relative; }
+.chart-label { position: absolute; left: var(--x); top: var(--y); font-size: 0.8125rem; line-height: 1.4; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.label-effect, .label-cost { left: 0; font-weight: 700; }
+.label-effect { top: max(-0.6em, calc(var(--y) - 2.8em)); color: var(--brand); }
+.label-cost { top: max(var(--y), 2.2em); color: var(--muted); }
+.label-payback { color: var(--brand); transform: translate(4px, calc(-100% - 2px)); }
+.label-trial { color: var(--brand); transform: translate(-50%, 4px); }
+.chart .cost-line, .chart .effect-line { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.chart .cost-line { stroke: var(--muted); stroke-dasharray: 6 4; }
+.chart .effect-line { stroke: var(--brand); }
+.chart .payback-mark { fill: var(--brand); stroke: var(--surface); stroke-width: 2; }
+.chart .trial-band { fill: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
+.chart .payback-rule { stroke: var(--brand); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+
 .doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
 
 @media (max-width: 768px) {
@@ -124,6 +189,12 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   tbody th { position: sticky; left: 0; background: var(--surface); }
   .ask dl { grid-template-columns: 1fr; gap: 0; }
   .ask dd + dt { margin-top: 6px; }
+  /* 1 列に積み、1 つのグラフは「指標名と値｜グラフ」の横並びにして縦に長くしない */
+  .charts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .charts .chart { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; align-items: start; }
+  .charts .chart > :not(figcaption) { grid-column: 2; }
+  .charts .chart figcaption { grid-row: 1 / span 3; }
+  .charts .chart svg { margin-top: 2px; }
 }
 
 @page {
@@ -143,7 +214,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
   .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
   .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
-  li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
+  li, .summary, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
+  /* 5 項目までの箇条書きは途中でページを分けない */
+  :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
+  .chart-guide { break-after: avoid; }
+  .chart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
   tbody th { position: static; }
@@ -164,6 +239,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
       <div><dt>作成者</dt><dd>営業企画課 佐藤</dd></div>
       <div><dt>版</dt><dd>1.0（確定）</dd></div>
       <div><dt>取り扱い</dt><dd>社外秘</dd></div>
+      <div class="wide"><dt>読み手</dt><dd>営業部長と各課長（来月の対応の確認）</dd></div>
     </dl>
   </header>
 
@@ -193,9 +269,38 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
       <p class="note">成約率は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。</p>
       <p class="note">解約は前月が 10 社未満と小さいため、増減率を出していません。</p>
       <p class="note">評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。</p>
+      <p class="chart-guide">2026 年 8〜11 月の推移です。濃い色が 11 月、赤は悪化です。棒は 0 から描いています。折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。</p>
+      <div class="charts">
+        <figure class="chart">
+          <figcaption><span class="chart-name">売上<span class="unit">（万円）</span></span><span class="chart-value">1,310 万円</span></figcaption>
+          <svg viewBox="0 0 160 60" role="img" aria-label="売上の推移（棒は 0 から）：2026-08 1,120 万円、2026-09 1,180 万円、2026-10 1,245 万円、2026-11 1,310 万円。当月は 1,310 万円。"><rect class="mark" x="10" y="13.3" width="20" height="42.7" data-value="1120"/><rect class="mark" x="50" y="11" width="20" height="45" data-value="1180"/><rect class="mark" x="90" y="8.5" width="20" height="47.5" data-value="1245"/><rect class="mark mark-now" x="130" y="6" width="20" height="50" data-value="1310"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
+          <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><span class="chart-name">新規顧客<span class="unit">（社）</span></span><span class="chart-value">12 社 <span class="rating rating-worse">悪化</span></span></figcaption>
+          <svg viewBox="0 0 160 60" role="img" aria-label="新規顧客の推移（棒は 0 から）：2026-08 13 社、2026-09 14 社、2026-10 17 社、2026-11 12 社。当月は 12 社、評価は悪化。"><rect class="mark" x="10" y="17.8" width="20" height="38.2" data-value="13"/><rect class="mark" x="50" y="14.8" width="20" height="41.2" data-value="14"/><rect class="mark" x="90" y="6" width="20" height="50" data-value="17"/><rect class="mark mark-now mark-bad" x="130" y="20.7" width="20" height="35.3" data-value="12"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
+          <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><span class="chart-name">解約<span class="unit">（社）</span></span><span class="chart-value">4 社 <span class="rating rating-worse">悪化</span></span></figcaption>
+          <svg viewBox="0 0 160 60" role="img" aria-label="解約の推移（棒は 0 から）：2026-08 3 社、2026-09 3 社、2026-10 2 社、2026-11 4 社。当月は 4 社、評価は悪化。"><rect class="mark" x="10" y="18.5" width="20" height="37.5" data-value="3"/><rect class="mark" x="50" y="18.5" width="20" height="37.5" data-value="3"/><rect class="mark" x="90" y="31" width="20" height="25" data-value="2"/><rect class="mark mark-now mark-bad" x="130" y="6" width="20" height="50" data-value="4"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
+          <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
+        </figure>
+        <figure class="chart">
+          <figcaption><span class="chart-name">成約率<span class="unit">（%）</span></span><span class="chart-value">24.6%</span></figcaption>
+          <svg viewBox="0 0 160 60" role="img" aria-label="成約率の推移（縦軸は 21〜27%）：2026-08 22.4%、2026-09 23.1%、2026-10 24.0%、2026-11 24.6%。当月は 24.6%。"><line class="grid" x1="0" x2="160" y1="6" y2="6"/><line class="grid" x1="0" x2="160" y1="56" y2="56"/><polyline class="trend-line" points="20,44.3 60,38.5 100,31 140,26"/><circle class="mark" cx="20" cy="44.3" r="2.5" data-value="22.4"/><circle class="mark" cx="60" cy="38.5" r="2.5" data-value="23.1"/><circle class="mark" cx="100" cy="31" r="2.5" data-value="24"/><circle class="mark mark-now" cx="140" cy="26" r="4" data-value="24.6"/></svg>
+          <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
+          <p class="chart-scale">縦軸 21〜27%（0 からではない）</p>
+        </figure>
+        <figure class="chart">
+          <figcaption><span class="chart-name">問い合わせ<span class="unit">（件）</span></span><span class="chart-value">240 件 <span class="rating rating-notable">注目</span></span></figcaption>
+          <svg viewBox="0 0 160 60" role="img" aria-label="問い合わせの推移（棒は 0 から）：2026-08 205 件、2026-09 212 件、2026-10 198 件、2026-11 240 件。当月は 240 件、評価は注目。"><rect class="mark" x="10" y="13.3" width="20" height="42.7" data-value="205"/><rect class="mark" x="50" y="11.8" width="20" height="44.2" data-value="212"/><rect class="mark" x="90" y="14.8" width="20" height="41.3" data-value="198"/><rect class="mark mark-now" x="130" y="6" width="20" height="50" data-value="240"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
+          <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
+        </figure>
+      </div>
       <div class="table-wrap">
         <table>
-          <caption>2026-08〜2026-11 の推移</caption>
+          <caption>2026-08〜2026-11 の推移（上のグラフの数値）</caption>
           <thead>
             <tr><th scope="col">指標</th><th scope="col" class="num">2026-08</th><th scope="col" class="num">2026-09</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">2026-11</th></tr>
           </thead>
@@ -217,7 +322,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
       <h3>解約が 2 社から 4 社に増えた</h3>
       <p>4 社のうち 3 社が、料金改定を理由に挙げています。残り 1 社の理由は確認中です。</p>
       <h3>問い合わせが 198 件から 240 件に増えた</h3>
-      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じきっかけのため、12 月も多い状態が続くとみています。</p>
+      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じきっかけです。12 月も続くかは確認中です。</p>
     </section>
 
     <section aria-labelledby="h-next">
@@ -229,6 +334,8 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
           </thead>
           <tbody>
             <tr><td>理由が未確認の 1 社に、解約の理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
+            <tr><td>新規顧客の減少が 12 月の売上に与える影響を、商談の見込みから確かめる</td><td class="nowrap">佐藤</td><td class="nowrap">2026-12-10</td></tr>
+            <tr><td>12 月前半の問い合わせ件数を数え、多い状態が続いているかを確かめる</td><td class="nowrap">山本</td><td class="nowrap">2026-12-16</td></tr>
             <tr><td>紹介キャンペーンの案を出す</td><td class="nowrap">鈴木</td><td class="nowrap">2026-12-20</td></tr>
           </tbody>
         </table>

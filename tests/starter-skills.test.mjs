@@ -139,6 +139,15 @@ test('the sample proposal recovers its cost in the month its own table computes'
   assert.match(summary, new RegExp(`${month} か月目に回収`), 'the summary must quote the recovery month from the table');
 });
 
+test('the sample monthly report states no forecast and gives every open question an owner and a due date', () => {
+  const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
+  const findings = html.slice(html.indexOf('id="h-findings"'), html.indexOf('id="h-next"'));
+  assert.doesNotMatch(findings, /とみています|見込み|でしょう/, 'findings must not forecast');
+  const open = findings.match(/確認中/g)?.length ?? 0;
+  const rows = [...html.slice(html.indexOf('id="h-next"')).matchAll(/<tr><td>[^<]+<\/td><td class="nowrap">([^<]+)<\/td><td class="nowrap">(\d{4}-\d{2}-\d{2})<\/td><\/tr>/g)];
+  assert.ok(open > 0 && rows.length >= open, `${open} open questions in findings need at least as many rows with owner and due date (found ${rows.length})`);
+});
+
 const monthlyScript = path.join(skillDir('monthly-report'), 'scripts', 'monthly-changes.mjs');
 const sampleCsv = path.join(skillDir('monthly-report'), 'references', 'sample-metrics.csv');
 const runMonthly = (args) => spawnSync('node', [monthlyScript, ...args], { encoding: 'utf8' });
@@ -168,7 +177,7 @@ test('monthly-report rates each change by the polarity and threshold in metrics.
 
 test('monthly-report --trail shows earlier months so streaks can be checked', () => {
   const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
-  assert.match(html, /<caption>2026-08〜2026-11 の推移<\/caption>/);
+  assert.match(html, /<caption>2026-08〜2026-11 の推移（上のグラフの数値）<\/caption>/);
   assert.match(html, /売上<span class="unit">（万円）<\/span><\/th><td class="num">1,120<\/td><td class="num">1,180<\/td><td class="num">1,245<\/td><td class="num">1,310<\/td>/);
   const sample = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
   const squash = (s) => s.replace(/\s+/g, ' ');
@@ -190,6 +199,7 @@ test('monthly-report refuses malformed CSV and warns on unreadable cells', () =>
     const cols = runMonthly([write('cols.csv', '月,売上（万円）,解約（社）\n2026-10,1\n')]);
     assert.equal(cols.status, 1);
     assert.match(cols.stderr, /2 行目の列の数が見出しと違います/);
+    assert.match(cols.stderr, /引用符で囲んでいない桁区切りのカンマ.*"1,245" と書く/, 'the error names the usual cause');
 
     const odd = runMonthly([write('odd.csv', '月,A,"B <x>"\n2026/1,0,N/A\n2025-12,10,3\n')]);
     assert.equal(odd.status, 0);
@@ -236,6 +246,157 @@ test('monthly-report explains every dash and refuses rules it cannot apply', () 
     assert.match(bad({ name: '率', unit: '%', better: 'up', threshold: { pct: 5 } }).stderr, /率の指標のため増減率を出しません/);
     assert.match(bad({ name: '件', unit: '件', better: 'up', minBase: 10, threshold: { pct: 5 } }).stderr, /threshold\.diff も書いて/);
     assert.match(bad({ name: '件', unit: '件', better: 'up', digits: 1.5 }).stderr, /digits は 0〜4 の整数/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('monthly-report draws one chart per metric from the same numbers as the tables', () => {
+  const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
+  const csv = fs.readFileSync(sampleCsv, 'utf8').trim().split('\n').slice(1).map((line) => line.match(/"[^"]*"|[^,]+/g).map((c) => c.replace(/"/g, '')));
+  const figures = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+  assert.equal(figures.length, 5, 'one chart per metric');
+  assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移（上のグラフの数値）</caption>'), 'charts come before the table of their numbers');
+  assert.match(html, /<p class="chart-guide">2026 年 8〜11 月の推移です。濃い色が 11 月、赤は悪化です。棒は 0 から描いています。折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。<\/p>/);
+  assert.match(figures[0], /<div class="chart-ticks" aria-hidden="true"><span>8月<\/span><span>9月<\/span><span>10月<\/span><span class="now">11月<\/span><\/div>/);
+  figures.forEach((fig, i) => {
+    const column = csv.map((row) => Number(row[i + 1].replace(/,/g, '')));
+    const marks = [...fig.matchAll(/<(rect|circle) class="([^"]+)"[^>]*data-value="([^"]+)"/g)];
+    assert.deepEqual(marks.map((m) => Number(m[3])), column, `chart ${i}: values differ from the CSV`);
+    assert.match(marks.at(-1)[2], /mark-now/, `chart ${i}: the current month is marked`);
+    const label = fig.match(/aria-label="([^"]+)"/)[1];
+    for (const v of column) assert.ok(label.includes(v.toLocaleString('ja-JP', { maximumFractionDigits: 2 })), `chart ${i}: aria-label lacks ${v}`);
+    assert.match(fig, /role="img"/);
+    if (marks[0][1] === 'rect') {
+      const heights = [...fig.matchAll(/<rect [^>]*height="([^"]+)"/g)].map((m) => Number(m[1]));
+      const max = Math.max(...column);
+      heights.forEach((h, k) => assert.ok(Math.abs(h / 50 - column[k] / max) < 0.01, `chart ${i}: bar ${k} does not start at 0`));
+    } else {
+      assert.match(fig, /<p class="chart-scale">縦軸 21〜27%（0 からではない）<\/p>/);
+    }
+  });
+  assert.match(figures[1], /<span class="rating rating-worse">悪化<\/span>[\s\S]*class="mark mark-now mark-bad"/);
+  assert.match(figures[0], /<span class="chart-value">1,310 万円<\/span>/);
+
+  assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
+  const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
+  assert.doesNotMatch(off, /<svg|chart-guide/);
+  assert.match(off, /2026-11 の推移<\/caption>/, 'without charts the trend table keeps its plain caption');
+});
+
+test('a rate line spans at least twice its threshold, so a move below the threshold stays flat', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-scale-'));
+  try {
+    const csv = path.join(tmpDir, 'rate.csv');
+    fs.writeFileSync(csv, '月,成約率（%）,定着率（%）\n2026-08,22.4,98.6\n2026-09,23.1,99.1\n2026-10,24.0,99.4\n2026-11,24.6,99.8\n');
+    const rules = path.join(tmpDir, 'rules.json');
+    fs.writeFileSync(rules, JSON.stringify({ metrics: [{ name: '成約率', unit: '%', better: 'up', threshold: { diff: 3 } }, { name: '定着率', unit: '%', better: 'up' }] }));
+    const html = runMonthly([csv, '--metrics', rules, '--trail', '2']).stdout;
+    const [rate, plain] = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+    const rise = (fig) => {
+      const ys = fig.match(/<polyline class="trend-line" points="([^"]+)"/)[1].split(' ').map((p) => Number(p.split(',')[1]));
+      return (ys[0] - ys.at(-1)) / 50;
+    };
+    const [lo, hi] = rate.match(/縦軸 (\d+)〜(\d+)%/).slice(1).map(Number);
+    assert.ok(hi - lo >= 6, `the axis spans at least 2 × threshold 3pt (got ${lo}〜${hi})`);
+    assert.ok(lo <= 22.4 && hi >= 24.6, 'every value stays on the axis');
+    assert.ok(rise(rate) <= 2.2 / 6 + 0.01, `a 2.2pt rise fills at most 2.2/6 of the height (got ${rise(rate)})`);
+    assert.match(rate, /aria-label="成約率の推移（縦軸は \d+〜\d+%）/);
+    const [plo, phi] = plain.match(/縦軸 (\d+)〜(\d+)%/).slice(1).map(Number);
+    assert.ok(phi - plo >= 4 && phi <= 100, `without a threshold the axis spans at least 4pt and stops at 100% (got ${plo}〜${phi})`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('long monthly charts drop 月 from the ticks and name the year at January', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-ticks-'));
+  try {
+    const csv = path.join(tmpDir, 'long.csv');
+    const months = Array.from({ length: 9 }, (_, k) => `${k < 4 ? 2026 : 2027}-${String(((k + 8) % 12) + 1).padStart(2, '0')}`);
+    fs.writeFileSync(csv, `月,売上（万円）\n${months.map((m, k) => `${m},${100 + k}`).join('\n')}\n`);
+    const html = runMonthly([csv, '--trail', '7']).stdout;
+    const ticks = html.match(/<div class="chart-ticks" aria-hidden="true">(.*?)<\/div>/)[1];
+    assert.equal(ticks, '<span>9</span><span>10</span><span>11</span><span>12</span><span>1<span class="tick-year">2027年</span></span><span>2</span><span>3</span><span>4</span><span class="now">5</span>');
+    assert.match(html, /<p class="chart-guide">2026 年 9 月〜2027 年 5 月の推移です。濃い色が 5 月です。棒は 0 から描いています。<\/p>/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('monthly-report draws no chart for a metric with a missing month', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-charts-'));
+  try {
+    const csv = path.join(tmpDir, 'gap.csv');
+    fs.writeFileSync(csv, '月,売上（万円）,解約（社）\n2026-01,10,1\n2026-02,12,\n2026-03,13,2\n');
+    const html = runMonthly([csv, '--trail', '1']).stdout;
+    assert.equal((html.match(/<figure class="chart">/g) ?? []).length, 1);
+    assert.match(html, /aria-label="売上の推移/);
+    assert.match(html, /解約は値のない月があるため、グラフを描いていません/);
+    const early = runMonthly([csv, '--trail', '1', '--month', '2026-02']).stdout;
+    assert.doesNotMatch(early, /class="charts"|chart-guide/, 'no chart block when every metric misses a month');
+    assert.match(early, /売上、解約は値のない月があるため、グラフを描いていません/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+const paybackScript = path.join(skillDir('standard-doc'), 'scripts', 'payback-chart.mjs');
+
+test('the payback chart in the sample proposal is the script output for its own calculation table', () => {
+  const samplePath = path.join(STARTER_SAMPLES_DIR, 'sample-proposal.html');
+  const html = fs.readFileSync(samplePath, 'utf8');
+  const chart = execFileSync('node', [paybackScript, samplePath, '--trial', '3'], { encoding: 'utf8' });
+  const squash = (s) => s.replace(/\s+/g, ' ');
+  assert.ok(squash(html).includes(squash(chart).trim()), 'sample-proposal.html must embed the payback chart for its own table');
+  const cell = (label) => Number(html.match(new RegExp(`<th scope="row">${label}<span class="unit">[^<]*</span></th><td class="num">\\+?([\\d,]+)</td>`))[1].replace(/,/g, ''));
+  const label = chart.match(/aria-label="([^"]+)"/)[1];
+  assert.match(label, new RegExp(`初期費用 ${cell('初期費用')} から毎月 ${cell('毎月の費用')} 増え、12 か月目に ${cell('初年度の費用')}`));
+  assert.match(label, new RegExp(`累積効果は毎月 ${cell('毎月の効果')} 増え、12 か月目に ${cell('毎月の効果') * 12}`));
+  assert.match(label, new RegExp(`${cell('回収する月')} か月目に回収`));
+  assert.match(chart, new RegExp(`<span class="now">${cell('回収する月')}</span>`));
+  assert.match(chart, /<rect class="trial-band" x="20" y="0" width="120" /, 'the trial band runs from the start to the end of month 3');
+  assert.match(label, new RegExp(`1〜3 か月目は試行の期間で、3 か月目の累積費用は ${cell('試行 3 か月の費用')}`));
+  const text = (cls) => chart.match(new RegExp(`<span class="chart-label ${cls}" style="[^"]+">(.+?)</span>`))?.[1].replace('<br>', ' ');
+  assert.equal(text('label-effect'), `累積効果 ${cell('毎月の効果') * 12}`, 'the effect line is named at its right end');
+  assert.equal(text('label-cost'), `累積費用 ${cell('初年度の費用')}`, 'the cost line is named at its right end');
+  assert.equal(text('label-trial'), '試行', 'the trial band is named inside itself');
+  assert.equal(text('label-payback'), String(cell('初期費用') + cell('毎月の費用') * cell('回収する月')), 'the payback value is labelled on its reference line');
+  assert.match(chart, /<line class="payback-rule" x1="0" x2="260" y1="90" y2="90"\/>/, 'a reference line runs from the axis to the payback point');
+  assert.doesNotMatch(chart, /chart-legend|<text/, 'no legend and no SVG text that would shrink on a narrow screen');
+  assert.ok(html.indexOf('<figure class="chart chart-wide">') > html.indexOf('費用と回収の計算'), 'the chart follows the calculation table');
+  assert.match(html, /<ol class="flow">\s*<li><p><b>/, 'the sample proposal shows the flow component');
+  assert.match(fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'skeleton-proposal.html'), 'utf8'), /<ol class="flow">/);
+});
+
+test('the payback script refuses a table whose recovery month does not follow from its numbers', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'payback-'));
+  const row = (label, value) => `<tr><th scope="row">${label}<span class="unit">（万円）</span></th><td class="num">${value}</td><td></td></tr>`;
+  const write = (rows) => {
+    const file = path.join(tmpDir, 'p.html');
+    fs.writeFileSync(file, `<table><tbody>${rows.join('')}</tbody></table>`);
+    return file;
+  };
+  try {
+    const wrong = spawnSync('node', [paybackScript, write([row('初期費用', 60), row('毎月の費用', 10), row('毎月の効果', 20), row('回収する月', 5)])], { encoding: 'utf8' });
+    assert.equal(wrong.status, 1);
+    assert.match(wrong.stderr, /回収する月」5 が、初期費用 ÷ 差し引き（切り上げ）= 6 と合いません/);
+    const never = spawnSync('node', [paybackScript, write([row('初期費用', 60), row('毎月の費用', 20), row('毎月の効果', 20)])], { encoding: 'utf8' });
+    assert.equal(never.status, 1);
+    assert.match(never.stderr, /回収しません/);
+    const late = spawnSync('node', [paybackScript, write([row('初期費用', 100), row('毎月の費用', 2), row('毎月の効果', 8)])], { encoding: 'utf8' });
+    assert.equal(late.status, 0);
+    assert.match(late.stdout, /17 か月目に回収（16〜17 か月目の間で累積が並ぶ）/);
+    assert.match(late.stdout, /19 か月目に/, 'the axis runs two months past a recovery later than 12 months');
+    const table = [row('初期費用', 60), row('毎月の費用', 10), row('毎月の効果', 20)];
+    const trialRow = (value) => `<tr><th scope="row">試行 3 か月の費用<span class="unit">（万円）</span></th><td class="num">${value}</td><td></td></tr>`;
+    const badTrial = spawnSync('node', [paybackScript, write([...table, trialRow(80)]), '--trial', '3'], { encoding: 'utf8' });
+    assert.equal(badTrial.status, 1);
+    assert.match(badTrial.stderr, /試行 3 か月の費用」80 が、初期費用 \+ 毎月の費用 × 3 = 90 と合いません/);
+    const longTrial = spawnSync('node', [paybackScript, write(table), '--trial', '12'], { encoding: 'utf8' });
+    assert.equal(longTrial.status, 1);
+    assert.match(longTrial.stderr, /--trial 12 が横軸の月数（12 か月）以上です/);
+    assert.doesNotMatch(execFileSync('node', [paybackScript, write(table)], { encoding: 'utf8' }), /trial/, 'no band without --trial');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
