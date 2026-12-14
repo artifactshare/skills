@@ -302,7 +302,8 @@ ${rows}
 }
 
 
-// グラフは棒・線・点だけを SVG で描き、指標名・値・月は HTML の文字で書く（狭い画面でも文字が縮まない）。
+// グラフは棒・線・点だけを SVG で描き、指標名・評価・月は HTML の文字で書く（狭い画面でも文字が縮まない）。
+// 当月の値は主要な数字と表にあるので、グラフの下には書かない（値はすべて aria-label に入れる）。
 const CHART_W = 160;
 const CHART_H = 60;
 const CHART_TOP = 6;
@@ -387,7 +388,7 @@ function chartFigure(it, chart) {
   const ticks = ticksHtml(chart.points);
   const scale = chart.kind === 'line' ? `\n      <p class="chart-scale">縦軸 ${chart.lo}〜${chart.hi}${escapeHtml(it.unit)}（0 からではない）</p>` : '';
   return `    <figure class="chart">
-      <figcaption><span class="chart-name">${labelHtml(it)}</span><span class="chart-value">${escapeHtml(withUnit(it, it.value))}${rating}</span></figcaption>
+      <figcaption><span class="chart-name">${labelHtml(it)}${rating}</span></figcaption>
       ${chartSvg(it, chart)}
       <div class="chart-ticks" aria-hidden="true">${ticks}</div>${scale}
     </figure>`;

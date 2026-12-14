@@ -143,7 +143,6 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart { margin: 0; min-width: 0; }
 .chart figcaption { font-size: 0.875rem; line-height: 1.5; }
 .chart-name { display: block; font-weight: 700; }
-.chart-value { display: block; font-variant-numeric: tabular-nums; }
 .chart svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
 .chart .mark { fill: color-mix(in srgb, var(--brand) 30%, var(--surface)); }
 .chart .mark-now { fill: var(--brand); }
@@ -210,7 +209,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   tbody th { position: sticky; left: 0; background: var(--surface); }
   .ask dl { grid-template-columns: 1fr; gap: 0; }
   .ask dd + dt { margin-top: 6px; }
-  /* 1 列に積み、1 つのグラフは「指標名と値｜グラフ」の横並びにして縦に長くしない */
+  /* 1 列に積み、1 つのグラフは「指標名と評価｜グラフ」の横並びにして縦に長くしない */
   .charts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .charts .chart { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; align-items: start; }
   .charts .chart > :not(figcaption) { grid-column: 2; }

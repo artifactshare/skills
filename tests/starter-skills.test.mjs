@@ -276,8 +276,8 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
       assert.match(fig, /<p class="chart-scale">縦軸 21〜27%（0 からではない）<\/p>/);
     }
   });
-  assert.match(figures[1], /<span class="rating rating-worse">悪化<\/span>[\s\S]*class="mark mark-now mark-bad"/);
-  assert.match(figures[0], /<span class="chart-value">1,310 万円<\/span>/);
+  assert.match(figures[1], /<span class="chart-name">新規顧客<span class="unit">（社）<\/span> <span class="rating rating-worse">悪化<\/span><\/span>[\s\S]*class="mark mark-now mark-bad"/, 'a worse metric shows the word next to its name, not only red');
+  for (const fig of figures) assert.doesNotMatch(fig.match(/<figcaption>([\s\S]*?)<\/figcaption>/)[1], /\d/, 'the caption repeats no number from the tables');
 
   assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
   const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
