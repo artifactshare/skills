@@ -108,14 +108,23 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .rating-worse, .rating-better, .rating-notable { font-weight: 700; }
 .rating-worse { color: var(--bad, var(--ink)); }
 
-/* 流れ図：番号つきの手順を矢印でつなぐ。横に並べ、768px 以下では縦に積む。文字は AI が書き、位置は CSS が決める */
-.flow { display: flex; gap: 28px; margin: 12px 0 20px; padding: 0; list-style: none; counter-reset: flow; }
-.flow > li { flex: 1 1 0; min-width: 0; display: flex; align-items: center; margin: 0; counter-increment: flow; }
-.flow > li > p { flex: 1 1 auto; align-self: stretch; min-width: 0; margin: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.9375rem; line-height: 1.6; }
-.flow > li > p::before { content: counter(flow); display: flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; margin-bottom: 8px; border: 1.5px solid var(--brand); border-radius: 50%; color: var(--brand); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* 流れ図：番号つきの手順を矢印でつなぐ。縦に積み、番号は枠の左に置く。横 769px 以上で 3 段以下のときだけ横に並べる
+   （4 段以上を横に並べると枠が狭く、言葉の途中で折り返すため）。文字は AI が書き、位置は CSS が決める */
+.flow { display: flex; flex-direction: column; gap: 22px; margin: 12px 0 20px; padding: 0; list-style: none; counter-reset: flow; }
+.flow > li { display: flex; flex-direction: column; min-width: 0; margin: 0; counter-increment: flow; }
+.flow > li > p { position: relative; flex: 1 1 auto; min-width: 0; margin: 0; padding: 12px 14px 12px 52px; border: 1px solid var(--line); border-radius: 4px; font-size: 0.9375rem; line-height: 1.6; text-wrap: pretty; word-break: auto-phrase; }
+.flow > li > p::before { content: counter(flow); position: absolute; top: 11px; left: 14px; display: flex; align-items: center; justify-content: center; width: 1.625rem; height: 1.625rem; border-radius: 50%; background: var(--brand-tint); color: var(--brand); font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .flow > li > p > b { display: block; margin-bottom: 2px; }
-/* 矢印は手順の枠の外、間のすきまに出す（左 10px + 幅 8px − 右 18px = 0 なので、どの枠も同じ幅になる） */
-.flow > li:not(:last-child)::after { content: ""; flex: none; width: 0; height: 0; margin: 0 -18px 0 10px; border-left: 8px solid var(--muted); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+/* 矢印は枠の外、間のすきまの中央に出す（上 7px + 高さ 8px − 下 15px = 0 なので、すきまは 22px のまま） */
+.flow > li:not(:last-child)::after { content: ""; flex: none; align-self: center; width: 0; height: 0; margin: 7px 0 -15px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--muted); }
+@media (min-width: 769px) {
+  .flow:not(:has(> li:nth-child(4))) { flex-direction: row; gap: 28px; }
+  .flow:not(:has(> li:nth-child(4))) > li { flex: 1 1 0; flex-direction: row; align-items: center; }
+  .flow:not(:has(> li:nth-child(4))) > li > p { align-self: stretch; padding: 12px 14px; }
+  .flow:not(:has(> li:nth-child(4))) > li > p::before { position: static; margin-bottom: 8px; }
+  /* 横に並べるときは右向き（左 10px + 幅 8px − 右 18px = 0 なので、どの枠も同じ幅になる） */
+  .flow:not(:has(> li:nth-child(4))) > li:not(:last-child)::after { margin: 0 -18px 0 10px; border: 6px solid transparent; border-right: 0; border-left: 8px solid var(--muted); }
+}
 
 /* グラフ：棒・線・点は SVG、指標名・値・月は HTML の文字。色はトークンから取り、白黒で印刷しても当月が濃く残る */
 .chart-guide { margin: 16px 0 8px; }
@@ -173,9 +182,6 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   tbody th { position: sticky; left: 0; background: var(--surface); }
   .ask dl { grid-template-columns: 1fr; gap: 0; }
   .ask dd + dt { margin-top: 6px; }
-  .flow { flex-direction: column; gap: 22px; }
-  .flow > li { flex-direction: column; align-items: stretch; }
-  .flow > li:not(:last-child)::after { align-self: center; margin: 7px 0 -15px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid var(--muted); border-bottom: 0; }
   /* 1 列に積み、1 つのグラフは「指標名と値｜グラフ」の横並びにして縦に長くしない */
   .charts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .charts .chart { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; align-items: start; }
@@ -206,8 +212,6 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart-guide { break-after: avoid; }
   .chart, .chart-legend li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  /* 5 項目までの箇条書きは途中でページを分けない */
-  :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
   tbody th { position: static; }
