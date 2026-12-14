@@ -9,9 +9,7 @@
  *   - 0 card overflow outside slide boundaries on mobile
  *   - Desktop single-scroll check (no double scrollbar)
  *   - Install modal open/close & 7-palette switching
- * And every bundled sample (samples/<type>/sample-*.html, including the starter showcase samples in
- * samples/starters/) and starter template
- * (skills/<starter>/references/template.html) at 390px: 0 horizontal overflow.
+ * And every bundled sample (samples/<type>/sample-*.html) at 390px: 0 horizontal overflow.
  * And every carbon and fluent sample (samples/carbon/sample-*.html, samples/fluent/sample-*.html) at 1440, 768 and 390:
  *   - 0 console.error / pageerror, 0 iframes, 0 horizontal overflow
  *   - multi-column grids (dashboard tiles, slide columns, form rows) in 1 column at 768px and below
@@ -24,7 +22,6 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { STARTER_SKILLS } from './build-skills.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -176,8 +173,7 @@ async function auditSamples(browser) {
         .readdirSync(path.join(rootDir, 'samples', dir.name))
         .filter((name) => /^sample-.+\.html$/.test(name))
         .map((name) => path.join(rootDir, 'samples', dir.name, name)),
-    )
-    .concat(STARTER_SKILLS.map((name) => path.join(rootDir, 'skills', name, 'references', 'template.html')));
+    );
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
   for (const file of files) {
     await page.goto(pathToFileURL(file).href);
@@ -191,7 +187,7 @@ async function auditSamples(browser) {
     );
   }
   await page.close();
-  console.log(`OK: [mobile-390] audited ${files.length} bundled samples and starter templates`);
+  console.log(`OK: [mobile-390] audited ${files.length} bundled samples`);
 }
 
 // The design-system skills (carbon, fluent) share one audit. Each entry names its samples folder,

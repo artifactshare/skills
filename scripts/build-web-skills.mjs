@@ -13,7 +13,6 @@
  *   - references/charts.md, icons.md, components.md and the Carbon LICENSE files
  * fluent-web.zip has the same shape, made by the fluent bundler (light theme), with the Fluent UI
  * LICENSE files.
- * <starter>-web.zip (one per STARTER_SKILLS entry) copies skills/<starter>/ without scripts/.
  * Every .zip has
  *   - ZERO executable scripts (.js/.py/.sh) and ZERO OS metadata (.DS_Store/__MACOSX)
  */
@@ -24,7 +23,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
-import { STARTER_SKILLS } from './build-skills.mjs';
 import { bundle } from '../skills/carbon/scripts/bundle.mjs';
 import { expandCharts } from '../skills/carbon/scripts/charts.mjs';
 import { parseCss, stylesheetClasses } from '../skills/carbon/scripts/shared/css.mjs';
@@ -380,10 +378,6 @@ function main() {
   writeZip('dads-web.zip', allInOneEntries);
   writeZip('carbon-web.zip', carbonWebEntries());
   writeZip('fluent-web.zip', fluentWebEntries());
-
-  for (const name of STARTER_SKILLS) {
-    writeZip(`${name}-web.zip`, starterEntries(name));
-  }
 }
 
 // ---- carbon-web.zip -------------------------------------------------------------------------
@@ -769,21 +763,6 @@ function fluentWebEntries() {
     { name: 'LICENSES/fluent-charts.txt', content: license('fluent-charts') },
     { name: 'LICENSES/fluent-icons.txt', content: license('fluent-icons') },
   ];
-}
-
-const SCRIPT_FILE = /\.(js|mjs|cjs|py|sh)$/i;
-const OS_METADATA = /(^|\/)(\.DS_Store|__MACOSX)(\/|$)/;
-
-// Web / cloud AI cannot run scripts: drop scripts/ and any script file; SKILL.md carries the by-hand fallback.
-function starterEntries(name) {
-  const skillDir = path.join(rootDir, 'skills', name);
-  return fs
-    .readdirSync(skillDir, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile())
-    .map((entry) => path.relative(skillDir, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'))
-    .filter((rel) => !rel.startsWith('scripts/') && !SCRIPT_FILE.test(rel) && !OS_METADATA.test(rel))
-    .sort((a, b) => (a === 'SKILL.md' ? -1 : b === 'SKILL.md' ? 1 : a.localeCompare(b)))
-    .map((rel) => ({ name: rel, content: fs.readFileSync(path.join(skillDir, rel)) }));
 }
 
 function writeZip(fileName, entries) {

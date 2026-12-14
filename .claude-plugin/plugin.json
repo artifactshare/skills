@@ -10,9 +10,6 @@
   "skills": [
     "./skills/dads",
     "./skills/carbon",
-    "./skills/fluent",
-    "./skills/standard-doc",
-    "./skills/meeting-minutes",
-    "./skills/monthly-report"
+    "./skills/fluent"
   ]
 }

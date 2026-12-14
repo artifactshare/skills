@@ -1,9 +1,0 @@
-{
-  "metrics": [
-    { "name": "売上", "unit": "万円", "better": "up", "threshold": { "pct": 10 } },
-    { "name": "新規顧客", "unit": "社", "better": "up", "threshold": { "pct": 20 } },
-    { "name": "解約", "unit": "社", "better": "down", "minBase": 10, "threshold": { "diff": 1 } },
-    { "name": "成約率", "unit": "%", "better": "up", "digits": 1, "threshold": { "diff": 3 } },
-    { "name": "問い合わせ", "unit": "件", "better": "none", "threshold": { "pct": 20 } }
-  ]
-}

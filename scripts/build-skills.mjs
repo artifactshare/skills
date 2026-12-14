@@ -18,36 +18,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const checkMode = process.argv.includes('--check');
 
-// Hand-written starter skills. The build inlines src/starters/house-style.css into the <style> of every
-// starter template (skills/<starter>/references/*.html) and showcase sample (samples/starters/*.html).
-// Samples keep their own tokens block, which is how they show a company's rebrand.
-export const STARTER_SKILLS = ['standard-doc', 'meeting-minutes', 'monthly-report'];
-export const HOUSE_STYLE_PATH = path.join(rootDir, 'src', 'starters', 'house-style.css');
-export const STARTER_SAMPLES_DIR = path.join(rootDir, 'samples', 'starters');
-const TOKENS_BLOCK = /\/\* ===== 会社に合わせて変える所：ここから ===== \*\/\n[\s\S]*?\/\* ===== 会社に合わせて変える所：ここまで ===== \*\/\n/;
-
-export function inlineHouseStyle(html, css, { keepTokens = false } = {}) {
-  const style = html.match(/<style>\n([\s\S]*?)<\/style>/);
-  if (!style) throw new Error('no <style> block to fill with house-style.css');
-  let next = css;
-  if (keepTokens) {
-    const own = style[1].match(TOKENS_BLOCK);
-    if (!own) throw new Error('sample <style> has no 会社に合わせて変える所 tokens block');
-    next = css.replace(TOKENS_BLOCK, () => own[0]);
-  }
-  return html.replace(style[0], () => `<style>\n${next}</style>`);
-}
-
-export function houseStyleTargets() {
-  const htmlIn = (dir) =>
-    fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => path.join(dir, f)) : [];
-  const templates = STARTER_SKILLS.flatMap((name) => htmlIn(path.join(rootDir, 'skills', name, 'references')))
-    .filter((file) => fs.readFileSync(file, 'utf8').includes('<style>'))
-    .map((file) => ({ file, keepTokens: false }));
-  const samples = htmlIn(STARTER_SAMPLES_DIR).map((file) => ({ file, keepTokens: true }));
-  return [...templates, ...samples];
-}
-
 const drifts = [];
 const expected = new Set();
 
@@ -300,11 +270,6 @@ function main() {
     }
   }
 
-  const houseStyle = fs.readFileSync(HOUSE_STYLE_PATH, 'utf8');
-  for (const { file, keepTokens } of houseStyleTargets()) {
-    syncText(inlineHouseStyle(fs.readFileSync(file, 'utf8'), houseStyle, { keepTokens }), file);
-  }
-
   if (checkMode && drifts.length > 0) {
     console.error(`Skill package drift detected (${drifts.length} files):`);
     for (const d of drifts.slice(0, 20)) console.error(`  - ${d}`);
@@ -315,14 +280,11 @@ function main() {
   for (const skill of SKILLS) {
     validateSkillMd(path.join(rootDir, 'skills', skill.name), skill.name);
   }
-  for (const name of STARTER_SKILLS) {
-    validateSkillMd(path.join(rootDir, 'skills', name), name);
-  }
 
   const names = SKILLS.map((skill) => skill.name).join(', ');
   console.log(
     checkMode
-      ? `Validated ${SKILLS.length + STARTER_SKILLS.length} standalone skill packages (0 drift, all frontmatter & links OK).`
+      ? `Validated ${SKILLS.length} standalone skill packages (0 drift, all frontmatter & links OK).`
       : `Built ${SKILLS.length} standalone skill packages (${names}).`,
   );
 }
