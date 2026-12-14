@@ -6,6 +6,7 @@
   --line: #d8d4cc;           /* 罫線 */
   --surface: #ffffff;        /* 紙の色 */
   --surface-alt: #f6f4ef;    /* 表の見出し・要旨の背景 */
+  --bad: #a3361c;            /* 「悪化」の文字色。色を付けないなら var(--ink) にする（言葉は残る） */
   --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", "Noto Sans JP", sans-serif;
   --page-width: 46rem;       /* 本文の幅。1 行 40 字前後が読みやすい */
 }
@@ -13,8 +14,7 @@
 
 /* ここから下は全スターター共通の部品。変えるときは全部の資料に効く */
 :root {
-  --brand-tint: color-mix(in srgb, var(--brand) 6%, var(--surface));
-  --brand-line: color-mix(in srgb, var(--brand) 35%, var(--surface));
+  --brand-tint: color-mix(in srgb, var(--brand) 8%, var(--surface));
   --step-0: 1rem;
   --step-1: 1.125rem;
   --step-2: 1.4375rem;
@@ -61,7 +61,7 @@ li + li { margin-top: 4px; }
 .summary { margin: 0 0 24px; padding: 16px 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; }
 .summary h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--step-1); }
 .summary > :last-child { margin-bottom: 0; }
-.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 1px solid var(--brand-line); border-radius: 4px; }
+.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 2px solid var(--brand); border-radius: 4px; }
 .ask h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--step-1); color: var(--brand); }
 .ask dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
 .ask dt { font-weight: 700; }
@@ -98,6 +98,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 
 /* 月次レポート：評価の列 */
 .rating-worse, .rating-better, .rating-notable { font-weight: 700; }
+.rating-worse { color: var(--bad, var(--ink)); }
 
 .doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
 
@@ -127,11 +128,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   body { font-size: 10.5pt; }
   .page { max-width: none; padding: 0; }
   .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  h1, h2, h3, caption { break-after: avoid; }
+  h1, h2, h3, caption, p:has(+ .table-wrap) { break-after: avoid; }
+  .table-wrap + .source, .table-wrap + .note { break-before: avoid; }
   li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
-  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
   tbody th { position: static; }
   a { color: inherit; }
 }
