@@ -133,7 +133,7 @@
 
 - 中は空にする。バンドラーが Fluent UI の `getInitials` と同じ規則で頭文字を入れる。かな・漢字で始まる名前は頭文字を作らず、人のアイコンになる（Fluent UI と同じ）。頭文字を決めたいときは `data-initials="鈴木"` のように書く。
 - `--colorful` は、名前から Fluent UI と同じ計算で 30 色のどれかを選ぶ。色は `--brand` や `--dark-red` などで直接も選べる。
-- size は `--16` 〜 `--128`（既定 32）。名前を読み上げる必要がないとき（隣に名前を書いた表など）は `aria-label` の代わりに `data-name` と `aria-hidden="true"` を書く。
+- size は `--16` 〜 `--128`。既定の 32 はクラスを書かない（`fui-Avatar--32` は書かない）。名前を読み上げる必要がないとき（隣に名前を書いた表など）は `aria-label` の代わりに `data-name` と `aria-hidden="true"` を書く。
 
 ## TabList と Tab
 

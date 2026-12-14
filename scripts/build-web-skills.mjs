@@ -582,7 +582,7 @@ const fluentSkill = path.join(rootDir, 'skills', 'fluent');
 const FLUENT_STATUS = [
   'fui-Badge fui-Badge--tint fui-Badge--outline fui-Badge--rounded fui-Badge--success fui-Badge--warning fui-Badge--danger fui-Badge--severe fui-Badge--important fui-Badge--informative fui-Badge--subtle',
   'fui-MessageBar fui-MessageBar--success fui-MessageBar--warning fui-MessageBar--error fui-MessageBar--multiline',
-  'fui-Avatar fui-Avatar--brand fui-Avatar--24 fui-Avatar--28 fui-Avatar--32',
+  'fui-Avatar fui-Avatar--brand fui-Avatar--24 fui-Avatar--28',
 ];
 
 const FLUENT_WEB_TYPES = [
@@ -727,8 +727,8 @@ function fluentIconsMarkdown(assets) {
 Fluent System Icons（\`@fluentui/svg-icons\`、MIT）の形。そのまま写す。\`fill="currentColor"\` なので、置いた所の文字の色になる。
 
 - 部品の中では、例のとおり \`span.fui-Button__icon\`、\`span.fui-Tab__icon\`、\`span.fui-NavItem__icon\` などで包む。
-- Badge の中のアイコンは、20px の形の \`width\` と \`height\` を \`1em\` にする。
-- MessageBar のアイコンは intent ごとに \`info_filled\`（info）、\`checkmark_circle_filled\`（success）、\`warning_filled\`（warning）、\`diamond_dismiss_filled\`（error）の 20px。
+- Badge の中のアイコンと、部品が自分で持つアイコン（MessageBar、Select の矢印、Accordion の矢印、パンくずの区切り）は、20px の形の \`width\` と \`height\` を \`1em\` にする。大きさは部品の CSS が決める。
+- MessageBar のアイコンは intent ごとに \`info_filled\`（info）、\`checkmark_circle_filled\`（success）、\`warning_filled\`（warning）、\`diamond_dismiss_filled\`（error）。
 - 飾りのアイコンは \`aria-hidden="true"\` のまま。意味を持つアイコンだけ \`aria-hidden\` の代わりに \`role="img"\` と \`aria-label\` を入れる。
 
 ## 20px（Button、Tab、Nav、Input、MessageBar）
