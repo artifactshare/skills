@@ -105,6 +105,21 @@ test('showcase samples are finished documents', () => {
   }
 });
 
+test('the sample proposal recovers its cost in the month its own table computes', () => {
+  const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-proposal.html'), 'utf8');
+  const cell = (label) => {
+    const m = html.match(new RegExp(`<th scope="row">${label}<span class="unit">[^<]*</span></th><td class="num">\\+?([\\d,]+)</td>`));
+    assert.ok(m, `calculation table has no row ${label}`);
+    return Number(m[1].replace(/,/g, ''));
+  };
+  const monthlyNet = cell('毎月の効果') - cell('毎月の費用');
+  assert.equal(cell('毎月の差し引き'), monthlyNet);
+  const month = Math.ceil(cell('初期費用') / monthlyNet);
+  assert.equal(cell('回収する月'), month);
+  const summary = html.slice(html.indexOf('class="summary"'), html.indexOf('class="ask"'));
+  assert.match(summary, new RegExp(`${month} か月目に回収`), 'the summary must quote the recovery month from the table');
+});
+
 const monthlyScript = path.join(skillDir('monthly-report'), 'scripts', 'monthly-changes.mjs');
 const sampleCsv = path.join(skillDir('monthly-report'), 'references', 'sample-metrics.csv');
 const runMonthly = (args) => spawnSync('node', [monthlyScript, ...args], { encoding: 'utf8' });

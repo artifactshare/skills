@@ -1,7 +1,7 @@
 <!-- 記入メモ：提案書の骨組み。h2 の章名と順番は変えない。各章の 1 文目で、その章の結論を言い切る -->
 <section class="summary" aria-labelledby="h-summary">
   <h2 id="h-summary">要旨</h2>
-  <p>{{何を提案し、何が良くなり、いくらかかり、いつまでに何を決めてほしいか。3 行以内}}</p>
+  <p>{{何を提案し、何が良くなり、いくらかかり、いつまでに何を決めてほしいか。3 文以内}}</p>
 </section>
 
 <section class="ask" aria-labelledby="h-ask">
@@ -44,7 +44,23 @@
 
 <section aria-labelledby="h-3">
   <h2 id="h-3">3. 費用と効果</h2>
-  <p>{{費用・効果・回収までの期間。要旨に書いた数字はすべてここに根拠を置く}}</p>
+  <p>{{費用・効果・回収する月を 1 文で}}</p>
+  <!-- 記入メモ：回収の計算は必ずこの表に置き、要旨にはこの表の結果だけを書く。効果の根拠（何をどう測ったか）は表の前後の文に書く -->
+  <div class="table-wrap">
+    <table>
+      <caption>回収までの計算</caption>
+      <thead>
+        <tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">計算</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">初期費用<span class="unit">（万円）</span></th><td class="num">{{60}}</td><td>{{内訳}}</td></tr>
+        <tr><th scope="row">毎月の費用<span class="unit">（万円）</span></th><td class="num">{{10}}</td><td>{{内訳}}</td></tr>
+        <tr><th scope="row">毎月の効果<span class="unit">（万円）</span></th><td class="num">{{20}}</td><td>{{何が減る・増えるか}}</td></tr>
+        <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">{{10}}</td><td>{{効果 − 費用}}</td></tr>
+        <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">{{6}}</td><td>{{初期費用 ÷ 差し引き、端数は切り上げ}}</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section aria-labelledby="h-4">
