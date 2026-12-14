@@ -2,9 +2,11 @@
 
 [Artifact Share](https://artifactshare.com) が公開している Agent Skills です。
 
-収録しているのは、デジタル庁デザインシステムを使う `dads` スキルと、会社が自社の標準に書き換えて使うスターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）です。
+収録しているのは、デジタル庁デザインシステムを使う `dads` スキル、IBM の Carbon Design System を使う `carbon` スキルと、会社が自社の標準に書き換えて使うスターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）です。
 
 `dads` スキルは、デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
+
+`carbon` スキルは、Carbon Design System の公式アセット（`@carbon/styles` の CSS、`@carbon/icons`、`@carbon/charts` の CSS とパレット）をそのまま使い、日本語の報告書・提案書・議事録・社内ガイド、月次 KPI ダッシュボード、16:9 の会議スライド、業務画面のモックを、同じ見た目の単一 HTML として生成します。グラフ（棒・集合棒・積み上げ棒・折れ線・面・棒と折れ線・ドーナツ・メーター・比例メーター・スパークライン）は Carbon のデータ可視化の決まりに沿った静的な SVG で描き、データ表を添えます。Carbon に決まりがない日本語の改行とスライドは、Carbon のトークンだけで足しています。
 
 装飾目的のグラデーションや過剰なシャドウ、英語の eyebrow 見出し、片側太線のカードといった AI 生成物にありがちな装飾を避けるルールをスキルに組み込んでいます。
 
@@ -25,6 +27,7 @@ npx skills add artifactshare/skills
 
 ```sh
 npx skills add artifactshare/skills@dads
+npx skills add artifactshare/skills@carbon
 npx skills add artifactshare/skills@monthly-report
 ```
 
@@ -35,6 +38,7 @@ npx skills add artifactshare/skills@monthly-report
 
 ローカルで Node.js を実行できない Web / クラウド AI 向けに、スクリプトを含まず Markdown テンプレートを同梱した `dads-web.zip` を [GitHub Releases](https://github.com/artifactshare/skills/releases/latest) で配布しています。
 1 ファイルでドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モックの 4 種類を生成できます。
+`carbon` の Web 版は `carbon-web.zip` です（バンドラーの代わりに、出来上がった HTML のテンプレート、グラフの完成形、アイコンの一覧を同梱。テーマは white のみ）。
 スターターも同じ場所に `standard-doc-web.zip` / `meeting-minutes-web.zip` / `monthly-report-web.zip` として置いています（`monthly-report` の Web 版はスクリプトを含まず、前月比を手で計算する手順で動きます）。
 
 | サービス | 導入手順 |
@@ -50,7 +54,11 @@ npx skills add artifactshare/skills@monthly-report
 |---|---|---|
 | [`dads`](skills/dads/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | DADS の公開アセットを使った単一 HTML の生成。引数か依頼内容で用途を切り替えます。<br>`doc`：技術検討書、PR レビューガイド、社内ルール・ガイド、議事録、報告書<br>`dashboard`：KPI 定点モニター、月次・日次分析、売上・進捗ダッシュボード<br>`slides`：経営会議・定例スライド、技術発表、企画提案（16:9・PDF 印刷対応）<br>`mockup`：業務画面プロトタイプ、申請フォーム、管理画面の動く UI モック |
 
+| [`carbon`](skills/carbon/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | IBM Carbon Design System の公式アセットを使った単一 HTML の生成。テーマは `white` / `g10` / `g90` / `g100`。<br>`doc`：報告書、提案書、議事録、社内ガイド（章が 2 つ以上なら目次を自動で作る）<br>`dashboard`：月次 KPI ダッシュボード（KPI の Tile、グラフの Tile、絞り込みつきの表）<br>`slides`：会議スライド（16:9、キーボード操作、1 枚 1 ページで印刷）<br>`mockup`：Carbon の UI shell の業務画面（一覧・入力フォーム・タブ） |
+
 フロー図・構成図・シーケンス図などの図解と、宣言的に書ける SVG チャート 7 種も使えます（[references/diagrams-and-charts.md](skills/dads/references/diagrams-and-charts.md)）。
+
+`carbon` の見本は [`samples/carbon/`](samples/carbon/) にあります（[報告書](samples/carbon/sample-report.html)・[提案書](samples/carbon/sample-proposal.html)・[議事録](samples/carbon/sample-minutes.html)・[社内ガイド](samples/carbon/sample-guide.html)・[月次 KPI ダッシュボード](samples/carbon/sample-dashboard.html)（[g100](samples/carbon/sample-dashboard-g100.html)）・[経営会議スライド](samples/carbon/sample-slides.html)・[申請管理の画面](samples/carbon/sample-mockup.html)）。グラフの書き方は [references/charts.md](skills/carbon/references/charts.md) にあります。
 
 ### スターター（会社に合わせて書き換えて使う）
 
@@ -75,10 +83,12 @@ npx skills add artifactshare/skills@monthly-report
 
 ```sh
 npm run sync:official   # デジタル庁が公開する 3 つのアセットを vendor/ へ同期
-npm run build:skills    # skills/dads をビルドし、スターターのテンプレートと見本に社内スタイルを書き込む
+npm run sync:carbon     # Carbon の styles・charts・icons を vendor/ へ同期
+npm run build:skills    # skills/dads と skills/carbon をビルドし、スターターのテンプレートと見本に社内スタイルを書き込む
 npm run build:web       # Web / クラウド AI 向けのスクリプトなし .zip を dist/web-skills/ へ生成
 npm run build:samples   # サンプル HTML とショーケースを生成
 npm run validate        # ドリフト検証 + ユニットテスト
+npm run verify:ui       # Playwright で PC と 390px のレイアウト、全スライドを検証
 ```
 
 ## 出典・ライセンス
@@ -90,6 +100,15 @@ npm run validate        # ドリフト検証 + ユニットテスト
 - **[digital-go-jp/policy-dashboard-assets](https://github.com/digital-go-jp/policy-dashboard-assets)**（「ダッシュボードデザインの実践ガイドブック」と 7 色デザインテンプレート）
 
 本リポジトリは Artifact Share が公開する独立したプロジェクトで、デジタル庁が提供・推奨するものではありません。
+
+`carbon` スキルは、IBM が公開している次のアセットを、Apache License 2.0 に従って同梱しています（LICENSE は `vendor/` と `skills/carbon/assets/` に同梱）。同梱する CSS からは、IBM のサーバーからフォントを読み込む `@font-face` 規則を除いています。
+
+- **[@carbon/styles](https://www.npmjs.com/package/@carbon/styles)**（v1.121.0）— Apache-2.0
+- **[@carbon/charts](https://www.npmjs.com/package/@carbon/charts)**（v1.27.28、CSS とパレット。JavaScript は同梱しない）— Apache-2.0
+- **[@carbon/icons](https://www.npmjs.com/package/@carbon/icons)**（v11.93.0、66 個）— Apache-2.0
+- **[IBM Plex](https://github.com/IBM/plex)**（Sans JP / Sans / Mono）— SIL Open Font License 1.1。フォントは同梱せず、生成した HTML が Google Fonts から読み込みます。
+
+`carbon` スキルは Artifact Share が公開する独立したサードパーティ製スキルで、IBM が提供・承認・後援するものではありません。IBM と IBM Plex は International Business Machines Corporation の商標です。
 
 スターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）は外部のアセットを含みません。
 
