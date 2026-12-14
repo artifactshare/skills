@@ -150,7 +150,6 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart { margin: 0; min-width: 0; }
 .chart figcaption { font-size: 0.875rem; line-height: 1.5; }
 .chart-name { display: block; font-weight: 700; }
-.chart-value { display: block; font-variant-numeric: tabular-nums; }
 .chart svg { display: block; width: 100%; height: auto; margin-top: 8px; overflow: visible; }
 .chart .mark { fill: color-mix(in srgb, var(--brand) 30%, var(--surface)); }
 .chart .mark-now { fill: var(--brand); }
@@ -167,6 +166,10 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart-ticks .tick-year { position: absolute; top: 100%; color: var(--muted); font-weight: 400; }
 .chart-ticks .now .tick-year { right: 0; }
 .chart-scale { margin: 2px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+/* 畳んだ補足（グラフの数値の表）：小さな見出しだけを見せ、開くと表が出る。印刷では開いて出す */
+details { margin: 0 0 16px; }
+summary { width: fit-content; color: var(--muted); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
 
 /* 回収のグラフ（standard-doc の scripts/payback-chart.mjs が描く）：累積費用は破線、累積効果は実線。
    文字は HTML で、SVG の中の位置（--x・--y の割合）に置く。線の名前と値はグラフの右の欄に、
@@ -217,11 +220,12 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   tbody th { position: sticky; left: 0; background: var(--surface); }
   .ask dl { grid-template-columns: 1fr; gap: 0; }
   .ask dd + dt { margin-top: 6px; }
-  /* 1 列に積み、1 つのグラフは「指標名と値｜グラフ」の横並びにして縦に長くしない */
+  /* 1 列に積み、1 つのグラフは「指標名と評価｜グラフ」の横並びにして縦に長くしない */
   .charts { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .charts .chart { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 16px; align-items: start; }
   .charts .chart > :not(figcaption) { grid-column: 2; }
   .charts .chart figcaption { grid-row: 1 / span 3; }
+  .charts .chart-name .rating { display: block; width: fit-content; }
   .charts .chart svg { margin-top: 2px; }
 }
 
@@ -246,6 +250,9 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   /* 5 項目までの箇条書きは途中でページを分けない */
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* 紙では開けないので、畳んだ表を開いて出し、開く見出しは消す（表の題名は残る） */
+  details::details-content { content-visibility: visible; }
+  summary { display: none; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
   tbody th { position: static; }
@@ -273,13 +280,13 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   <main>
     <section class="summary" aria-labelledby="h-summary">
       <h2 id="h-summary">要旨</h2>
-      <p>新規顧客の減少と解約の増加は、どちらも悪化です。問い合わせは料金改定の告知のあと、プラン変更の相談で増えました。</p>
+      <p>新規顧客の減少と解約の増加は、どちらも悪化です。問い合わせの増加は注目で、解約と同じく料金改定の告知がきっかけです。</p>
     </section>
 
     <ul class="figures">
-      <li><b>12<small>社</small></b><span>新規顧客</span><span>-5（-29.4%） <span class="rating rating-worse">悪化</span></span></li>
-      <li><b>4<small>社</small></b><span>解約</span><span>+2 <span class="rating rating-worse">悪化</span></span></li>
-      <li><b>240<small>件</small></b><span>問い合わせ</span><span>+42（+21.2%） <span class="rating rating-notable">注目</span></span></li>
+      <li><b>12<small>社</small></b><span>新規顧客</span><span><span class="rating rating-worse">悪化</span></span></li>
+      <li><b>4<small>社</small></b><span>解約</span><span><span class="rating rating-worse">悪化</span></span></li>
+      <li><b>240<small>件</small></b><span>問い合わせ</span><span><span class="rating rating-notable">注目</span></span></li>
     </ul>
 
     <section class="mom" aria-labelledby="mom-title">
@@ -302,57 +309,60 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
       <p class="note">成約率は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。解約は前月が 10 社未満と小さいため、増減率を出していません。評価は基準を超えた変化にだけ付けます。注目は良し悪しのない指標の大きな変化です。グラフは濃い色が 11 月、赤が悪化です。棒は 0 から描いています。</p>
       <div class="charts">
         <figure class="chart">
-          <figcaption><span class="chart-name">売上<span class="unit">（万円）</span></span><span class="chart-value">1,310 万円</span></figcaption>
+          <figcaption><span class="chart-name">売上<span class="unit">（万円）</span></span></figcaption>
           <svg viewBox="0 0 160 60" role="img" aria-label="売上の推移（棒は 0 から）：2026-08 1,120 万円、2026-09 1,180 万円、2026-10 1,245 万円、2026-11 1,310 万円。当月は 1,310 万円。"><rect class="mark" x="10" y="13.3" width="20" height="42.7" data-value="1120"/><rect class="mark" x="50" y="11" width="20" height="45" data-value="1180"/><rect class="mark" x="90" y="8.5" width="20" height="47.5" data-value="1245"/><rect class="mark mark-now" x="130" y="6" width="20" height="50" data-value="1310"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
           <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
         </figure>
         <figure class="chart">
-          <figcaption><span class="chart-name">新規顧客<span class="unit">（社）</span></span><span class="chart-value">12 社 <span class="rating rating-worse">悪化</span></span></figcaption>
+          <figcaption><span class="chart-name">新規顧客<span class="unit">（社）</span> <span class="rating rating-worse">悪化</span></span></figcaption>
           <svg viewBox="0 0 160 60" role="img" aria-label="新規顧客の推移（棒は 0 から）：2026-08 13 社、2026-09 14 社、2026-10 17 社、2026-11 12 社。当月は 12 社、評価は悪化。"><rect class="mark" x="10" y="17.8" width="20" height="38.2" data-value="13"/><rect class="mark" x="50" y="14.8" width="20" height="41.2" data-value="14"/><rect class="mark" x="90" y="6" width="20" height="50" data-value="17"/><rect class="mark mark-now mark-bad" x="130" y="20.7" width="20" height="35.3" data-value="12"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
           <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
         </figure>
         <figure class="chart">
-          <figcaption><span class="chart-name">解約<span class="unit">（社）</span></span><span class="chart-value">4 社 <span class="rating rating-worse">悪化</span></span></figcaption>
+          <figcaption><span class="chart-name">解約<span class="unit">（社）</span> <span class="rating rating-worse">悪化</span></span></figcaption>
           <svg viewBox="0 0 160 60" role="img" aria-label="解約の推移（棒は 0 から）：2026-08 3 社、2026-09 3 社、2026-10 2 社、2026-11 4 社。当月は 4 社、評価は悪化。"><rect class="mark" x="10" y="18.5" width="20" height="37.5" data-value="3"/><rect class="mark" x="50" y="18.5" width="20" height="37.5" data-value="3"/><rect class="mark" x="90" y="31" width="20" height="25" data-value="2"/><rect class="mark mark-now mark-bad" x="130" y="6" width="20" height="50" data-value="4"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
           <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
         </figure>
         <figure class="chart">
-          <figcaption><span class="chart-name">成約率<span class="unit">（%）</span></span><span class="chart-value">24.6%</span></figcaption>
+          <figcaption><span class="chart-name">成約率<span class="unit">（%）</span></span></figcaption>
           <svg viewBox="0 0 160 60" role="img" aria-label="成約率の推移（縦軸は 21〜27%）：2026-08 22.4%、2026-09 23.1%、2026-10 24.0%、2026-11 24.6%。当月は 24.6%。"><line class="grid" x1="0" x2="160" y1="6" y2="6"/><line class="grid" x1="0" x2="160" y1="56" y2="56"/><polyline class="trend-line" points="20,44.3 60,38.5 100,31 140,26"/><circle class="mark" cx="20" cy="44.3" r="2.5" data-value="22.4"/><circle class="mark" cx="60" cy="38.5" r="2.5" data-value="23.1"/><circle class="mark" cx="100" cy="31" r="2.5" data-value="24"/><circle class="mark mark-now" cx="140" cy="26" r="4" data-value="24.6"/></svg>
           <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
           <p class="chart-scale">縦軸 21〜27%（0 からではない）</p>
         </figure>
         <figure class="chart">
-          <figcaption><span class="chart-name">問い合わせ<span class="unit">（件）</span></span><span class="chart-value">240 件 <span class="rating rating-notable">注目</span></span></figcaption>
+          <figcaption><span class="chart-name">問い合わせ<span class="unit">（件）</span> <span class="rating rating-notable">注目</span></span></figcaption>
           <svg viewBox="0 0 160 60" role="img" aria-label="問い合わせの推移（棒は 0 から）：2026-08 205 件、2026-09 212 件、2026-10 198 件、2026-11 240 件。当月は 240 件、評価は注目。"><rect class="mark" x="10" y="13.3" width="20" height="42.7" data-value="205"/><rect class="mark" x="50" y="11.8" width="20" height="44.2" data-value="212"/><rect class="mark" x="90" y="14.8" width="20" height="41.3" data-value="198"/><rect class="mark mark-now" x="130" y="6" width="20" height="50" data-value="240"/><line class="axis" x1="0" x2="160" y1="56" y2="56"/></svg>
           <div class="chart-ticks" aria-hidden="true"><span>8月</span><span>9月</span><span>10月</span><span class="now">11月</span></div>
         </figure>
       </div>
-      <div class="table-wrap">
-        <table>
-          <caption>2026-08〜2026-11 の推移（上のグラフの数値）</caption>
-          <thead>
-            <tr><th scope="col">指標</th><th scope="col" class="num">2026-08</th><th scope="col" class="num">2026-09</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">2026-11</th></tr>
-          </thead>
-          <tbody>
-          <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,120</td><td class="num">1,180</td><td class="num">1,245</td><td class="num">1,310</td></tr>
-          <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">13</td><td class="num">14</td><td class="num">17</td><td class="num">12</td></tr>
-          <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
-          <tr><th scope="row">成約率<span class="unit">（%）</span></th><td class="num">22.4</td><td class="num">23.1</td><td class="num">24.0</td><td class="num">24.6</td></tr>
-          <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">205</td><td class="num">212</td><td class="num">198</td><td class="num">240</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <details>
+        <summary>グラフの数値</summary>
+        <div class="table-wrap">
+          <table>
+            <caption>2026-08〜2026-11 の推移</caption>
+            <thead>
+              <tr><th scope="col">指標</th><th scope="col" class="num">2026-08</th><th scope="col" class="num">2026-09</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">2026-11</th></tr>
+            </thead>
+            <tbody>
+            <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,120</td><td class="num">1,180</td><td class="num">1,245</td><td class="num">1,310</td></tr>
+            <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">13</td><td class="num">14</td><td class="num">17</td><td class="num">12</td></tr>
+            <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+            <tr><th scope="row">成約率<span class="unit">（%）</span></th><td class="num">22.4</td><td class="num">23.1</td><td class="num">24.0</td><td class="num">24.6</td></tr>
+            <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">205</td><td class="num">212</td><td class="num">198</td><td class="num">240</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="h-findings">
       <h2 id="h-findings">所見</h2>
-      <h3>新規顧客が 17 社から 12 社に減った</h3>
-      <p>11 月の 12 社は、8 月（13 社）・9 月（14 社）とほぼ同じ水準です。展示会のあった 10 月（17 社）が多かった反動に加え、紹介経由の商談が減りました。12 月の売上への影響は確認中です。</p>
-      <h3>解約が 2 社から 4 社に増えた</h3>
-      <p>4 社のうち 3 社が、料金改定を理由に挙げています。残り 1 社の理由は確認中です。</p>
-      <h3>問い合わせが 198 件から 240 件に増えた</h3>
-      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じきっかけです。12 月も続くかは確認中です。</p>
+      <h3>新規顧客の減少は展示会の反動と紹介の減少</h3>
+      <p>11 月は 8・9 月と同じ水準に戻りました。展示会のあった 10 月が多かった反動に加え、紹介経由の商談が減っています。12 月の売上への影響は確認中です。</p>
+      <h3>解約の増加は料金改定が主な理由</h3>
+      <p>解約した会社のうち 3 社が料金改定を理由に挙げ、残る 1 社の理由は確認中です。</p>
+      <h3>問い合わせの増加は料金改定の告知がきっかけ</h3>
+      <p>告知のあとに増えたのは、プラン変更の相談です。12 月も続くかは確認中です。</p>
     </section>
 
     <section aria-labelledby="h-next">
