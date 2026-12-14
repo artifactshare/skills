@@ -970,7 +970,7 @@
 
 /* ToolbarDivider: @fluentui/react-toolbar@9.8.8 lib/components/ToolbarDivider/useToolbarDividerStyles.styles.raw.js (MIT) */
 .fui-ToolbarDivider{display:inline-flex;max-width:1px;padding:0 12px}
-.fui-ToolbarDivider:where(:not(.fui-Toolbar[aria-orientation="vertical"] *)){max-width:initial}
+.fui-ToolbarDivider:where(:is(.fui-Toolbar[aria-orientation="vertical"] *)){max-width:initial}
 
 /* TagGroup: @fluentui/react-tags@9.9.10 lib/components/TagGroup/useTagGroupStyles.styles.raw.js (MIT) */
 .fui-TagGroup{display:inline-flex}

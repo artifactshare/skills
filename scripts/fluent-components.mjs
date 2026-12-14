@@ -782,8 +782,10 @@ export const COMPONENTS = [
     pkg: 'react-toolbar',
     file: 'ToolbarDivider/useToolbarDividerStyles',
     root: 'fui-ToolbarDivider',
-    flags: { horizontal: ':not(.fui-Toolbar[aria-orientation="vertical"] *)' },
-    rules: ['root: useBaseStyles.root', 'root [horizontal]: useBaseStyles.vertical'],
+    // The divider is vertical in a horizontal toolbar (useToolbarDividerBase passes vertical: !toolbar.vertical);
+    // useBaseStyles.vertical (max-width: initial) is for a horizontal divider, in a vertical toolbar.
+    flags: { inVerticalToolbar: ':is(.fui-Toolbar[aria-orientation="vertical"] *)' },
+    rules: ['root: useBaseStyles.root', 'root [inVerticalToolbar]: useBaseStyles.vertical'],
   },
 
   // ---- Tag --------------------------------------------------------------------------------------
