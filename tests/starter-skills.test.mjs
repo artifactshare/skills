@@ -305,7 +305,7 @@ const paybackScript = path.join(skillDir('standard-doc'), 'scripts', 'payback-ch
 test('the payback chart in the sample proposal is the script output for its own calculation table', () => {
   const samplePath = path.join(STARTER_SAMPLES_DIR, 'sample-proposal.html');
   const html = fs.readFileSync(samplePath, 'utf8');
-  const chart = execFileSync('node', [paybackScript, samplePath], { encoding: 'utf8' });
+  const chart = execFileSync('node', [paybackScript, samplePath, '--trial', '3'], { encoding: 'utf8' });
   const squash = (s) => s.replace(/\s+/g, ' ');
   assert.ok(squash(html).includes(squash(chart).trim()), 'sample-proposal.html must embed the payback chart for its own table');
   const cell = (label) => Number(html.match(new RegExp(`<th scope="row">${label}<span class="unit">[^<]*</span></th><td class="num">\\+?([\\d,]+)</td>`))[1].replace(/,/g, ''));
@@ -314,6 +314,8 @@ test('the payback chart in the sample proposal is the script output for its own 
   assert.match(label, new RegExp(`累積効果は毎月 ${cell('毎月の効果')} 増え、12 か月目に ${cell('毎月の効果') * 12}`));
   assert.match(label, new RegExp(`${cell('回収する月')} か月目に回収`));
   assert.match(chart, new RegExp(`<span class="now">${cell('回収する月')}</span>`));
+  assert.match(chart, /<rect class="trial-band" x="20" y="0" width="120" /, 'the trial band runs from the start to the end of month 3');
+  assert.match(chart, new RegExp(`<li class="trial">試行：1〜3 か月目（網かけ）、ここまでの累積費用 ${cell('試行 3 か月の費用')}</li>`));
   assert.ok(html.indexOf('<figure class="chart chart-wide">') > html.indexOf('費用と回収の計算'), 'the chart follows the calculation table');
   assert.match(html, /<ol class="flow">\s*<li><p><b>/, 'the sample proposal shows the flow component');
   assert.match(fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'skeleton-proposal.html'), 'utf8'), /<ol class="flow">/);
@@ -338,6 +340,15 @@ test('the payback script refuses a table whose recovery month does not follow fr
     assert.equal(late.status, 0);
     assert.match(late.stdout, /17 か月目に回収（16〜17 か月目の間で累積が並ぶ）/);
     assert.match(late.stdout, /19 か月目に/, 'the axis runs two months past a recovery later than 12 months');
+    const table = [row('初期費用', 60), row('毎月の費用', 10), row('毎月の効果', 20)];
+    const trialRow = (value) => `<tr><th scope="row">試行 3 か月の費用<span class="unit">（万円）</span></th><td class="num">${value}</td><td></td></tr>`;
+    const badTrial = spawnSync('node', [paybackScript, write([...table, trialRow(80)]), '--trial', '3'], { encoding: 'utf8' });
+    assert.equal(badTrial.status, 1);
+    assert.match(badTrial.stderr, /試行 3 か月の費用」80 が、初期費用 \+ 毎月の費用 × 3 = 90 と合いません/);
+    const longTrial = spawnSync('node', [paybackScript, write(table), '--trial', '12'], { encoding: 'utf8' });
+    assert.equal(longTrial.status, 1);
+    assert.match(longTrial.stderr, /--trial 12 が横軸の月数（12 か月）以上です/);
+    assert.doesNotMatch(execFileSync('node', [paybackScript, write(table)], { encoding: 'utf8' }), /trial/, 'no band without --trial');
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

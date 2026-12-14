@@ -51,7 +51,8 @@
 <section aria-labelledby="h-3">
   <h2 id="h-3">3. 費用と効果</h2>
   <p>{{費用・効果・回収する月を 1 文で}}</p>
-  <!-- 記入メモ：回収の計算は必ずこの表に置き、要旨にはこの表の結果だけを書く。効果の根拠（何をどう測ったか）は表の前後の文に書く -->
+  <!-- 記入メモ：回収の計算は必ずこの表に置き、要旨にはこの表の結果だけを書く。効果の根拠（何をどう測ったか）は表の前後の文に書く。「計算・内訳」の列は「効果 20 − 費用 10」のように、数字に項目名を添える -->
+  <!-- 記入メモ：頼むことが試行なら、試行の費用と、測れる目標（例：5 名の平均対応時間 7 分以下）を書く。回収の計算がどの場合（例：試行のあと本導入した場合）かを表の題名と要旨に書き、初期費用を本導入で払い直すかも書く。試行の費用は「試行 3 か月の費用」の行にすると、グラフの --trial 3 が突き合わせる -->
   <div class="table-wrap">
     <table>
       <caption>費用と回収の計算</caption>
@@ -62,12 +63,12 @@
         <tr><th scope="row">初期費用<span class="unit">（万円）</span></th><td class="num">{{60}}</td><td>{{内訳}}</td></tr>
         <tr><th scope="row">毎月の費用<span class="unit">（万円）</span></th><td class="num">{{10}}</td><td>{{内訳}}</td></tr>
         <tr><th scope="row">毎月の効果<span class="unit">（万円）</span></th><td class="num">{{20}}</td><td>{{何が減る・増えるか}}</td></tr>
-        <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">{{10}}</td><td>{{効果 − 費用}}</td></tr>
-        <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">{{6}}</td><td>{{初期費用 ÷ 差し引き、端数は切り上げ}}</td></tr>
+        <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">{{10}}</td><td>{{効果 20 − 費用 10}}</td></tr>
+        <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">{{6}}</td><td>{{初期 60 ÷ 差し引き 10、端数は切り上げ}}</td></tr>
       </tbody>
     </table>
   </div>
-  <!-- 記入メモ：表を書き終えたら node scripts/payback-chart.mjs で回収のグラフを作り、この記入メモと置き換える。スクリプトを実行できないときは、このメモだけを消す（グラフを手で描かない） -->
+  <!-- 記入メモ：表を書き終えたら node scripts/payback-chart.mjs で回収のグラフを作り（試行なら --trial 3 のように試行の月数を付ける）、この記入メモと置き換える。スクリプトを実行できないときは、このメモだけを消す（グラフを手で描かない） -->
 </section>
 
 <section aria-labelledby="h-4">

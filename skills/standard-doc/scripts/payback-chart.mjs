@@ -5,17 +5,18 @@
  * 依存なし。ネットワークや外部コマンドは使わない。
  *
  * 使い方:
- *   node scripts/payback-chart.mjs <proposal.html> [--months N] [--output <file>]
+ *   node scripts/payback-chart.mjs <proposal.html> [--months N] [--trial N] [--output <file>]
  *
  * 表から読む行（見出しは skeleton-proposal.html のまま）:
- *   初期費用・毎月の費用・毎月の効果（必須）、毎月の差し引き・回収する月（あれば突き合わせる）
+ *   初期費用・毎月の費用・毎月の効果（必須）、毎月の差し引き・回収する月・試行 N か月の費用（あれば突き合わせる）
  * --months は横軸の月数。既定は 12 か月（回収がそれより後なら、回収する月 + 2 か月）。
+ * --trial N は、1〜N か月目を試行の期間として網かけで示す（試行のあと同じ条件で使い続ける場合）。
  */
 
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
-const USAGE = '使い方: node scripts/payback-chart.mjs <proposal.html> [--months N] [--output <file>]';
+const USAGE = '使い方: node scripts/payback-chart.mjs <proposal.html> [--months N] [--trial N] [--output <file>]';
 
 function usage(message) {
   if (message) console.error(`エラー: ${message}`);
@@ -24,10 +25,10 @@ function usage(message) {
 }
 
 function parseArgs(argv) {
-  const opts = { input: null, months: null, output: null };
+  const opts = { input: null, months: null, trial: null, output: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--months' || arg === '--output') {
+    if (arg === '--months' || arg === '--trial' || arg === '--output') {
       const value = argv[i + 1];
       if (value === undefined) usage(`${arg} に値がありません`);
       opts[arg.slice(2)] = value;
@@ -44,6 +45,10 @@ function parseArgs(argv) {
   if (opts.months !== null) {
     if (!/^\d{1,3}$/.test(opts.months) || Number(opts.months) < 1) usage('--months は 1 以上の整数です');
     opts.months = Number(opts.months);
+  }
+  if (opts.trial !== null) {
+    if (!/^\d{1,3}$/.test(opts.trial) || Number(opts.trial) < 1) usage('--trial は 1 以上の整数です');
+    opts.trial = Number(opts.trial);
   }
   return opts;
 }
@@ -74,12 +79,13 @@ export function readTable(html) {
     monthlyEffect: effect.value,
     net: rows.get('毎月の差し引き')?.value ?? null,
     recoveryMonth: rows.get('回収する月')?.value ?? null,
+    trialCost: (n) => rows.get(`試行 ${n} か月の費用`)?.value ?? null,
   };
 }
 
 const round = (n) => Math.round(n * 100) / 100;
 
-export function payback(table, months = null) {
+export function payback(table, months = null, trial = null) {
   const net = round(table.monthlyEffect - table.monthlyCost);
   if (table.net !== null && table.net !== net) {
     throw new Error(`表の「毎月の差し引き」${table.net} が、毎月の効果 − 毎月の費用 = ${net} と合いません`);
@@ -92,12 +98,18 @@ export function payback(table, months = null) {
   }
   const span = months ?? Math.max(12, recovery + 2);
   if (span < recovery) throw new Error(`--months ${span} が回収する月（${recovery} か月目）より短いです`);
+  if (trial !== null && trial >= span) throw new Error(`--trial ${trial} が横軸の月数（${span} か月）以上です`);
+  const trialCost = trial === null ? null : round(table.initial + table.monthlyCost * trial);
+  const stated = trial === null ? null : table.trialCost(trial);
+  if (stated !== null && stated !== trialCost) {
+    throw new Error(`表の「試行 ${trial} か月の費用」${stated} が、初期費用 + 毎月の費用 × ${trial} = ${trialCost} と合いません`);
+  }
   const series = Array.from({ length: span + 1 }, (_, m) => ({
     month: m,
     cost: round(table.initial + table.monthlyCost * m),
     effect: round(table.monthlyEffect * m),
   }));
-  return { ...table, net, months: span, crossAt, crossValue: round(table.monthlyEffect * crossAt), recovery, series };
+  return { ...table, net, months: span, crossAt, crossValue: round(table.monthlyEffect * crossAt), recovery, series, trial, trialCost };
 }
 
 function escapeHtml(s) {
@@ -122,7 +134,9 @@ export function renderChart(p) {
   const line = (key, cls) => `<polyline class="${cls}" points="${p.series.map((s) => `${n1(x(s.month))},${n1(y(s[key]))}`).join(' ')}"/>`;
   const cx = n1(x(p.crossAt));
   const cy = n1(y(p.crossValue));
+  const band = p.trial === null ? '' : `<rect class="trial-band" x="${n1(x(0))}" y="0" width="${n1(x(p.trial) - x(0))}" height="${BOTTOM}"/>`;
   const svg = [
+    band,
     `<line class="axis" x1="0" x2="${W}" y1="${BOTTOM}" y2="${BOTTOM}"/>`,
     `<line class="payback-rule" x1="${cx}" x2="${cx}" y1="${cy}" y2="${BOTTOM}"/>`,
     line('cost', 'cost-line'),
@@ -136,7 +150,10 @@ export function renderChart(p) {
   const label =
     `累積費用と累積効果の推移（${p.unit}、縦軸は 0 から、横軸は導入からの月数）。` +
     `累積費用は初期費用 ${fmt(p.initial)} から毎月 ${fmt(p.monthlyCost)} 増え、${p.months} か月目に ${fmt(last.cost)}。` +
-    `累積効果は毎月 ${fmt(p.monthlyEffect)} 増え、${p.months} か月目に ${fmt(last.effect)}。${meet}。`;
+    `累積効果は毎月 ${fmt(p.monthlyEffect)} 増え、${p.months} か月目に ${fmt(last.effect)}。${meet}。` +
+    (p.trial === null ? '' : `1〜${p.trial} か月目は試行の期間で、${p.trial} か月目の累積費用は ${fmt(p.trialCost)}。`);
+  const trialItem =
+    p.trial === null ? '' : `\n    <li class="trial">試行：1〜${p.trial} か月目（網かけ）、ここまでの累積費用 ${fmt(p.trialCost)}</li>`;
   const every = Math.ceil(p.series.length / 13);
   const ticks = p.series
     .map(({ month: m }) => {
@@ -149,7 +166,7 @@ export function renderChart(p) {
   <ul class="chart-legend">
     <li class="cost">累積費用：${fmt(p.initial)} から始まり、${p.months} か月目に ${fmt(last.cost)}</li>
     <li class="effect">累積効果：0 から始まり、${p.months} か月目に ${fmt(last.effect)}</li>
-    <li class="payback">${meet}</li>
+    <li class="payback">${meet}</li>${trialItem}
   </ul>
   <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(label)}">${svg}</svg>
   <div class="chart-ticks" aria-hidden="true">${ticks}</div>
@@ -168,7 +185,7 @@ function main() {
   }
   let out;
   try {
-    out = renderChart(payback(readTable(html), opts.months));
+    out = renderChart(payback(readTable(html), opts.months, opts.trial));
   } catch (err) {
     usage(err.message);
   }

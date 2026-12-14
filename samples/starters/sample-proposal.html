@@ -143,11 +143,13 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart .cost-line { stroke: var(--muted); stroke-dasharray: 6 4; }
 .chart .effect-line { stroke: var(--brand); }
 .chart .payback-mark { fill: var(--brand); stroke: var(--surface); stroke-width: 2; }
+.chart .trial-band { fill: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
 .chart .payback-rule { stroke: var(--brand); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .chart-legend li { display: flex; align-items: center; gap: 8px; margin: 0; }
 .chart-legend li::before { content: ""; flex: none; width: 20px; border-top: 2px solid var(--brand); }
 .chart-legend .cost::before { border-top: 2px dashed var(--muted); }
+.chart-legend .trial::before { width: 20px; height: 12px; border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--surface)); background: color-mix(in srgb, var(--brand) 9%, var(--surface)); }
 .chart-legend .payback::before { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--brand); margin: 0 5px; }
 
 .doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
@@ -195,6 +197,8 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
   .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
   li, .summary, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
+  /* 5 項目までの箇条書きは途中でページを分けない */
+  :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart-guide { break-after: avoid; }
   .chart, .chart-legend li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   /* 5 項目までの箇条書きは途中でページを分けない */
@@ -226,17 +230,18 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   <main>
     <section class="summary" aria-labelledby="h-summary">
       <h2 id="h-summary">要旨</h2>
-      <p>問い合わせの一次対応に AI の下書きを使い、1 件あたりの対応時間を 12 分から 7 分に縮めます。全面導入の費用は初年度 180 万円で、6 か月目に回収できる見込みです。まず 2027-01 から 3 か月の試行（90 万円）を、2026-12-24 までに承認してください。</p>
+      <p>問い合わせの一次対応に AI の下書きを使い、1 件あたりの対応時間を 12 分から 7 分に縮めます。試行で 7 分に届き、そのまま本導入した場合、初年度の費用は 180 万円で、試行の始めから数えて 6 か月目に回収できる見込みです。まず 2027-01 から 3 か月の試行（90 万円、目標は平均対応時間 7 分以下）を、2026-12-24 までに承認してください。</p>
     </section>
 
     <section class="ask" aria-labelledby="h-ask">
       <h2 id="h-ask">判断してほしいこと</h2>
       <dl>
-        <dt>決めること</dt><dd>2027-01 から 3 か月、サポート窓口の 5 名で AI の下書きを試すか</dd>
+        <dt>決めること</dt><dd>2027-01 から 3 か月、サポート窓口の 5 名全員で、すべての問い合わせに AI の下書きを試すか</dd>
+        <dt>試行の目標</dt><dd>5 名の平均対応時間を 7 分以下にする（2027-03 の 1 か月で測る）。届かなければ本導入は提案しない</dd>
         <dt>期限</dt><dd>2026-12-24（1 月からの契約に間に合わせるため）</dd>
         <dt>選択肢</dt><dd><ol>
-          <li>3 か月の試行から始める（推奨）：90 万円。効果を測ってから全面導入を決められる</li>
-          <li>全窓口で一斉に始める：初年度 180 万円。効果が出なかったときの戻しが大きい</li>
+          <li>3 か月の試行から始める（推奨）：90 万円。効果を測ってから本導入を決められる</li>
+          <li>試行を省き、本導入を今決める：初年度 180 万円。効果が出なかったときの戻しが大きい</li>
           <li>見送る：1 件 12 分の対応が続き、件数が増えた分だけ担当者の負担が増える</li>
         </ol></dd>
         <dt>承認後の動き</dt><dd>佐藤が 2026-12-25 に契約手続きを始め、2027-01-05 に試行を始める</dd>
@@ -282,11 +287,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 
     <section aria-labelledby="h-3">
       <h2 id="h-3">3. 費用と効果</h2>
-      <p>全面導入すると、毎月の効果 20 万円が利用料 10 万円を上回り、初期費用 60 万円を 6 か月目に回収できます。試行の 3 か月にかかるのは 90 万円です。</p>
-      <p>効果は、1 件あたり 5 分（12 分から 7 分）の短縮が月 800 件で 4,000 分、約 67 時間です。時間単価 3,000 円で月 20 万円になります。7 分は、2026 年 11 月に 2 名で 200 件を試したときの平均です。</p>
+      <p>試行の 3 か月にかかるのは 90 万円です。試行で 7 分に届き、4 月からもそのまま使い続ける（本導入）と、毎月の効果 20 万円が利用料 10 万円を上回り、初期費用 60 万円を試行の始めから数えて 6 か月目に回収できます。初期費用は試行の始めに 1 度だけ払います。本導入では取り込んだ回答と伏せ字の設定をそのまま使うので、払い直しはありません。</p>
+      <p>効果は、1 件あたり 5 分（12 分から 7 分）の短縮が月 800 件で 4,000 分、約 67 時間です。時間単価 3,000 円で月 20 万円になります。7 分は、2026 年 11 月に 2 名で 200 件を試したときの平均です。回収の計算は、試行の 1 か月目から 7 分に縮んだとしています。</p>
       <div class="table-wrap">
         <table>
-          <caption>費用と回収の計算（全面導入した場合）</caption>
+          <caption>費用と回収の計算（試行のあと本導入した場合）</caption>
           <thead>
             <tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">計算・内訳</th></tr>
           </thead>
@@ -294,11 +299,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
             <tr><th scope="row">初期費用<span class="unit">（万円）</span></th><td class="num">60</td><td>過去の回答の取り込み、伏せ字の設定</td></tr>
             <tr><th scope="row">毎月の費用<span class="unit">（万円）</span></th><td class="num">10</td><td>利用料</td></tr>
             <tr><th scope="row">毎月の効果<span class="unit">（万円）</span></th><td class="num">20</td><td>人件費の削減（上の計算）</td></tr>
-            <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">10</td><td>20 − 10</td></tr>
-            <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">6</td><td>60 ÷ 10</td></tr>
-            <tr><th scope="row">初年度の費用<span class="unit">（万円）</span></th><td class="num">180</td><td>60 + 10 × 12</td></tr>
-            <tr><th scope="row">初年度の差し引き<span class="unit">（万円）</span></th><td class="num">+60</td><td>20 × 12 − 180</td></tr>
-            <tr><th scope="row">試行 3 か月の費用<span class="unit">（万円）</span></th><td class="num">90</td><td>60 + 10 × 3</td></tr>
+            <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">10</td><td>効果 20 − 費用 10</td></tr>
+            <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">6</td><td>初期 60 ÷ 差し引き 10</td></tr>
+            <tr><th scope="row">初年度の費用<span class="unit">（万円）</span></th><td class="num">180</td><td>初期 60（試行で 1 度だけ）+ 費用 10 × 12 か月</td></tr>
+            <tr><th scope="row">初年度の差し引き<span class="unit">（万円）</span></th><td class="num">+60</td><td>効果 20 × 12 か月 − 初年度の費用 180</td></tr>
+            <tr><th scope="row">試行 3 か月の費用<span class="unit">（万円）</span></th><td class="num">90</td><td>初期 60 + 費用 10 × 3 か月</td></tr>
           </tbody>
         </table>
       </div>
@@ -308,8 +313,9 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
           <li class="cost">累積費用：60 から始まり、12 か月目に 180</li>
           <li class="effect">累積効果：0 から始まり、12 か月目に 240</li>
           <li class="payback">6 か月目に回収（累積がどちらも 120）</li>
+          <li class="trial">試行：1〜3 か月目（網かけ）、ここまでの累積費用 90</li>
         </ul>
-        <svg viewBox="0 0 520 180" role="img" aria-label="累積費用と累積効果の推移（万円、縦軸は 0 から、横軸は導入からの月数）。累積費用は初期費用 60 から毎月 10 増え、12 か月目に 180。累積効果は毎月 20 増え、12 か月目に 240。6 か月目に回収（累積がどちらも 120）。"><line class="axis" x1="0" x2="520" y1="172" y2="172"/><line class="payback-rule" x1="260" x2="260" y1="90" y2="172"/><polyline class="cost-line" points="20,131 60,124.2 100,117.3 140,110.5 180,103.7 220,96.8 260,90 300,83.2 340,76.3 380,69.5 420,62.7 460,55.8 500,49"/><polyline class="effect-line" points="20,172 60,158.3 100,144.7 140,131 180,117.3 220,103.7 260,90 300,76.3 340,62.7 380,49 420,35.3 460,21.7 500,8"/><circle class="payback-mark" cx="260" cy="90" r="6"/></svg>
+        <svg viewBox="0 0 520 180" role="img" aria-label="累積費用と累積効果の推移（万円、縦軸は 0 から、横軸は導入からの月数）。累積費用は初期費用 60 から毎月 10 増え、12 か月目に 180。累積効果は毎月 20 増え、12 か月目に 240。6 か月目に回収（累積がどちらも 120）。1〜3 か月目は試行の期間で、3 か月目の累積費用は 90。"><rect class="trial-band" x="20" y="0" width="120" height="172"/><line class="axis" x1="0" x2="520" y1="172" y2="172"/><line class="payback-rule" x1="260" x2="260" y1="90" y2="172"/><polyline class="cost-line" points="20,131 60,124.2 100,117.3 140,110.5 180,103.7 220,96.8 260,90 300,83.2 340,76.3 380,69.5 420,62.7 460,55.8 500,49"/><polyline class="effect-line" points="20,172 60,158.3 100,144.7 140,131 180,117.3 220,103.7 260,90 300,76.3 340,62.7 380,49 420,35.3 460,21.7 500,8"/><circle class="payback-mark" cx="260" cy="90" r="6"/></svg>
         <div class="chart-ticks" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span class="now">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
         <p class="chart-scale">横軸は導入からの月数（か月目）、縦軸は 0 から 240 万円</p>
       </figure>
@@ -320,8 +326,8 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
       <ol>
         <li>2027-01-05：サポート窓口の 5 名で試行を始める（佐藤）。</li>
         <li>2027-02-15：対応時間と、直した量を中間で確かめる（佐藤）。</li>
-        <li>2027-03-31：試行を終え、結果をまとめる（佐藤）。</li>
-        <li>2027-04 の経営会議：全面導入するかを判断してもらう。</li>
+        <li>2027-03-31：試行を終え、平均対応時間が 7 分以下になったかをまとめる（佐藤）。</li>
+        <li>2027-04 の経営会議：目標に届いていれば、本導入を判断してもらう。</li>
       </ol>
     </section>
   </main>
