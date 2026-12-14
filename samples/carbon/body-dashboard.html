@@ -1,0 +1,125 @@
+<header class="cj-dash__header cds--css-grid">
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__heading">
+    <h1>営業本部 月次KPI</h1>
+    <p class="cj-dash__meta">2026年11月分・12月3日更新・金額の単位は百万円</p>
+  </div>
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__toolbar">
+    <div role="tablist" aria-label="推移の集計単位" class="cds--content-switcher cds--content-switcher--sm">
+      <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="trend-month mix-month" class="cds--content-switcher-btn cds--content-switcher--selected"><span class="cds--content-switcher__label">月次</span></button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="trend-quarter mix-quarter" class="cds--content-switcher-btn"><span class="cds--content-switcher__label">四半期</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="cds--css-grid cds--css-grid--condensed cds--css-grid--with-row-gap cj-dash__grid">
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-sales">
+    <h2 class="cj-kpi__label" id="kpi-sales">売上高</h2>
+    <p class="cj-kpi__value">238<span class="cj-kpi__unit">百万円</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>前月比 +5.3%</p>
+    <div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>計画 230 を達成</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "6月から11月の売上高 202、208、214、231、226、238 百万円"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-orders">
+    <h2 class="cj-kpi__label" id="kpi-orders">新規受注</h2>
+    <p class="cj-kpi__value">8<span class="cj-kpi__unit">件</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--down" width="16" height="16"></svg>前月比 −2件</p>
+    <div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>計画 11件に届かず</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [6, 7, 8, 6, 10, 8], "ariaLabel": "6月から11月の新規受注 6、7、8、6、10、8 件"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-margin">
+    <h2 class="cj-kpi__label" id="kpi-margin">粗利率</h2>
+    <p class="cj-kpi__value">41.8<span class="cj-kpi__unit">%</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>前月比 +0.6pt</p>
+    <div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>目標 40% 以上を維持</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [39.6, 40.4, 41.0, 41.5, 41.2, 41.8], "ariaLabel": "6月から11月の粗利率 39.6、40.4、41.0、41.5、41.2、41.8 %"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-churn">
+    <h2 class="cj-kpi__label" id="kpi-churn">解約率</h2>
+    <p class="cj-kpi__value">1.9<span class="cj-kpi__unit">%</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>前月比 +0.4pt</p>
+    <div class="cds--icon-indicator"><svg data-icon="error--filled" width="16" height="16" class="cds--icon-indicator--failed"></svg>上限 1.5% を超過</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [1.2, 1.3, 1.4, 1.4, 1.5, 1.9], "ariaLabel": "6月から11月の解約率 1.2、1.3、1.4、1.4、1.5、1.9 %"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-8 cds--tile">
+    <div id="trend-month" role="tabpanel" aria-label="月次">
+      <div data-chart="combo"><script type="application/json">{"title": "売上高は11月に半期で最高、粗利率も上向き", "labels": ["6月", "7月", "8月", "9月", "10月", "11月"], "bars": [{"name": "売上高（百万円）", "values": [202, 208, 214, 231, 226, 238]}], "lines": [{"name": "粗利率（%）", "values": [39.6, 40.4, 41.0, 41.5, 41.2, 41.8]}], "yTitle": "百万円", "y2Title": "%", "unit2": "%", "includeZero": false, "categoryTitle": "月"}</script></div>
+    </div>
+    <div id="trend-quarter" role="tabpanel" aria-label="四半期" hidden>
+      <div data-chart="combo"><script type="application/json">{"title": "26年度 2Q の売上高は前の期から 11% 増", "labels": ["25年度 3Q", "25年度 4Q", "26年度 1Q", "26年度 2Q"], "bars": [{"name": "売上高（百万円）", "values": [560, 601, 588, 653]}], "lines": [{"name": "粗利率（%）", "values": [38.9, 39.5, 39.8, 41.0]}], "yTitle": "百万円", "y2Title": "%", "unit2": "%", "includeZero": false, "categoryTitle": "四半期"}</script></div>
+    </div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-8 cds--tile">
+    <div id="mix-month" role="tabpanel" aria-label="月次">
+      <div data-chart="bar"><script type="application/json">{"title": "部門別の売上高（百万円）", "stacked": true, "labels": ["6月", "7月", "8月", "9月", "10月", "11月"], "series": [{"name": "東日本", "values": [88, 90, 93, 100, 99, 104]}, {"name": "西日本", "values": [68, 70, 72, 77, 75, 80]}, {"name": "法人", "values": [46, 48, 49, 54, 52, 54]}], "values": true, "categoryTitle": "月"}</script></div>
+    </div>
+    <div id="mix-quarter" role="tabpanel" aria-label="四半期" hidden>
+      <div data-chart="bar"><script type="application/json">{"title": "部門別の売上高（百万円）", "stacked": true, "labels": ["25年度 3Q", "25年度 4Q", "26年度 1Q", "26年度 2Q"], "series": [{"name": "東日本", "values": [245, 263, 257, 283]}, {"name": "西日本", "values": [189, 202, 198, 219]}, {"name": "法人", "values": [126, 136, 133, 151]}], "values": true, "categoryTitle": "四半期"}</script></div>
+    </div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-6 cds--tile">
+    <div data-chart="bar"><script type="application/json">{"title": "新規受注は3部門とも計画を下回った", "labels": ["東日本", "西日本", "法人"], "series": [{"name": "計画", "values": [5, 3, 3]}, {"name": "実績", "values": [4, 2, 2]}], "unit": "件", "categoryTitle": "部門"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="line"><script type="application/json">{"title": "商談化率は紹介経由が最も高い（%）", "labels": ["6月", "7月", "8月", "9月", "10月", "11月"], "series": [{"name": "紹介", "values": [31, 29, 33, 32, 34, 35]}, {"name": "Web問い合わせ", "values": [18, 19, 17, 20, 21, 22]}, {"name": "展示会", "values": [12, 14, 13, 15, 11, 16]}], "unit": "%", "categoryTitle": "月"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="area"><script type="application/json">{"title": "問い合わせは5か月続けて増加", "labels": ["6月", "7月", "8月", "9月", "10月", "11月"], "series": [{"name": "問い合わせ件数", "values": [120, 132, 128, 150, 161, 170]}], "unit": "件", "categoryTitle": "月"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-6 cds--tile">
+    <div data-chart="bar"><script type="application/json">{"title": "11月の商品別売上（百万円）", "horizontal": true, "labels": ["クラウド会計", "勤怠管理", "経費精算", "電子契約", "導入支援"], "series": [{"name": "売上高", "values": [78, 61, 47, 32, 20]}], "categoryTitle": "商品"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="donut"><script type="application/json">{"title": "進行中の商談 96件の段階", "items": [{"label": "初回面談", "value": 42}, {"label": "提案", "value": 28}, {"label": "見積", "value": 17}, {"label": "最終交渉", "value": 9}], "unit": "件", "centerLabel": "件", "categoryTitle": "段階"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile cj-dash__stack">
+    <div data-chart="meter"><script type="application/json">{"title": "年間売上目標の達成率", "label": "達成率", "value": 62, "max": 100, "unit": "%", "peak": 67, "peakLabel": "11月末の計画", "status": "warning", "statusLabel": "計画を5pt下回る"}</script></div>
+    <div data-chart="meter"><script type="application/json">{"title": "営業担当の稼働時間（11月）", "label": "稼働時間", "items": [{"label": "商談", "value": 420}, {"label": "移動", "value": 160}, {"label": "社内事務", "value": 220}], "total": 880, "unit": "時間", "categoryTitle": "内訳"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cds--data-table-container" aria-labelledby="table-title">
+    <div class="cds--data-table-header">
+      <div class="cds--data-table-header__content">
+        <h2 class="cds--data-table-header__title" id="table-title">担当者別の実績（11月）</h2>
+        <p class="cds--data-table-header__description" id="table-count">8人を表示しています</p>
+      </div>
+    </div>
+    <section role="group" aria-label="表の絞り込み" class="cds--table-toolbar">
+      <div class="cds--toolbar-content">
+        <div class="cds--form-item">
+          <div class="cds--select cds--select--inline">
+            <label for="dept" class="cds--label">部門</label>
+            <div class="cds--select-input--inline__wrapper">
+              <div class="cds--select-input__wrapper">
+                <select id="dept" class="cds--select-input">
+                  <option class="cds--select-option" value="">すべて</option>
+                  <option class="cds--select-option" value="東日本">東日本</option>
+                  <option class="cds--select-option" value="西日本">西日本</option>
+                  <option class="cds--select-option" value="法人">法人</option>
+                </select>
+                <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <table>
+      <thead>
+        <tr><th>担当者</th><th>部門</th><th>売上高（百万円）</th><th>計画比</th><th>新規受注</th><th>状況</th></tr>
+      </thead>
+      <tbody id="people">
+        <tr><td>佐藤 健</td><td>東日本</td><td>38</td><td>112%</td><td>2件</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>達成</div></td></tr>
+        <tr><td>高橋 美咲</td><td>東日本</td><td>35</td><td>103%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>達成</div></td></tr>
+        <tr><td>田中 翔</td><td>東日本</td><td>31</td><td>97%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>注意</div></td></tr>
+        <tr><td>伊藤 直子</td><td>西日本</td><td>29</td><td>104%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>達成</div></td></tr>
+        <tr><td>渡辺 大輔</td><td>西日本</td><td>27</td><td>96%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>注意</div></td></tr>
+        <tr><td>山本 彩</td><td>西日本</td><td>24</td><td>92%</td><td>0件</td><td><div class="cds--icon-indicator"><svg data-icon="error--filled" width="16" height="16" class="cds--icon-indicator--failed"></svg>要対応</div></td></tr>
+        <tr><td>中村 拓也</td><td>法人</td><td>30</td><td>105%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>達成</div></td></tr>
+        <tr><td>小林 優</td><td>法人</td><td>24</td><td>97%</td><td>1件</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>注意</div></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
