@@ -198,6 +198,8 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   li, .summary, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
   .chart-guide { break-after: avoid; }
   .chart, .chart-legend li::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* 5 項目までの箇条書きは途中でページを分けない */
+  :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
   tbody th { position: static; }
