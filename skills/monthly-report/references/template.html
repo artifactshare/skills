@@ -288,7 +288,7 @@ summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; bo
 
     <!-- 記入メモ：主要な数字。評価が付いた指標を 4 個まで（多ければ悪化を先に）。大きな数字は当月の値、説明の 1 行目は指標名、2 行目は増減（増減率）と評価で、主要指標の表と同じ数字と言葉にする。評価の class も表と同じ（悪化 rating-worse、改善 rating-better、注目 rating-notable）。評価が付いた指標がなければこの ul ごと消す -->
     <ul class="figures">
-      <li><b>{{12}}<small>{{社}}</small></b><span>{{指標名}}</span><span>{{-5（-29.4%）}} <span class="rating rating-worse">{{悪化}}</span></span></li>
+      <li><b>{{12}}<small>{{社}}</small></b><span>{{指標名}}</span><span><span class="rating rating-worse">{{悪化}}</span></span></li>
     </ul>
 
     <!-- 記入メモ：scripts/monthly-changes.mjs の出力（<section class="mom">…</section>）をそのまま入れる -->
