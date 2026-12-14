@@ -73,6 +73,15 @@ li + li { margin-top: 4px; }
 .premise h2 { margin: 0; font-size: inherit; line-height: inherit; color: var(--ink); }
 .premise ul { margin: 0; }
 
+/* 主要な数字：要旨の下に 2〜4 個。大きな数字と小さな単位、その下に短い説明。どの数字も表か本文にも書く */
+.figures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0 0 32px; padding: 0; list-style: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+.figures > li { min-width: 0; margin: 0; padding: 16px 20px 14px; }
+.figures > li:first-child { padding-left: 0; }
+.figures > li + li { border-left: 1px solid var(--line); }
+.figures b { display: block; font-size: 2.25rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.figures b small { margin-left: 2px; font-size: 1rem; font-weight: 700; letter-spacing: 0; }
+.figures > li > span { display: block; margin-top: 6px; color: var(--muted); font-size: 0.8125rem; line-height: 1.5; word-break: auto-phrase; }
+
 /* 表：390px でも 1 字ずつ折り返さない。広い表は枠の中だけ横に動く */
 .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 12px 0 16px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.6; }
@@ -176,6 +185,12 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   .doc-head-top { margin-bottom: 36px; }
   .doc-meta { gap: 2px 14px; }
   .ask { padding: 16px; }
+  /* 数字は 1 行に 1 つ、「数字｜説明」の横並びにして、説明を 1 字ずつ折り返さない */
+  .figures { grid-auto-flow: row; grid-template-columns: max-content minmax(0, 1fr); }
+  .figures > li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: 16px; align-items: baseline; padding: 10px 0; }
+  .figures > li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .figures b { font-size: 1.625rem; }
+  .figures > li > span { margin-top: 0; }
   table { font-size: 0.875rem; }
   th, td { padding: 6px; }
   tr > :first-child { padding-left: 0; }
@@ -210,7 +225,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
   .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
   .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
-  li, .summary, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
+  li, .summary, .figures, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
   /* 5 項目までの箇条書きは途中でページを分けない */
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart-guide { break-after: avoid; }
