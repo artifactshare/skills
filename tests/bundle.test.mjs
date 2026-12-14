@@ -127,9 +127,13 @@ test('doc bundler injects scroll-spy TOC runtime and supports all 7 palettes', (
 test('web skill builder produces valid script-free zip archives with root SKILL.md', () => {
   execFileSync('node', [path.join(rootDir, 'scripts', 'build-web-skills.mjs')], { stdio: 'pipe' });
   const webDir = path.join(rootDir, 'dist', 'web-skills');
-  const expected = ['dads-web.zip', 'carbon-web.zip', 'standard-doc-web.zip', 'meeting-minutes-web.zip', 'monthly-report-web.zip'];
-  // dads-web and carbon-web carry pre-bundled references/template-<type>.md; starter zips carry references/template.html.
-  const templateZips = new Set(['dads-web.zip', 'carbon-web.zip']);
+  const expected = ['dads-web.zip', 'carbon-web.zip', 'fluent-web.zip', 'standard-doc-web.zip', 'meeting-minutes-web.zip', 'monthly-report-web.zip'];
+  // dads-web, carbon-web and fluent-web carry pre-bundled references/template-<type>.md; starter zips carry references/template.html.
+  const templateZips = new Set(['dads-web.zip', 'carbon-web.zip', 'fluent-web.zip']);
+  const designSystemFiles = {
+    'carbon-web.zip': ['LICENSES/carbon-styles.txt', 'LICENSES/carbon-charts.md', 'LICENSES/carbon-icons.txt'],
+    'fluent-web.zip': ['LICENSES/fluent-tokens.txt', 'LICENSES/fluent-components.txt', 'LICENSES/fluent-charts.txt', 'LICENSES/fluent-icons.txt'],
+  };
   for (const zipName of expected) {
     const zipPath = path.join(webDir, zipName);
     assert.ok(fs.existsSync(zipPath), `Missing web zip: ${zipName}`);
@@ -137,12 +141,12 @@ test('web skill builder produces valid script-free zip archives with root SKILL.
       .trim()
       .split('\n');
     assert.ok(listing.includes('SKILL.md'), `${zipName} must have SKILL.md at root`);
-    if (zipName === 'carbon-web.zip') {
+    if (designSystemFiles[zipName]) {
       for (const type of ['doc', 'dashboard', 'slides', 'mockup']) {
-        assert.ok(listing.includes(`references/template-${type}.md`), `carbon-web.zip must carry references/template-${type}.md`);
+        assert.ok(listing.includes(`references/template-${type}.md`), `${zipName} must carry references/template-${type}.md`);
       }
-      for (const file of ['references/charts.md', 'references/icons.md', 'references/components.md', 'LICENSES/carbon-styles.txt', 'LICENSES/carbon-charts.md', 'LICENSES/carbon-icons.txt']) {
-        assert.ok(listing.includes(file), `carbon-web.zip must carry ${file}`);
+      for (const file of ['references/charts.md', 'references/icons.md', 'references/components.md', ...designSystemFiles[zipName]]) {
+        assert.ok(listing.includes(file), `${zipName} must carry ${file}`);
       }
     }
     if (!templateZips.has(zipName)) {
