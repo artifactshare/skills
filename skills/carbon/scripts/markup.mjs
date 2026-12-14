@@ -1,24 +1,10 @@
 /**
- * Bundle-time rewrites of the author's body HTML: official icons, Carbon data tables,
- * and the document's table of contents. Everything is string-level and runs once per bundle.
+ * Carbon's bundle-time rewrites of the author's body HTML: official icons, Carbon data tables,
+ * Carbon lists, and the document's table of contents on the Carbon 2x Grid. The string-level
+ * machinery is shared with the other design-system skills (./shared/html.mjs).
  */
 
-export function escapeHtml(text) {
-  return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-}
-
-const stripTags = (html) => html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
-
-function attr(tag, name) {
-  return tag.match(new RegExp(`\\s${name}\\s*=\\s*"([^"]*)"`, 'i'))?.[1];
-}
-
-function addClass(tag, ...names) {
-  const current = attr(tag, 'class');
-  if (current === undefined) return tag.replace(/^<([a-z0-9]+)/i, `<$1 class="${names.join(' ')}"`);
-  const merged = [...new Set([...current.split(/\s+/).filter(Boolean), ...names])].join(' ');
-  return tag.replace(/\sclass\s*=\s*"[^"]*"/i, ` class="${merged}"`);
-}
+import { addClass, attr, escapeHtml, expandIcons as expandSharedIcons, numberSections, processTables as processSharedTables } from './shared/html.mjs';
 
 /**
  * `<svg data-icon="warning--filled" width="20" height="20" class="…"></svg>` becomes the official
@@ -26,119 +12,22 @@ function addClass(tag, ...names) {
  * exists, the 32px glyph scaled down otherwise.
  */
 export function expandIcons(html, icons) {
-  const problems = [];
-  const out = html.replace(/<svg\b([^>]*\bdata-icon="([^"]+)"[^>]*)>\s*<\/svg>/g, (full, attrs, name) => {
-    const glyphs = icons[name];
-    if (!glyphs) {
-      problems.push(`data-icon="${name}" is not in the bundled icon set (${Object.keys(icons).length} icons, see references/components.md)`);
-      return full;
-    }
-    const size = attr(`<svg${attrs}>`, 'width') ?? '16';
-    const { viewBox, body } = glyphs[size] ?? glyphs['32'];
-    const rest = attrs
-      .replace(/\sdata-icon="[^"]*"/, '')
-      .replace(/\s(width|height|viewBox|fill|focusable|aria-hidden|xmlns)="[^"]*"/g, '');
-    const label = attr(`<svg${attrs}>`, 'aria-label');
-    const a11y = label ? ' role="img"' : ' aria-hidden="true"';
-    return `<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="${size}" height="${size}" viewBox="${viewBox}"${a11y}${rest} xmlns="http://www.w3.org/2000/svg">${body}${label ? `<title>${escapeHtml(label)}</title>` : ''}</svg>`;
-  });
-  return { html: out, problems };
+  return expandSharedIcons(html, icons, { lead: 'focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor"', fallback: '32' });
 }
 
-// A column is numeric when every filled body cell is a number with at most a short unit.
-const NUMERIC_CELL = /^[+\-−±▲▼△]?\s*[¥$]?\s*\d[\d,]*(\.\d+)?\s*[^\s\d<>]{0,4}$/;
-
-function rowsOf(section) {
-  return [...section.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((m) => [...m[1].matchAll(/<(t[hd])\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((c) => stripTags(c[2])));
-}
-
-function describeTable(table) {
-  const thead = table.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/i)?.[1] ?? '';
-  const tbody = table.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i)?.[1] ?? '';
-  const headRows = rowsOf(thead);
-  const bodyRows = rowsOf(tbody);
-  const headers = headRows[0] ?? [];
-  const spans = /\s(colspan|rowspan)\s*=/i.test(table);
-  const numeric = headers.map((_, col) => {
-    const cells = bodyRows.map((row) => row[col]).filter((c) => c !== undefined && c !== '' && c !== '—' && c !== '-');
-    return col > 0 && cells.length > 0 && cells.every((c) => NUMERIC_CELL.test(c));
-  });
-  return { headers, stackable: !spans && headRows.length === 1 && headers.length >= 3, numeric: spans ? [] : numeric };
-}
-
-// Carbon header cells carry their text in .cds--table-header-label; numeric columns align right;
-// stackable tables copy each column header to data-label for the phone layout.
-function decorateTable(table) {
-  const { headers, stackable, numeric } = describeTable(table);
-  let section = '';
-  let col = 0;
-  return table.replace(/<(\/?)(table|thead|tbody|tfoot|tr|th|td)\b([^>]*)>/gi, (tag, close, name) => {
-    const el = name.toLowerCase();
-    if (close) {
-      if (el === 'thead' || el === 'tbody' || el === 'tfoot') section = '';
-      return tag;
-    }
-    if (el === 'table') {
-      let out = addClass(tag, 'cds--data-table');
-      if (stackable) out = out.replace(/>$/, ' data-stack>');
-      return out;
-    }
-    if (el === 'thead' || el === 'tbody' || el === 'tfoot') {
-      section = el;
-      return tag;
-    }
-    if (el === 'tr') {
-      col = 0;
-      return tag;
-    }
-    const index = col;
-    col += Number(attr(tag, 'colspan') ?? 1);
-    let out = numeric[index] ? addClass(tag, 'cj-num') : tag;
-    if (section !== 'thead' && stackable) out = out.replace(/>$/, ` data-label="${escapeHtml(headers[index] ?? '')}">`);
-    if (section === 'thead' && el === 'th' && !attr(out, 'scope')) out = out.replace(/>$/, ' scope="col">');
-    return out;
-  });
-}
-
-function wrapHeaderLabels(table) {
-  const thead = table.match(/<thead\b[^>]*>[\s\S]*?<\/thead>/i)?.[0];
-  if (!thead) return table;
-  const labelled = thead.replace(/(<th\b[^>]*>)([\s\S]*?)(<\/th>)/gi, (full, open, inner, close) =>
-    inner.includes('cds--table-header-label') ? full : `${open}<div class="cds--table-header-label">${inner}</div>${close}`,
-  );
-  return table.replace(thead, labelled);
-}
+// Carbon header cells carry their text in .cds--table-header-label; numeric columns align right in cj-num.
+const TABLE = {
+  table: 'cds--data-table',
+  num: 'cj-num',
+  headerLabel: 'cds--table-header-label',
+  region: 'cds--data-table-content',
+  container: 'cds--data-table-container',
+  containerTitle: 'cds--data-table-header__title',
+};
 
 /** Give every top-level <table> the Carbon data table classes and a keyboard-scrollable region. */
 export function processTables(html) {
-  const wrapOpen = /<div\b[^>]*class="[^"]*\bcds--data-table-content\b[^"]*"[^>]*>\s*$/;
-  let out = '';
-  let last = 0;
-  let depth = 0;
-  let openAt = 0;
-  for (const m of html.matchAll(/<(\/?)table\b[^>]*>/gi)) {
-    if (!m[1]) {
-      if (depth === 0) openAt = m.index;
-      depth += 1;
-      continue;
-    }
-    depth -= 1;
-    if (depth !== 0) continue;
-    const end = m.index + m[0].length;
-    const before = html.slice(last, openAt);
-    const table = wrapHeaderLabels(decorateTable(html.slice(openAt, end)));
-    // The region is named by the table's caption, or else by the title of its Carbon table container.
-    const head = html.slice(0, openAt);
-    const container = head.lastIndexOf('cds--data-table-container');
-    const inContainer = container >= 0 && !head.slice(container).includes('</table>');
-    const containerTitle = inContainer ? head.slice(container).match(/class="cds--data-table-header__title"[^>]*>([\s\S]*?)<\//)?.[1] : undefined;
-    const caption = stripTags(table.match(/<caption\b[^>]*>([\s\S]*?)<\/caption>/i)?.[1] ?? containerTitle ?? '') || '表';
-    out += wrapOpen.test(before)
-      ? before + table
-      : `${before}<div class="cds--data-table-content" role="region" aria-label="${escapeHtml(caption)}" tabindex="0">${table}</div>`;
-    last = end;
-  }
-  return out + html.slice(last);
+  return processSharedTables(html, TABLE);
 }
 
 /**
@@ -146,12 +35,7 @@ export function processTables(html) {
  * contents column sits on the left from the lg breakpoint and an accordion holds it below lg.
  */
 export function layoutDoc(html) {
-  const sections = [];
-  const withIds = html.replace(/(<section\b[^>]*class="[^"]*\bcj-section\b[^"]*"[^>]*>\s*)<h2\b([^>]*)>([\s\S]*?)<\/h2>/g, (full, open, attrs, text) => {
-    const id = attr(`<h2${attrs}>`, 'id') ?? `section-${sections.length + 1}`;
-    sections.push({ id, text: stripTags(text) });
-    return `${open}<h2${attrs.includes(' id=') ? attrs : `${attrs} id="${id}"`}>${text}</h2>`;
-  });
+  const { html: withIds, sections } = numberSections(html, 'cj-section');
   const toc = sections.length >= 2;
   const mainCols = toc
     ? 'cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-11 cds--xlg:col-span-10 cds--lg:col-start-5'
@@ -172,7 +56,7 @@ export function layoutDoc(html) {
  */
 export function classifyLists(html) {
   const stack = [];
-  return html.replace(/<(\/?)(ul|ol|li)\b([^>]*)>/gi, (tag, close, name, rest) => {
+  return html.replace(/<(\/?)(ul|ol|li)\b([^>]*)>/gi, (tag, close, name) => {
     const el = name.toLowerCase();
     if (close) {
       if (el !== 'li') stack.pop();
@@ -186,11 +70,4 @@ export function classifyLists(html) {
     const kind = el === 'ul' ? 'cds--list--unordered' : 'cds--list--ordered';
     return nested ? addClass(tag, kind, 'cds--list--nested') : addClass(tag, kind);
   });
-}
-
-/** Every class name used in the HTML, plus those a runtime adds later. */
-export function usedClasses(html) {
-  const names = new Set();
-  for (const m of html.matchAll(/\sclass\s*=\s*"([^"]*)"/gi)) for (const name of m[1].split(/\s+/)) if (name) names.add(name);
-  return names;
 }

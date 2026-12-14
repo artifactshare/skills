@@ -25,7 +25,7 @@ import zlib from 'node:zlib';
 import { STARTER_SKILLS } from './build-skills.mjs';
 import { bundle } from '../skills/carbon/scripts/bundle.mjs';
 import { expandCharts } from '../skills/carbon/scripts/charts.mjs';
-import { parseCss, stylesheetClasses } from '../skills/carbon/scripts/css.mjs';
+import { parseCss, stylesheetClasses } from '../skills/carbon/scripts/shared/css.mjs';
 import { expandIcons } from '../skills/carbon/scripts/markup.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));

@@ -1,5 +1,6 @@
 /**
  * Parse compiled CSS once into a small tree, then keep only what a page uses.
+ * Shared by the design-system skills (src/shared/, copied into each skill's scripts/shared/).
  *
  * Node shapes:
  *   { type: 'rule', selectors: string[], decls: Decl[] }
@@ -137,8 +138,8 @@ function selectorNeeds(selector, used) {
       i = skipString(selector, i);
     } else if (ch === '[') {
       const end = selector.indexOf(']', i);
-      const attr = selector.slice(i + 1, end).match(/^data-carbon-theme\s*=\s*["']?([\w-]+)/);
-      if (attr && attr[1] !== used.theme) return false;
+      const attr = used.themeAttribute && selector.slice(i + 1, end).match(/^([\w-]+)\s*=\s*["']?([\w-]+)/);
+      if (attr && attr[1] === used.themeAttribute && attr[2] !== used.theme) return false;
       i = end + 1;
     } else if (ch === '.') {
       const m = selector.slice(i + 1).match(/^(?:[\w-]|\\.)+/);
@@ -234,12 +235,12 @@ function serialize(nodes, keep) {
 /**
  * Keep the parts of each parsed sheet that can apply to the page.
  * A selector stays when every class it names is in `classes` (classes inside :not() do not count,
- * and :is()/:where()/:has() need one matching alternative) and any [data-carbon-theme] it names is `theme`.
+ * and :is()/:where()/:has() need one matching alternative) and any [<themeAttribute>=x] it names has x = `theme`.
  * Custom properties stay when something reads them; @keyframes and @position-try stay when a kept declaration names them.
  * `pageText` is the body and scripts, which can read custom properties too.
  */
-export function shakeCss(sheets, { classes, theme, pageText = '' }) {
-  const used = { classes, theme };
+export function shakeCss(sheets, { classes, theme, themeAttribute = '', pageText = '' }) {
+  const used = { classes, theme, themeAttribute };
   const kept = sheets.map((nodes) => filterNodes(nodes, used));
   const props = referencedProps(kept, pageText);
   const decls = kept.flatMap((nodes) => [...rules(nodes)]).flatMap((rule) => rule.decls);
@@ -248,7 +249,7 @@ export function shakeCss(sheets, { classes, theme, pageText = '' }) {
   return kept.map((nodes) => serialize(nodes, { props, names }));
 }
 
-// Every class name a stylesheet can style, for checking that a page names only real Carbon classes.
+// Every class name a stylesheet can style, for checking that a page names only real design-system classes.
 export function stylesheetClasses(nodes) {
   const names = new Set();
   for (const rule of rules(nodes)) {

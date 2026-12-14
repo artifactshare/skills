@@ -466,19 +466,24 @@ html,.cj-body--slides{overflow:visible;height:auto}
 </main>
 <nav class="cj-deck__nav" aria-label="スライドの操作"><div class="cds--progress-bar cds--progress-bar--small cj-deck__progress"><div class="cds--progress-bar__track" role="progressbar" aria-label="スライドの位置" aria-valuemin="0" aria-valuemax="8" aria-valuenow="1"><div class="cds--progress-bar__bar" data-slide-progress></div></div></div><button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="前のスライド" data-slide-prev><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M5 8 10 3 10.7 3.7 6.4 8 10.7 12.3 10 13z"/></svg></button><span class="cj-deck__counter" data-slide-counter aria-live="polite">1 / 8</span><button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="次のスライド" data-slide-next><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M11 8 6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"/></svg></button></nav>
 <script>
-/* Carbon component behavior for a static page: accordion, tabs and content switcher,
-   chart data tables, the UI shell menu button. No network, no HTML strings. */
 (() => {
-  document.querySelectorAll('.cds--accordion__heading').forEach((button) => {
+/* Static-page behavior shared by the design-system skills: accordions, tab lists and content
+   switchers, and the chart data-table button. Each skill calls cjDisclosure with the classes its
+   design system toggles. No network, no HTML strings. */
+function cjDisclosure(c) {
+  document.querySelectorAll(c.accordionButton).forEach((button) => {
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      button.closest('.cds--accordion__item')?.classList.toggle('cds--accordion__item--active', open);
+      if (c.accordionItem) button.closest(c.accordionItem)?.classList.toggle(c.accordionOpen, open);
+      if (c.hidePanels) {
+        const panel = document.getElementById(button.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !open;
+      }
     });
   });
 
-  const selectedClass = (tab) =>
-    tab.classList.contains('cds--content-switcher-btn') ? 'cds--content-switcher--selected' : 'cds--tabs__nav-item--selected';
+  const selectedClass = (tab) => (c.tabSelected || []).find(([match]) => !match || tab.classList.contains(match))?.[1];
   document.querySelectorAll('[role="tablist"]').forEach((list) => {
     const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
     const select = (tab, focus) => {
@@ -486,7 +491,8 @@ html,.cj-body--slides{overflow:visible;height:auto}
         const on = t === tab;
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
-        t.classList.toggle(selectedClass(t), on);
+        const selected = selectedClass(t);
+        if (selected) t.classList.toggle(selected, on);
         (t.getAttribute('aria-controls') || '').split(/\s+/).forEach((id) => {
           const panel = id && document.getElementById(id);
           if (panel) panel.hidden = !on;
@@ -512,36 +518,17 @@ html,.cj-body--slides{overflow:visible;height:auto}
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
-      table.classList.toggle('cds--visually-hidden', !open);
+      table.classList.toggle(c.visuallyHidden, !open);
     });
   });
+}
 
-  document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
-    const nav = document.getElementById(button.getAttribute('aria-controls') || '');
-    if (!nav) return;
-    const overlay = document.querySelector('.cds--side-nav__overlay');
-    const setOpen = (open) => {
-      button.setAttribute('aria-expanded', String(open));
-      button.classList.toggle('cds--header__action--active', open);
-      nav.classList.toggle('cds--side-nav--expanded', open);
-      overlay?.classList.toggle('cds--side-nav__overlay-active', open);
-    };
-    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-    overlay?.addEventListener('click', () => setOpen(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        button.focus();
-      }
-    });
-  });
-})();
-
-/* 16:9 deck: one slide at a time above 768px, scaled from its 1280x720 design size;
-   every slide stacked on a phone. Keys: arrows, PageUp/PageDown, Space, Home, End. #3 opens slide 3. */
-(() => {
-  const deck = document.querySelector('.cj-deck');
-  const slides = Array.from(document.querySelectorAll('.cj-slide'));
+/* 16:9 deck shared by the design-system skills: one slide at a time above 768px, scaled from its
+   1280x720 design size; every slide stacked on a phone. Keys: arrows, PageUp/PageDown, Space,
+   Home, End. #3 opens slide 3. `p` is the skill's class prefix (cj, fj). */
+function cjDeck(p) {
+  const deck = document.querySelector(`.${p}-deck`);
+  const slides = Array.from(document.querySelectorAll(`.${p}-slide`));
   if (!deck || !slides.length) return;
   const counter = document.querySelector('[data-slide-counter]');
   const bar = document.querySelector('[data-slide-progress]');
@@ -552,13 +539,13 @@ html,.cj-body--slides{overflow:visible;height:auto}
   const fit = () => {
     const stage = deck.getBoundingClientRect();
     const scale = Math.min(stage.width / 1280, stage.height / 720);
-    deck.style.setProperty('--cj-scale', String(Math.max(0.1, scale)));
+    deck.style.setProperty(`--${p}-scale`, String(Math.max(0.1, scale)));
   };
 
   const show = (next) => {
     index = Math.max(0, Math.min(slides.length - 1, next));
     slides.forEach((slide, i) => {
-      slide.classList.toggle('cj-slide--current', i === index);
+      slide.classList.toggle(`${p}-slide--current`, i === index);
       slide.setAttribute('aria-hidden', String(i !== index && wide.matches));
     });
     if (counter) counter.textContent = `${index + 1} / ${slides.length}`;
@@ -585,8 +572,40 @@ html,.cj-body--slides{overflow:visible;height:auto}
   });
   fit();
   show(Number.parseInt(location.hash.slice(1), 10) - 1 || 0);
-})();
+}
 
+cjDeck('cj');
+/* Carbon's part of the page behavior: which Carbon classes the shared accordion, tab and
+   data-table runtime toggles, and the UI shell menu button. No network, no HTML strings. */
+cjDisclosure({
+  accordionButton: '.cds--accordion__heading',
+  accordionItem: '.cds--accordion__item',
+  accordionOpen: 'cds--accordion__item--active',
+  tabSelected: [['cds--content-switcher-btn', 'cds--content-switcher--selected'], ['', 'cds--tabs__nav-item--selected']],
+  visuallyHidden: 'cds--visually-hidden',
+});
+
+document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
+  const nav = document.getElementById(button.getAttribute('aria-controls') || '');
+  if (!nav) return;
+  const overlay = document.querySelector('.cds--side-nav__overlay');
+  const setOpen = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('cds--header__action--active', open);
+    nav.classList.toggle('cds--side-nav--expanded', open);
+    overlay?.classList.toggle('cds--side-nav__overlay-active', open);
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  overlay?.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+});
+
+})();
 </script>
 </body>
 </html>

@@ -12,7 +12,10 @@
  * 12px from a phone to a wide dashboard.
  */
 
-import { escapeHtml as esc } from './markup.mjs';
+import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, ticks } from './shared/chart-data.mjs';
+import { escapeHtml as esc } from './shared/html.mjs';
+
+export { formatNumber };
 
 const PLOT_HEIGHT = { doc: 240, dashboard: 200, slides: 320, mockup: 200 };
 const TYPICAL_PLOT = { doc: 560, dashboard: 520, slides: 880, mockup: 520 }; // px, for Carbon's bar width
@@ -32,23 +35,6 @@ export function colorClasses(count, option, palettes) {
   return Array.from({ length: count }, (_, i) => `${size}-${chosen}-${(i % 14) + 1}`);
 }
 
-function tickStep(stop, count) {
-  const raw = stop / Math.max(1, count);
-  let step = 10 ** Math.floor(Math.log10(raw));
-  const error = raw / step;
-  if (error >= Math.sqrt(50)) step *= 10;
-  else if (error >= Math.sqrt(10)) step *= 5;
-  else if (error >= Math.sqrt(2)) step *= 2;
-  return step;
-}
-
-function ticks(lo, hi, count) {
-  const step = tickStep(hi - lo, count);
-  const out = [];
-  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Number(v.toPrecision(12)));
-  return out;
-}
-
 // Carbon Charts: include zero, then add 10% of the range as headroom.
 function domain(values, includeZero = true) {
   const finite = values.filter(Number.isFinite);
@@ -61,40 +47,6 @@ function domain(values, includeZero = true) {
   if (hi === lo) hi = lo + 1;
   const pad = (hi - lo) * 0.1;
   return [lo < 0 || !includeZero ? lo - pad : lo, hi > 0 || !includeZero ? hi + pad : hi];
-}
-
-export function formatNumber(value, { unit = '', decimals } = {}) {
-  if (!Number.isFinite(value)) return '—';
-  const digits = decimals ?? (Number.isInteger(value) ? 0 : 1);
-  const text = value.toLocaleString('ja-JP', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  return `${text.replace('-', '−')}${unit}`;
-}
-
-// Axis ticks: Japanese 万 / 億 for long numbers, so a phone-width axis stays narrow.
-function formatTick(value, top) {
-  const abs = Math.abs(top);
-  if (abs >= 1e9) return `${formatNumber(value / 1e8, { decimals: value % 1e8 ? 1 : 0 })}億`;
-  if (abs >= 1e5) return `${formatNumber(value / 1e4, { decimals: value % 1e4 ? 1 : 0 })}万`;
-  return formatNumber(value, { decimals: Number.isInteger(value) ? 0 : 1 });
-}
-
-function textWidth(text, size = 12) {
-  let w = 0;
-  for (const ch of String(text)) {
-    if (/[　-鿿＀-￯]/.test(ch)) w += size;
-    else if (/[\s.,:;'|!il]/.test(ch)) w += size * 0.3;
-    else w += size * 0.6;
-  }
-  return Math.ceil(w);
-}
-
-const pct = (f) => `${(f * 100).toFixed(3).replace(/\.?0+$/, '')}%`;
-const num = (n) => Number(n.toFixed(2));
-
-function seriesOf(spec) {
-  const list = (spec.series ?? []).map((s) => ({ name: String(s.name ?? ''), values: (s.values ?? []).map(Number) }));
-  if (!list.length) throw new Error('needs "series": [{ "name": …, "values": […] }]');
-  return list;
 }
 
 function legend(names, colors, position) {
@@ -265,20 +217,11 @@ function renderVerticalAxisChart(id, spec, ctx, kind) {
     const color = colors[bars.length + li];
     const y = kind === 'combo' && rightAxis ? yRight : left.y;
     const points = s.values.map((v, i) => (Number.isFinite(v) ? [(i + 0.5) / labels.length, y(v)] : null));
-    const segments = [];
-    let current = [];
-    for (const p of points) {
-      if (p) current.push(p);
-      else if (current.length) {
-        segments.push(current);
-        current = [];
-      }
-    }
-    if (current.length) segments.push(current);
-    const d = segments.map((seg) => `M${seg.map(([f, py]) => `${num(f * 1000)},${num(py)}`).join('L')}`).join('');
+    const lineSegments = segments(points);
+    const d = lineSegments.map((seg) => `M${seg.map(([f, py]) => `${num(f * 1000)},${num(py)}`).join('L')}`).join('');
     const area =
       kind === 'area'
-        ? segments
+        ? lineSegments
             .map((seg) => `<path class="area fill-${color}" opacity="0.4" d="M${num(seg[0][0] * 1000)},${num(y(Math.max(lo, 0)))}L${seg.map(([f, py]) => `${num(f * 1000)},${num(py)}`).join('L')}L${num(seg.at(-1)[0] * 1000)},${num(y(Math.max(lo, 0)))}Z"></path>`)
             .join('')
         : '';
@@ -443,7 +386,7 @@ function renderMeter(id, spec, ctx) {
     const used = items.reduce((sum, d) => sum + d.value, 0);
     const total = Number(spec.total) || used;
     let cursor = 0;
-    const segments = items
+    const parts = items
       .map((d, i) => {
         const x = cursor / total;
         cursor += d.value;
@@ -458,7 +401,7 @@ function renderMeter(id, spec, ctx) {
       })
       .join('');
     const title = meterTitle(spec.label ?? '', `${fmt(used)} / ${fmt(total)}`, { valueAtEnd: true });
-    const bar = `<svg class="cds--cc--meter cj-meter__bar cj-meter__bar--proportional" width="100%" height="16" aria-hidden="true"><rect class="container" x="0" y="0" width="100%" height="16"></rect>${segments}${dividers}</svg>`;
+    const bar = `<svg class="cds--cc--meter cj-meter__bar cj-meter__bar--proportional" width="100%" height="16" aria-hidden="true"><rect class="container" x="0" y="0" width="100%" height="16"></rect>${parts}${dividers}</svg>`;
     const rows = items.map((d) => [d.label, fmt(d.value), `${formatNumber((d.value / total) * 100, { decimals: 1 })}%`]);
     return frame({
       id,
@@ -522,24 +465,5 @@ export const CHART_TYPES = Object.keys(RENDERERS);
  * with a rendered chart. Returns the new HTML and the problems found, one per chart.
  */
 export function expandCharts(html, ctx) {
-  const problems = [];
-  let count = 0;
-  const out = html.replace(
-    /<div\b[^>]*\bdata-chart="([a-z]+)"[^>]*>\s*<script\s+type="application\/json">([\s\S]*?)<\/script>\s*<\/div>/g,
-    (full, kind, json) => {
-      count += 1;
-      const render = RENDERERS[kind];
-      if (!render) {
-        problems.push(`data-chart="${kind}" is not a chart type (${CHART_TYPES.join(', ')})`);
-        return full;
-      }
-      try {
-        return render(`chart-${count}`, JSON.parse(json), ctx);
-      } catch (err) {
-        problems.push(`data-chart="${kind}" #${count}: ${err.message}`);
-        return full;
-      }
-    },
-  );
-  return { html: out, problems };
+  return expandSharedCharts(html, RENDERERS, ctx);
 }
