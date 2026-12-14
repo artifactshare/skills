@@ -88,7 +88,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 /* 議事録：決定事項・論点・会議の基本情報 */
 .decisions { margin: 0; padding-left: 1.5em; }
 .decisions li + li { margin-top: 10px; }
-.why { display: block; color: var(--muted); font-size: 0.875rem; }
+.why, .prev-due { display: block; color: var(--muted); font-size: 0.875rem; }
 .issues { padding-left: 1.5em; }
 .issues li + li { margin-top: 14px; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
