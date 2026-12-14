@@ -8,6 +8,7 @@
   "scripts": {
     "sync:official": "node scripts/sync-official.mjs",
     "sync:carbon": "node scripts/sync-carbon.mjs",
+    "sync:fluent": "node scripts/sync-fluent.mjs",
     "build:skills": "node scripts/build-skills.mjs",
     "build:web": "node scripts/build-web-skills.mjs",
     "build:samples": "node scripts/build-samples.mjs",
