@@ -26,14 +26,15 @@ const PACKAGES = {
 
 // Icons the skill references and the bundler can inline with <svg data-icon="name">.
 export const ICONS = [
-  'add', 'arrow--down', 'arrow--left', 'arrow--right', 'arrow--up', 'attachment', 'calendar', 'caret--down',
+  'add', 'arrow--down', 'arrow--down-right', 'arrow--left', 'arrow--right', 'arrow--up', 'arrow--up-right', 'attachment', 'calendar', 'caret--down',
   'caret--up', 'chart--bar', 'chart--line', 'checkmark', 'checkmark--filled', 'checkmark--outline',
   'chevron--down', 'chevron--left', 'chevron--right', 'chevron--up', 'circle-dash', 'close', 'dashboard',
   'data-table', 'document', 'download', 'edit', 'error', 'error--filled', 'filter', 'folder', 'help', 'home',
   'in-progress', 'incomplete', 'information', 'information--filled', 'launch', 'menu', 'misuse',
   'notification', 'overflow-menu--vertical', 'pending--filled', 'printer', 'renew', 'report', 'search', 'send',
   'settings', 'subtract', 'switcher', 'task', 'time', 'trash-can', 'upload', 'user--avatar', 'user--multiple',
-  'view', 'warning', 'warning--alt', 'warning--alt--filled', 'warning--filled',
+  'undefined--filled', 'unknown--filled', 'view', 'warning', 'warning--alt', 'warning--alt--filled',
+  'warning--alt-inverted--filled', 'warning--filled', 'warning-square--filled',
 ];
 
 function fetchPackage({ name, version }, members = []) {

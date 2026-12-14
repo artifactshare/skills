@@ -1,0 +1,95 @@
+/* mockup: a business screen in the Carbon UI shell (header, side nav, content).
+   The side nav stays open from the lg breakpoint; below it the header menu button opens it over the page. */
+
+.cj-body--mockup .cds--side-nav ~ .cds--content,
+.cj-body--mockup .cds--side-nav.cds--side-nav--expanded ~ .cds--content {
+  min-width: 0;
+  margin-inline-start: 0;
+  padding: var(--cds-spacing-06) var(--cds-spacing-05) var(--cds-spacing-10);
+}
+
+.cj-page {
+  display: grid;
+  max-width: 82rem;
+  gap: var(--cds-spacing-07);
+}
+
+.cj-page > * {
+  min-width: 0;
+}
+
+.cj-page > .cds--tab-content {
+  padding-inline: 0;
+}
+
+.cj-page__header {
+  display: grid;
+  gap: var(--cds-spacing-04);
+}
+
+.cj-page__header h1 {
+  font-size: var(--cds-heading-04-font-size);
+  font-weight: var(--cds-heading-04-font-weight);
+  line-height: var(--cds-heading-04-line-height);
+}
+
+.cj-page__description {
+  max-width: 40rem;
+  color: var(--cds-text-secondary);
+  font-size: var(--cds-body-01-font-size);
+  letter-spacing: var(--cds-body-01-letter-spacing);
+  line-height: var(--cds-body-01-line-height);
+}
+
+.cj-page h2 {
+  font-size: var(--cds-heading-03-font-size);
+  font-weight: var(--cds-heading-03-font-weight);
+  line-height: var(--cds-heading-03-line-height);
+}
+
+.cj-form {
+  display: grid;
+  max-width: 40rem;
+  gap: var(--cds-spacing-06);
+}
+
+.cj-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--cds-spacing-06) var(--cds-spacing-05);
+}
+
+.cj-form .cds--text-area {
+  inline-size: 100%;
+}
+
+.cj-detail {
+  display: grid;
+  gap: var(--cds-spacing-05);
+}
+
+.cj-body--mockup .cds--toolbar-content {
+  min-width: 0;
+}
+
+.cj-body--mockup .cds--toolbar-content .cds--search {
+  min-width: 0;
+}
+
+.cj-body--mockup .cds--tag {
+  white-space: nowrap;
+}
+
+@media (min-width: 48.0625rem) {
+  .cj-form__row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 66rem) {
+  .cj-body--mockup .cds--side-nav ~ .cds--content,
+  .cj-body--mockup .cds--side-nav.cds--side-nav--expanded ~ .cds--content {
+    margin-inline-start: 16rem;
+    padding: var(--cds-spacing-07) var(--cds-spacing-07) var(--cds-spacing-10);
+  }
+}
