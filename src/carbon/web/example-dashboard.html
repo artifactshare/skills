@@ -4,9 +4,12 @@
     <p class="cj-dash__meta">2026年11月分・12月3日更新・金額の単位は百万円</p>
   </div>
   <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__toolbar">
-    <div role="tablist" aria-label="集計の単位" class="cds--content-switcher cds--content-switcher--sm">
+    <div class="cds--form-item">
+    <span class="cds--label" id="unit-label">売上高のグラフの集計単位</span>
+    <div role="tablist" aria-labelledby="unit-label" class="cds--content-switcher cds--content-switcher--sm">
       <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-month" class="cds--content-switcher-btn cds--content-switcher--selected"><span class="cds--content-switcher__label">月次</span></button>
       <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-quarter" class="cds--content-switcher-btn"><span class="cds--content-switcher__label">四半期</span></button>
+    </div>
     </div>
   </div>
 </header>

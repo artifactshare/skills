@@ -36,6 +36,10 @@
   flex: 0 1 14rem;
 }
 
+.cj-dash__toolbar .cds--form-item:has(> .cds--content-switcher) {
+  flex: none;
+}
+
 .cj-dash__toolbar .cds--content-switcher {
   inline-size: 16rem;
 }

@@ -77,10 +77,15 @@
 
 Content switcher の各ボタンの `aria-controls` に、切り替える panel の id を空白区切りで並べる。2 つ目以降の panel には `hidden` を付けておく。切り替えは同梱の実行時スクリプトが行い、`--script` は要らない。
 
+ヘッダーに置いた切り替えは、ページ全体が切り替わるように見える。一部のグラフだけを切り替えるときは、`cds--label` の見える label に、どのグラフが切り替わるかを書く（KPI の Tile やヘッダーの期間は変わらないため）。
+
 ```html
-<div role="tablist" aria-label="推移の集計単位" class="cds--content-switcher cds--content-switcher--sm">
+<div class="cds--form-item">
+<span class="cds--label" id="unit-label">売上高のグラフの集計単位</span>
+<div role="tablist" aria-labelledby="unit-label" class="cds--content-switcher cds--content-switcher--sm">
   <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="trend-month mix-month" class="cds--content-switcher-btn cds--content-switcher--selected"><span class="cds--content-switcher__label">月次</span></button>
   <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="trend-quarter mix-quarter" class="cds--content-switcher-btn"><span class="cds--content-switcher__label">四半期</span></button>
+</div>
 </div>
 …
 <div id="trend-month" role="tabpanel" aria-label="月次"> グラフ </div>
