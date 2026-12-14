@@ -54,13 +54,15 @@ npx skills add artifactshare/skills@monthly-report
 
 ### スターター（会社に合わせて書き換えて使う）
 
-各スキルの `SKILL.md` にある「会社に合わせて変える所」と `references/template.html` 先頭の CSS 変数を書き換えると、自社の標準になります。フォルダごとコピーして使えます（例：`https://github.com/artifactshare/skills/tree/main/skills/standard-doc`）。
+各スキルの `SKILL.md` にある「会社に合わせて変える所」と `references/template.html` 先頭の CSS 変数（基本色 1 色・文字色・罫線・背景・フォント）を書き換えると、自社の標準になります。フォルダごとコピーして使えます（例：`https://github.com/artifactshare/skills/tree/main/skills/standard-doc`）。
+
+3 つのテンプレートの `<style>` は同じ社内スタイル（[`src/starters/house-style.css`](src/starters/house-style.css)）から `npm run build:skills` で書き込んでいます。架空の会社が色とロゴを差し替えて作った見本は [`samples/starters/`](samples/starters/) にあります（[提案書](samples/starters/sample-proposal.html)・[議事録](samples/starters/sample-minutes.html)・[月次レポート](samples/starters/sample-monthly.html)）。
 
 | スキル | 用途 |
 |---|---|
 | [`standard-doc`](skills/standard-doc/SKILL.md) | 社内標準 HTML 資料。報告書・提案書・手順ガイドを、自社の色・フォント・ロゴ・見出しと表のルール・表記ルールで単一 HTML にする |
-| [`meeting-minutes`](skills/meeting-minutes/SKILL.md) | 議事録。日時・参加者・決定事項・ToDo（担当・期限）・論点・次回の固定の章立てで、決定と議論を書き分ける |
-| [`monthly-report`](skills/monthly-report/SKILL.md) | 月次レポート。指標 CSV から同梱の Node スクリプト（依存なし）で前月比を計算し、表と所見をまとめる。スクリプトを実行できない環境では手計算の手順に従う |
+| [`meeting-minutes`](skills/meeting-minutes/SKILL.md) | 議事録。日時・参加者は表題の下にまとめ、決定事項 → ToDo（担当・期限）→ 論点 → 次回の順で、決定と議論を書き分ける |
+| [`monthly-report`](skills/monthly-report/SKILL.md) | 月次レポート。指標 CSV から同梱の Node スクリプト（依存なし）で前月比と評価（改善・悪化・注目）を計算し、表と所見をまとめる。指標の良い向きと基準は `references/metrics.json` で決める。スクリプトを実行できない環境では手計算の手順に従う |
 
 ## 特徴
 
@@ -73,7 +75,7 @@ npx skills add artifactshare/skills@monthly-report
 
 ```sh
 npm run sync:official   # デジタル庁が公開する 3 つのアセットを vendor/ へ同期
-npm run build:skills    # skills/dads を自己完結パッケージとしてビルド（スターターは SKILL.md を検証）
+npm run build:skills    # skills/dads をビルドし、スターターのテンプレートと見本に社内スタイルを書き込む
 npm run build:web       # Web / クラウド AI 向けのスクリプトなし .zip を dist/web-skills/ へ生成
 npm run build:samples   # サンプル HTML とショーケースを生成
 npm run validate        # ドリフト検証 + ユニットテスト
