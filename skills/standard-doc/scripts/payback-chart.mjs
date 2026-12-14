@@ -138,6 +138,7 @@ export function renderChart(p) {
   const svg = [
     band,
     `<line class="axis" x1="0" x2="${W}" y1="${BOTTOM}" y2="${BOTTOM}"/>`,
+    `<line class="payback-rule" x1="0" x2="${cx}" y1="${cy}" y2="${cy}"/>`,
     `<line class="payback-rule" x1="${cx}" x2="${cx}" y1="${cy}" y2="${BOTTOM}"/>`,
     line('cost', 'cost-line'),
     line('effect', 'effect-line'),
@@ -152,24 +153,35 @@ export function renderChart(p) {
     `累積費用は初期費用 ${fmt(p.initial)} から毎月 ${fmt(p.monthlyCost)} 増え、${p.months} か月目に ${fmt(last.cost)}。` +
     `累積効果は毎月 ${fmt(p.monthlyEffect)} 増え、${p.months} か月目に ${fmt(last.effect)}。${meet}。` +
     (p.trial === null ? '' : `1〜${p.trial} か月目は試行の期間で、${p.trial} か月目の累積費用は ${fmt(p.trialCost)}。`);
-  const trialItem =
-    p.trial === null ? '' : `\n    <li class="trial">試行：1〜${p.trial} か月目（網かけ）、ここまでの累積費用 ${fmt(p.trialCost)}</li>`;
+  // 文字は HTML で置く（SVG の文字は画面の幅に合わせて縮むため）。位置は SVG の中の割合で渡す。
+  // 線の名前と値は、グラフの右の欄の線の端の高さに置く（累積効果は端の上、累積費用は端の下なので重ならない）。
+  // 試行は網かけの中に、回収の値は点から左へ引いた線の上に置く。
+  const at = (vx, vy) => `--x: ${n1((vx / W) * 100)}%; --y: ${n1((vy / H) * 100)}%`;
+  const endWidth = Math.max(4, Math.ceil(Math.max(fmt(last.effect).length, fmt(last.cost).length) * 0.6 * 10) / 10);
+  const marks = [
+    `<span class="chart-label label-payback" style="${at(0, y(p.crossValue))}">${fmt(p.crossValue)}</span>`,
+    p.trial === null ? '' : `<span class="chart-label label-trial" style="${at((x(0) + x(p.trial)) / 2, 0)}">試行</span>`,
+  ].join('');
+  const ends =
+    `<span class="chart-label label-effect" style="${at(0, y(last.effect))}">累積効果<br>${fmt(last.effect)}</span>` +
+    `<span class="chart-label label-cost" style="${at(0, y(last.cost))}">累積費用<br>${fmt(last.cost)}</span>`;
   const every = Math.ceil(p.series.length / 13);
   const ticks = p.series
     .map(({ month: m }) => {
       if (m === p.recovery) return `<span class="now">${m}</span>`;
-      return `<span>${m % every === 0 || m === p.months ? m : ''}</span>`;
+      // 回収の月と最後の月は必ず書き、その隣は詰まらないよう空ける
+      const near = every > 1 && (Math.abs(m - p.recovery) < every || p.months - m < every);
+      return `<span>${m === p.months || (m % every === 0 && !near) ? m : ''}</span>`;
     })
     .join('');
   return `<figure class="chart chart-wide">
   <figcaption><span class="chart-name">累積の費用と効果<span class="unit">（${unit}）</span></span>${p.recovery} か月目に累積の効果が費用に追いつき、そのあとは効果が上回ります。</figcaption>
-  <ul class="chart-legend">
-    <li class="cost">累積費用：${fmt(p.initial)} から始まり、${p.months} か月目に ${fmt(last.cost)}</li>
-    <li class="effect">累積効果：0 から始まり、${p.months} か月目に ${fmt(last.effect)}</li>
-    <li class="payback">${meet}</li>${trialItem}
-  </ul>
-  <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(label)}">${svg}</svg>
-  <div class="chart-ticks" aria-hidden="true">${ticks}</div>
+  <div class="chart-plot" style="--end-width: ${endWidth}em">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(label)}">${svg}</svg>
+    <div class="chart-marks" aria-hidden="true">${marks}</div>
+    <div class="chart-ends" aria-hidden="true">${ends}</div>
+    <div class="chart-ticks" aria-hidden="true">${ticks}</div>
+  </div>
   <p class="chart-scale">横軸は導入からの月数（か月目）、縦軸は 0 から ${fmt(max)} ${unit}</p>
 </figure>
 `;

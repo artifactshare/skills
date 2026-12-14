@@ -356,7 +356,14 @@ test('the payback chart in the sample proposal is the script output for its own 
   assert.match(label, new RegExp(`${cell('回収する月')} か月目に回収`));
   assert.match(chart, new RegExp(`<span class="now">${cell('回収する月')}</span>`));
   assert.match(chart, /<rect class="trial-band" x="20" y="0" width="120" /, 'the trial band runs from the start to the end of month 3');
-  assert.match(chart, new RegExp(`<li class="trial">試行：1〜3 か月目（網かけ）、ここまでの累積費用 ${cell('試行 3 か月の費用')}</li>`));
+  assert.match(label, new RegExp(`1〜3 か月目は試行の期間で、3 か月目の累積費用は ${cell('試行 3 か月の費用')}`));
+  const text = (cls) => chart.match(new RegExp(`<span class="chart-label ${cls}" style="[^"]+">(.+?)</span>`))?.[1].replace('<br>', ' ');
+  assert.equal(text('label-effect'), `累積効果 ${cell('毎月の効果') * 12}`, 'the effect line is named at its right end');
+  assert.equal(text('label-cost'), `累積費用 ${cell('初年度の費用')}`, 'the cost line is named at its right end');
+  assert.equal(text('label-trial'), '試行', 'the trial band is named inside itself');
+  assert.equal(text('label-payback'), String(cell('初期費用') + cell('毎月の費用') * cell('回収する月')), 'the payback value is labelled on its reference line');
+  assert.match(chart, /<line class="payback-rule" x1="0" x2="260" y1="90" y2="90"\/>/, 'a reference line runs from the axis to the payback point');
+  assert.doesNotMatch(chart, /chart-legend|<text/, 'no legend and no SVG text that would shrink on a narrow screen');
   assert.ok(html.indexOf('<figure class="chart chart-wide">') > html.indexOf('費用と回収の計算'), 'the chart follows the calculation table');
   assert.match(html, /<ol class="flow">\s*<li><p><b>/, 'the sample proposal shows the flow component');
   assert.match(fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'skeleton-proposal.html'), 'utf8'), /<ol class="flow">/);
