@@ -166,6 +166,10 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart-ticks .tick-year { position: absolute; top: 100%; color: var(--muted); font-weight: 400; }
 .chart-ticks .now .tick-year { right: 0; }
 .chart-scale { margin: 2px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
+/* 畳んだ補足（グラフの数値の表）：小さな見出しだけを見せ、開くと表が出る。印刷では開いて出す */
+details { margin: 0 0 16px; }
+summary { width: fit-content; color: var(--muted); font-size: 0.875rem; font-weight: 700; cursor: pointer; }
+summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
 
 /* 回収のグラフ（standard-doc の scripts/payback-chart.mjs が描く）：累積費用は破線、累積効果は実線。
    文字は HTML で、SVG の中の位置（--x・--y の割合）に置く。線の名前と値はグラフの右の欄に、
@@ -245,6 +249,9 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   /* 5 項目までの箇条書きは途中でページを分けない */
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* 紙では開けないので、畳んだ表を開いて出し、開く見出しは消す（表の題名は残る） */
+  details::details-content { content-visibility: visible; }
+  summary { display: none; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
   tbody th { position: static; }

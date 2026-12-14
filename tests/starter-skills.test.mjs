@@ -177,7 +177,7 @@ test('monthly-report rates each change by the polarity and threshold in metrics.
 
 test('monthly-report --trail shows earlier months so streaks can be checked', () => {
   const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
-  assert.match(html, /<caption>2026-08〜2026-11 の推移（上のグラフの数値）<\/caption>/);
+  assert.match(html, /<details>\s*<summary>グラフの数値<\/summary>\s*<div class="table-wrap">\s*<table>\s*<caption>2026-08〜2026-11 の推移<\/caption>[\s\S]*<\/table>\s*<\/div>\s*<\/details>/, 'with charts the trend table is folded under グラフの数値');
   assert.match(html, /売上<span class="unit">（万円）<\/span><\/th><td class="num">1,120<\/td><td class="num">1,180<\/td><td class="num">1,245<\/td><td class="num">1,310<\/td>/);
   const sample = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
   const squash = (s) => s.replace(/\s+/g, ' ');
@@ -256,7 +256,7 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   const csv = fs.readFileSync(sampleCsv, 'utf8').trim().split('\n').slice(1).map((line) => line.match(/"[^"]*"|[^,]+/g).map((c) => c.replace(/"/g, '')));
   const figures = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
   assert.equal(figures.length, 5, 'one chart per metric');
-  assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移（上のグラフの数値）</caption>'), 'charts come before the table of their numbers');
+  assert.ok(html.indexOf('class="charts"') < html.indexOf('<summary>グラフの数値</summary>'), 'charts come before the table of their numbers');
   assert.equal(html.match(/<p class="note">/g).length, 1, 'every note and the chart guide share one footnote');
   assert.match(html, /<p class="note">[^<]*評価は基準を超えた変化にだけ付けます。注目は良し悪しのない指標の大きな変化です。グラフは濃い色が 11 月、赤が悪化です。棒は 0 から描いています。<\/p>\s*<div class="charts">/);
   assert.match(figures[0], /<div class="chart-ticks" aria-hidden="true"><span>8月<\/span><span>9月<\/span><span>10月<\/span><span class="now">11月<\/span><\/div>/);
@@ -282,7 +282,8 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
   const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
   assert.doesNotMatch(off, /<svg|グラフは/);
-  assert.match(off, /2026-11 の推移<\/caption>/, 'without charts the trend table keeps its plain caption');
+  assert.match(off, /2026-11 の推移<\/caption>/);
+  assert.doesNotMatch(off, /<details|<summary/, 'without charts the trend table stays open');
 });
 
 test('a rate line spans at least twice its threshold, so a move below the threshold stays flat', () => {

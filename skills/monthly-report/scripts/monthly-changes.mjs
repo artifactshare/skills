@@ -12,7 +12,7 @@
  *   数値の桁区切りカンマは "1,234" のように引用符で囲む。空欄は「値なし」として扱う。
  * 指標の決まり（良い向き・評価の基準・小数の桁・増減率を出す前月の下限）は references/metrics.json から読む。
  * 単位が % か pt の指標は率として扱い、増減をポイント（pt）で示して増減率は出さない。
- * --trail が 1 以上なら、推移の表の前に指標ごとの小さなグラフ（静的な SVG）を描き、推移の表はその数値の表になる。--no-charts で描かない。
+ * --trail が 1 以上なら、推移の表の前に指標ごとの小さなグラフ（静的な SVG）を描き、推移の表は「グラフの数値」に畳む。--no-charts で描かない。
  */
 
 import fs from 'node:fs';
@@ -287,10 +287,10 @@ function trendTable(result, charted) {
   const rows = result.items
     .map((it) => `      <tr><th scope="row">${labelHtml(it)}</th>${it.values.map((v) => `<td class="num">${fmt(v, it.digits)}</td>`).join('')}</tr>`)
     .join('\n');
-  return `
+  const table = `
   <div class="table-wrap">
     <table>
-      <caption>${result.shownMonths[0]}〜${result.month} の推移${charted ? '（上のグラフの数値）' : ''}</caption>
+      <caption>${result.shownMonths[0]}〜${result.month} の推移</caption>
       <thead>
         <tr><th scope="col">指標</th>${heads}</tr>
       </thead>
@@ -299,6 +299,11 @@ ${rows}
       </tbody>
     </table>
   </div>`;
+  if (!charted) return table;
+  return `
+  <details>
+    <summary>グラフの数値</summary>${table.replace(/\n(?=.)/g, '\n  ')}
+  </details>`;
 }
 
 
