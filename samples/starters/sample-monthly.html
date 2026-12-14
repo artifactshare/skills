@@ -121,10 +121,10 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .facts dd { margin: 0; }
 .label { font-weight: 700; }
 
-/* 状態の言葉（評価の改善・悪化・注目、前回 ToDo の完了・継続・中止、ToDo の未定）：太字の言葉の前に丸を付ける。
-   意味は言葉で伝え、色は悪化と未定だけに付ける。丸は線で描くので、背景を印刷しない設定でも残る */
+/* 状態の言葉（評価の改善・悪化・注目、前回 ToDo の完了・継続・中止、ToDo の未定）：太字の言葉で示す。
+   意味は言葉で伝え、注意が要る悪化と未定だけに色と丸を付ける。丸は線で描くので、背景を印刷しない設定でも残る */
 .rating-better, .rating-worse, .rating-notable, .status, .tbd { font-weight: 700; white-space: nowrap; }
-:is(.rating-better, .rating-worse, .rating-notable, .status, .tbd)::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.3em; border: 0.25em solid currentColor; border-radius: 50%; vertical-align: 0.12em; }
+:is(.rating-worse, .tbd)::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.3em; border: 0.25em solid currentColor; border-radius: 50%; vertical-align: 0.12em; }
 .rating-worse, .tbd { color: var(--bad, var(--ink)); }
 
 /* 流れ図：番号つきの手順を矢印でつなぐ。縦に積み、番号は枠の左に置く。横 769px 以上で 3 段以下のときだけ横に並べる
@@ -363,8 +363,8 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
             <tr><th scope="col">対応</th><th scope="col">担当</th><th scope="col">期限</th></tr>
           </thead>
           <tbody>
-            <tr><td>理由が未確認の 1 社に、解約の理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
             <tr><td>新規顧客の減少が 12 月の売上に与える影響を、商談の見込みから確かめる</td><td class="nowrap">佐藤</td><td class="nowrap">2026-12-10</td></tr>
+            <tr><td>理由が未確認の 1 社に、解約の理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
             <tr><td>12 月前半の問い合わせ件数を数え、多い状態が続いているかを確かめる</td><td class="nowrap">山本</td><td class="nowrap">2026-12-16</td></tr>
             <tr><td>紹介キャンペーンの案を出す</td><td class="nowrap">鈴木</td><td class="nowrap">2026-12-20</td></tr>
           </tbody>

@@ -114,10 +114,10 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .facts dd { margin: 0; }
 .label { font-weight: 700; }
 
-/* 状態の言葉（評価の改善・悪化・注目、前回 ToDo の完了・継続・中止、ToDo の未定）：太字の言葉の前に丸を付ける。
-   意味は言葉で伝え、色は悪化と未定だけに付ける。丸は線で描くので、背景を印刷しない設定でも残る */
+/* 状態の言葉（評価の改善・悪化・注目、前回 ToDo の完了・継続・中止、ToDo の未定）：太字の言葉で示す。
+   意味は言葉で伝え、注意が要る悪化と未定だけに色と丸を付ける。丸は線で描くので、背景を印刷しない設定でも残る */
 .rating-better, .rating-worse, .rating-notable, .status, .tbd { font-weight: 700; white-space: nowrap; }
-:is(.rating-better, .rating-worse, .rating-notable, .status, .tbd)::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.3em; border: 0.25em solid currentColor; border-radius: 50%; vertical-align: 0.12em; }
+:is(.rating-worse, .tbd)::before { content: ""; display: inline-block; width: 0; height: 0; margin-right: 0.3em; border: 0.25em solid currentColor; border-radius: 50%; vertical-align: 0.12em; }
 .rating-worse, .tbd { color: var(--bad, var(--ink)); }
 
 /* 流れ図：番号つきの手順を矢印でつなぐ。縦に積み、番号は枠の左に置く。横 769px 以上で 3 段以下のときだけ横に並べる
