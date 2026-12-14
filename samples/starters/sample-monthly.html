@@ -101,7 +101,7 @@ td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-
 td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
 .source, .note { color: var(--muted); font-size: 0.875rem; }
-.note { margin-bottom: 6px; }
+.note { margin-bottom: 20px; }
 
 /* 議事録：決定事項・論点・会議の基本情報 */
 .decisions { margin: 0; padding-left: 1.5em; }
@@ -137,7 +137,6 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 }
 
 /* グラフ：棒・線・点は SVG、指標名・値・月は HTML の文字。色はトークンから取り、白黒で印刷しても当月が濃く残る */
-.chart-guide { margin: 16px 0 8px; }
 .charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 0 0 28px; }
 .chart { margin: 0; min-width: 0; }
 .chart figcaption { font-size: 0.875rem; line-height: 1.5; }
@@ -230,12 +229,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   h1, h2, h3, caption { break-after: avoid; }
   /* 表の直前の文と表の下の出典は表から離さない。8 行までの表は途中で切らない */
   p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
-  .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
+  .table-wrap + .source, .table-wrap + .note { break-before: avoid; }
   .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
   li, .summary, .figures, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
   /* 5 項目までの箇条書きは途中でページを分けない */
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
-  .chart-guide { break-after: avoid; }
   .chart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
@@ -284,10 +282,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
           </tbody>
         </table>
       </div>
-      <p class="note">成約率は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。</p>
-      <p class="note">解約は前月が 10 社未満と小さいため、増減率を出していません。</p>
-      <p class="note">評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。</p>
-      <p class="chart-guide">2026 年 8〜11 月の推移です。濃い色が 11 月、赤は悪化です。棒は 0 から描いています。折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。</p>
+      <p class="note">成約率は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。解約は前月が 10 社未満と小さいため、増減率を出していません。評価は基準を超えた変化にだけ付けます。注目は良し悪しのない指標の大きな変化です。グラフは濃い色が 11 月、赤が悪化です。棒は 0 から描いています。</p>
       <div class="charts">
         <figure class="chart">
           <figcaption><span class="chart-name">売上<span class="unit">（万円）</span></span><span class="chart-value">1,310 万円</span></figcaption>
