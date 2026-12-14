@@ -66,6 +66,12 @@ li + li { margin-top: 4px; }
 .doc-meta div { display: flex; gap: 6px; }
 .doc-meta dd { margin: 0; color: var(--ink); }
 .doc-meta .wide { flex-basis: 100%; }
+/* 議事録は会議の基本情報を 2 列（日時・場所／出席・欠席）に並べ、確認者・状態・取り扱いを下の .doc-meta の 1 行にする */
+.doc-facts { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6px 32px; margin: 24px 0 0; padding: 14px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-size: 0.9375rem; line-height: 1.6; }
+.doc-facts div { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.doc-facts dt { flex: none; color: var(--muted); font-size: 0.8125rem; font-weight: 700; }
+.doc-facts dd { margin: 0; min-width: 0; }
+.doc-facts + .doc-meta { margin-top: 12px; }
 
 /* 要旨（大きめの導入文）・判断してほしいこと・前提。h2 は小さな見出しにする */
 .summary { margin: 0 0 32px; }
@@ -194,6 +200,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   h2 { margin-top: 48px; }
   .doc-head-top { margin-bottom: 36px; }
   .doc-meta { gap: 2px 14px; }
+  .doc-facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .ask { padding: 16px; }
   /* 数字は 1 行に 1 つ、「数字｜説明」の横並びにして、説明を 1 字ずつ折り返さない */
   .figures { grid-auto-flow: row; grid-template-columns: max-content minmax(0, 1fr); }
@@ -236,7 +243,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
   .table-wrap + .source, .table-wrap + .note { break-before: avoid; }
   .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
-  li, .summary, .figures, .ask, .premise, .facts, tr, .flow, .chart { break-inside: avoid; }
+  li, .summary, .figures, .ask, .premise, .facts, .doc-facts, tr, .flow, .chart { break-inside: avoid; }
   /* 5 項目までの箇条書きは途中でページを分けない */
   :is(ol, ul):not(:has(> li:nth-child(6))) { break-inside: avoid; }
   .chart { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -257,11 +264,13 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
     </div>
     <h1>{{会議名}}</h1>
     <!-- 記入メモ：状態は「下書き・確認待ち・確定」、取り扱いは「社外秘・社内限り・公開」のどれかを書く -->
-    <dl class="doc-meta">
+    <dl class="doc-facts">
       <div><dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜{{15:00}}</dd></div>
       <div><dt>場所</dt><dd>{{会議室名 / オンライン}}</dd></div>
-      <div class="wide"><dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd></div>
-      <div class="wide"><dt>欠席</dt><dd>{{氏名 / なし}}</dd></div>
+      <div><dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd></div>
+      <div><dt>欠席</dt><dd>{{氏名 / なし}}</dd></div>
+    </dl>
+    <dl class="doc-meta">
       <div><dt>確認者</dt><dd>{{氏名}}</dd></div>
       <div><dt>状態</dt><dd>{{状態}}</dd></div>
       <div><dt>取り扱い</dt><dd>{{取り扱い}}</dd></div>
