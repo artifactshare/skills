@@ -52,7 +52,7 @@ export function commonSlop(body, { type, script = '', known, ds }) {
   const unknown = [...usedClasses(body)].filter((name) => ds.prefixes.test(name) && !known.has(name));
   if (unknown.length) out.push(`unknown class: ${unknown.join(', ')} (${ds.components})`);
   for (const m of body.matchAll(/<svg\b[^>]*\bdata-icon="[^"]*"[^>]*>/g)) {
-    const size = m[0].match(/\swidth="(\d+)"/)?.[1];
+    const size = m[0].match(/\swidth="([^"]+)"/)?.[1];
     if (!size || !ds.iconSizes.has(size)) out.push(`icon ${m[0].slice(0, 60)}… needs width=${[...ds.iconSizes].map((s) => `"${s}"`).join(' | ')}`);
   }
   return out;

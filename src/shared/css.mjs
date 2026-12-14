@@ -236,16 +236,19 @@ function serialize(nodes, keep) {
  * Keep the parts of each parsed sheet that can apply to the page.
  * A selector stays when every class it names is in `classes` (classes inside :not() do not count,
  * and :is()/:where()/:has() need one matching alternative) and any [<themeAttribute>=x] it names has x = `theme`.
- * Custom properties stay when something reads them; @keyframes and @position-try stay when a kept declaration names them.
+ * Custom properties stay when something reads them (a kept declaration, a kept @keyframes or the page);
+ * @keyframes and @position-try stay when a kept declaration names them.
  * `pageText` is the body and scripts, which can read custom properties too.
  */
 export function shakeCss(sheets, { classes, theme, themeAttribute = '', pageText = '' }) {
   const used = { classes, theme, themeAttribute };
   const kept = sheets.map((nodes) => filterNodes(nodes, used));
-  const props = referencedProps(kept, pageText);
   const decls = kept.flatMap((nodes) => [...rules(nodes)]).flatMap((rule) => rule.decls);
   const names = ({ name, readers }) =>
     decls.some(({ prop, value }) => readers.test(prop) && (value.match(/[\w-]+/g) ?? []).includes(name));
+  // A kept @keyframes can read custom properties too (a color that animates in).
+  const named = (nodes) => nodes.flatMap((node) => (node.type === 'group' ? named(node.children) : node.type === 'named' && names(node) ? [node.text] : []));
+  const props = referencedProps(kept, pageText + kept.flatMap(named).join('\n'));
   return kept.map((nodes) => serialize(nodes, { props, names }));
 }
 
