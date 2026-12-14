@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Build self-contained portable skill packages under skills/<name>/ from src/ and vendor/
- * (dads: DADS tokens and components; carbon: IBM Carbon styles, charts and icons), and
+ * (dads: DADS tokens and components; carbon: IBM Carbon styles, charts and icons; fluent: Microsoft
+ * Fluent UI tokens, component styles, chart palette and icons), and
  * validate SKILL.md frontmatter + internal links.
  *
  * Usage:
@@ -251,11 +252,31 @@ function carbonFiles() {
   ];
 }
 
+// fluent: the bundler and its modules, the official Fluent UI assets with their licenses (vendor/, written by
+// `npm run sync:fluent`), the fj layer, the runtime and references.
+function fluentFiles() {
+  const src = (...parts) => path.join(rootDir, 'src', 'fluent', ...parts);
+  const vendor = (...parts) => path.join(rootDir, 'vendor', ...parts);
+  const dir = (from) => fs.readdirSync(from).filter((name) => !name.startsWith('.')).sort();
+  return [
+    ...dir(src('scripts')).map((name) => ({ dest: `scripts/${name}`, src: src('scripts', name) })),
+    ...sharedFiles(),
+    ...['LICENSE', 'tokens.css'].map((name) => ({ dest: `assets/fluent-tokens/${name}`, src: vendor('fluent-tokens', name) })),
+    ...['LICENSE', 'components.css', 'sources.json'].map((name) => ({ dest: `assets/fluent-components/${name}`, src: vendor('fluent-components', name) })),
+    ...['LICENSE', 'palette.json'].map((name) => ({ dest: `assets/fluent-charts/${name}`, src: vendor('fluent-charts', name) })),
+    ...['LICENSE', 'icons.json'].map((name) => ({ dest: `assets/fluent-icons/${name}`, src: vendor('fluent-icons', name) })),
+    ...dir(src('css')).map((name) => ({ dest: `assets/fj/${name}`, src: src('css', name) })),
+    ...dir(src('runtime')).map((name) => ({ dest: `assets/runtime/${name}`, src: src('runtime', name) })),
+    ...dir(src('references')).map((name) => ({ dest: `references/${name}`, src: src('references', name) })),
+  ];
+}
+
 // Generated skills. `managed` folders are written only by this build: they are cleared before a build
 // and `--check` reports any file in them that the build would not write.
 export const SKILLS = [
   { name: 'dads', managed: ['assets'], files: dadsFiles },
   { name: 'carbon', managed: ['assets', 'scripts', 'references'], files: carbonFiles },
+  { name: 'fluent', managed: ['assets', 'scripts', 'references'], files: fluentFiles },
 ];
 
 function main() {
