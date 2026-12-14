@@ -139,9 +139,14 @@ test('the sample proposal recovers its cost in the month its own table computes'
   assert.match(summary, new RegExp(`${month} か月目に回収`), 'the summary must quote the recovery month from the table');
 });
 
-test('the sample monthly report states no forecast and gives every open question an owner and a due date', () => {
+test('the sample monthly report leaves numbers to the tables, states no forecast, and gives every open question an owner and a due date', () => {
   const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
+  const summary = html.slice(html.indexOf('id="h-summary"'), html.indexOf('</section>', html.indexOf('id="h-summary"')));
+  assert.doesNotMatch(summary.replace(/<[^>]+>/g, ''), /\d/, 'the summary repeats no number');
   const findings = html.slice(html.indexOf('id="h-findings"'), html.indexOf('id="h-next"'));
+  const headings = [...findings.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.equal(headings.length, 3, 'one finding per rated metric');
+  for (const h of headings) assert.doesNotMatch(h, /\d/, `finding "${h}" states the reason, not the numbers in the tables`);
   assert.doesNotMatch(findings, /とみています|見込み|でしょう/, 'findings must not forecast');
   const open = findings.match(/確認中/g)?.length ?? 0;
   const rows = [...html.slice(html.indexOf('id="h-next"')).matchAll(/<tr><td>[^<]+<\/td><td class="nowrap">([^<]+)<\/td><td class="nowrap">(\d{4}-\d{2}-\d{2})<\/td><\/tr>/g)];

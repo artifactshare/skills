@@ -283,7 +283,7 @@ summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; bo
   <main>
     <section class="summary" aria-labelledby="h-summary">
       <h2 id="h-summary">要旨</h2>
-      <p>{{今月の結論を 2 文以内。評価が「悪化」「注目」の指標をすべて書く}}</p>
+      <p>{{今月の結論を 2 文以内、数字なしで。評価が「悪化」「注目」の指標をすべて書く}}</p>
     </section>
 
     <!-- 記入メモ：主要な数字。評価が付いた指標を 4 個まで（多ければ悪化を先に）。大きな数字は当月の値、説明の 1 行目は指標名、2 行目は増減（増減率）と評価で、主要指標の表と同じ数字と言葉にする。評価の class も表と同じ（悪化 rating-worse、改善 rating-better、注目 rating-notable）。評価が付いた指標がなければこの ul ごと消す -->
@@ -296,8 +296,8 @@ summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; bo
 
     <section aria-labelledby="h-findings">
       <h2 id="h-findings">所見</h2>
-      <h3>{{評価の付いた変化を言い切る（例：新規顧客が 17 社から 12 社に減った）}}</h3>
-      <p>{{何が起きたか・理由（分かる範囲）・影響}}</p>
+      <h3>{{評価の付いた変化の理由を言い切る（例：新規顧客の減少は展示会の反動と紹介の減少）}}</h3>
+      <p>{{理由の裏付けと確認中の事柄。数字は表にないものだけ}}</p>
     </section>
 
     <section aria-labelledby="h-next">
