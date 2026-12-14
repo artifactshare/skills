@@ -12,7 +12,7 @@
   --muted: #55605b;          /* 補足の文字色（作成日、出典、注記） */
   --line: #d2dad6;           /* 罫線 */
   --surface: #ffffff;        /* 紙の色 */
-  --surface-alt: #f1f6f3;    /* 表の見出し・要旨の背景 */
+  --surface-alt: #f1f6f3;    /* 「判断してほしいこと」の背景 */
   --bad: #a3361c;            /* 「悪化」の文字色。色を付けないなら var(--ink) にする（言葉は残る） */
   --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", "Noto Sans JP", sans-serif;
   --page-width: 46rem;       /* 本文の幅。1 行 40 字前後が読みやすい */
@@ -24,13 +24,15 @@
   --brand-tint: color-mix(in srgb, var(--brand) 8%, var(--surface));
   --step-0: 1rem;
   --step-1: 1.125rem;
-  --step-2: 1.4375rem;
-  --step-3: 1.875rem;
+  --step-2: 1.5rem;
+  --step-3: 2.5rem;
+  --step-lead: 1.25rem;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
+  border-top: 6px solid var(--brand);
   background: var(--surface);
   color: var(--ink);
   font-family: var(--font-body);
@@ -38,45 +40,44 @@ body {
   line-height: 1.8;
   overflow-wrap: break-word;
   line-break: strict;
+  text-wrap: pretty;
 }
 ::selection { background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--ink); }
 a { color: var(--brand); text-underline-offset: 0.2em; }
 a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
-.page { max-width: var(--page-width); margin: 0 auto; padding: 40px 24px 64px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 32px 24px 64px; }
 h1, h2, h3 { color: var(--ink); line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }
-h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: 0.01em; margin: 0 0 16px; }
-h2 { font-size: var(--step-2); font-weight: 700; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-h3 { font-size: var(--step-1); font-weight: 700; margin: 32px 0 8px; }
-h2 + h3 { margin-top: 16px; }
+h1 { font-size: var(--step-3); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin: 0; }
+h2 { font-size: var(--step-2); font-weight: 700; margin: 64px 0 12px; }
+h3 { font-size: var(--step-1); font-weight: 700; margin: 36px 0 8px; }
+h2 + h3 { margin-top: 20px; }
 p, ul, ol, dl { margin: 0 0 12px; }
 ul, ol { padding-left: 1.5em; }
 li + li { margin-top: 4px; }
 
-/* 表題ブロック：ロゴ・資料の種類・題名・管理情報 */
-.doc-head { padding-bottom: 20px; margin-bottom: 32px; border-bottom: 2px solid var(--brand); }
-.doc-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+/* 表題ブロック：ロゴと資料の種類、題名、管理情報。色は上端の帯と社名・種類だけに使う */
+.doc-head { margin-bottom: 40px; }
+.doc-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 56px; }
 .brand { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--brand); font-weight: 700; font-size: 0.9375rem; }
 .brand img { display: block; height: 28px; width: auto; max-width: 100%; }
-.doc-type { flex: none; padding: 1px 10px; border: 1.5px solid var(--brand); border-radius: 3px; color: var(--brand); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
-.doc-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.doc-type { flex: none; color: var(--brand); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 16px 0 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.6; }
 .doc-meta div { display: flex; gap: 6px; }
-.doc-meta dt { font-weight: 700; }
 .doc-meta dd { margin: 0; color: var(--ink); }
 .doc-meta .wide { flex-basis: 100%; }
 
-/* 要旨・判断してほしいこと・前提 */
-.summary { margin: 0 0 24px; padding: 16px 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; }
-.summary h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--step-1); }
+/* 要旨（大きめの導入文）・判断してほしいこと・前提。h2 は小さな見出しにする */
+.summary { margin: 0 0 32px; }
+.summary h2, .ask h2 { margin: 0 0 8px; font-size: 0.8125rem; line-height: 1.5; letter-spacing: 0.08em; color: var(--brand); }
+.summary p { font-size: var(--step-lead); line-height: 1.7; color: color-mix(in srgb, var(--ink) 86%, var(--surface)); word-break: auto-phrase; text-wrap: pretty; }
 .summary > :last-child { margin-bottom: 0; }
-.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 2px solid var(--brand); border-radius: 4px; }
-.ask h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--step-1); color: var(--brand); }
+.ask { margin: 0 0 24px; padding: 20px 24px; background: var(--surface-alt); border-radius: 6px; }
 .ask dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
 .ask dt { font-weight: 700; }
 .ask dd { margin: 0; }
 .ask dd > :last-child { margin-bottom: 0; }
-.premise { margin: 0 0 24px; color: var(--muted); font-size: 0.9375rem; }
-.premise { padding: 12px 20px; border: 1px dashed var(--line); border-radius: 4px; }
-.premise h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 0.9375rem; color: var(--ink); }
+.premise { margin: 0 0 24px; color: var(--muted); font-size: 0.875rem; line-height: 1.7; }
+.premise h2 { margin: 0; font-size: inherit; line-height: inherit; color: var(--ink); }
 .premise ul { margin: 0; }
 
 /* 表：390px でも 1 字ずつ折り返さない。広い表は枠の中だけ横に動く */
@@ -177,9 +178,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 
 @media (max-width: 768px) {
   .page { padding: 24px 16px 48px; }
-  :root { --step-1: 1.0625rem; --step-2: 1.3125rem; --step-3: 1.75rem; }
-  h2 { margin-top: 40px; }
+  :root { --step-1: 1.0625rem; --step-2: 1.3125rem; --step-3: 1.875rem; --step-lead: 1.125rem; }
+  h2 { margin-top: 48px; }
+  .doc-head-top { margin-bottom: 36px; }
   .doc-meta { gap: 2px 14px; }
+  .ask { padding: 16px; }
   table { font-size: 0.875rem; }
   th, td { padding: 6px; }
   tr > :first-child { padding-left: 0; }
@@ -204,11 +207,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #555; }
 }
 @media print {
-  body { font-size: 10.5pt; }
+  body { font-size: 10.5pt; border-top-width: 3pt; }
   h2 { margin-top: 32px; }
   .doc-foot { margin-top: 32px; }
   .page { max-width: none; padding: 0; }
-  .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   h1, h2, h3, caption { break-after: avoid; }
   /* 表の直前の文と表の下の出典は表から離さない。8 行までの表は途中で切らない */
   p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
