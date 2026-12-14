@@ -153,11 +153,15 @@ test('monthly-report rates each change by the polarity and threshold in metrics.
   };
   assert.deepEqual(pick('売上'), { value: 1310, previous: 1245, diff: 65, pct: 5.2, evaluation: '—' });
   assert.deepEqual(pick('新規顧客'), { value: 12, previous: 17, diff: -5, pct: -29.4, evaluation: '悪化' });
-  assert.deepEqual(pick('解約'), { value: 4, previous: 2, diff: 2, pct: 100, evaluation: '悪化' });
+  assert.deepEqual(pick('解約'), { value: 4, previous: 2, diff: 2, pct: null, evaluation: '悪化' });
+  assert.deepEqual(pick('成約率'), { value: 24.6, previous: 24, diff: 0.6, pct: null, evaluation: '—' });
   assert.deepEqual(pick('問い合わせ'), { value: 240, previous: 198, diff: 42, pct: 21.2, evaluation: '注目' });
 
   const html = execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' });
-  assert.match(html, /<th scope="row">解約<span class="unit">（社）<\/span><\/th><td class="num">2<\/td><td class="num">4<\/td><td class="num">\+2<\/td><td class="num">\+100\.0%<\/td><td class="rating rating-worse">悪化<\/td>/);
+  assert.match(html, /<th scope="row">解約<span class="unit">（社）<\/span><\/th><td class="num">2<\/td><td class="num">4<\/td><td class="num">\+2<\/td><td class="num">—<\/td><td class="rating rating-worse">悪化<\/td>/);
+  assert.match(html, /解約は前月が 10 社未満と小さいため、増減率を出していません/);
+  assert.match(html, /成約率<span class="unit">（%）<\/span><\/th><td class="num">24\.0<\/td><td class="num">24\.6<\/td><td class="num">\+0\.6pt<\/td><td class="num">—<\/td>/);
+  assert.match(html, /成約率は率の指標のため、増減をポイント（pt）で示し/);
   assert.doesNotMatch(html, /[▲▼]|<ul/);
   assert.doesNotMatch(html, /の推移/, 'no trend table without --trail');
 });
@@ -204,6 +208,34 @@ test('monthly-report refuses malformed CSV and warns on unreadable cells', () =>
     const missing = runMonthly([path.join(tmpDir, 'none.csv')]);
     assert.equal(missing.status, 1);
     assert.match(missing.stderr, /CSV を読めません/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('monthly-report explains every dash and refuses rules it cannot apply', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-rules-'));
+  const write = (name, text) => {
+    const file = path.join(tmpDir, name);
+    fs.writeFileSync(file, text);
+    return file;
+  };
+  try {
+    const rules = write('rules.json', JSON.stringify({ metrics: [{ name: '粗利', unit: '万円', better: 'up', digits: 1 }] }));
+    const csv = write('gaps.csv', '月,粗利（万円）,来店（人）,在庫（個）\n2026-01,10.25,,5\n2026-02,12,N/A,\n2026-03,13,8,7\n');
+    const run = runMonthly([csv, '--metrics', rules, '--trail', '1']);
+    assert.equal(run.status, 0);
+    assert.match(run.stderr, /「粗利」は metrics\.json に threshold がないため/);
+    assert.match(run.stdout, /粗利<span class="unit">（万円）<\/span><\/th><td class="num">12\.0<\/td><td class="num">13\.0<\/td><td class="num">\+1\.0<\/td><td class="num">\+8\.3%<\/td><td class="rating">—<\/td>/);
+    assert.match(run.stdout, /粗利、来店、在庫は評価の基準を決めていないため/);
+    assert.match(run.stdout, /2026-01 の来店は値がないため/);
+    assert.match(run.stdout, /2026-02 の来店は「N\/A」で数として読めないため/);
+    assert.match(run.stdout, /2026-02 の在庫は値がないため/);
+
+    const bad = (metric) => runMonthly([csv, '--metrics', write('bad.json', JSON.stringify({ metrics: [metric] }))]);
+    assert.match(bad({ name: '率', unit: '%', better: 'up', threshold: { pct: 5 } }).stderr, /率の指標のため増減率を出しません/);
+    assert.match(bad({ name: '件', unit: '件', better: 'up', minBase: 10, threshold: { pct: 5 } }).stderr, /threshold\.diff も書いて/);
+    assert.match(bad({ name: '件', unit: '件', better: 'up', digits: 1.5 }).stderr, /digits は 0〜4 の整数/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

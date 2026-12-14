@@ -92,6 +92,7 @@ td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-
 td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
 .source, .note { color: var(--muted); font-size: 0.875rem; }
+.note { margin-bottom: 6px; }
 
 /* 議事録：決定事項・論点・会議の基本情報 */
 .decisions { margin: 0; padding-left: 1.5em; }
@@ -167,7 +168,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   <main>
     <section class="summary" aria-labelledby="h-summary">
       <h2 id="h-summary">要旨</h2>
-      <p>{{今月の結論を 3 行以内。評価が「悪化」「注目」の指標から書く}}</p>
+      <p>{{今月の結論を 3 文以内。評価が「悪化」「注目」の指標をすべて書く}}</p>
     </section>
 
     <!-- 記入メモ：scripts/monthly-changes.mjs の出力（<section class="mom">…</section>）をそのまま入れる -->

@@ -10,7 +10,8 @@
  * CSV の形:
  *   1 行目が見出し。1 列目が月（YYYY-MM）、2 列目以降が指標（見出しは「指標名（単位）」）。
  *   数値の桁区切りカンマは "1,234" のように引用符で囲む。空欄は「値なし」として扱う。
- * 指標の決まり（良い向き・注目する変化の大きさ）は references/metrics.json から読む。
+ * 指標の決まり（良い向き・評価の基準・小数の桁・増減率を出す前月の下限）は references/metrics.json から読む。
+ * 単位が % か pt の指標は率として扱い、増減をポイント（pt）で示して増減率は出さない。
  */
 
 import fs from 'node:fs';
@@ -53,6 +54,7 @@ function parseArgs(argv) {
 }
 
 const BETTER = ['up', 'down', 'none'];
+const RATE_UNITS = ['%', 'pt'];
 
 export function parseMetrics(json) {
   const list = json?.metrics;
@@ -67,8 +69,27 @@ export function parseMetrics(json) {
         throw new Error(`metrics.json: ${m.name} の threshold.${key} は 0 以上の数です`);
       }
     }
+    if (m.digits !== undefined && !(Number.isInteger(m.digits) && m.digits >= 0 && m.digits <= 4)) {
+      throw new Error(`metrics.json: ${m.name} の digits は 0〜4 の整数です`);
+    }
+    if (m.minBase !== undefined && !(typeof m.minBase === 'number' && m.minBase > 0)) {
+      throw new Error(`metrics.json: ${m.name} の minBase は 0 より大きい数です`);
+    }
+    if (RATE_UNITS.includes(m.unit) && t.pct !== undefined) {
+      throw new Error(`metrics.json: ${m.name} は率の指標のため増減率を出しません。threshold は diff（pt）で書いてください`);
+    }
+    if (m.minBase !== undefined && t.pct !== undefined && t.diff === undefined) {
+      throw new Error(`metrics.json: ${m.name} は minBase があるので threshold.diff も書いてください（前月が小さい月は増減で評価します）`);
+    }
     if (byName.has(m.name)) throw new Error(`metrics.json: ${m.name} が 2 回あります`);
-    byName.set(m.name, { name: m.name, unit: m.unit ?? '', better: m.better, threshold: { pct: t.pct ?? null, diff: t.diff ?? null } });
+    byName.set(m.name, {
+      name: m.name,
+      unit: m.unit ?? '',
+      better: m.better,
+      digits: m.digits ?? null,
+      minBase: m.minBase ?? null,
+      threshold: { pct: t.pct ?? null, diff: t.diff ?? null },
+    });
   }
   return byName;
 }
@@ -133,12 +154,14 @@ export function splitLabel(label) {
   return m ? { name: m[1].trim(), unit: m[2].trim() } : { name: label.trim(), unit: '' };
 }
 
+function hasRule(def) {
+  return def !== null && (def.threshold.pct !== null || def.threshold.diff !== null);
+}
+
 function evaluate(def, diff, pct) {
-  if (!def || diff === null || diff === 0) return '—';
+  if (!hasRule(def) || diff === null || diff === 0) return '—';
   const { pct: pctLimit, diff: diffLimit } = def.threshold;
-  const noLimit = pctLimit === null && diffLimit === null;
-  const crossed =
-    noLimit || (pctLimit !== null && pct !== null && Math.abs(pct) >= pctLimit) || (diffLimit !== null && Math.abs(diff) >= diffLimit);
+  const crossed = (pctLimit !== null && pct !== null && Math.abs(pct) >= pctLimit) || (diffLimit !== null && Math.abs(diff) >= diffLimit);
   if (!crossed) return '—';
   if (def.better === 'none') return '注目';
   return (def.better === 'up') === diff > 0 ? '改善' : '悪化';
@@ -151,6 +174,7 @@ export function computeChanges(rows, { month: targetMonth = null, trail = 0, met
   const labels = header.slice(1).map((h) => h.trim());
   const warnings = [];
   const byMonth = new Map();
+  const unreadable = new Map();
   data.forEach((r, index) => {
     const line = index + 2;
     if (r.length !== header.length) {
@@ -167,6 +191,7 @@ export function computeChanges(rows, { month: targetMonth = null, trail = 0, met
         const n = Number(s);
         if (Number.isFinite(n)) return n;
         warnings.push(`${month} の「${labels[i]}」の値「${cell.trim()}」を数として読めません。空欄として扱います`);
+        unreadable.set(`${month}\t${i}`, cell.trim());
         return null;
       }),
     );
@@ -179,30 +204,47 @@ export function computeChanges(rows, { month: targetMonth = null, trail = 0, met
   for (const m of shown.slice(0, -2)) {
     if (!byMonth.has(m)) warnings.push(`${m} の行がないため、その列は「—」になります`);
   }
+  const gaps = [];
   const items = labels.map((label, i) => {
-    const { name, unit } = splitLabel(label);
+    const { name, unit: csvUnit } = splitLabel(label);
     const def = metrics.get(name) ?? null;
     if (!def) warnings.push(`「${name}」は metrics.json にないため、評価は「—」になります`);
-    else if (def.unit && unit && def.unit !== unit) warnings.push(`「${name}」の単位が CSV（${unit}）と metrics.json（${def.unit}）で違います`);
+    else if (!hasRule(def)) warnings.push(`「${name}」は metrics.json に threshold がないため、評価は「—」になります`);
+    else if (def.unit && csvUnit && def.unit !== csvUnit) warnings.push(`「${name}」の単位が CSV（${csvUnit}）と metrics.json（${def.unit}）で違います`);
+    const unit = csvUnit || def?.unit || '';
     const values = shown.map((m) => byMonth.get(m)?.[i] ?? null);
+    shown.forEach((m, k) => {
+      if (byMonth.has(m) && values[k] === null) gaps.push({ month: m, name, raw: unreadable.get(`${m}\t${i}`) ?? '' });
+    });
     const value = values[values.length - 1];
     const previous = values[values.length - 2];
     const diff = value !== null && previous !== null ? round(value - previous, 4) : null;
-    const pct = diff !== null && previous !== 0 ? round((diff / Math.abs(previous)) * 100, 1) : null;
+    let noPct = null;
+    if (diff !== null) {
+      if (RATE_UNITS.includes(unit)) noPct = 'rate';
+      else if (previous === 0) noPct = 'zero';
+      else if (def?.minBase != null && Math.abs(previous) < def.minBase) noPct = 'small';
+    }
+    const pct = diff !== null && noPct === null ? round((diff / Math.abs(previous)) * 100, 1) : null;
     return {
       metric: label,
       name,
       unit,
+      digits: def?.digits ?? null,
       values,
       value,
       previous,
       diff,
       pct,
+      noPct,
+      minBase: def?.minBase ?? null,
       better: def?.better ?? null,
+      rated: hasRule(def),
       evaluation: evaluate(def, diff, pct),
     };
   });
-  return { month, previousMonth, hasPrevious: byMonth.has(previousMonth), shownMonths: shown, items, warnings };
+  const missingMonths = shown.slice(0, -2).filter((m) => !byMonth.has(m));
+  return { month, previousMonth, hasPrevious: byMonth.has(previousMonth), shownMonths: shown, missingMonths, items, gaps, warnings };
 }
 
 function escapeHtml(s) {
@@ -213,17 +255,19 @@ function escapeHtml(s) {
     .replace(/"/g, '&quot;');
 }
 
-function fmt(n) {
+function fmt(n, digits = null) {
   if (n === null) return '—';
-  return n.toLocaleString('ja-JP', { maximumFractionDigits: 2 });
+  const fraction = digits === null ? { maximumFractionDigits: 2 } : { minimumFractionDigits: digits, maximumFractionDigits: digits };
+  return n.toLocaleString('ja-JP', fraction);
 }
 
-function fmtSigned(n, suffix = '') {
+function fmtSigned(n, digits = null, suffix = '') {
   if (n === null) return '—';
   const sign = n > 0 ? '+' : n < 0 ? '-' : '±';
-  const abs = suffix === '%' ? Math.abs(n).toFixed(1) : fmt(Math.abs(n));
-  return `${sign}${abs}${suffix}`;
+  return `${sign}${fmt(Math.abs(n), digits)}${suffix}`;
 }
+
+const isRate = (it) => RATE_UNITS.includes(it.unit);
 
 const EVAL_CLASS = { 改善: 'rating rating-better', 悪化: 'rating rating-worse', 注目: 'rating rating-notable', '—': 'rating' };
 
@@ -234,7 +278,7 @@ function labelHtml(it) {
 function trendTable(result) {
   const heads = result.shownMonths.map((m) => `<th scope="col" class="num">${m}</th>`).join('');
   const rows = result.items
-    .map((it) => `      <tr><th scope="row">${labelHtml(it)}</th>${it.values.map((v) => `<td class="num">${fmt(v)}</td>`).join('')}</tr>`)
+    .map((it) => `      <tr><th scope="row">${labelHtml(it)}</th>${it.values.map((v) => `<td class="num">${fmt(v, it.digits)}</td>`).join('')}</tr>`)
     .join('\n');
   return `
   <div class="table-wrap">
@@ -254,13 +298,23 @@ export function renderHtml(result) {
   const rows = result.items
     .map(
       (it) =>
-        `      <tr><th scope="row">${labelHtml(it)}</th><td class="num">${fmt(it.previous)}</td><td class="num">${fmt(it.value)}</td><td class="num">${fmtSigned(it.diff)}</td><td class="num">${fmtSigned(it.pct, '%')}</td><td class="${EVAL_CLASS[it.evaluation]}">${it.evaluation}</td></tr>`,
+        `      <tr><th scope="row">${labelHtml(it)}</th><td class="num">${fmt(it.previous, it.digits)}</td><td class="num">${fmt(it.value, it.digits)}</td><td class="num">${fmtSigned(it.diff, it.digits, isRate(it) ? 'pt' : '')}</td><td class="num">${fmtSigned(it.pct, 1, '%')}</td><td class="${EVAL_CLASS[it.evaluation]}">${it.evaluation}</td></tr>`,
     )
     .join('\n');
   const notes = [];
+  const names = (reason) => result.items.filter((it) => it.noPct === reason);
   if (!result.hasPrevious) notes.push(`前月（${result.previousMonth}）のデータがないため、増減は計算していません。`);
-  const zeroBase = result.items.filter((it) => it.previous === 0 && it.diff !== null).map((it) => it.name);
+  for (const m of result.missingMonths) notes.push(`${m} の行がないため、推移の表のその列は「—」です。`);
+  for (const g of result.gaps) {
+    notes.push(g.raw ? `${g.month} の${g.name}は「${g.raw}」で数として読めないため、「—」にしています。` : `${g.month} の${g.name}は値がないため、「—」にしています。`);
+  }
+  const rate = names('rate').map((it) => it.name);
+  if (rate.length) notes.push(`${rate.join('、')}は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。`);
+  const zeroBase = names('zero').map((it) => it.name);
   if (zeroBase.length) notes.push(`${zeroBase.join('、')}は前月が 0 のため、増減率を出していません。`);
+  for (const it of names('small')) notes.push(`${it.name}は前月が ${fmt(it.minBase)} ${it.unit}未満と小さいため、増減率を出していません。`);
+  const unrated = result.items.filter((it) => !it.rated).map((it) => it.name);
+  if (unrated.length) notes.push(`${unrated.join('、')}は評価の基準を決めていないため、評価を付けていません。`);
   notes.push('評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。');
   return `<section class="mom" aria-labelledby="mom-title">
   <h2 id="mom-title">主要指標</h2>

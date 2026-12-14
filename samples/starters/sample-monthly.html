@@ -91,6 +91,7 @@ td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-
 td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
 .source, .note { color: var(--muted); font-size: 0.875rem; }
+.note { margin-bottom: 6px; }
 
 /* 議事録：決定事項・論点・会議の基本情報 */
 .decisions { margin: 0; padding-left: 1.5em; }
@@ -164,7 +165,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
   <main>
     <section class="summary" aria-labelledby="h-summary">
       <h2 id="h-summary">要旨</h2>
-      <p>新規顧客が 17 社から 12 社に減り（-29.4%）、解約は 2 社から 4 社に増えました。どちらも悪化です。売上は 1,310 万円（+5.2%）で、2026-08 から 3 か月続けて増えています。</p>
+      <p>新規顧客が 17 社から 12 社に減り（-29.4%）、解約は 2 社から 4 社に増えました。どちらも悪化です。問い合わせは 198 件から 240 件に増え（+21.2%）、料金改定の告知のあと、プラン変更の相談が増えています。</p>
     </section>
 
     <section class="mom" aria-labelledby="mom-title">
@@ -178,11 +179,14 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
           <tbody>
           <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,245</td><td class="num">1,310</td><td class="num">+65</td><td class="num">+5.2%</td><td class="rating">—</td></tr>
           <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">17</td><td class="num">12</td><td class="num">-5</td><td class="num">-29.4%</td><td class="rating rating-worse">悪化</td></tr>
-          <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">2</td><td class="num">4</td><td class="num">+2</td><td class="num">+100.0%</td><td class="rating rating-worse">悪化</td></tr>
+          <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">2</td><td class="num">4</td><td class="num">+2</td><td class="num">—</td><td class="rating rating-worse">悪化</td></tr>
+          <tr><th scope="row">成約率<span class="unit">（%）</span></th><td class="num">24.0</td><td class="num">24.6</td><td class="num">+0.6pt</td><td class="num">—</td><td class="rating">—</td></tr>
           <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">198</td><td class="num">240</td><td class="num">+42</td><td class="num">+21.2%</td><td class="rating rating-notable">注目</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="note">成約率は率の指標のため、増減をポイント（pt）で示し、増減率は出していません。</p>
+      <p class="note">解約は前月が 10 社未満と小さいため、増減率を出していません。</p>
       <p class="note">評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。</p>
       <div class="table-wrap">
         <table>
@@ -194,6 +198,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
           <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,120</td><td class="num">1,180</td><td class="num">1,245</td><td class="num">1,310</td></tr>
           <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">13</td><td class="num">14</td><td class="num">17</td><td class="num">12</td></tr>
           <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+          <tr><th scope="row">成約率<span class="unit">（%）</span></th><td class="num">22.4</td><td class="num">23.1</td><td class="num">24.0</td><td class="num">24.6</td></tr>
           <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">205</td><td class="num">212</td><td class="num">198</td><td class="num">240</td></tr>
           </tbody>
         </table>
@@ -203,11 +208,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
     <section aria-labelledby="h-findings">
       <h2 id="h-findings">所見</h2>
       <h3>新規顧客が 17 社から 12 社に減った</h3>
-      <p>展示会のあった 10 月の反動で、紹介経由の商談が減りました。12 月の売上が 1 割ほど下がる見込みです。</p>
+      <p>11 月の 12 社は、8 月（13 社）・9 月（14 社）とほぼ同じ水準です。展示会のあった 10 月（17 社）が多かった反動に加え、紹介経由の商談が減りました。12 月の売上への影響は確認中です。</p>
       <h3>解約が 2 社から 4 社に増えた</h3>
       <p>4 社のうち 3 社が、料金改定を理由に挙げています。残り 1 社の理由は確認中です。</p>
       <h3>問い合わせが 198 件から 240 件に増えた</h3>
-      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じ理由のため、12 月も続くとみています。</p>
+      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じきっかけのため、12 月も多い状態が続くとみています。</p>
     </section>
 
     <section aria-labelledby="h-next">
@@ -218,7 +223,7 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
             <tr><th scope="col">対応</th><th scope="col">担当</th><th scope="col">期限</th></tr>
           </thead>
           <tbody>
-            <tr><td>解約した 4 社に理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
+            <tr><td>理由が未確認の 1 社に、解約の理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
             <tr><td>紹介キャンペーンの案を出す</td><td class="nowrap">鈴木</td><td class="nowrap">2026-12-20</td></tr>
           </tbody>
         </table>
