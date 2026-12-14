@@ -271,7 +271,7 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
       const max = Math.max(...column);
       heights.forEach((h, k) => assert.ok(Math.abs(h / 50 - column[k] / max) < 0.01, `chart ${i}: bar ${k} does not start at 0`));
     } else {
-      assert.match(fig, /<p class="chart-scale">縦軸 22〜25%（0 からではない）<\/p>/);
+      assert.match(fig, /<p class="chart-scale">縦軸 21〜27%（0 からではない）<\/p>/);
     }
   });
   assert.match(figures[1], /<span class="rating rating-worse">悪化<\/span>[\s\S]*class="mark mark-now mark-bad"/);
@@ -281,6 +281,31 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
   assert.doesNotMatch(off, /<svg|chart-guide/);
   assert.match(off, /の推移<\/caption>/);
+});
+
+test('a rate line spans at least twice its threshold, so a move below the threshold stays flat', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-scale-'));
+  try {
+    const csv = path.join(tmpDir, 'rate.csv');
+    fs.writeFileSync(csv, '月,成約率（%）,定着率（%）\n2026-08,22.4,98.6\n2026-09,23.1,99.1\n2026-10,24.0,99.4\n2026-11,24.6,99.8\n');
+    const rules = path.join(tmpDir, 'rules.json');
+    fs.writeFileSync(rules, JSON.stringify({ metrics: [{ name: '成約率', unit: '%', better: 'up', threshold: { diff: 3 } }, { name: '定着率', unit: '%', better: 'up' }] }));
+    const html = runMonthly([csv, '--metrics', rules, '--trail', '2']).stdout;
+    const [rate, plain] = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+    const rise = (fig) => {
+      const ys = fig.match(/<polyline class="trend-line" points="([^"]+)"/)[1].split(' ').map((p) => Number(p.split(',')[1]));
+      return (ys[0] - ys.at(-1)) / 50;
+    };
+    const [lo, hi] = rate.match(/縦軸 (\d+)〜(\d+)%/).slice(1).map(Number);
+    assert.ok(hi - lo >= 6, `the axis spans at least 2 × threshold 3pt (got ${lo}〜${hi})`);
+    assert.ok(lo <= 22.4 && hi >= 24.6, 'every value stays on the axis');
+    assert.ok(rise(rate) <= 2.2 / 6 + 0.01, `a 2.2pt rise fills at most 2.2/6 of the height (got ${rise(rate)})`);
+    assert.match(rate, /aria-label="成約率の推移（縦軸は \d+〜\d+%）/);
+    const [plo, phi] = plain.match(/縦軸 (\d+)〜(\d+)%/).slice(1).map(Number);
+    assert.ok(phi - plo >= 4 && phi <= 100, `without a threshold the axis spans at least 4pt and stops at 100% (got ${plo}〜${phi})`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test('monthly-report draws no chart for a metric with a missing month', () => {

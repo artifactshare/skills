@@ -245,6 +245,7 @@ export function computeChanges(rows, { month: targetMonth = null, trail = 0, met
       noPct,
       minBase: def?.minBase ?? null,
       better: def?.better ?? null,
+      thresholdDiff: def?.threshold.diff ?? null,
       rated: hasRule(def),
       evaluation: evaluate(def, diff, pct),
     };
@@ -313,17 +314,24 @@ function withUnit(it, v) {
   return isRate(it) || !it.unit ? `${s}${it.unit}` : `${s} ${it.unit}`;
 }
 
-function rateScale(values) {
-  let lo = Math.floor(Math.min(...values));
-  let hi = Math.ceil(Math.max(...values));
-  if (lo === hi) hi = lo + 1;
-  return { lo, hi };
+// 率の折れ線は 0 から描かないので、縦軸の幅を評価の基準（threshold.diff）の 2 倍より狭くしない。
+// 基準に届かない小さな動きが急な線に見えないようにする。基準がない指標は 2pt を基準とみなす（幅 4pt）。
+export function rateScale(values, thresholdDiff = null, unit = '') {
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  let lo = Math.floor(min);
+  const fit = Math.ceil(max) - lo;
+  const span = Math.max(fit, Math.ceil(2 * (thresholdDiff ?? 2)), 1);
+  lo -= Math.floor((span - fit) / 2);
+  if (min >= 0) lo = Math.max(0, lo);
+  if (unit === '%' && max <= 100) lo = Math.min(lo, Math.max(0, 100 - span));
+  return { lo, hi: lo + span };
 }
 
 export function chartOf(it, months) {
   if (it.values.some((v) => v === null)) return null;
   const kind = isRate(it) ? 'line' : 'bar';
-  const { lo, hi } = kind === 'line' ? rateScale(it.values) : { lo: Math.min(0, ...it.values), hi: Math.max(0, ...it.values) || 1 };
+  const { lo, hi } = kind === 'line' ? rateScale(it.values, it.thresholdDiff, it.unit) : { lo: Math.min(0, ...it.values), hi: Math.max(0, ...it.values) || 1 };
   const y = (v) => CHART_BOTTOM - ((v - lo) / (hi - lo)) * (CHART_BOTTOM - CHART_TOP);
   const slot = CHART_W / it.values.length;
   const points = it.values.map((v, k) => ({ month: months[k], value: v, x: slot * (k + 0.5), y: y(v) }));
