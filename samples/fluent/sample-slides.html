@@ -300,15 +300,30 @@ html:has(.fj-body--slides),.fj-body--slides{overflow:visible;height:auto}
   <div class="fj-slide__body fj-cols fj-cols--3">
     <div>
       <h3>いまの状況</h3>
-      <p>上期の売上は計画比 104%。ただし伸びの 8割は既存顧客の追加受注で、新規受注は計画の 84% にとどまった。</p>
+      <p>上期の売上は計画比 104%。ただし伸びの 8割は既存顧客の追加受注だった。</p>
+      <ul>
+        <li>新規受注は 42件で、計画の 84%</li>
+        <li>受注単価は計画どおりで、足りないのは件数</li>
+        <li>Web 問い合わせの商談化率は 19% にとどまる</li>
+      </ul>
     </div>
     <div>
       <h3>打ち手</h3>
-      <p>商談化率がいちばん高い紹介経由を全社に広げ、Web 問い合わせには専任の担当を置く。</p>
+      <p>商談になりやすい経路に人と予算を寄せ、問い合わせを取りこぼさない。</p>
+      <ul>
+        <li>紹介制度を全社に広げる</li>
+        <li>Web 問い合わせに専任 2名を置く</li>
+        <li>展示会の後追いを外部に任せる</li>
+      </ul>
     </div>
     <div>
       <h3>お願いしたいこと</h3>
-      <p>下期の追加予算 2,400万円の承認。1月から施策を始め、3月の会議で中間報告をする。</p>
+      <p>下期の追加予算 2,400万円の承認。</p>
+      <ul>
+        <li>1月から 3つの施策を始める</li>
+        <li>3月の経営会議で中間報告をする</li>
+        <li>商談化率が 22% に届かなければ、4月に見直す</li>
+      </ul>
     </div>
   </div>
 <footer class="fj-slide__footer"><span>下期の営業施策と追加投資のお願い</span><span>2</span></footer></section>
@@ -316,9 +331,9 @@ html:has(.fj-body--slides),.fj-body--slides{overflow:visible;height:auto}
 <section class="fj-slide" aria-roledescription="スライド" aria-label="3 / 8">
   <h2>上期は計画比 104% で着地した</h2>
   <div class="fj-slide__body fj-cols fj-cols--3">
-    <div class="fui-Card fui-Card--large"><h3>売上高</h3><p class="fj-stat__value">12.4<span class="fj-stat__unit">億円</span></p><p class="fj-stat__label">計画 11.9億円を 4.2% 上回った</p></div>
-    <div class="fui-Card fui-Card--large"><h3>新規受注</h3><p class="fj-stat__value">42<span class="fj-stat__unit">件</span></p><p class="fj-stat__label">計画 50件の 84% にとどまった</p></div>
-    <div class="fui-Card fui-Card--large"><h3>粗利率</h3><p class="fj-stat__value">41.8<span class="fj-stat__unit">%</span></p><p class="fj-stat__label">前年同期から 1.2pt 改善した</p></div>
+    <div class="fui-Card fui-Card--large"><h3>売上高</h3><p>既存顧客の追加の利用枠と、上位プランへの切り替えが伸びた。</p><p class="fj-stat__value">12.4<span class="fj-stat__unit">億円</span></p><p class="fj-stat__label">計画 11.9億円を 4.2% 上回った</p></div>
+    <div class="fui-Card fui-Card--large"><h3>新規受注</h3><p>受注単価は計画どおり。問い合わせが商談になる割合が低く、件数が足りない。</p><p class="fj-stat__value">42<span class="fj-stat__unit">件</span></p><p class="fj-stat__label">計画 50件の 84% にとどまった</p></div>
+    <div class="fui-Card fui-Card--large"><h3>粗利率</h3><p>値引きの承認を見直し、導入支援の外注を減らした。</p><p class="fj-stat__value">41.8<span class="fj-stat__unit">%</span></p><p class="fj-stat__label">前年同期から 1.2pt 改善した</p></div>
   </div>
   <p class="fj-slide__note">数字は 10月1日時点の販売管理システムから集計した。</p>
 <footer class="fj-slide__footer"><span>下期の営業施策と追加投資のお願い</span><span>3</span></footer></section>
@@ -558,6 +573,32 @@ document.querySelectorAll('.fj-shell').forEach((shell) => {
     setOpen(false);
     opener.focus();
   });
+});
+
+// The table of contents beside a document marks the section being read with
+// aria-current="location": the last section whose heading has passed the top quarter of the window.
+document.querySelectorAll('.fj-toc').forEach((toc) => {
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))));
+  if (!links.length || targets.some((target) => !target)) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = window.innerHeight / 4;
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= line) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
 });
 
 })();
