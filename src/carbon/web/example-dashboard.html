@@ -1,0 +1,40 @@
+<header class="cj-dash__header cds--css-grid">
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__heading">
+    <h1>ダッシュボードの題</h1>
+    <p class="cj-dash__meta">2026年11月分・12月3日更新・金額の単位は百万円</p>
+  </div>
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__toolbar">
+    <div role="tablist" aria-label="集計の単位" class="cds--content-switcher cds--content-switcher--sm">
+      <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="panel-month" class="cds--content-switcher-btn cds--content-switcher--selected"><span class="cds--content-switcher__label">月次</span></button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="panel-quarter" class="cds--content-switcher-btn"><span class="cds--content-switcher__label">四半期</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="cds--css-grid cds--css-grid--condensed cds--css-grid--with-row-gap cj-dash__grid">
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-1">
+    <h2 class="cj-kpi__label" id="kpi-1">売上高</h2>
+    <p class="cj-kpi__value">238<span class="cj-kpi__unit">百万円</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>前月比 +5.3%</p>
+    <div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>計画 230 を達成</div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-12 cds--tile">
+    <div id="panel-month" role="tabpanel" aria-label="月次"><!-- 月次のグラフ（charts.md の完成形） --></div>
+    <div id="panel-quarter" role="tabpanel" aria-label="四半期" hidden><!-- 四半期のグラフ --></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cds--data-table-container" aria-labelledby="table-title">
+    <div class="cds--data-table-header">
+      <div class="cds--data-table-header__content">
+        <h2 class="cds--data-table-header__title" id="table-title">担当者別の実績</h2>
+        <p class="cds--data-table-header__description">2人を表示しています</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>担当者</th><th>部門</th><th>売上高（百万円）</th><th>状況</th></tr></thead>
+      <tbody>
+        <tr><td>佐藤 健</td><td>東日本</td><td>38</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>達成</div></td></tr>
+        <tr><td>山本 彩</td><td>西日本</td><td>24</td><td><div class="cds--icon-indicator"><svg data-icon="error--filled" width="16" height="16" class="cds--icon-indicator--failed"></svg>要対応</div></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
