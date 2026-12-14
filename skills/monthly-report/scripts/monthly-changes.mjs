@@ -12,7 +12,7 @@
  *   数値の桁区切りカンマは "1,234" のように引用符で囲む。空欄は「値なし」として扱う。
  * 指標の決まり（良い向き・評価の基準・小数の桁・増減率を出す前月の下限）は references/metrics.json から読む。
  * 単位が % か pt の指標は率として扱い、増減をポイント（pt）で示して増減率は出さない。
- * --trail が 1 以上なら、推移の表の前に指標ごとの小さなグラフ（静的な SVG）を描く。--no-charts で描かない。
+ * --trail が 1 以上なら、推移の表の前に指標ごとの小さなグラフ（静的な SVG）を描き、推移の表はその数値の表になる。--no-charts で描かない。
  */
 
 import fs from 'node:fs';
@@ -282,7 +282,7 @@ function labelHtml(it) {
   return it.unit ? `${escapeHtml(it.name)}<span class="unit">（${escapeHtml(it.unit)}）</span>` : escapeHtml(it.name);
 }
 
-function trendTable(result) {
+function trendTable(result, charted) {
   const heads = result.shownMonths.map((m) => `<th scope="col" class="num">${m}</th>`).join('');
   const rows = result.items
     .map((it) => `      <tr><th scope="row">${labelHtml(it)}</th>${it.values.map((v) => `<td class="num">${fmt(v, it.digits)}</td>`).join('')}</tr>`)
@@ -290,7 +290,7 @@ function trendTable(result) {
   return `
   <div class="table-wrap">
     <table>
-      <caption>${result.shownMonths[0]}〜${result.month} の推移</caption>
+      <caption>${result.shownMonths[0]}〜${result.month} の推移${charted ? '（上のグラフの数値）' : ''}</caption>
       <thead>
         <tr><th scope="col">指標</th>${heads}</tr>
       </thead>
@@ -367,11 +367,24 @@ function chartSvg(it, chart) {
   return `<svg viewBox="0 0 ${CHART_W} ${CHART_H}" role="img" aria-label="${escapeHtml(label)}">${marks}</svg>`;
 }
 
+// 月の目盛り。6 か月までは「8月」、それより多いと数だけにし、12 か月を超えると当月から数えて間引く。
+// 年が変わる 1 月には、その下に年を書く。
+function ticksHtml(points) {
+  const last = points.length - 1;
+  const step = Math.ceil(points.length / 12);
+  return points
+    .map((p, k) => {
+      const m = Number(p.month.slice(5));
+      const text = (last - k) % step !== 0 ? '' : points.length > 6 ? String(m) : `${m}月`;
+      const year = m === 1 && k > 0 ? `<span class="tick-year">${p.month.slice(0, 4)}年</span>` : '';
+      return `<span${k === last ? ' class="now"' : ''}>${text}${year}</span>`;
+    })
+    .join('');
+}
+
 function chartFigure(it, chart) {
   const rating = it.evaluation === '—' ? '' : ` <span class="${EVAL_CLASS[it.evaluation]}">${it.evaluation}</span>`;
-  const ticks = chart.points
-    .map((p, k) => `<span${k === chart.points.length - 1 ? ' class="now"' : ''}>${Number(p.month.slice(5))}月</span>`)
-    .join('');
+  const ticks = ticksHtml(chart.points);
   const scale = chart.kind === 'line' ? `\n      <p class="chart-scale">縦軸 ${chart.lo}〜${chart.hi}${escapeHtml(it.unit)}（0 からではない）</p>` : '';
   return `    <figure class="chart">
       <figcaption><span class="chart-name">${labelHtml(it)}</span><span class="chart-value">${escapeHtml(withUnit(it, it.value))}${rating}</span></figcaption>
@@ -386,8 +399,15 @@ function chartsHtml(result) {
   const skipped = drawn.filter((d) => !d.chart).map((d) => d.it.name);
   const skipNote = skipped.length ? `\n  <p class="note">${escapeHtml(skipped.join('、'))}は値のない月があるため、グラフを描いていません。</p>` : '';
   if (!figures.length) return skipNote;
-  const hasLine = figures.some((d) => d.chart.kind === 'line');
-  const guide = `${result.shownMonths[0]}〜${result.month} の推移です。濃い色が当月で、棒は 0 から描いています${hasLine ? '（折れ線の縦軸の範囲はグラフの下に書きました）' : ''}。数値は表にあります。`;
+  const [y0, m0] = result.shownMonths[0].split('-').map(Number);
+  const [y1, m1] = result.month.split('-').map(Number);
+  const period = y0 === y1 ? `${y0} 年 ${m0}〜${m1} 月` : `${y0} 年 ${m0} 月〜${y1} 年 ${m1} 月`;
+  const kinds = new Set(figures.map((d) => d.chart.kind));
+  const guide = [
+    `${period}の推移です。濃い色が ${m1} 月${figures.some((d) => d.it.evaluation === '悪化') ? '、赤は悪化' : ''}です。`,
+    kinds.has('bar') ? '棒は 0 から描いています。' : '',
+    kinds.has('line') ? '折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。' : '',
+  ].join('');
   return `
   <p class="chart-guide">${guide}</p>
   <div class="charts">
@@ -396,6 +416,8 @@ ${figures.map((d) => chartFigure(d.it, d.chart)).join('\n')}
 }
 
 export function renderHtml(result, { charts = true } = {}) {
+  const trail = result.shownMonths.length > 2;
+  const chartBlock = charts && trail ? chartsHtml(result) : '';
   const rows = result.items
     .map(
       (it) =>
@@ -430,7 +452,7 @@ ${rows}
       </tbody>
     </table>
   </div>
-${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${charts && result.shownMonths.length > 2 ? chartsHtml(result) : ''}${result.shownMonths.length > 2 ? trendTable(result) : ''}
+${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${chartBlock}${trail ? trendTable(result, chartBlock.includes('<figure')) : ''}
 </section>
 `;
 }

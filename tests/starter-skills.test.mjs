@@ -177,7 +177,7 @@ test('monthly-report rates each change by the polarity and threshold in metrics.
 
 test('monthly-report --trail shows earlier months so streaks can be checked', () => {
   const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
-  assert.match(html, /<caption>2026-08〜2026-11 の推移<\/caption>/);
+  assert.match(html, /<caption>2026-08〜2026-11 の推移（上のグラフの数値）<\/caption>/);
   assert.match(html, /売上<span class="unit">（万円）<\/span><\/th><td class="num">1,120<\/td><td class="num">1,180<\/td><td class="num">1,245<\/td><td class="num">1,310<\/td>/);
   const sample = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
   const squash = (s) => s.replace(/\s+/g, ' ');
@@ -256,8 +256,9 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   const csv = fs.readFileSync(sampleCsv, 'utf8').trim().split('\n').slice(1).map((line) => line.match(/"[^"]*"|[^,]+/g).map((c) => c.replace(/"/g, '')));
   const figures = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
   assert.equal(figures.length, 5, 'one chart per metric');
-  assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移</caption>'), 'charts come before the trend table');
-  assert.match(html, /<p class="chart-guide">2026-08〜2026-11 の推移です。/);
+  assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移（上のグラフの数値）</caption>'), 'charts come before the table of their numbers');
+  assert.match(html, /<p class="chart-guide">2026 年 8〜11 月の推移です。濃い色が 11 月、赤は悪化です。棒は 0 から描いています。折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。<\/p>/);
+  assert.match(figures[0], /<div class="chart-ticks" aria-hidden="true"><span>8月<\/span><span>9月<\/span><span>10月<\/span><span class="now">11月<\/span><\/div>/);
   figures.forEach((fig, i) => {
     const column = csv.map((row) => Number(row[i + 1].replace(/,/g, '')));
     const marks = [...fig.matchAll(/<(rect|circle) class="([^"]+)"[^>]*data-value="([^"]+)"/g)];
@@ -280,7 +281,7 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
   const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
   assert.doesNotMatch(off, /<svg|chart-guide/);
-  assert.match(off, /の推移<\/caption>/);
+  assert.match(off, /2026-11 の推移<\/caption>/, 'without charts the trend table keeps its plain caption');
 });
 
 test('a rate line spans at least twice its threshold, so a move below the threshold stays flat', () => {
@@ -303,6 +304,21 @@ test('a rate line spans at least twice its threshold, so a move below the thresh
     assert.match(rate, /aria-label="成約率の推移（縦軸は \d+〜\d+%）/);
     const [plo, phi] = plain.match(/縦軸 (\d+)〜(\d+)%/).slice(1).map(Number);
     assert.ok(phi - plo >= 4 && phi <= 100, `without a threshold the axis spans at least 4pt and stops at 100% (got ${plo}〜${phi})`);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('long monthly charts drop 月 from the ticks and name the year at January', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-ticks-'));
+  try {
+    const csv = path.join(tmpDir, 'long.csv');
+    const months = Array.from({ length: 9 }, (_, k) => `${k < 4 ? 2026 : 2027}-${String(((k + 8) % 12) + 1).padStart(2, '0')}`);
+    fs.writeFileSync(csv, `月,売上（万円）\n${months.map((m, k) => `${m},${100 + k}`).join('\n')}\n`);
+    const html = runMonthly([csv, '--trail', '7']).stdout;
+    const ticks = html.match(/<div class="chart-ticks" aria-hidden="true">(.*?)<\/div>/)[1];
+    assert.equal(ticks, '<span>9</span><span>10</span><span>11</span><span>12</span><span>1<span class="tick-year">2027年</span></span><span>2</span><span>3</span><span>4</span><span class="now">5</span>');
+    assert.match(html, /<p class="chart-guide">2026 年 9 月〜2027 年 5 月の推移です。濃い色が 5 月です。棒は 0 から描いています。<\/p>/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

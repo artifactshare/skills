@@ -134,6 +134,11 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 .chart .trend-line { fill: none; stroke: color-mix(in srgb, var(--brand) 55%, var(--surface)); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .chart-ticks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 4px; color: var(--muted); font-size: 0.75rem; line-height: 1.4; text-align: center; font-variant-numeric: tabular-nums; }
 .chart-ticks .now { color: var(--ink); font-weight: 700; }
+/* 目盛りの文字は折り返さず、目盛りの幅より長ければ中央からはみ出させる。1 月の下の年は次の行に置く（当月の年は右端をそろえる） */
+.chart-ticks > span { position: relative; display: flex; justify-content: center; white-space: nowrap; }
+.chart-ticks:has(.tick-year) { padding-bottom: 1.4em; }
+.chart-ticks .tick-year { position: absolute; top: 100%; color: var(--muted); font-weight: 400; }
+.chart-ticks .now .tick-year { right: 0; }
 .chart-scale { margin: 2px 0 0; color: var(--muted); font-size: 0.75rem; line-height: 1.4; }
 
 /* 回収のグラフ（standard-doc の scripts/payback-chart.mjs が描く）：累積費用は破線、累積効果は実線 */
