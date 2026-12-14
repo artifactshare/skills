@@ -289,3 +289,46 @@ test('monthly-report draws no chart for a metric with a missing month', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+const paybackScript = path.join(skillDir('standard-doc'), 'scripts', 'payback-chart.mjs');
+
+test('the payback chart in the sample proposal is the script output for its own calculation table', () => {
+  const samplePath = path.join(STARTER_SAMPLES_DIR, 'sample-proposal.html');
+  const html = fs.readFileSync(samplePath, 'utf8');
+  const chart = execFileSync('node', [paybackScript, samplePath], { encoding: 'utf8' });
+  const squash = (s) => s.replace(/\s+/g, ' ');
+  assert.ok(squash(html).includes(squash(chart).trim()), 'sample-proposal.html must embed the payback chart for its own table');
+  const cell = (label) => Number(html.match(new RegExp(`<th scope="row">${label}<span class="unit">[^<]*</span></th><td class="num">\\+?([\\d,]+)</td>`))[1].replace(/,/g, ''));
+  const label = chart.match(/aria-label="([^"]+)"/)[1];
+  assert.match(label, new RegExp(`初期費用 ${cell('初期費用')} から毎月 ${cell('毎月の費用')} 増え、12 か月目に ${cell('初年度の費用')}`));
+  assert.match(label, new RegExp(`累積効果は毎月 ${cell('毎月の効果')} 増え、12 か月目に ${cell('毎月の効果') * 12}`));
+  assert.match(label, new RegExp(`${cell('回収する月')} か月目に回収`));
+  assert.match(chart, new RegExp(`<span class="now">${cell('回収する月')}</span>`));
+  assert.ok(html.indexOf('<figure class="chart chart-wide">') > html.indexOf('費用と回収の計算'), 'the chart follows the calculation table');
+  assert.match(html, /<ol class="flow">\s*<li><p><b>/, 'the sample proposal shows the flow component');
+  assert.match(fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'skeleton-proposal.html'), 'utf8'), /<ol class="flow">/);
+});
+
+test('the payback script refuses a table whose recovery month does not follow from its numbers', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'payback-'));
+  const row = (label, value) => `<tr><th scope="row">${label}<span class="unit">（万円）</span></th><td class="num">${value}</td><td></td></tr>`;
+  const write = (rows) => {
+    const file = path.join(tmpDir, 'p.html');
+    fs.writeFileSync(file, `<table><tbody>${rows.join('')}</tbody></table>`);
+    return file;
+  };
+  try {
+    const wrong = spawnSync('node', [paybackScript, write([row('初期費用', 60), row('毎月の費用', 10), row('毎月の効果', 20), row('回収する月', 5)])], { encoding: 'utf8' });
+    assert.equal(wrong.status, 1);
+    assert.match(wrong.stderr, /回収する月」5 が、初期費用 ÷ 差し引き（切り上げ）= 6 と合いません/);
+    const never = spawnSync('node', [paybackScript, write([row('初期費用', 60), row('毎月の費用', 20), row('毎月の効果', 20)])], { encoding: 'utf8' });
+    assert.equal(never.status, 1);
+    assert.match(never.stderr, /回収しません/);
+    const late = spawnSync('node', [paybackScript, write([row('初期費用', 100), row('毎月の費用', 2), row('毎月の効果', 8)])], { encoding: 'utf8' });
+    assert.equal(late.status, 0);
+    assert.match(late.stdout, /17 か月目に回収（16〜17 か月目の間で累積が並ぶ）/);
+    assert.match(late.stdout, /19 か月目に/, 'the axis runs two months past a recovery later than 12 months');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
