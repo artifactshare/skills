@@ -30,3 +30,29 @@ document.querySelectorAll('.fj-shell').forEach((shell) => {
     opener.focus();
   });
 });
+
+// The table of contents beside a document marks the section being read with
+// aria-current="location": the last section whose heading has passed the top quarter of the window.
+document.querySelectorAll('.fj-toc').forEach((toc) => {
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const targets = links.map((link) => document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1))));
+  if (!links.length || targets.some((target) => !target)) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const line = window.innerHeight / 4;
+    let current = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= line) current = i;
+    });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = targets.length - 1;
+    links.forEach((link, i) => {
+      if (i === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+});

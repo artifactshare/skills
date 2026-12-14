@@ -26,11 +26,11 @@
   margin-block-end: var(--spacingVerticalXXXL);
 }
 
-/* title2 on a phone, title1 from 42rem */
+/* title1 at every width: one clear step above the title3 section headings. */
 .fj-doc__header h1 {
-  font-size: var(--fontSizeHero700);
+  font-size: var(--fontSizeHero800);
   font-weight: var(--fontWeightSemibold);
-  line-height: var(--lineHeightHero700);
+  line-height: var(--lineHeightHero800);
 }
 
 /* The lead: subtitle1's size and leading in regular weight, in colorNeutralForeground2. */
@@ -162,6 +162,13 @@
   line-height: var(--lineHeightBase300);
 }
 
+/* The section being read: the runtime marks its link with aria-current, shown the way a selected
+   NavItem names itself (semibold, colorNeutralForeground1) without a side bar. */
+.fj-toc__list .fui-Link[aria-current] {
+  color: var(--colorNeutralForeground1);
+  font-weight: var(--fontWeightSemibold);
+}
+
 .fj-toc-accordion {
   margin-block-end: var(--spacingVerticalXXL);
   border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
@@ -174,13 +181,6 @@
 .fj-doc__header:has(+ .fj-toc-accordion) {
   margin-block-end: 0;
   border-block-end: 0;
-}
-
-@media (min-width: 42rem) {
-  .fj-doc__header h1 {
-    font-size: var(--fontSizeHero800);
-    line-height: var(--lineHeightHero800);
-  }
 }
 
 @media (min-width: 48rem) {

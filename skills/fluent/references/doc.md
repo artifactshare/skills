@@ -25,7 +25,7 @@
 ```
 
 - `h1` は 1 つだけにする。章は `section.fj-section > h2`、節は `h3` で書く。
-- `section.fj-section` が 2 つ以上あると、バンドラーが目次を作る。幅 66rem 以上では左の列に固定の目次（`Link` の subtle）、それより狭い画面では見出しの下に開閉できる目次（Accordion）が入る。目次を手で書かない。
+- `section.fj-section` が 2 つ以上あると、バンドラーが目次を作る。幅 66rem 以上では左の列に固定の目次（`Link` の subtle）、それより狭い画面では見出しの下に開閉できる目次（Accordion）が入る。左の列の目次は、いま読んでいる章を太字で示す（`aria-current="location"`）。目次を手で書かない。
 - 本文の `<ul>` `<ol>` は、素のまま書く。Fluent にはリストの部品がないので、このスキルの CSS が Fluent のトークンで組む。
 - `<main class="fj-doc">` を省くと、バンドラーが本文全体を包む。
 
@@ -74,6 +74,7 @@ node scripts/bundle.mjs --type doc --title "2026年度 上期 営業活動報告
 ## Fluent に決まりがなく、このスキルで足したこと
 
 - 本文の大きさと行の高さ（16px／28px）。Fluent の `body1`（14px／20px）は画面の部品の文字で、日本語の長い文章には詰まりすぎる。
-- 目次の置き方（広い画面では左の列、狭い画面では Accordion）。
+- 目次の置き方（広い画面では左の列、狭い画面では Accordion）と、読んでいる章の示し方（太字と `colorNeutralForeground1`。NavItem の選択の印のような横の棒は付けない）。
+- Accordion の見出しが 2 行に折り返したときは、上下に `spacingVerticalS` を足す。Fluent の AccordionHeader は上下の余白が 0 で高さ 44px の最小値だけなので、折り返した見出しが隣とくっつく。1 行の見出しの高さは 44px のまま変わらない。
 - 表の合計行（`tfoot`）は太字にし、上に線を引く。Fluent の Table には合計行の決まりがない。
 - Fluent の Table は列の幅を固定し、スクリプトで幅を決める（`table-layout: fixed`）。静的なページでは列の幅を中身に合わせる（`auto`）。

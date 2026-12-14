@@ -94,6 +94,12 @@ svg[fill="currentColor"] {
   transform: rotate(90deg);
 }
 
+/* A header that wraps (a long Japanese question on a phone) gets spacingVerticalS above and below,
+   so its lines do not run into the next header. One line stays inside Fluent's 44px min-height. */
+.fui-AccordionHeader__button {
+  padding-block: var(--spacingVerticalS);
+}
+
 /* Checkbox: Fluent UI React renders the checkmark only while checked. */
 .fui-Checkbox:not(:has(> .fui-Checkbox__input:checked)) > .fui-Checkbox__indicator > svg {
   visibility: hidden;
