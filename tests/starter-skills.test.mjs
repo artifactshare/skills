@@ -240,3 +240,52 @@ test('monthly-report explains every dash and refuses rules it cannot apply', () 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('monthly-report draws one chart per metric from the same numbers as the tables', () => {
+  const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
+  const csv = fs.readFileSync(sampleCsv, 'utf8').trim().split('\n').slice(1).map((line) => line.match(/"[^"]*"|[^,]+/g).map((c) => c.replace(/"/g, '')));
+  const figures = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
+  assert.equal(figures.length, 5, 'one chart per metric');
+  assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移</caption>'), 'charts come before the trend table');
+  assert.match(html, /<p class="chart-guide">2026-08〜2026-11 の推移です。/);
+  figures.forEach((fig, i) => {
+    const column = csv.map((row) => Number(row[i + 1].replace(/,/g, '')));
+    const marks = [...fig.matchAll(/<(rect|circle) class="([^"]+)"[^>]*data-value="([^"]+)"/g)];
+    assert.deepEqual(marks.map((m) => Number(m[3])), column, `chart ${i}: values differ from the CSV`);
+    assert.match(marks.at(-1)[2], /mark-now/, `chart ${i}: the current month is marked`);
+    const label = fig.match(/aria-label="([^"]+)"/)[1];
+    for (const v of column) assert.ok(label.includes(v.toLocaleString('ja-JP', { maximumFractionDigits: 2 })), `chart ${i}: aria-label lacks ${v}`);
+    assert.match(fig, /role="img"/);
+    if (marks[0][1] === 'rect') {
+      const heights = [...fig.matchAll(/<rect [^>]*height="([^"]+)"/g)].map((m) => Number(m[1]));
+      const max = Math.max(...column);
+      heights.forEach((h, k) => assert.ok(Math.abs(h / 50 - column[k] / max) < 0.01, `chart ${i}: bar ${k} does not start at 0`));
+    } else {
+      assert.match(fig, /<p class="chart-scale">縦軸 22〜25%（0 からではない）<\/p>/);
+    }
+  });
+  assert.match(figures[1], /<span class="rating rating-worse">悪化<\/span>[\s\S]*class="mark mark-now mark-bad"/);
+  assert.match(figures[0], /<span class="chart-value">1,310 万円<\/span>/);
+
+  assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
+  const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
+  assert.doesNotMatch(off, /<svg|chart-guide/);
+  assert.match(off, /の推移<\/caption>/);
+});
+
+test('monthly-report draws no chart for a metric with a missing month', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-charts-'));
+  try {
+    const csv = path.join(tmpDir, 'gap.csv');
+    fs.writeFileSync(csv, '月,売上（万円）,解約（社）\n2026-01,10,1\n2026-02,12,\n2026-03,13,2\n');
+    const html = runMonthly([csv, '--trail', '1']).stdout;
+    assert.equal((html.match(/<figure class="chart">/g) ?? []).length, 1);
+    assert.match(html, /aria-label="売上の推移/);
+    assert.match(html, /解約は値のない月があるため、グラフを描いていません/);
+    const early = runMonthly([csv, '--trail', '1', '--month', '2026-02']).stdout;
+    assert.doesNotMatch(early, /class="charts"|chart-guide/, 'no chart block when every metric misses a month');
+    assert.match(early, /売上、解約は値のない月があるため、グラフを描いていません/);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

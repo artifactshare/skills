@@ -5,13 +5,14 @@
  *
  * 使い方:
  *   node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--trail N] [--metrics <metrics.json>]
- *                                    [--format html|json] [--output <file>]
+ *                                    [--format html|json] [--output <file>] [--no-charts]
  *
  * CSV の形:
  *   1 行目が見出し。1 列目が月（YYYY-MM）、2 列目以降が指標（見出しは「指標名（単位）」）。
  *   数値の桁区切りカンマは "1,234" のように引用符で囲む。空欄は「値なし」として扱う。
  * 指標の決まり（良い向き・評価の基準・小数の桁・増減率を出す前月の下限）は references/metrics.json から読む。
  * 単位が % か pt の指標は率として扱い、増減をポイント（pt）で示して増減率は出さない。
+ * --trail が 1 以上なら、推移の表の前に指標ごとの小さなグラフ（静的な SVG）を描く。--no-charts で描かない。
  */
 
 import fs from 'node:fs';
@@ -20,7 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const DEFAULT_METRICS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'metrics.json');
 const USAGE =
-  '使い方: node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--trail N] [--metrics <metrics.json>] [--format html|json] [--output <file>]';
+  '使い方: node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--trail N] [--metrics <metrics.json>] [--format html|json] [--output <file>] [--no-charts]';
 
 function usage(message) {
   if (message) console.error(`エラー: ${message}`);
@@ -29,7 +30,7 @@ function usage(message) {
 }
 
 function parseArgs(argv) {
-  const opts = { input: null, month: null, format: 'html', output: null, metrics: DEFAULT_METRICS, trail: '0' };
+  const opts = { input: null, month: null, format: 'html', output: null, metrics: DEFAULT_METRICS, trail: '0', charts: true };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (['--month', '--format', '--output', '--metrics', '--trail'].includes(arg)) {
@@ -37,6 +38,8 @@ function parseArgs(argv) {
       if (value === undefined) usage(`${arg} に値がありません`);
       opts[arg.slice(2)] = value;
       i += 1;
+    } else if (arg === '--no-charts') {
+      opts.charts = false;
     } else if (arg.startsWith('--')) {
       usage(`不明なオプション ${arg}`);
     } else if (opts.input === null) {
@@ -294,7 +297,94 @@ ${rows}
   </div>`;
 }
 
-export function renderHtml(result) {
+
+// グラフは棒・線・点だけを SVG で描き、指標名・値・月は HTML の文字で書く（狭い画面でも文字が縮まない）。
+const CHART_W = 160;
+const CHART_H = 60;
+const CHART_TOP = 6;
+const CHART_BOTTOM = 56;
+const n1 = (v) => String(Math.round(v * 10) / 10);
+
+function withUnit(it, v) {
+  const s = fmt(v, it.digits);
+  return isRate(it) || !it.unit ? `${s}${it.unit}` : `${s} ${it.unit}`;
+}
+
+function rateScale(values) {
+  let lo = Math.floor(Math.min(...values));
+  let hi = Math.ceil(Math.max(...values));
+  if (lo === hi) hi = lo + 1;
+  return { lo, hi };
+}
+
+export function chartOf(it, months) {
+  if (it.values.some((v) => v === null)) return null;
+  const kind = isRate(it) ? 'line' : 'bar';
+  const { lo, hi } = kind === 'line' ? rateScale(it.values) : { lo: Math.min(0, ...it.values), hi: Math.max(0, ...it.values) || 1 };
+  const y = (v) => CHART_BOTTOM - ((v - lo) / (hi - lo)) * (CHART_BOTTOM - CHART_TOP);
+  const slot = CHART_W / it.values.length;
+  const points = it.values.map((v, k) => ({ month: months[k], value: v, x: slot * (k + 0.5), y: y(v) }));
+  return { kind, lo, hi, slot, baseline: y(Math.max(lo, Math.min(0, hi))), points };
+}
+
+function chartSvg(it, chart) {
+  const last = chart.points.length - 1;
+  const nowClass = it.evaluation === '悪化' ? 'mark mark-now mark-bad' : 'mark mark-now';
+  const cls = (k) => (k === last ? nowClass : 'mark');
+  let marks;
+  if (chart.kind === 'bar') {
+    const w = chart.slot * 0.5;
+    marks = chart.points
+      .map((p, k) => {
+        const top = Math.min(p.y, chart.baseline);
+        return `<rect class="${cls(k)}" x="${n1(p.x - w / 2)}" y="${n1(top)}" width="${n1(w)}" height="${n1(Math.abs(chart.baseline - p.y))}" data-value="${p.value}"/>`;
+      })
+      .join('');
+    marks += `<line class="axis" x1="0" x2="${CHART_W}" y1="${n1(chart.baseline)}" y2="${n1(chart.baseline)}"/>`;
+  } else {
+    const grid = [CHART_TOP, CHART_BOTTOM].map((gy) => `<line class="grid" x1="0" x2="${CHART_W}" y1="${gy}" y2="${gy}"/>`).join('');
+    const line = `<polyline class="trend-line" points="${chart.points.map((p) => `${n1(p.x)},${n1(p.y)}`).join(' ')}"/>`;
+    const dots = chart.points
+      .map((p, k) => `<circle class="${cls(k)}" cx="${n1(p.x)}" cy="${n1(p.y)}" r="${k === last ? 4 : 2.5}" data-value="${p.value}"/>`)
+      .join('');
+    marks = grid + line + dots;
+  }
+  const series = chart.points.map((p) => `${p.month} ${withUnit(it, p.value)}`).join('、');
+  const rating = it.evaluation === '—' ? '' : `、評価は${it.evaluation}`;
+  const scale = chart.kind === 'bar' ? '棒は 0 から' : `縦軸は ${chart.lo}〜${chart.hi}${it.unit}`;
+  const label = `${it.name}の推移（${scale}）：${series}。当月は ${withUnit(it, it.value)}${rating}。`;
+  return `<svg viewBox="0 0 ${CHART_W} ${CHART_H}" role="img" aria-label="${escapeHtml(label)}">${marks}</svg>`;
+}
+
+function chartFigure(it, chart) {
+  const rating = it.evaluation === '—' ? '' : ` <span class="${EVAL_CLASS[it.evaluation]}">${it.evaluation}</span>`;
+  const ticks = chart.points
+    .map((p, k) => `<span${k === chart.points.length - 1 ? ' class="now"' : ''}>${Number(p.month.slice(5))}月</span>`)
+    .join('');
+  const scale = chart.kind === 'line' ? `\n      <p class="chart-scale">縦軸 ${chart.lo}〜${chart.hi}${escapeHtml(it.unit)}（0 からではない）</p>` : '';
+  return `    <figure class="chart">
+      <figcaption><span class="chart-name">${labelHtml(it)}</span><span class="chart-value">${escapeHtml(withUnit(it, it.value))}${rating}</span></figcaption>
+      ${chartSvg(it, chart)}
+      <div class="chart-ticks" aria-hidden="true">${ticks}</div>${scale}
+    </figure>`;
+}
+
+function chartsHtml(result) {
+  const drawn = result.items.map((it) => ({ it, chart: chartOf(it, result.shownMonths) }));
+  const figures = drawn.filter((d) => d.chart);
+  const skipped = drawn.filter((d) => !d.chart).map((d) => d.it.name);
+  const skipNote = skipped.length ? `\n  <p class="note">${escapeHtml(skipped.join('、'))}は値のない月があるため、グラフを描いていません。</p>` : '';
+  if (!figures.length) return skipNote;
+  const hasLine = figures.some((d) => d.chart.kind === 'line');
+  const guide = `${result.shownMonths[0]}〜${result.month} の推移です。濃い色が当月で、棒は 0 から描いています${hasLine ? '（折れ線の縦軸の範囲はグラフの下に書きました）' : ''}。数値は表にあります。`;
+  return `
+  <p class="chart-guide">${guide}</p>
+  <div class="charts">
+${figures.map((d) => chartFigure(d.it, d.chart)).join('\n')}
+  </div>${skipNote}`;
+}
+
+export function renderHtml(result, { charts = true } = {}) {
   const rows = result.items
     .map(
       (it) =>
@@ -329,7 +419,7 @@ ${rows}
       </tbody>
     </table>
   </div>
-${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${result.shownMonths.length > 2 ? trendTable(result) : ''}
+${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${charts && result.shownMonths.length > 2 ? chartsHtml(result) : ''}${result.shownMonths.length > 2 ? trendTable(result) : ''}
 </section>
 `;
 }
@@ -353,7 +443,7 @@ function main() {
     usage(err.message);
   }
   for (const w of result.warnings) console.error(`注意: ${w}`);
-  const out = opts.format === 'json' ? `${JSON.stringify(result, null, 2)}\n` : renderHtml(result);
+  const out = opts.format === 'json' ? `${JSON.stringify(result, null, 2)}\n` : renderHtml(result, { charts: opts.charts });
   if (opts.output) {
     fs.writeFileSync(opts.output, out, 'utf8');
     console.error(`書き出しました: ${opts.output}`);
