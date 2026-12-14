@@ -139,6 +139,15 @@ test('the sample proposal recovers its cost in the month its own table computes'
   assert.match(summary, new RegExp(`${month} か月目に回収`), 'the summary must quote the recovery month from the table');
 });
 
+test('the sample monthly report states no forecast and gives every open question an owner and a due date', () => {
+  const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
+  const findings = html.slice(html.indexOf('id="h-findings"'), html.indexOf('id="h-next"'));
+  assert.doesNotMatch(findings, /とみています|見込み|でしょう/, 'findings must not forecast');
+  const open = findings.match(/確認中/g)?.length ?? 0;
+  const rows = [...html.slice(html.indexOf('id="h-next"')).matchAll(/<tr><td>[^<]+<\/td><td class="nowrap">([^<]+)<\/td><td class="nowrap">(\d{4}-\d{2}-\d{2})<\/td><\/tr>/g)];
+  assert.ok(open > 0 && rows.length >= open, `${open} open questions in findings need at least as many rows with owner and due date (found ${rows.length})`);
+});
+
 const monthlyScript = path.join(skillDir('monthly-report'), 'scripts', 'monthly-changes.mjs');
 const sampleCsv = path.join(skillDir('monthly-report'), 'references', 'sample-metrics.csv');
 const runMonthly = (args) => spawnSync('node', [monthlyScript, ...args], { encoding: 'utf8' });
@@ -190,6 +199,7 @@ test('monthly-report refuses malformed CSV and warns on unreadable cells', () =>
     const cols = runMonthly([write('cols.csv', '月,売上（万円）,解約（社）\n2026-10,1\n')]);
     assert.equal(cols.status, 1);
     assert.match(cols.stderr, /2 行目の列の数が見出しと違います/);
+    assert.match(cols.stderr, /引用符で囲んでいない桁区切りのカンマ.*"1,245" と書く/, 'the error names the usual cause');
 
     const odd = runMonthly([write('odd.csv', '月,A,"B <x>"\n2026/1,0,N/A\n2025-12,10,3\n')]);
     assert.equal(odd.status, 0);
@@ -199,7 +209,6 @@ test('monthly-report refuses malformed CSV and warns on unreadable cells', () =>
     assert.match(odd.stdout, /B &lt;x&gt;<\/th><td class="num">3<\/td><td class="num">—<\/td><td class="num">—<\/td>/);
 
     const zero = runMonthly([write('zero.csv', '月,解約（社）\n2026-01,0\n2026-02,2\n')]);
-    assert.match(cols.stderr, /引用符で囲んでいない桁区切りのカンマ.*"1,245" と書く/, 'the error names the usual cause');
     assert.match(zero.stdout, /解約は前月が 0 のため、増減率を出していません/);
     assert.match(zero.stdout, /<td class="num">\+2<\/td><td class="num">—<\/td><td class="rating rating-worse">悪化<\/td>/);
 
