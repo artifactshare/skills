@@ -199,6 +199,7 @@ test('monthly-report refuses malformed CSV and warns on unreadable cells', () =>
     assert.match(odd.stdout, /B &lt;x&gt;<\/th><td class="num">3<\/td><td class="num">—<\/td><td class="num">—<\/td>/);
 
     const zero = runMonthly([write('zero.csv', '月,解約（社）\n2026-01,0\n2026-02,2\n')]);
+    assert.match(cols.stderr, /引用符で囲んでいない桁区切りのカンマ.*"1,245" と書く/, 'the error names the usual cause');
     assert.match(zero.stdout, /解約は前月が 0 のため、増減率を出していません/);
     assert.match(zero.stdout, /<td class="num">\+2<\/td><td class="num">—<\/td><td class="rating rating-worse">悪化<\/td>/);
 

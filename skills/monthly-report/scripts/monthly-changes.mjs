@@ -181,7 +181,10 @@ export function computeChanges(rows, { month: targetMonth = null, trail = 0, met
   data.forEach((r, index) => {
     const line = index + 2;
     if (r.length !== header.length) {
-      throw new Error(`${line} 行目の列の数が見出しと違います（見出し ${header.length} 列、この行 ${r.length} 列）`);
+      throw new Error(
+        `${line} 行目の列の数が見出しと違います（見出し ${header.length} 列、この行 ${r.length} 列）。` +
+          'よくある原因は、引用符で囲んでいない桁区切りのカンマです（1,245 は "1,245" と書く）',
+      );
     }
     const month = normalizeMonth(r[0]);
     if (!month) throw new Error(`${line} 行目の月の形が読めません: "${r[0]}"（YYYY-MM で書いてください）`);
