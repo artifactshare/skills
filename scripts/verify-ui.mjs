@@ -9,7 +9,8 @@
  *   - 0 card overflow outside slide boundaries on mobile
  *   - Desktop single-scroll check (no double scrollbar)
  *   - Install modal open/close & 7-palette switching
- * And every bundled sample (samples/<type>/sample-*.html) and starter template
+ * And every bundled sample (samples/<type>/sample-*.html, including the starter showcase samples in
+ * samples/starters/) and starter template
  * (skills/<starter>/references/template.html) at 390px: 0 horizontal overflow.
  */
 
