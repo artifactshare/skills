@@ -7,17 +7,33 @@
   const notice = document.getElementById('notice');
   let next = 1024;
 
+  const empty = document.getElementById('list-empty');
+  const region = rows.closest('.fj-table') ?? rows.closest('table');
+
+  // 件数を出し、1件もないときは表の代わりに、探し方と解除のボタンを出す。
   const showCount = () => {
     const visible = Array.from(rows.rows).filter((row) => !row.hidden).length;
     count.textContent = `${visible}件を表示しています`;
+    region.hidden = visible === 0;
+    empty.hidden = visible !== 0;
   };
 
-  search.addEventListener('input', () => {
-    const word = search.value.trim().toLowerCase();
+  // 全角の英数字（ＩＭＥで打った「Ａ－１０２３」など）も半角と同じに扱う。
+  const plain = (text) => text.normalize('NFKC').trim().toLowerCase();
+
+  const filter = () => {
+    const word = plain(search.value);
     Array.from(rows.rows).forEach((row) => {
-      row.hidden = word !== '' && !row.textContent.toLowerCase().includes(word);
+      row.hidden = word !== '' && !plain(row.textContent).includes(word);
     });
     showCount();
+  };
+
+  search.addEventListener('input', filter);
+  document.getElementById('clear-search').addEventListener('click', () => {
+    search.value = '';
+    filter();
+    search.focus();
   });
 
   document.getElementById('to-new').addEventListener('click', () => document.getElementById('tab-new').click());
@@ -47,9 +63,12 @@
     return box;
   };
 
+  // 金額は全角の数字、桁区切り、「円」も受け付ける（１２，８００円 → 12800）。
+  const amountText = () => document.getElementById('amount').value.normalize('NFKC').replace(/[,円\s]/g, '');
+
   const addRow = (draft) => {
     const subject = document.getElementById('subject').value.trim();
-    const amount = Number(document.getElementById('amount').value.replace(/[,，円\s]/g, ''));
+    const amount = Number(amountText());
     const kind = document.getElementById('kind').value;
     const today = new Date();
     const values = [`A-${next}`, subject, kind, '自分', `${amount.toLocaleString('ja-JP')}円`, `${today.getMonth() + 1}月${today.getDate()}日`];
@@ -76,9 +95,8 @@
 
   const submit = (draft) => {
     const subject = document.getElementById('subject').value.trim();
-    const amount = document.getElementById('amount').value.replace(/[,，円\s]/g, '');
     const badSubject = setInvalid('subject', subject === '');
-    const badAmount = setInvalid('amount', !/^\d+$/.test(amount));
+    const badAmount = setInvalid('amount', !/^\d+$/.test(amountText()));
     if (badSubject || badAmount) {
       document.getElementById(badSubject ? 'subject' : 'amount').focus();
       return;
@@ -91,10 +109,7 @@
     notice.hidden = false;
     form.reset();
     search.value = '';
-    Array.from(rows.rows).forEach((row) => {
-      row.hidden = false;
-    });
-    showCount();
+    filter();
     document.getElementById('tab-list').click();
     notice.focus();
   };

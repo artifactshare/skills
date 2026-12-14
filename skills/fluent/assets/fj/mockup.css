@@ -11,6 +11,24 @@
   flex-direction: column;
 }
 
+/* Skip link: out of view until a keyboard user reaches it, then a primary Button over the start of
+   the header. Fluent UI has no skip-link component, so this one is a Button. */
+.fj-shell__skip {
+  position: fixed;
+  z-index: 6;
+  inset-block-start: var(--spacingVerticalS);
+  inset-inline-start: var(--spacingHorizontalS);
+}
+
+.fj-shell__skip:not(:focus) {
+  transform: translateY(calc(-100% - var(--spacingVerticalXXL)));
+}
+
+/* Above the header: Fluent's focus style puts a focused Button at z-index 1. */
+.fj-shell__skip:is(:focus, :focus-visible) {
+  z-index: 6;
+}
+
 .fj-shell__header {
   position: sticky;
   z-index: 3;

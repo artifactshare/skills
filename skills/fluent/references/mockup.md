@@ -6,6 +6,7 @@
 
 ```html
 <div class="fj-shell">
+  <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">本文へ移動</a>
   <header class="fj-shell__header">
     <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
     <p class="fj-shell__title"><span>申請管理</span><span class="fj-shell__org">総務部</span></p>
@@ -40,6 +41,7 @@
 ```
 
 - 幅 1024px（Fluent 2 の x-large）以上では Nav が内容の横に並ぶ（inline drawer）。それより狭い画面では、ヘッダーのメニューボタンで Nav が内容の上に開く（overlay drawer、`shadow64`、背景に `colorBackgroundOverlay`）。閉じるのは Nav の中のボタン、背景、Esc キー。動きは同梱の実行時スクリプトが行う。
+- 最初の `a.fj-shell__skip` は、キーボードで最初に Tab を押したときだけ現れる「本文へ移動」のリンク。ヘッダーと Nav を飛ばして `main` に移る。
 - 選ばれている NavItem には `aria-current="page"` を付ける。アイコンは Fluent UI と同じく、選ばれると塗りの形（filled）に替わる。
 - 画面の題は `h1`（`title3`、24px）、まとまりの題は `h2`（`subtitle1`、20px）。
 - ページ全体が 1 つの文書としてスクロールする。ヘッダーは上に、Nav は左に留まる。
@@ -77,6 +79,8 @@
 ```
 
 - 1 つの画面で primary の Button は 1 つにする。
+- 絞り込みで 1 件もなくなったときは、空の表の代わりに MessageBar（info）で探し方を書き、`fui-MessageBarActions` に「絞り込みを解除」の Button を置く。
+- 入力や検索は、全角の数字や英字（`１２８００`、`Ａ－１０２３`）も半角と同じに扱う（`normalize('NFKC')`）。日本語の入力では全角で打たれることが多い。
 - 状況の Badge は、審査中 `fui-Badge--tint fui-Badge--rounded`（brand）、承認済み `--success`、差し戻し `--danger`、下書き `--informative` のように、言葉と色を一緒に使う。
 
 ## フォーム
@@ -125,4 +129,5 @@ node scripts/bundle.mjs --type mockup --title "経費・稟議の申請（業務
 
 - アプリのヘッダー（48px、`colorNeutralBackground4`）。Fluent UI React v9 にはアプリのヘッダーの部品がない。
 - 1 画面の組み方（Nav の横の内容の余白、題、説明、Toolbar の折り返し）。
+- 「本文へ移動」のリンク（`fj-shell__skip`）。Fluent UI React v9 には skip link の部品がないため、primary の Button で作り、フォーカスを受けたときだけ見せる。
 - Toolbar は幅が足りないときに隠さず折り返す。Fluent の Toolbar は項目を「…」のメニューに送る（Overflow）が、静的なページでは見えなくなるだけになる。
