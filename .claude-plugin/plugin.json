@@ -1,7 +1,7 @@
 {
   "name": "artifactshare-skills",
   "version": "1.1.0",
-  "description": "Agent Skills from Artifact Share — generate accessible single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups using the public design assets of Japan's Digital Agency Design System (DADS) or the IBM Carbon Design System.",
+  "description": "Agent Skills from Artifact Share — generate accessible single-file HTML documents, KPI dashboards, 16:9 slides, and interactive UI mockups using the public design assets of Japan's Digital Agency Design System (DADS), the IBM Carbon Design System, or Microsoft Fluent 2 (independent; not affiliated with IBM or Microsoft).",
   "author": {
     "name": "Artifact Share",
     "url": "https://artifactshare.com"
@@ -10,6 +10,7 @@
   "skills": [
     "./skills/dads",
     "./skills/carbon",
+    "./skills/fluent",
     "./skills/standard-doc",
     "./skills/meeting-minutes",
     "./skills/monthly-report"
