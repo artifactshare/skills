@@ -298,6 +298,6 @@ Carbon にない並べ方だけを `cj-` で足した。色や形を変えるク
 |---|---|---|
 | `cj-doc` `cj-doc__header` `cj-doc__lead` `cj-doc__meta` `cj-section` `cj-doc__footer` | doc | [doc.md](doc.md) |
 | `cj-dash__header` `cj-dash__heading` `cj-dash__meta` `cj-dash__toolbar` `cj-dash__grid` `cj-dash__stack` `cj-kpi` `cj-kpi__label` `cj-kpi__value` `cj-kpi__unit` `cj-kpi__delta` | dashboard | [dashboard.md](dashboard.md) |
-| `cj-slide` `cj-slide--cover` `cj-slide__meta` `cj-slide__lead` `cj-slide__body` `cj-cols` `cj-cols--2` `cj-cols--3` `cj-cols--wide-left` `cj-stat__value` `cj-stat__label` | slides | [slides.md](slides.md) |
+| `cj-slide` `cj-slide--cover` `cj-slide__meta` `cj-slide__lead` `cj-slide__note` `cj-slide__body` `cj-cols` `cj-cols--2` `cj-cols--3` `cj-cols--wide-left` `cj-stat__value` `cj-stat__unit` `cj-stat__label` | slides | [slides.md](slides.md) |
 | `cj-page` `cj-page__header` `cj-page__description` `cj-detail` `cj-form` `cj-form__row` `cj-form__row--2` | mockup | [mockup.md](mockup.md) |
 | `cj-num` | 共通 | 数字の列を右寄せにする（表では自動） |

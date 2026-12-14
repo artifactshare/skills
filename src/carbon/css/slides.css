@@ -101,6 +101,27 @@
   color: var(--cds-text-secondary);
 }
 
+/* 数字のあとの単位（億円、件、%）は数字より小さくする。長い数字が列からはみ出すときは折り返す。 */
+.cj-stat__value {
+  overflow-wrap: anywhere;
+}
+
+.cj-stat__unit {
+  margin-inline-start: var(--cds-spacing-02);
+  font-size: var(--cds-heading-05-font-size);
+  font-weight: var(--cds-heading-05-font-weight);
+  letter-spacing: 0;
+  line-height: var(--cds-heading-05-line-height);
+}
+
+/* 出典や集計の時点など、スライドの主張ではない添え書き */
+.cj-slide .cj-slide__note {
+  color: var(--cds-text-secondary);
+  font-size: var(--cds-helper-text-01-font-size);
+  letter-spacing: var(--cds-helper-text-01-letter-spacing);
+  line-height: var(--cds-helper-text-01-line-height);
+}
+
 /* タイルの中の数字は下端にそろえる */
 .cj-slide .cds--tile > .cj-stat__value {
   margin-block-start: auto;
@@ -187,9 +208,40 @@
     padding-block: var(--cds-spacing-10) var(--cds-spacing-12);
   }
 
+  /* 版面の使い方: 本文はふつう見出しのすぐ下に続け、リード文や添え書きはその下に続ける
+     （中ほどに空いた帯を作らない）。Tile の列だけは版面の下まで伸ばし、
+     見出しを Tile の上端に、大きな数字を下端に置く。 */
   .cj-slide__body {
-    flex: 1;
     min-height: 0;
+  }
+
+  .cj-slide__body:has(> .cds--tile) {
+    flex: 1;
+  }
+
+  .cj-slide__body.cj-cols:has(> .cds--tile) {
+    align-items: stretch;
+  }
+
+  .cj-slide .cds--tile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cds-spacing-04);
+    padding: var(--cds-spacing-06);
+  }
+
+  /* Tile の中の大きな数字は display-04 の lg の段（1280px の版面は Carbon の lg の幅に入る） */
+  .cj-slide .cds--tile > .cj-stat__value {
+    padding-block-start: var(--cds-spacing-07);
+    font-size: 5.75rem;
+    letter-spacing: -0.64px;
+    line-height: 1.11;
+  }
+
+  .cj-slide .cj-slide__note {
+    font-size: var(--cds-body-compact-01-font-size);
+    letter-spacing: var(--cds-body-compact-01-letter-spacing);
+    line-height: var(--cds-body-compact-01-line-height);
   }
 
   .cj-cols--2 {

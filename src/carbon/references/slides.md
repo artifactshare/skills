@@ -43,13 +43,16 @@ Carbon にはスライドの決まりがない。このスキルは Carbon の�
 
 ```html
 <div class="cj-slide__body cj-cols cj-cols--3">
-  <div><p class="cj-stat__value">12.4億円</p><p class="cj-stat__label">上期の売上高。計画 11.9億円を 4.2% 上回った</p></div>
+  <div class="cds--tile"><h3>売上高</h3><p class="cj-stat__value">12.4<span class="cj-stat__unit">億円</span></p><p class="cj-stat__label">計画 11.9億円を 4.2% 上回った</p></div>
   …
 </div>
-<p class="cj-slide__lead">数字は 10月1日時点の販売管理システムから集計した。</p>
+<p class="cj-slide__note">数字は 10月1日時点の販売管理システムから集計した。</p>
 ```
 
-数字には必ず、何の数字で何と比べてどうかを `cj-stat__label` で添える。`div.cds--tile` の中に置くと、数字は Tile の下端にそろう。
+- 数字のスライドは、数字ごとに `div.cds--tile` に入れる。Tile は版面の下まで伸び、見出し（`h3`、何の数字か）が上端に、数字が下端にそろう。数字だけを並べて下に空いた帯を作らない。
+- 数字と単位は分け、単位（億円、件、%）は `cj-stat__unit` に入れる。Tile の中の数字は大きく（display-04 の lg の段）なり、単位は小さくなる。
+- 数字には必ず、何と比べてどうかを `cj-stat__label` で添える。
+- 出典や集計の時点は `cj-slide__note`（小さな添え書き）に書く。`cj-slide__lead` はスライドの結論を書く所で、出典には使わない。
 
 ## グラフ・表・進め方
 
@@ -67,5 +70,6 @@ Carbon にはスライドの決まりがない。このスキルは Carbon の�
 ## Carbon に決まりがなく、このスキルで足したこと
 
 - 1280×720 の版面と、幅 768px（48rem）でのスライド表示と縦並びの切り替え。768px は Carbon のブレークポイント（md 672px、lg 1056px）にはない。
-- 見出しの大きさ：表紙の `h1` は `heading-07`、各スライドの `h2` は `heading-06`、本文は `heading-03`、リード文は `expressive-paragraph-01`、大きな数字は `heading-07`。
+- 見出しの大きさ：表紙の `h1` は `heading-07`、各スライドの `h2` は `heading-06`、本文は `heading-03`、リード文は `expressive-paragraph-01`、添え書きは `body-compact-01`、大きな数字は `heading-07`（Tile の中では `display-04` の lg の段 92px）。
+- 版面の使い方：本文は見出しのすぐ下から続け、リード文と添え書きはその下に続ける。Tile を並べた列だけは版面の下まで伸ばす。
 - 画面下のめくる操作は、Carbon の Progress bar（small）と ghost の icon-only button で組む。
