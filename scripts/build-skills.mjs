@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
- * Build self-contained portable skill packages under skills/<name>/
- * from src/ and vendor/, generate per-skill references/components-catalog.md,
- * and validate SKILL.md frontmatter + internal links.
+ * Build self-contained portable skill packages under skills/<name>/ from src/ and vendor/
+ * (dads: DADS tokens and components), and validate SKILL.md frontmatter + internal links.
  *
  * Usage:
  *   node scripts/build-skills.mjs          # build/sync all skills
@@ -16,10 +15,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const checkMode = process.argv.includes('--check');
-
-const SKILLS = [
-  { name: 'dads', types: ['doc', 'dashboard', 'slides', 'mockup'] },
-];
 
 // Hand-written starter skills. The build inlines src/starters/house-style.css into the <style> of every
 // starter template (skills/<starter>/references/*.html) and showcase sample (samples/starters/*.html).
@@ -178,43 +173,51 @@ function validateSkillMd(skillDir, expectedName) {
   }
 }
 
-function main() {
-  const tokensPath = path.join(rootDir, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css');
-  const semanticPath = path.join(rootDir, 'src', 'dads-semantic.css');
-  const vizPath = path.join(rootDir, 'src', 'dads-viz.css');
-  const bundlerPath = path.join(rootDir, 'src', 'bundle.mjs');
+// dads: one bundler, the official DADS tokens and components, and the per-type CSS.
+function dadsFiles() {
   const componentsSrcDir = path.join(rootDir, 'vendor', 'dads-components');
-  const manifestPath = path.join(componentsSrcDir, 'manifest.json');
-  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  const manifest = JSON.parse(fs.readFileSync(path.join(componentsSrcDir, 'manifest.json'), 'utf8'));
   const requirements = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'component-requirements.json'), 'utf8'));
-  const catalogMd = generateCatalogMarkdown(manifest, componentsSrcDir);
+  return [
+    { dest: 'scripts/bundle.mjs', src: path.join(rootDir, 'src', 'bundle.mjs') },
+    { dest: 'assets/tokens.css', src: path.join(rootDir, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css') },
+    { dest: 'assets/dads-semantic.css', src: path.join(rootDir, 'src', 'dads-semantic.css') },
+    { dest: 'assets/dads-viz.css', src: path.join(rootDir, 'src', 'dads-viz.css') },
+    ...['doc', 'dashboard', 'slides', 'mockup'].map((type) => ({
+      dest: `assets/type-${type}.css`,
+      src: path.join(rootDir, 'src', 'types', `${type}.css`),
+    })),
+    { dest: 'assets/components.json', text: packComponents(manifest, componentsSrcDir, requirements) },
+    { dest: 'references/components-catalog.md', text: generateCatalogMarkdown(manifest, componentsSrcDir) },
+    { dest: 'references/component-snippets.md', src: path.join(rootDir, 'src', 'references', 'component-snippets.md') },
+  ];
+}
 
+// Generated skills. `managed` folders are written only by this build: they are cleared before a build
+// and `--check` reports any file in them that the build would not write.
+export const SKILLS = [
+  { name: 'dads', managed: ['assets'], files: dadsFiles },
+];
+
+function main() {
   for (const skill of SKILLS) {
     const skillDir = path.join(rootDir, 'skills', skill.name);
-    const assetsDir = path.join(skillDir, 'assets');
-    if (!checkMode) fs.rmSync(assetsDir, { recursive: true, force: true });
-    syncFile(bundlerPath, path.join(skillDir, 'scripts', 'bundle.mjs'));
-    syncFile(tokensPath, path.join(skillDir, 'assets', 'tokens.css'));
-    syncFile(semanticPath, path.join(skillDir, 'assets', 'dads-semantic.css'));
-    syncFile(vizPath, path.join(skillDir, 'assets', 'dads-viz.css'));
-    for (const type of skill.types) {
-      syncFile(
-        path.join(rootDir, 'src', 'types', `${type}.css`),
-        path.join(skillDir, 'assets', `type-${type}.css`),
-      );
+    const files = skill.files();
+    if (!checkMode) for (const dir of skill.managed) fs.rmSync(path.join(skillDir, dir), { recursive: true, force: true });
+    for (const file of files) {
+      const dest = path.join(skillDir, ...file.dest.split('/'));
+      if ('text' in file) syncText(file.text, dest);
+      else syncFile(file.src, dest);
     }
-    syncText(packComponents(manifest, componentsSrcDir, requirements), path.join(skillDir, 'assets', 'components.json'));
-    if (checkMode && fs.existsSync(assetsDir)) {
-      for (const file of listFiles(assetsDir)) {
-        const full = path.join(assetsDir, file);
+    if (!checkMode) continue;
+    for (const dir of skill.managed) {
+      const managedDir = path.join(skillDir, dir);
+      if (!fs.existsSync(managedDir)) continue;
+      for (const file of listFiles(managedDir)) {
+        const full = path.join(managedDir, file);
         if (!expected.has(full)) drifts.push(`${path.relative(rootDir, full)} (stale)`);
       }
     }
-    syncText(catalogMd, path.join(skillDir, 'references', 'components-catalog.md'));
-    syncFile(
-      path.join(rootDir, 'src', 'references', 'component-snippets.md'),
-      path.join(skillDir, 'references', 'component-snippets.md'),
-    );
   }
 
   const houseStyle = fs.readFileSync(HOUSE_STYLE_PATH, 'utf8');
@@ -236,10 +239,11 @@ function main() {
     validateSkillMd(path.join(rootDir, 'skills', name), name);
   }
 
+  const names = SKILLS.map((skill) => skill.name).join(', ');
   console.log(
     checkMode
       ? `Validated ${SKILLS.length + STARTER_SKILLS.length} standalone skill packages (0 drift, all frontmatter & links OK).`
-      : `Built ${SKILLS.length} standalone skill packages (each with ${manifest.length} official DADS components).`,
+      : `Built ${SKILLS.length} standalone skill packages (${names}).`,
   );
 }
 
