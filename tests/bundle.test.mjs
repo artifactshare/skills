@@ -127,9 +127,8 @@ test('doc bundler injects scroll-spy TOC runtime and supports all 7 palettes', (
 test('web skill builder produces valid script-free zip archives with root SKILL.md', () => {
   execFileSync('node', [path.join(rootDir, 'scripts', 'build-web-skills.mjs')], { stdio: 'pipe' });
   const webDir = path.join(rootDir, 'dist', 'web-skills');
-  const expected = ['dads-web.zip', 'carbon-web.zip', 'fluent-web.zip', 'standard-doc-web.zip', 'meeting-minutes-web.zip', 'monthly-report-web.zip'];
-  // dads-web, carbon-web and fluent-web carry pre-bundled references/template-<type>.md; starter zips carry references/template.html.
-  const templateZips = new Set(['dads-web.zip', 'carbon-web.zip', 'fluent-web.zip']);
+  const expected = ['dads-web.zip', 'carbon-web.zip', 'fluent-web.zip'];
+  assert.deepEqual(fs.readdirSync(webDir).filter((name) => name.endsWith('.zip')).sort(), [...expected].sort());
   const designSystemFiles = {
     'carbon-web.zip': ['LICENSES/carbon-styles.txt', 'LICENSES/carbon-charts.md', 'LICENSES/carbon-icons.txt'],
     'fluent-web.zip': ['LICENSES/fluent-tokens.txt', 'LICENSES/fluent-components.txt', 'LICENSES/fluent-charts.txt', 'LICENSES/fluent-icons.txt'],
@@ -148,9 +147,6 @@ test('web skill builder produces valid script-free zip archives with root SKILL.
       for (const file of ['references/charts.md', 'references/icons.md', 'references/components.md', ...designSystemFiles[zipName]]) {
         assert.ok(listing.includes(file), `${zipName} must carry ${file}`);
       }
-    }
-    if (!templateZips.has(zipName)) {
-      assert.ok(listing.includes('references/template.html'), `${zipName} must carry references/template.html`);
     }
     for (const entry of listing) {
       assert.doesNotMatch(entry, /\.(js|mjs|cjs|py|sh)$/i, `${zipName} must not contain script: ${entry}`);

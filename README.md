@@ -2,7 +2,13 @@
 
 [Artifact Share](https://artifactshare.com) が公開している Agent Skills です。
 
-収録しているのは、デジタル庁デザインシステムを使う `dads` スキル、IBM の Carbon Design System を使う `carbon` スキル、Microsoft の Fluent 2 を使う `fluent` スキルと、会社が自社の標準に書き換えて使うスターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）です。
+収録しているのは、公式のデザインシステムに沿って作るスタイルのスキル 3 つです。1 つのスキルが 1 つのスタイルを受け持ち、どれも文書、グラフ入りのダッシュボード、16:9 スライド、業務画面の UI モックを、外部依存のない単一 HTML で作ります。
+
+| スキル | スタイル |
+|---|---|
+| `carbon` | IBM の Carbon Design System |
+| `fluent` | Microsoft の Fluent 2 |
+| `dads` | デジタル庁デザインシステム（DADS） |
 
 `dads` スキルは、デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
 
@@ -31,7 +37,6 @@ npx skills add artifactshare/skills
 npx skills add artifactshare/skills@dads
 npx skills add artifactshare/skills@carbon
 npx skills add artifactshare/skills@fluent
-npx skills add artifactshare/skills@monthly-report
 ```
 
 - **Claude Code Plugin Marketplace**：`/plugin marketplace add artifactshare/skills`
@@ -43,7 +48,6 @@ npx skills add artifactshare/skills@monthly-report
 1 ファイルでドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モックの 4 種類を生成できます。
 `carbon` の Web 版は `carbon-web.zip` です（バンドラーの代わりに、出来上がった HTML のテンプレート、グラフの完成形、アイコンの一覧を同梱。テーマは white のみ）。
 `fluent` の Web 版は `fluent-web.zip` です（同じ形で、テーマはライトのみ）。
-スターターも同じ場所に `standard-doc-web.zip` / `meeting-minutes-web.zip` / `monthly-report-web.zip` として置いています（`monthly-report` の Web 版はスクリプトを含まず、前月比を手で計算する手順で動きます）。
 
 | サービス | 導入手順 |
 |---|---|
@@ -57,7 +61,6 @@ npx skills add artifactshare/skills@monthly-report
 | スキル | 引数 | 用途 |
 |---|---|---|
 | [`dads`](skills/dads/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | DADS の公開アセットを使った単一 HTML の生成。引数か依頼内容で用途を切り替えます。<br>`doc`：技術検討書、PR レビューガイド、社内ルール・ガイド、議事録、報告書<br>`dashboard`：KPI 定点モニター、月次・日次分析、売上・進捗ダッシュボード<br>`slides`：経営会議・定例スライド、技術発表、企画提案（16:9・PDF 印刷対応）<br>`mockup`：業務画面プロトタイプ、申請フォーム、管理画面の動く UI モック |
-
 | [`carbon`](skills/carbon/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | IBM Carbon Design System の公式アセットを使った単一 HTML の生成。テーマは `white` / `g10` / `g90` / `g100`。<br>`doc`：報告書、提案書、議事録、社内ガイド（章が 2 つ以上なら目次を自動で作る）<br>`dashboard`：月次 KPI ダッシュボード（KPI の Tile、グラフの Tile、絞り込みつきの表）<br>`slides`：会議スライド（16:9、キーボード操作、1 枚 1 ページで印刷）<br>`mockup`：Carbon の UI shell の業務画面（一覧・入力フォーム・タブ） |
 | [`fluent`](skills/fluent/SKILL.md) | `doc` / `dashboard` / `slides` / `mockup` | Microsoft Fluent 2 の公式アセットを使った単一 HTML の生成。テーマは `light` / `dark`。<br>`doc`：報告書、提案書、議事録、社内ガイド（章が 2 つ以上なら目次を自動で作る）<br>`dashboard`：月次 KPI ダッシュボード（KPI の Card、グラフの Card、絞り込みつきの表）<br>`slides`：会議スライド（16:9、キーボード操作、1 枚 1 ページで印刷）<br>`mockup`：ヘッダーと NavDrawer の業務画面（一覧・入力フォーム・TabList） |
 
@@ -67,23 +70,11 @@ npx skills add artifactshare/skills@monthly-report
 
 `fluent` の見本は [`samples/fluent/`](samples/fluent/) にあります（[報告書](samples/fluent/sample-report.html)・[提案書](samples/fluent/sample-proposal.html)・[議事録](samples/fluent/sample-minutes.html)・[社内ガイド](samples/fluent/sample-guide.html)・[月次 KPI ダッシュボード](samples/fluent/sample-dashboard.html)（[ダーク](samples/fluent/sample-dashboard-dark.html)）・[経営会議スライド](samples/fluent/sample-slides.html)・[申請管理の画面](samples/fluent/sample-mockup.html)）。グラフの書き方は [references/charts.md](skills/fluent/references/charts.md) にあります。
 
-### スターター（会社に合わせて書き換えて使う）
-
-各スキルの `SKILL.md` にある「会社に合わせて変える所」と `references/template.html` 先頭の CSS 変数（基本色 1 色・文字色・罫線・背景・フォント）を書き換えると、自社の標準になります。フォルダごとコピーして使えます（例：`https://github.com/artifactshare/skills/tree/main/skills/standard-doc`）。
-
-3 つのテンプレートの `<style>` は同じ社内スタイル（[`src/starters/house-style.css`](src/starters/house-style.css)）から `npm run build:skills` で書き込んでいます。架空の会社が色とロゴを差し替えて作った見本は [`samples/starters/`](samples/starters/) にあります（[提案書](samples/starters/sample-proposal.html)・[議事録](samples/starters/sample-minutes.html)・[月次レポート](samples/starters/sample-monthly.html)）。
-
-| スキル | 用途 |
-|---|---|
-| [`standard-doc`](skills/standard-doc/SKILL.md) | 社内標準 HTML 資料。報告書・提案書・手順ガイドを、自社の色・フォント・ロゴ・見出しと表のルール・表記ルールで単一 HTML にする |
-| [`meeting-minutes`](skills/meeting-minutes/SKILL.md) | 議事録。日時・参加者は表題の下にまとめ、決定事項 → ToDo（担当・期限）→ 論点 → 次回の順で、決定と議論を書き分ける |
-| [`monthly-report`](skills/monthly-report/SKILL.md) | 月次レポート。指標 CSV から同梱の Node スクリプト（依存なし）で前月比と評価（改善・悪化・注目）を計算し、表と所見をまとめる。指標の良い向きと基準は `references/metrics.json` で決める。スクリプトを実行できない環境では手計算の手順に従う |
-
 ## 特徴
 
-- **自己完結パッケージ**：スキルは `scripts/bundle.mjs` と DADS のアセットを同梱しているため、単体でインストールしても外部依存なしで動作します。
-- **使うコンポーネントだけをバンドル**：本文 HTML で使われた `.dads-*` クラスを検出し、必要なコンポーネント CSS だけを単一 HTML に含めます。
-- **テーマの上書き**：`--palette`（7 色）と `--theme custom.css` で、自社のブランドカラーやロゴに合わせられます。
+- **自己完結パッケージ**：各スキルは `scripts/bundle.mjs` とそれぞれのデザインシステムのアセットを同梱しているため、単体でインストールしても外部依存なしで動作します。
+- **使うコンポーネントだけをバンドル**：本文 HTML で使われた部品のクラス（`.dads-*`・`cds--*`・`fui-*`）を検出し、必要なコンポーネント CSS だけを単一 HTML に含めます。
+- **テーマの切り替え**：`dads` は `--palette`（7 色）と `--theme custom.css`、`carbon` は `white` / `g10` / `g90` / `g100`、`fluent` は `light` / `dark` を選べます。
 - **Artifact Share との組み合わせ**：生成した単一 HTML はローカルだけで動きます。[Artifact Share](https://artifactshare.com)（`artifactshare` CLI / MCP）で公開すると、限定 URL での共有、スマホでの確認、コメントの回収、同じ URL での更新ができます。
 
 ## 開発・検証
@@ -92,7 +83,7 @@ npx skills add artifactshare/skills@monthly-report
 npm run sync:official   # デジタル庁が公開する 3 つのアセットを vendor/ へ同期
 npm run sync:carbon     # Carbon の styles・charts・icons を vendor/ へ同期
 npm run sync:fluent     # Fluent UI の tokens・部品のスタイル・DataVizPalette・icons を vendor/ へ同期
-npm run build:skills    # skills/dads・skills/carbon・skills/fluent をビルドし、スターターのテンプレートと見本に社内スタイルを書き込む
+npm run build:skills    # skills/dads・skills/carbon・skills/fluent をビルド
 npm run build:web       # Web / クラウド AI 向けのスクリプトなし .zip を dist/web-skills/ へ生成
 npm run build:samples   # サンプル HTML とショーケースを生成
 npm run validate        # ドリフト検証 + ユニットテスト
@@ -127,7 +118,5 @@ npm run verify:ui       # Playwright で PC と 390px のレイアウト、全�
 - **Segoe UI** は Microsoft のフォントで配布できないため、同梱も読み込みもしません。生成した HTML は端末にある字形（Yu Gothic UI、Meiryo UI、ヒラギノ角ゴシック、Segoe UI など）で表示します。
 
 `fluent` スキルは Artifact Share が公開する独立したサードパーティ製スキルで、Microsoft が提供・承認・後援するものではありません。Microsoft、Microsoft 365、Fluent、Segoe は Microsoft グループの商標です。
-
-スターター 3 つ（`standard-doc` / `meeting-minutes` / `monthly-report`）は外部のアセットを含みません。
 
 本リポジトリ独自のコード・ドキュメント・スキル定義は **MIT License**（[LICENSE](LICENSE)）で公開しています。
