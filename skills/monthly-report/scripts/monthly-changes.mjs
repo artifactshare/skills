@@ -397,27 +397,24 @@ function chartsHtml(result) {
   const drawn = result.items.map((it) => ({ it, chart: chartOf(it, result.shownMonths) }));
   const figures = drawn.filter((d) => d.chart);
   const skipped = drawn.filter((d) => !d.chart).map((d) => d.it.name);
-  const skipNote = skipped.length ? `\n  <p class="note">${escapeHtml(skipped.join('、'))}は値のない月があるため、グラフを描いていません。</p>` : '';
-  if (!figures.length) return skipNote;
-  const [y0, m0] = result.shownMonths[0].split('-').map(Number);
-  const [y1, m1] = result.month.split('-').map(Number);
-  const period = y0 === y1 ? `${y0} 年 ${m0}〜${m1} 月` : `${y0} 年 ${m0} 月〜${y1} 年 ${m1} 月`;
-  const kinds = new Set(figures.map((d) => d.chart.kind));
-  const guide = [
-    `${period}の推移です。濃い色が ${m1} 月${figures.some((d) => d.it.evaluation === '悪化') ? '、赤は悪化' : ''}です。`,
-    kinds.has('bar') ? '棒は 0 から描いています。' : '',
-    kinds.has('line') ? '折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。' : '',
-  ].join('');
-  return `
-  <p class="chart-guide">${guide}</p>
+  const notes = skipped.length ? [`${skipped.join('、')}は値のない月があるため、グラフを描いていません。`] : [];
+  if (!figures.length) return { html: '', notes };
+  const month = Number(result.month.split('-')[1]);
+  const worse = figures.some((d) => d.it.evaluation === '悪化') ? '、赤が悪化' : '';
+  const bars = figures.some((d) => d.chart.kind === 'bar') ? '棒は 0 から描いています。' : '';
+  notes.push(`グラフは濃い色が ${month} 月${worse}です。${bars}`);
+  return {
+    html: `
   <div class="charts">
 ${figures.map((d) => chartFigure(d.it, d.chart)).join('\n')}
-  </div>${skipNote}`;
+  </div>`,
+    notes,
+  };
 }
 
 export function renderHtml(result, { charts = true } = {}) {
   const trail = result.shownMonths.length > 2;
-  const chartBlock = charts && trail ? chartsHtml(result) : '';
+  const chartBlock = charts && trail ? chartsHtml(result) : { html: '', notes: [] };
   const rows = result.items
     .map(
       (it) =>
@@ -438,7 +435,7 @@ export function renderHtml(result, { charts = true } = {}) {
   for (const it of names('small')) notes.push(`${it.name}は前月が ${fmt(it.minBase)} ${it.unit}未満と小さいため、増減率を出していません。`);
   const unrated = result.items.filter((it) => !it.rated).map((it) => it.name);
   if (unrated.length) notes.push(`${unrated.join('、')}は評価の基準を決めていないため、評価を付けていません。`);
-  notes.push('評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。');
+  notes.push('評価は基準を超えた変化にだけ付けます。注目は良し悪しのない指標の大きな変化です。', ...chartBlock.notes);
   return `<section class="mom" aria-labelledby="mom-title">
   <h2 id="mom-title">主要指標</h2>
   <div class="table-wrap">
@@ -452,7 +449,7 @@ ${rows}
       </tbody>
     </table>
   </div>
-${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${chartBlock}${trail ? trendTable(result, chartBlock.includes('<figure')) : ''}
+  <p class="note">${escapeHtml(notes.join(''))}</p>${chartBlock.html}${trail ? trendTable(result, chartBlock.html !== '') : ''}
 </section>
 `;
 }

@@ -548,7 +548,7 @@ function renderLineChart(spec) {
   if (spec.target && Number.isFinite(Number(spec.target.value))) {
     const ty = yPos(Number(spec.target.value));
     targetLine = `<line x1="${pad.left}" y1="${ty.toFixed(1)}" x2="${W - pad.right}" y2="${ty.toFixed(1)}" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="${W - pad.right}" y="${(ty - 5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700" fill="#ce0000">${escapeHtml(spec.target.label || '目標: ' + fmtNum(spec.target.value) + unit)}</text>`;
+      <text x="${pad.left + 6}" y="${(ty - 5).toFixed(1)}" font-size="11" font-weight="700" fill="#ce0000">${escapeHtml(spec.target.label || '目標: ' + fmtNum(spec.target.value) + unit)}</text>`;
   }
   const paths = series
     .map((s, si) => {
@@ -561,7 +561,7 @@ function renderLineChart(spec) {
           const cy = yPos(v);
           const showLbl = series.length === 1 || i === vals.length - 1;
           const lbl = showLbl
-            ? `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(v) + unit)}</text>`
+            ? `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="${i === vals.length - 1 && vals.length > 1 ? 'end' : 'middle'}" font-size="11" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(v) + unit)}</text>`
             : '';
           return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#ffffff" stroke="${color}" stroke-width="2.5" />${lbl}`;
         })

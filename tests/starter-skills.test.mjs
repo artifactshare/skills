@@ -257,7 +257,8 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
   const figures = [...html.matchAll(/<figure class="chart">([\s\S]*?)<\/figure>/g)].map((m) => m[1]);
   assert.equal(figures.length, 5, 'one chart per metric');
   assert.ok(html.indexOf('class="charts"') < html.indexOf('の推移（上のグラフの数値）</caption>'), 'charts come before the table of their numbers');
-  assert.match(html, /<p class="chart-guide">2026 年 8〜11 月の推移です。濃い色が 11 月、赤は悪化です。棒は 0 から描いています。折れ線の縦軸は 0 からではないので、範囲を各グラフの下に書いています。<\/p>/);
+  assert.equal(html.match(/<p class="note">/g).length, 1, 'every note and the chart guide share one footnote');
+  assert.match(html, /<p class="note">[^<]*評価は基準を超えた変化にだけ付けます。注目は良し悪しのない指標の大きな変化です。グラフは濃い色が 11 月、赤が悪化です。棒は 0 から描いています。<\/p>\s*<div class="charts">/);
   assert.match(figures[0], /<div class="chart-ticks" aria-hidden="true"><span>8月<\/span><span>9月<\/span><span>10月<\/span><span class="now">11月<\/span><\/div>/);
   figures.forEach((fig, i) => {
     const column = csv.map((row) => Number(row[i + 1].replace(/,/g, '')));
@@ -280,7 +281,7 @@ test('monthly-report draws one chart per metric from the same numbers as the tab
 
   assert.doesNotMatch(execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' }), /<svg/, 'no charts without --trail');
   const off = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2', '--no-charts'], { encoding: 'utf8' });
-  assert.doesNotMatch(off, /<svg|chart-guide/);
+  assert.doesNotMatch(off, /<svg|グラフは/);
   assert.match(off, /2026-11 の推移<\/caption>/, 'without charts the trend table keeps its plain caption');
 });
 
@@ -318,7 +319,7 @@ test('long monthly charts drop 月 from the ticks and name the year at January',
     const html = runMonthly([csv, '--trail', '7']).stdout;
     const ticks = html.match(/<div class="chart-ticks" aria-hidden="true">(.*?)<\/div>/)[1];
     assert.equal(ticks, '<span>9</span><span>10</span><span>11</span><span>12</span><span>1<span class="tick-year">2027年</span></span><span>2</span><span>3</span><span>4</span><span class="now">5</span>');
-    assert.match(html, /<p class="chart-guide">2026 年 9 月〜2027 年 5 月の推移です。濃い色が 5 月です。棒は 0 から描いています。<\/p>/);
+    assert.match(html, /グラフは濃い色が 5 月です。棒は 0 から描いています。<\/p>/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -334,7 +335,7 @@ test('monthly-report draws no chart for a metric with a missing month', () => {
     assert.match(html, /aria-label="売上の推移/);
     assert.match(html, /解約は値のない月があるため、グラフを描いていません/);
     const early = runMonthly([csv, '--trail', '1', '--month', '2026-02']).stdout;
-    assert.doesNotMatch(early, /class="charts"|chart-guide/, 'no chart block when every metric misses a month');
+    assert.doesNotMatch(early, /class="charts"|グラフは濃い色/, 'no chart block when every metric misses a month');
     assert.match(early, /売上、解約は値のない月があるため、グラフを描いていません/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
