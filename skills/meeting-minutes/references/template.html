@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" style="--print-label: '{{社名}}・{{取り扱い区分}}・{{会議名}} 議事録 {{YYYY-MM-DD}}'">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,75 +7,164 @@
 <style>
 /* ===== 会社に合わせて変える所：ここから ===== */
 :root {
-  --brand: #0f766e;          /* 会社の基本色 */
-  --ink: #1f2937;            /* 本文の文字色 */
-  --muted: #4b5563;          /* 補足の文字色 */
-  --line: #d1d5db;           /* 罫線 */
+  --brand: #1f4e8c;          /* 会社の基本色（1 色）。白地で文字に使えるよう、濃い色にする */
+  --ink: #23211e;            /* 本文の文字色 */
+  --muted: #5e5a54;          /* 補足の文字色（作成日、出典、注記） */
+  --line: #d8d4cc;           /* 罫線 */
   --surface: #ffffff;        /* 紙の色 */
-  --surface-alt: #f3f4f6;    /* 表の見出し・決定事項の背景 */
-  --font-body: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
-  --font-size: 16px;
-  --page-width: 820px;
+  --surface-alt: #f6f4ef;    /* 表の見出し・要旨の背景 */
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", "Noto Sans JP", sans-serif;
+  --page-width: 46rem;       /* 本文の幅。1 行 40 字前後が読みやすい */
 }
 /* ===== 会社に合わせて変える所：ここまで ===== */
 
+/* ここから下は全スターター共通の部品。変えるときは全部の資料に効く */
+:root {
+  --brand-tint: color-mix(in srgb, var(--brand) 6%, var(--surface));
+  --brand-line: color-mix(in srgb, var(--brand) 35%, var(--surface));
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4375rem;
+  --step-3: 1.875rem;
+}
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--surface); color: var(--ink); font-family: var(--font-body); font-size: var(--font-size); line-height: 1.8; overflow-wrap: anywhere; }
-.page { max-width: var(--page-width); margin: 0 auto; padding: 32px 20px 64px; }
-header { border-bottom: 2px solid var(--brand); padding-bottom: 12px; margin-bottom: 8px; }
-.brand { font-weight: 700; color: var(--brand); font-size: 14px; }
-.brand img { height: 28px; width: auto; }
-h1 { font-size: 1.6rem; line-height: 1.4; margin: 6px 0 0; }
-h2 { font-size: 1.2rem; margin: 32px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+::selection { background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--ink); }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 40px 24px 64px; }
+h1, h2, h3 { color: var(--ink); line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: 0.01em; margin: 0 0 16px; }
+h2 { font-size: var(--step-2); font-weight: 700; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: var(--step-1); font-weight: 700; margin: 32px 0 8px; }
+h2 + h3 { margin-top: 16px; }
+p, ul, ol, dl { margin: 0 0 12px; }
+ul, ol { padding-left: 1.5em; }
+li + li { margin-top: 4px; }
+
+/* 表題ブロック：ロゴ・資料の種類・題名・管理情報 */
+.doc-head { padding-bottom: 20px; margin-bottom: 32px; border-bottom: 2px solid var(--brand); }
+.doc-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--brand); font-weight: 700; font-size: 0.9375rem; }
+.brand img { display: block; height: 28px; width: auto; max-width: 100%; }
+.doc-type { flex: none; padding: 1px 10px; border: 1.5px solid var(--brand); border-radius: 3px; color: var(--brand); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.doc-meta div { display: flex; gap: 6px; }
+.doc-meta dt { font-weight: 700; }
+.doc-meta dd { margin: 0; color: var(--ink); }
+.doc-meta .wide { flex-basis: 100%; }
+
+/* 要旨・判断してほしいこと・前提 */
+.summary { margin: 0 0 24px; padding: 16px 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; }
+.summary h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--step-1); }
+.summary > :last-child { margin-bottom: 0; }
+.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 1px solid var(--brand-line); border-radius: 4px; }
+.ask h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--step-1); color: var(--brand); }
+.ask dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.ask dt { font-weight: 700; }
+.ask dd { margin: 0; }
+.ask dd > :last-child { margin-bottom: 0; }
+.premise { margin: 0 0 24px; color: var(--muted); font-size: 0.9375rem; }
+.premise { padding: 12px 20px; border: 1px dashed var(--line); border-radius: 4px; }
+.premise h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 0.9375rem; color: var(--ink); }
+.premise ul { margin: 0; }
+
+/* 表：390px でも 1 字ずつ折り返さない。広い表は枠の中だけ横に動く */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 12px 0 16px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.6; }
+caption { text-align: left; font-weight: 700; padding-bottom: 6px; caption-side: top; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-bottom: 1.5px solid var(--ink); font-size: 0.875rem; white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+td { min-width: 7em; word-break: auto-phrase; }
+td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
+.unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
+.source, .note { color: var(--muted); font-size: 0.875rem; }
+
+/* 議事録：決定事項・論点・会議の基本情報 */
+.decisions { margin: 0; padding-left: 1.5em; }
+.decisions li + li { margin-top: 10px; }
+.why { display: block; color: var(--muted); font-size: 0.875rem; }
+.issues { padding-left: 1.5em; }
+.issues li + li { margin-top: 14px; }
 .facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
 .facts dt { font-weight: 700; color: var(--muted); }
 .facts dd { margin: 0; }
-.decisions { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px 12px 36px; margin: 0; }
-.decisions li + li { margin-top: 6px; }
-.why { display: block; color: var(--muted); font-size: 14px; }
-.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 15px; }
-th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
-thead th { background: var(--surface-alt); white-space: nowrap; }
-.nowrap { white-space: nowrap; }
-.issues { padding-left: 20px; }
-.issues li + li { margin-top: 10px; }
 .label { font-weight: 700; }
+
+/* 月次レポート：評価の列 */
+.rating-worse, .rating-better, .rating-notable { font-weight: 700; }
+
+.doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+
 @media (max-width: 768px) {
-  .page { padding: 20px 16px 48px; }
-  h1 { font-size: 1.35rem; }
-  .facts { grid-template-columns: 1fr; gap: 0; }
-  .facts dd { margin-bottom: 6px; }
+  .page { padding: 24px 16px 48px; }
+  :root { --step-1: 1.0625rem; --step-2: 1.3125rem; --step-3: 1.75rem; }
+  h2 { margin-top: 40px; }
+  .doc-meta { gap: 2px 14px; }
+  table { font-size: 0.875rem; }
+  th, td { padding: 6px; }
+  tr > :first-child { padding-left: 0; }
+  tr > :last-child { padding-right: 0; }
+  thead th:not(.num) { white-space: normal; word-break: auto-phrase; }
+  th .unit { display: block; font-size: 0.8125rem; }
+  tbody th { position: sticky; left: 0; background: var(--surface); }
+  .ask dl { grid-template-columns: 1fr; gap: 0; }
+  .ask dd + dt { margin-top: 6px; }
 }
-@media print { .page { max-width: none; padding: 0; } table { break-inside: avoid; } }
+
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @bottom-left { content: var(--print-label, ""); font-size: 8pt; color: #555; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #555; }
+}
+@media print {
+  body { font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, caption { break-after: avoid; }
+  li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
+  tbody th { position: static; }
+  a { color: inherit; }
+}
 </style>
 </head>
 <body>
 <div class="page">
-  <header>
-    <!-- ロゴ枠：社名テキストを書き換えるか、data: URL の <img> に差し替える -->
-    <div class="brand">{{COMPANY_NAME}}</div>
-    <h1>{{会議名}} 議事録</h1>
+  <header class="doc-head">
+    <div class="doc-head-top">
+      <!-- 記入メモ：ロゴ枠。社名の文字のままか、<img src="data:image/svg+xml;base64,..." alt="社名"> に差し替える -->
+      <div class="brand">{{社名}}</div>
+      <span class="doc-type">議事録</span>
+    </div>
+    <h1>{{会議名}}</h1>
+    <dl class="doc-meta">
+      <div><dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜{{15:00}}</dd></div>
+      <div><dt>場所</dt><dd>{{会議室名 / オンライン}}</dd></div>
+      <div class="wide"><dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd></div>
+      <div class="wide"><dt>欠席</dt><dd>{{氏名 / なし}}</dd></div>
+      <div><dt>確認者</dt><dd>{{氏名}}</dd></div>
+      <div><dt>状態</dt><dd>{{確認待ち / 確定}}</dd></div>
+      <div><dt>取り扱い</dt><dd>{{社外秘 / 社内限り}}</dd></div>
+    </dl>
   </header>
 
   <main>
-    <section aria-labelledby="h-when">
-      <h2 id="h-when">日時・場所</h2>
-      <dl class="facts">
-        <dt>日時</dt><dd>{{YYYY-MM-DD}} {{14:00}}〜{{15:00}}</dd>
-        <dt>場所</dt><dd>{{会議室名 / オンライン}}</dd>
-      </dl>
-    </section>
-
-    <section aria-labelledby="h-who">
-      <h2 id="h-who">参加者</h2>
-      <dl class="facts">
-        <dt>出席</dt><dd>{{氏名（司会）}}、{{氏名（記録）}}、{{氏名}}</dd>
-        <dt>欠席</dt><dd>{{氏名 / なし}}</dd>
-      </dl>
-    </section>
-
     <section aria-labelledby="h-decided">
       <h2 id="h-decided">決定事項</h2>
       <ol class="decisions">
@@ -85,13 +174,29 @@ thead th { background: var(--surface-alt); white-space: nowrap; }
 
     <section aria-labelledby="h-todo">
       <h2 id="h-todo">ToDo</h2>
+      <!-- 記入メモ：期限の早い順。担当か期限が決まらなかったものも「未定」と書いて載せ、論点にも残す -->
       <div class="table-wrap">
         <table>
           <thead>
             <tr><th scope="col">内容</th><th scope="col">担当</th><th scope="col">期限</th></tr>
           </thead>
           <tbody>
-            <tr><td>{{〜する}}</td><td class="nowrap">{{氏名}}</td><td class="nowrap">{{YYYY-MM-DD}}</td></tr>
+            <tr><td>{{〜する}}</td><td class="nowrap">{{氏名 / 未定}}</td><td class="nowrap">{{YYYY-MM-DD / 未定}}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 記入メモ：前回の ToDo を確認した会議だけ残す。なければこの section ごと消す -->
+    <section aria-labelledby="h-prev">
+      <h2 id="h-prev">前回 ToDo の状況</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">内容</th><th scope="col">担当</th><th scope="col">状況</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>{{前回の ToDo}}</td><td class="nowrap">{{氏名}}</td><td>{{完了 / 継続（新しい期限） / 中止（理由）}}</td></tr>
           </tbody>
         </table>
       </div>
@@ -115,6 +220,8 @@ thead th { background: var(--surface-alt); white-space: nowrap; }
       </dl>
     </section>
   </main>
+
+  <footer class="doc-foot">{{社名}}・{{取り扱い区分}}・記録 {{氏名}}</footer>
 </div>
 </body>
 </html>

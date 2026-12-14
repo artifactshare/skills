@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja" style="--print-label: 'ハルカゼ物流・社外秘・問い合わせ対応に AI の下書きを取り入れる'">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問い合わせ対応に AI の下書きを取り入れる</title>
+<style>
+/* ===== 会社に合わせて変える所：ここから ===== */
+:root {
+  --brand: #1e5d52;          /* 会社の基本色（1 色）。白地で文字に使えるよう、濃い色にする */
+  --ink: #1f2422;            /* 本文の文字色 */
+  --muted: #55605b;          /* 補足の文字色（作成日、出典、注記） */
+  --line: #d2dad6;           /* 罫線 */
+  --surface: #ffffff;        /* 紙の色 */
+  --surface-alt: #f1f6f3;    /* 表の見出し・要旨の背景 */
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", "Noto Sans JP", sans-serif;
+  --page-width: 46rem;       /* 本文の幅。1 行 40 字前後が読みやすい */
+}
+/* ===== 会社に合わせて変える所：ここまで ===== */
+
+/* ここから下は全スターター共通の部品。変えるときは全部の資料に効く */
+:root {
+  --brand-tint: color-mix(in srgb, var(--brand) 6%, var(--surface));
+  --brand-line: color-mix(in srgb, var(--brand) 35%, var(--surface));
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4375rem;
+  --step-3: 1.875rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+::selection { background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--ink); }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 40px 24px 64px; }
+h1, h2, h3 { color: var(--ink); line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: 0.01em; margin: 0 0 16px; }
+h2 { font-size: var(--step-2); font-weight: 700; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: var(--step-1); font-weight: 700; margin: 32px 0 8px; }
+h2 + h3 { margin-top: 16px; }
+p, ul, ol, dl { margin: 0 0 12px; }
+ul, ol { padding-left: 1.5em; }
+li + li { margin-top: 4px; }
+
+/* 表題ブロック：ロゴ・資料の種類・題名・管理情報 */
+.doc-head { padding-bottom: 20px; margin-bottom: 32px; border-bottom: 2px solid var(--brand); }
+.doc-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--brand); font-weight: 700; font-size: 0.9375rem; }
+.brand img { display: block; height: 28px; width: auto; max-width: 100%; }
+.doc-type { flex: none; padding: 1px 10px; border: 1.5px solid var(--brand); border-radius: 3px; color: var(--brand); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.doc-meta div { display: flex; gap: 6px; }
+.doc-meta dt { font-weight: 700; }
+.doc-meta dd { margin: 0; color: var(--ink); }
+.doc-meta .wide { flex-basis: 100%; }
+
+/* 要旨・判断してほしいこと・前提 */
+.summary { margin: 0 0 24px; padding: 16px 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; }
+.summary h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--step-1); }
+.summary > :last-child { margin-bottom: 0; }
+.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 1px solid var(--brand-line); border-radius: 4px; }
+.ask h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--step-1); color: var(--brand); }
+.ask dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.ask dt { font-weight: 700; }
+.ask dd { margin: 0; }
+.ask dd > :last-child { margin-bottom: 0; }
+.premise { margin: 0 0 24px; color: var(--muted); font-size: 0.9375rem; }
+.premise { padding: 12px 20px; border: 1px dashed var(--line); border-radius: 4px; }
+.premise h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 0.9375rem; color: var(--ink); }
+.premise ul { margin: 0; }
+
+/* 表：390px でも 1 字ずつ折り返さない。広い表は枠の中だけ横に動く */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 12px 0 16px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.6; }
+caption { text-align: left; font-weight: 700; padding-bottom: 6px; caption-side: top; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-bottom: 1.5px solid var(--ink); font-size: 0.875rem; white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+td { min-width: 7em; word-break: auto-phrase; }
+td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
+.unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
+.source, .note { color: var(--muted); font-size: 0.875rem; }
+
+/* 議事録：決定事項・論点・会議の基本情報 */
+.decisions { margin: 0; padding-left: 1.5em; }
+.decisions li + li { margin-top: 10px; }
+.why { display: block; color: var(--muted); font-size: 0.875rem; }
+.issues { padding-left: 1.5em; }
+.issues li + li { margin-top: 14px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+.label { font-weight: 700; }
+
+/* 月次レポート：評価の列 */
+.rating-worse, .rating-better, .rating-notable { font-weight: 700; }
+
+.doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 768px) {
+  .page { padding: 24px 16px 48px; }
+  :root { --step-1: 1.0625rem; --step-2: 1.3125rem; --step-3: 1.75rem; }
+  h2 { margin-top: 40px; }
+  .doc-meta { gap: 2px 14px; }
+  table { font-size: 0.875rem; }
+  th, td { padding: 6px; }
+  tr > :first-child { padding-left: 0; }
+  tr > :last-child { padding-right: 0; }
+  thead th:not(.num) { white-space: normal; word-break: auto-phrase; }
+  th .unit { display: block; font-size: 0.8125rem; }
+  tbody th { position: sticky; left: 0; background: var(--surface); }
+  .ask dl { grid-template-columns: 1fr; gap: 0; }
+  .ask dd + dt { margin-top: 6px; }
+}
+
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @bottom-left { content: var(--print-label, ""); font-size: 8pt; color: #555; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #555; }
+}
+@media print {
+  body { font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, caption { break-after: avoid; }
+  li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
+  tbody th { position: static; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="doc-head">
+    <div class="doc-head-top">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFlNWQ1MiIvPjxwYXRoIGQ9Ik03IDEyYzQtMyA4IDMgMTIgMHM1LTIgNi0xTTcgMTdjNC0zIDggMyAxMiAwczUtMiA2LTFNNyAyMmM0LTMgOCAzIDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" alt=""><span>ハルカゼ物流</span></div>
+      <span class="doc-type">提案書</span>
+    </div>
+    <h1>問い合わせ対応に AI の下書きを取り入れる</h1>
+    <dl class="doc-meta">
+      <div><dt>作成日</dt><dd>2026-12-10</dd></div>
+      <div><dt>作成者</dt><dd>サポート部 佐藤</dd></div>
+      <div><dt>版</dt><dd>1.0（承認待ち）</dd></div>
+      <div><dt>取り扱い</dt><dd>社外秘</dd></div>
+      <div class="wide"><dt>読み手</dt><dd>経営会議（試行の承認）</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary">要旨</h2>
+      <p>問い合わせの一次対応に AI の下書きを使い、1 件あたりの対応時間を 12 分から 7 分に縮めます。全面導入の費用は初年度 180 万円で、約 9 か月で回収できる見込みです。まず 2027-01 から 3 か月の試行（90 万円）を、2026-12-24 までに承認してください。</p>
+    </section>
+
+    <section class="ask" aria-labelledby="h-ask">
+      <h2 id="h-ask">判断してほしいこと</h2>
+      <dl>
+        <dt>決めること</dt><dd>2027-01 から 3 か月、サポート窓口の 5 名で AI の下書きを試すか</dd>
+        <dt>期限</dt><dd>2026-12-24（1 月からの契約に間に合わせるため）</dd>
+        <dt>選択肢</dt><dd><ol>
+          <li>3 か月の試行から始める（推奨）：90 万円。効果を測ってから全面導入を決められる</li>
+          <li>全窓口で一斉に始める：初年度 180 万円。効果が出なかったときの戻しが大きい</li>
+          <li>見送る：繁忙期に返信まで 2 営業日かかる状態が続く</li>
+        </ol></dd>
+        <dt>承認後の動き</dt><dd>佐藤が 2026-12-25 に契約手続きを始め、2027-01-05 に試行を始める</dd>
+      </dl>
+    </section>
+
+    <section class="premise" aria-labelledby="h-premise">
+      <h2 id="h-premise">前提（依頼から推測したこと）</h2>
+      <ul><li>2027 年の問い合わせは、2026 年 7〜9 月と同じ月 800 件前後で続くとした。</li></ul>
+    </section>
+
+    <section aria-labelledby="h-1">
+      <h2 id="h-1">1. 課題</h2>
+      <p>問い合わせは 1 年で 24% 増え、1 件あたりの対応時間は平均 12 分まで伸びました。繁忙期には返信まで 2 営業日かかっています。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>2026 年の四半期ごとの問い合わせ件数と対応時間</caption>
+          <thead>
+            <tr><th scope="col">四半期</th><th scope="col" class="num">件数<span class="unit">（件）</span></th><th scope="col" class="num">平均対応時間<span class="unit">（分）</span></th><th scope="col">主な出来事</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">1〜3 月</th><td class="num">1,840</td><td class="num">10.5</td><td>—</td></tr>
+            <tr><th scope="row">4〜6 月</th><td class="num">2,110</td><td class="num">11.2</td><td>料金改定の告知</td></tr>
+            <tr><th scope="row">7〜9 月</th><td class="num">2,380</td><td class="num">12.4</td><td>新プラン開始</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source">出典：サポート窓口の対応記録（2026-10-01 時点）。2026 年 7〜9 月の平均対応時間は 12.4 分で、本文では 12 分と書いた。</p>
+    </section>
+
+    <section aria-labelledby="h-2">
+      <h2 id="h-2">2. 提案内容</h2>
+      <p>AI が過去の回答から下書きを作り、担当者が必ず直してから送ります。AI がお客様に直接返信することはありません。</p>
+      <h3>担当者は下書きを直すだけで返信できる</h3>
+      <ol>
+        <li>問い合わせが届くと、AI が過去の回答から下書きを作る。</li>
+        <li>担当者が下書きを確かめ、直してから送る。</li>
+        <li>送った回答を、次の下書きの材料に加える。</li>
+      </ol>
+      <h3>個人情報は社外に出さない</h3>
+      <p>下書きを作る前に、氏名・電話番号・住所を伏せ字にします。伏せ字の処理は情報システム部が確認済みです。</p>
+    </section>
+
+    <section aria-labelledby="h-3">
+      <h2 id="h-3">3. 費用と効果</h2>
+      <p>全面導入すると、初年度の費用 180 万円を、月 20 万円の人件費の削減で約 9 か月で回収できます。試行の 3 か月にかかるのは 90 万円です。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>費用（全面導入した場合の初年度）</caption>
+          <thead>
+            <tr><th scope="col">項目</th><th scope="col" class="num">金額<span class="unit">（万円）</span></th><th scope="col">内訳</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">初期設定</th><td class="num">60</td><td>過去の回答の取り込み、伏せ字の設定</td></tr>
+            <tr><th scope="row">利用料</th><td class="num">120</td><td>月 10 万円 × 12 か月</td></tr>
+            <tr><th scope="row">合計</th><td class="num">180</td><td>試行の 3 か月分は 90 万円（初期設定 60 万円 ＋ 利用料 30 万円）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>効果は、1 件あたり 5 分（12 分から 7 分）の短縮が月 800 件で 4,000 分、約 67 時間です。時間単価 3,000 円で月 20 万円になります。7 分は、2026 年 11 月に 2 名で 200 件を試したときの平均です。</p>
+    </section>
+
+    <section aria-labelledby="h-4">
+      <h2 id="h-4">4. 進め方</h2>
+      <ol>
+        <li>2027-01-05：サポート窓口の 5 名で試行を始める（佐藤）。</li>
+        <li>2027-02-15：対応時間と、直した量を中間で確かめる（佐藤）。</li>
+        <li>2027-03-31：試行を終え、結果をまとめる（佐藤）。</li>
+        <li>2027-04 の経営会議：全面導入するかを判断してもらう。</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="doc-foot">株式会社ハルカゼ物流（架空の会社による見本）・社外秘</footer>
+</div>
+</body>
+</html>

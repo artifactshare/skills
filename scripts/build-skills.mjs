@@ -21,8 +21,35 @@ const SKILLS = [
   { name: 'dads', types: ['doc', 'dashboard', 'slides', 'mockup'] },
 ];
 
-// Hand-written starter skills: no build step, only SKILL.md frontmatter & link validation.
+// Hand-written starter skills. The build inlines src/starters/house-style.css into the <style> of every
+// starter template (skills/<starter>/references/*.html) and showcase sample (samples/starters/*.html).
+// Samples keep their own tokens block, which is how they show a company's rebrand.
 export const STARTER_SKILLS = ['standard-doc', 'meeting-minutes', 'monthly-report'];
+export const HOUSE_STYLE_PATH = path.join(rootDir, 'src', 'starters', 'house-style.css');
+export const STARTER_SAMPLES_DIR = path.join(rootDir, 'samples', 'starters');
+const TOKENS_BLOCK = /\/\* ===== 会社に合わせて変える所：ここから ===== \*\/\n[\s\S]*?\/\* ===== 会社に合わせて変える所：ここまで ===== \*\/\n/;
+
+export function inlineHouseStyle(html, css, { keepTokens = false } = {}) {
+  const style = html.match(/<style>\n([\s\S]*?)<\/style>/);
+  if (!style) throw new Error('no <style> block to fill with house-style.css');
+  let next = css;
+  if (keepTokens) {
+    const own = style[1].match(TOKENS_BLOCK);
+    if (!own) throw new Error('sample <style> has no 会社に合わせて変える所 tokens block');
+    next = css.replace(TOKENS_BLOCK, () => own[0]);
+  }
+  return html.replace(style[0], () => `<style>\n${next}</style>`);
+}
+
+export function houseStyleTargets() {
+  const htmlIn = (dir) =>
+    fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => path.join(dir, f)) : [];
+  const templates = STARTER_SKILLS.flatMap((name) => htmlIn(path.join(rootDir, 'skills', name, 'references')))
+    .filter((file) => fs.readFileSync(file, 'utf8').includes('<style>'))
+    .map((file) => ({ file, keepTokens: false }));
+  const samples = htmlIn(STARTER_SAMPLES_DIR).map((file) => ({ file, keepTokens: true }));
+  return [...templates, ...samples];
+}
 
 const drifts = [];
 const expected = new Set();
@@ -188,6 +215,11 @@ function main() {
       path.join(rootDir, 'src', 'references', 'component-snippets.md'),
       path.join(skillDir, 'references', 'component-snippets.md'),
     );
+  }
+
+  const houseStyle = fs.readFileSync(HOUSE_STYLE_PATH, 'utf8');
+  for (const { file, keepTokens } of houseStyleTargets()) {
+    syncText(inlineHouseStyle(fs.readFileSync(file, 'utf8'), houseStyle, { keepTokens }), file);
   }
 
   if (checkMode && drifts.length > 0) {

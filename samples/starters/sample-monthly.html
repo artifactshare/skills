@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja" style="--print-label: 'ハルカゼ物流・社外秘・営業部 月次レポート 2026-11'">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業部 月次レポート 2026-11</title>
+<style>
+/* ===== 会社に合わせて変える所：ここから ===== */
+:root {
+  --brand: #1e5d52;          /* 会社の基本色（1 色）。白地で文字に使えるよう、濃い色にする */
+  --ink: #1f2422;            /* 本文の文字色 */
+  --muted: #55605b;          /* 補足の文字色（作成日、出典、注記） */
+  --line: #d2dad6;           /* 罫線 */
+  --surface: #ffffff;        /* 紙の色 */
+  --surface-alt: #f1f6f3;    /* 表の見出し・要旨の背景 */
+  --font-body: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "YuGothic", "Meiryo", "Noto Sans JP", sans-serif;
+  --page-width: 46rem;       /* 本文の幅。1 行 40 字前後が読みやすい */
+}
+/* ===== 会社に合わせて変える所：ここまで ===== */
+
+/* ここから下は全スターター共通の部品。変えるときは全部の資料に効く */
+:root {
+  --brand-tint: color-mix(in srgb, var(--brand) 6%, var(--surface));
+  --brand-line: color-mix(in srgb, var(--brand) 35%, var(--surface));
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4375rem;
+  --step-3: 1.875rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+  line-break: strict;
+}
+::selection { background: color-mix(in srgb, var(--brand) 22%, var(--surface)); color: var(--ink); }
+a { color: var(--brand); text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 2px; }
+.page { max-width: var(--page-width); margin: 0 auto; padding: 40px 24px 64px; }
+h1, h2, h3 { color: var(--ink); line-height: 1.4; word-break: auto-phrase; text-wrap: balance; }
+h1 { font-size: var(--step-3); font-weight: 700; letter-spacing: 0.01em; margin: 0 0 16px; }
+h2 { font-size: var(--step-2); font-weight: 700; margin: 48px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+h3 { font-size: var(--step-1); font-weight: 700; margin: 32px 0 8px; }
+h2 + h3 { margin-top: 16px; }
+p, ul, ol, dl { margin: 0 0 12px; }
+ul, ol { padding-left: 1.5em; }
+li + li { margin-top: 4px; }
+
+/* 表題ブロック：ロゴ・資料の種類・題名・管理情報 */
+.doc-head { padding-bottom: 20px; margin-bottom: 32px; border-bottom: 2px solid var(--brand); }
+.doc-head-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--brand); font-weight: 700; font-size: 0.9375rem; }
+.brand img { display: block; height: 28px; width: auto; max-width: 100%; }
+.doc-type { flex: none; padding: 1px 10px; border: 1.5px solid var(--brand); border-radius: 3px; color: var(--brand); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.doc-meta div { display: flex; gap: 6px; }
+.doc-meta dt { font-weight: 700; }
+.doc-meta dd { margin: 0; color: var(--ink); }
+.doc-meta .wide { flex-basis: 100%; }
+
+/* 要旨・判断してほしいこと・前提 */
+.summary { margin: 0 0 24px; padding: 16px 20px; background: var(--surface-alt); border: 1px solid var(--line); border-radius: 4px; }
+.summary h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: var(--step-1); }
+.summary > :last-child { margin-bottom: 0; }
+.ask { margin: 0 0 24px; padding: 16px 20px; background: var(--brand-tint); border: 1px solid var(--brand-line); border-radius: 4px; }
+.ask h2 { margin: 0 0 10px; padding: 0; border: 0; font-size: var(--step-1); color: var(--brand); }
+.ask dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+.ask dt { font-weight: 700; }
+.ask dd { margin: 0; }
+.ask dd > :last-child { margin-bottom: 0; }
+.premise { margin: 0 0 24px; color: var(--muted); font-size: 0.9375rem; }
+.premise { padding: 12px 20px; border: 1px dashed var(--line); border-radius: 4px; }
+.premise h2 { margin: 0 0 4px; padding: 0; border: 0; font-size: 0.9375rem; color: var(--ink); }
+.premise ul { margin: 0; }
+
+/* 表：390px でも 1 字ずつ折り返さない。広い表は枠の中だけ横に動く */
+.table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 12px 0 16px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; line-height: 1.6; }
+caption { text-align: left; font-weight: 700; padding-bottom: 6px; caption-side: top; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+thead th { border-bottom: 1.5px solid var(--ink); font-size: 0.875rem; white-space: nowrap; }
+tbody th { font-weight: 700; white-space: nowrap; }
+td { min-width: 7em; word-break: auto-phrase; }
+td.num, th.num { min-width: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
+.unit { white-space: nowrap; font-weight: 400; color: var(--muted); }
+.source, .note { color: var(--muted); font-size: 0.875rem; }
+
+/* 議事録：決定事項・論点・会議の基本情報 */
+.decisions { margin: 0; padding-left: 1.5em; }
+.decisions li + li { margin-top: 10px; }
+.why { display: block; color: var(--muted); font-size: 0.875rem; }
+.issues { padding-left: 1.5em; }
+.issues li + li { margin-top: 14px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 0; }
+.facts dt { font-weight: 700; color: var(--muted); }
+.facts dd { margin: 0; }
+.label { font-weight: 700; }
+
+/* 月次レポート：評価の列 */
+.rating-worse, .rating-better, .rating-notable { font-weight: 700; }
+
+.doc-foot { margin-top: 56px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; }
+
+@media (max-width: 768px) {
+  .page { padding: 24px 16px 48px; }
+  :root { --step-1: 1.0625rem; --step-2: 1.3125rem; --step-3: 1.75rem; }
+  h2 { margin-top: 40px; }
+  .doc-meta { gap: 2px 14px; }
+  table { font-size: 0.875rem; }
+  th, td { padding: 6px; }
+  tr > :first-child { padding-left: 0; }
+  tr > :last-child { padding-right: 0; }
+  thead th:not(.num) { white-space: normal; word-break: auto-phrase; }
+  th .unit { display: block; font-size: 0.8125rem; }
+  tbody th { position: sticky; left: 0; background: var(--surface); }
+  .ask dl { grid-template-columns: 1fr; gap: 0; }
+  .ask dd + dt { margin-top: 6px; }
+}
+
+@page {
+  size: A4;
+  margin: 16mm 16mm 18mm;
+  @bottom-left { content: var(--print-label, ""); font-size: 8pt; color: #555; }
+  @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; color: #555; }
+}
+@media print {
+  body { font-size: 10.5pt; }
+  .page { max-width: none; padding: 0; }
+  .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  h1, h2, h3, caption { break-after: avoid; }
+  li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  .table-wrap { overflow: visible; }
+  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
+  tbody th { position: static; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="doc-head">
+    <div class="doc-head-top">
+      <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzFlNWQ1MiIvPjxwYXRoIGQ9Ik03IDEyYzQtMyA4IDMgMTIgMHM1LTIgNi0xTTcgMTdjNC0zIDggMyAxMiAwczUtMiA2LTFNNyAyMmM0LTMgOCAzIDEyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" alt=""><span>ハルカゼ物流</span></div>
+      <span class="doc-type">月次レポート</span>
+    </div>
+    <h1>営業部 月次レポート 2026-11</h1>
+    <dl class="doc-meta">
+      <div><dt>作成日</dt><dd>2026-12-03</dd></div>
+      <div><dt>作成者</dt><dd>営業企画課 佐藤</dd></div>
+      <div><dt>版</dt><dd>1.0（確定）</dd></div>
+      <div><dt>取り扱い</dt><dd>社外秘</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary">要旨</h2>
+      <p>新規顧客が 17 社から 12 社に減り（-29.4%）、解約は 2 社から 4 社に増えました。どちらも悪化です。売上は 1,310 万円（+5.2%）で、2026-08 から 3 か月続けて増えています。</p>
+    </section>
+
+    <section class="mom" aria-labelledby="mom-title">
+      <h2 id="mom-title">主要指標</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>2026-11 の前月比</caption>
+          <thead>
+            <tr><th scope="col">指標</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">2026-11</th><th scope="col" class="num">増減</th><th scope="col" class="num">増減率</th><th scope="col">評価</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,245</td><td class="num">1,310</td><td class="num">+65</td><td class="num">+5.2%</td><td class="rating">—</td></tr>
+          <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">17</td><td class="num">12</td><td class="num">-5</td><td class="num">-29.4%</td><td class="rating rating-worse">悪化</td></tr>
+          <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">2</td><td class="num">4</td><td class="num">+2</td><td class="num">+100.0%</td><td class="rating rating-worse">悪化</td></tr>
+          <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">198</td><td class="num">240</td><td class="num">+42</td><td class="num">+21.2%</td><td class="rating rating-notable">注目</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。</p>
+      <div class="table-wrap">
+        <table>
+          <caption>2026-08〜2026-11 の推移</caption>
+          <thead>
+            <tr><th scope="col">指標</th><th scope="col" class="num">2026-08</th><th scope="col" class="num">2026-09</th><th scope="col" class="num">2026-10</th><th scope="col" class="num">2026-11</th></tr>
+          </thead>
+          <tbody>
+          <tr><th scope="row">売上<span class="unit">（万円）</span></th><td class="num">1,120</td><td class="num">1,180</td><td class="num">1,245</td><td class="num">1,310</td></tr>
+          <tr><th scope="row">新規顧客<span class="unit">（社）</span></th><td class="num">13</td><td class="num">14</td><td class="num">17</td><td class="num">12</td></tr>
+          <tr><th scope="row">解約<span class="unit">（社）</span></th><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">4</td></tr>
+          <tr><th scope="row">問い合わせ<span class="unit">（件）</span></th><td class="num">205</td><td class="num">212</td><td class="num">198</td><td class="num">240</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-findings">
+      <h2 id="h-findings">所見</h2>
+      <h3>新規顧客が 17 社から 12 社に減った</h3>
+      <p>展示会のあった 10 月の反動で、紹介経由の商談が減りました。12 月の売上が 1 割ほど下がる見込みです。</p>
+      <h3>解約が 2 社から 4 社に増えた</h3>
+      <p>4 社のうち 3 社が、料金改定を理由に挙げています。残り 1 社の理由は確認中です。</p>
+      <h3>問い合わせが 198 件から 240 件に増えた</h3>
+      <p>料金改定の告知のあと、プラン変更の問い合わせが増えました。解約の増加と同じ理由のため、12 月も続くとみています。</p>
+    </section>
+
+    <section aria-labelledby="h-next">
+      <h2 id="h-next">来月の対応</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">対応</th><th scope="col">担当</th><th scope="col">期限</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>解約した 4 社に理由を聞き取る</td><td class="nowrap">高橋</td><td class="nowrap">2026-12-15</td></tr>
+            <tr><td>紹介キャンペーンの案を出す</td><td class="nowrap">鈴木</td><td class="nowrap">2026-12-20</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="doc-foot">株式会社ハルカゼ物流（架空の会社による見本）・社外秘</footer>
+</div>
+</body>
+</html>

@@ -1,30 +1,37 @@
 #!/usr/bin/env node
 /**
- * 月次指標の CSV から、対象月と前月の差・増減率を計算する。
+ * 月次指標の CSV から、対象月と前月の差・増減率を計算し、指標ごとの評価（改善・悪化・注目）を付ける。
  * 依存なし。ネットワークや外部コマンドは使わない。
  *
  * 使い方:
- *   node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--format html|json] [--output <file>]
+ *   node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--trail N] [--metrics <metrics.json>]
+ *                                    [--format html|json] [--output <file>]
  *
  * CSV の形:
- *   1 行目が見出し。1 列目が月（YYYY-MM）、2 列目以降が指標（見出しが指標名）。
+ *   1 行目が見出し。1 列目が月（YYYY-MM）、2 列目以降が指標（見出しは「指標名（単位）」）。
  *   数値の桁区切りカンマは "1,234" のように引用符で囲む。空欄は「値なし」として扱う。
+ * 指標の決まり（良い向き・注目する変化の大きさ）は references/metrics.json から読む。
  */
 
 import fs from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const DEFAULT_METRICS = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'references', 'metrics.json');
+const USAGE =
+  '使い方: node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--trail N] [--metrics <metrics.json>] [--format html|json] [--output <file>]';
 
 function usage(message) {
   if (message) console.error(`エラー: ${message}`);
-  console.error('使い方: node scripts/monthly-changes.mjs <metrics.csv> [--month YYYY-MM] [--format html|json] [--output <file>]');
+  console.error(USAGE);
   process.exit(1);
 }
 
 function parseArgs(argv) {
-  const opts = { input: null, month: null, format: 'html', output: null };
+  const opts = { input: null, month: null, format: 'html', output: null, metrics: DEFAULT_METRICS, trail: '0' };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--month' || arg === '--format' || arg === '--output') {
+    if (['--month', '--format', '--output', '--metrics', '--trail'].includes(arg)) {
       const value = argv[i + 1];
       if (value === undefined) usage(`${arg} に値がありません`);
       opts[arg.slice(2)] = value;
@@ -40,7 +47,30 @@ function parseArgs(argv) {
   if (!opts.input) usage('CSV ファイルのパスを指定してください');
   if (!['html', 'json'].includes(opts.format)) usage('--format は html か json です');
   if (opts.month !== null && !/^\d{4}-\d{2}$/.test(opts.month)) usage('--month は YYYY-MM の形です');
+  if (!/^\d{1,2}$/.test(opts.trail)) usage('--trail は 0 以上の整数です（前月より前に表へ出す月の数）');
+  opts.trail = Number(opts.trail);
   return opts;
+}
+
+const BETTER = ['up', 'down', 'none'];
+
+export function parseMetrics(json) {
+  const list = json?.metrics;
+  if (!Array.isArray(list)) throw new Error('metrics.json に "metrics" の配列がありません');
+  const byName = new Map();
+  for (const m of list) {
+    if (typeof m?.name !== 'string' || m.name.trim() === '') throw new Error('metrics.json: name のない指標があります');
+    if (!BETTER.includes(m.better)) throw new Error(`metrics.json: ${m.name} の better は up / down / none のどれかです`);
+    const t = m.threshold ?? {};
+    for (const key of ['pct', 'diff']) {
+      if (t[key] !== undefined && !(typeof t[key] === 'number' && t[key] >= 0)) {
+        throw new Error(`metrics.json: ${m.name} の threshold.${key} は 0 以上の数です`);
+      }
+    }
+    if (byName.has(m.name)) throw new Error(`metrics.json: ${m.name} が 2 回あります`);
+    byName.set(m.name, { name: m.name, unit: m.unit ?? '', better: m.better, threshold: { pct: t.pct ?? null, diff: t.diff ?? null } });
+  }
+  return byName;
 }
 
 export function parseCsv(text) {
@@ -82,21 +112,15 @@ export function parseCsv(text) {
   return rows.filter((r) => r.some((cell) => cell.trim() !== ''));
 }
 
-function toNumber(cell) {
-  const s = (cell ?? '').trim().replace(/,/g, '');
-  if (s === '') return null;
-  const n = Number(s);
-  return Number.isFinite(n) ? n : null;
-}
-
 function normalizeMonth(cell) {
   const m = (cell ?? '').trim().match(/^(\d{4})[-/年](\d{1,2})月?$/);
   return m ? `${m[1]}-${m[2].padStart(2, '0')}` : null;
 }
 
-function prevMonth(ym) {
+function shiftMonth(ym, delta) {
   const [y, m] = ym.split('-').map(Number);
-  return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
+  const index = y * 12 + (m - 1) + delta;
+  return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, '0')}`;
 }
 
 function round(n, digits) {
@@ -104,31 +128,81 @@ function round(n, digits) {
   return Math.round(n * f) / f;
 }
 
-export function computeChanges(rows, targetMonth = null) {
+export function splitLabel(label) {
+  const m = label.match(/^(.*?)\s*[（(]([^（）()]*)[）)]\s*$/);
+  return m ? { name: m[1].trim(), unit: m[2].trim() } : { name: label.trim(), unit: '' };
+}
+
+function evaluate(def, diff, pct) {
+  if (!def || diff === null || diff === 0) return '—';
+  const { pct: pctLimit, diff: diffLimit } = def.threshold;
+  const noLimit = pctLimit === null && diffLimit === null;
+  const crossed =
+    noLimit || (pctLimit !== null && pct !== null && Math.abs(pct) >= pctLimit) || (diffLimit !== null && Math.abs(diff) >= diffLimit);
+  if (!crossed) return '—';
+  if (def.better === 'none') return '注目';
+  return (def.better === 'up') === diff > 0 ? '改善' : '悪化';
+}
+
+export function computeChanges(rows, { month: targetMonth = null, trail = 0, metrics = new Map() } = {}) {
   if (rows.length < 2) throw new Error('CSV に見出し行とデータ行が必要です');
   const [header, ...data] = rows;
-  const metrics = header.slice(1).map((h) => h.trim());
+  if (header.length < 2) throw new Error('見出し行に指標の列がありません');
+  const labels = header.slice(1).map((h) => h.trim());
+  const warnings = [];
   const byMonth = new Map();
-  for (const r of data) {
+  data.forEach((r, index) => {
+    const line = index + 2;
+    if (r.length !== header.length) {
+      throw new Error(`${line} 行目の列の数が見出しと違います（見出し ${header.length} 列、この行 ${r.length} 列）`);
+    }
     const month = normalizeMonth(r[0]);
-    if (!month) throw new Error(`月の形が読めません: "${r[0]}"（YYYY-MM で書いてください）`);
-    byMonth.set(month, r.slice(1).map(toNumber));
-  }
+    if (!month) throw new Error(`${line} 行目の月の形が読めません: "${r[0]}"（YYYY-MM で書いてください）`);
+    if (byMonth.has(month)) throw new Error(`${month} の行が 2 つあります（${line} 行目）。1 か月 1 行にしてください`);
+    byMonth.set(
+      month,
+      r.slice(1).map((cell, i) => {
+        const s = cell.trim().replace(/,/g, '');
+        if (s === '') return null;
+        const n = Number(s);
+        if (Number.isFinite(n)) return n;
+        warnings.push(`${month} の「${labels[i]}」の値「${cell.trim()}」を数として読めません。空欄として扱います`);
+        return null;
+      }),
+    );
+  });
   const months = [...byMonth.keys()].sort();
   const month = targetMonth ?? months[months.length - 1];
   if (!byMonth.has(month)) throw new Error(`対象月 ${month} の行がありません`);
-  const previous = prevMonth(month);
-  const cur = byMonth.get(month);
-  const prev = byMonth.get(previous) ?? [];
-  const items = metrics.map((name, i) => {
-    const value = cur[i] ?? null;
-    const prevValue = prev[i] ?? null;
-    const diff = value !== null && prevValue !== null ? round(value - prevValue, 4) : null;
-    const pct = diff !== null && prevValue !== 0 ? round((diff / Math.abs(prevValue)) * 100, 1) : null;
-    const direction = diff === null ? null : diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
-    return { metric: name, value, previous: prevValue, diff, pct, direction };
+  const previousMonth = shiftMonth(month, -1);
+  const shown = Array.from({ length: trail + 2 }, (_, k) => shiftMonth(month, k - trail - 1));
+  for (const m of shown.slice(0, -2)) {
+    if (!byMonth.has(m)) warnings.push(`${m} の行がないため、その列は「—」になります`);
+  }
+  const items = labels.map((label, i) => {
+    const { name, unit } = splitLabel(label);
+    const def = metrics.get(name) ?? null;
+    if (!def) warnings.push(`「${name}」は metrics.json にないため、評価は「—」になります`);
+    else if (def.unit && unit && def.unit !== unit) warnings.push(`「${name}」の単位が CSV（${unit}）と metrics.json（${def.unit}）で違います`);
+    const values = shown.map((m) => byMonth.get(m)?.[i] ?? null);
+    const value = values[values.length - 1];
+    const previous = values[values.length - 2];
+    const diff = value !== null && previous !== null ? round(value - previous, 4) : null;
+    const pct = diff !== null && previous !== 0 ? round((diff / Math.abs(previous)) * 100, 1) : null;
+    return {
+      metric: label,
+      name,
+      unit,
+      values,
+      value,
+      previous,
+      diff,
+      pct,
+      better: def?.better ?? null,
+      evaluation: evaluate(def, diff, pct),
+    };
   });
-  return { month, previousMonth: previous, hasPrevious: byMonth.has(previous), months, items };
+  return { month, previousMonth, hasPrevious: byMonth.has(previousMonth), shownMonths: shown, items, warnings };
 }
 
 function escapeHtml(s) {
@@ -151,57 +225,80 @@ function fmtSigned(n, suffix = '') {
   return `${sign}${abs}${suffix}`;
 }
 
-const MARK = { up: '▲ ', down: '▼ ', flat: '→ ' };
+const EVAL_CLASS = { 改善: 'rating rating-better', 悪化: 'rating rating-worse', 注目: 'rating rating-notable', '—': 'rating' };
+
+function labelHtml(it) {
+  return it.unit ? `${escapeHtml(it.name)}<span class="unit">（${escapeHtml(it.unit)}）</span>` : escapeHtml(it.name);
+}
+
+function trendTable(result) {
+  const heads = result.shownMonths.map((m) => `<th scope="col" class="num">${m}</th>`).join('');
+  const rows = result.items
+    .map((it) => `      <tr><th scope="row">${labelHtml(it)}</th>${it.values.map((v) => `<td class="num">${fmt(v)}</td>`).join('')}</tr>`)
+    .join('\n');
+  return `
+  <div class="table-wrap">
+    <table>
+      <caption>${result.shownMonths[0]}〜${result.month} の推移</caption>
+      <thead>
+        <tr><th scope="col">指標</th>${heads}</tr>
+      </thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>`;
+}
 
 export function renderHtml(result) {
   const rows = result.items
-    .map((it) => {
-      const mark = it.direction ? MARK[it.direction] : '';
-      return `      <tr><th scope="row">${escapeHtml(it.metric)}</th><td class="num">${fmt(it.value)}</td><td class="num">${fmt(it.previous)}</td><td class="num">${mark}${fmtSigned(it.diff)}</td><td class="num">${fmtSigned(it.pct, '%')}</td></tr>`;
-    })
+    .map(
+      (it) =>
+        `      <tr><th scope="row">${labelHtml(it)}</th><td class="num">${fmt(it.previous)}</td><td class="num">${fmt(it.value)}</td><td class="num">${fmtSigned(it.diff)}</td><td class="num">${fmtSigned(it.pct, '%')}</td><td class="${EVAL_CLASS[it.evaluation]}">${it.evaluation}</td></tr>`,
+    )
     .join('\n');
-  const summary = result.items
-    .filter((it) => it.diff !== null)
-    .map((it) => {
-      const word = it.direction === 'up' ? '増加' : it.direction === 'down' ? '減少' : '横ばい';
-      const pct = it.pct === null ? '' : `（${fmtSigned(it.pct, '%')}）`;
-      return `    <li>${escapeHtml(it.metric)}：${fmt(it.value)}、前月比 ${fmtSigned(it.diff)}${pct}で${word}</li>`;
-    })
-    .join('\n');
-  const note = result.hasPrevious ? '' : `\n  <p class="note">前月（${result.previousMonth}）のデータがないため、増減は計算していません。</p>`;
+  const notes = [];
+  if (!result.hasPrevious) notes.push(`前月（${result.previousMonth}）のデータがないため、増減は計算していません。`);
+  const zeroBase = result.items.filter((it) => it.previous === 0 && it.diff !== null).map((it) => it.name);
+  if (zeroBase.length) notes.push(`${zeroBase.join('、')}は前月が 0 のため、増減率を出していません。`);
+  notes.push('評価は基準を超えた変化にだけ付けます。改善・悪化は指標ごとに決めた良い向きで判断し、注目は増減に良し悪しのない指標の大きな変化です。');
   return `<section class="mom" aria-labelledby="mom-title">
-  <h2 id="mom-title">${result.month} の主要指標（前月比）</h2>${note}
+  <h2 id="mom-title">主要指標</h2>
   <div class="table-wrap">
     <table>
+      <caption>${result.month} の前月比</caption>
       <thead>
-        <tr><th scope="col">指標</th><th scope="col" class="num">${result.month}</th><th scope="col" class="num">${result.previousMonth}</th><th scope="col" class="num">増減</th><th scope="col" class="num">増減率</th></tr>
+        <tr><th scope="col">指標</th><th scope="col" class="num">${result.previousMonth}</th><th scope="col" class="num">${result.month}</th><th scope="col" class="num">増減</th><th scope="col" class="num">増減率</th><th scope="col">評価</th></tr>
       </thead>
       <tbody>
 ${rows}
       </tbody>
     </table>
   </div>
-  <ul class="mom-summary">
-${summary}
-  </ul>
+${notes.map((n) => `  <p class="note">${escapeHtml(n)}</p>`).join('\n')}${result.shownMonths.length > 2 ? trendTable(result) : ''}
 </section>
 `;
 }
 
+function readOrExit(file, what) {
+  try {
+    return fs.readFileSync(file, 'utf8');
+  } catch {
+    return usage(`${what}を読めません: ${file}`);
+  }
+}
+
 function main() {
   const opts = parseArgs(process.argv.slice(2));
-  let text;
-  try {
-    text = fs.readFileSync(opts.input, 'utf8');
-  } catch {
-    usage(`CSV を読めません: ${opts.input}`);
-  }
+  const text = readOrExit(opts.input, 'CSV ');
   let result;
   try {
-    result = computeChanges(parseCsv(text), opts.month);
+    const metrics = parseMetrics(JSON.parse(readOrExit(opts.metrics, 'metrics.json ')));
+    result = computeChanges(parseCsv(text), { month: opts.month, trail: opts.trail, metrics });
   } catch (err) {
     usage(err.message);
   }
+  for (const w of result.warnings) console.error(`注意: ${w}`);
   const out = opts.format === 'json' ? `${JSON.stringify(result, null, 2)}\n` : renderHtml(result);
   if (opts.output) {
     fs.writeFileSync(opts.output, out, 'utf8');

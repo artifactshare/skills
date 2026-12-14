@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { STARTER_SKILLS } from '../scripts/build-skills.mjs';
+import { HOUSE_STYLE_PATH, STARTER_SAMPLES_DIR, STARTER_SKILLS, houseStyleTargets, inlineHouseStyle } from '../scripts/build-skills.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const skillDir = (name) => path.join(rootDir, 'skills', name);
@@ -16,12 +16,17 @@ test('each starter skill is a self-contained folder that names its editable rule
     assert.match(md, new RegExp(`^---\\nname: ${name}\\n`), `${name}: frontmatter must start with name`);
     assert.match(md, /^description: .{20,}$/m, `${name}: description is missing`);
     assert.match(md, /^## 会社に合わせて変える所$/m, `${name}: needs a "会社に合わせて変える所" section`);
-    const template = path.join(skillDir(name), 'references', 'template.html');
-    const html = fs.readFileSync(template, 'utf8');
+    const refs = path.join(skillDir(name), 'references');
+    const html = fs
+      .readdirSync(refs)
+      .filter((f) => f.endsWith('.html'))
+      .map((f) => fs.readFileSync(path.join(refs, f), 'utf8'))
+      .join('\n');
     assert.match(html, /会社に合わせて変える所/, `${name}: template must mark the editable CSS variables`);
     assert.doesNotMatch(html, /<(link|script)\b|@import|url\(\s*['"]?https?:/i, `${name}: template must not load external files`);
     assert.doesNotMatch(html, /linear-gradient|radial-gradient/, `${name}: no decorative gradients`);
     assert.match(html, /class="table-wrap"/, `${name}: tables need an overflow wrapper`);
+    assert.match(md, /^## 仕上げの確認$/m, `${name}: SKILL.md must end with a self-check`);
     assert.match(html, /\.table-wrap\s*\{[^}]*overflow-x:\s*auto/, `${name}: .table-wrap must scroll horizontally`);
   }
 });
@@ -48,34 +53,121 @@ test('distributed skill scripts read no environment and open no network', () => 
   }
 });
 
-test('monthly-report script computes month-over-month changes from a CSV path', () => {
-  const script = path.join(skillDir('monthly-report'), 'scripts', 'monthly-changes.mjs');
-  const sample = path.join(skillDir('monthly-report'), 'references', 'sample-metrics.csv');
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-report-'));
-  try {
-    const json = JSON.parse(execFileSync('node', [script, sample, '--format', 'json'], { encoding: 'utf8' }));
-    assert.equal(json.month, '2026-11');
-    assert.equal(json.previousMonth, '2026-10');
-    const sales = json.items.find((it) => it.metric === '売上（万円）');
-    assert.deepEqual(
-      { value: sales.value, previous: sales.previous, diff: sales.diff, pct: sales.pct, direction: sales.direction },
-      { value: 1310, previous: 1245, diff: 65, pct: 5.2, direction: 'up' },
+test('every starter template and showcase sample carries the one house stylesheet', () => {
+  const css = fs.readFileSync(HOUSE_STYLE_PATH, 'utf8');
+  const targets = houseStyleTargets();
+  for (const name of STARTER_SKILLS) {
+    assert.ok(
+      targets.some(({ file }) => file === path.join(skillDir(name), 'references', 'template.html')),
+      `${name}: template.html is not styled from house-style.css`,
     );
+  }
+  assert.equal(targets.filter(({ keepTokens }) => keepTokens).length, 3, 'expected one sample per starter in samples/starters/');
+  for (const { file, keepTokens } of targets) {
+    const html = fs.readFileSync(file, 'utf8');
+    assert.equal(inlineHouseStyle(html, css, { keepTokens }), html, `${path.relative(rootDir, file)} drifted from house-style.css`);
+  }
 
-    const csv = path.join(tmpDir, 'm.csv');
-    fs.writeFileSync(csv, '月,A,"B <x>"\n2026/1,0,5\n2025-12,10,\n');
-    const out = path.join(tmpDir, 'mom.html');
-    execFileSync('node', [script, csv, '--output', out], { stdio: 'pipe' });
-    const html = fs.readFileSync(out, 'utf8');
-    assert.match(html, /2026-01 の主要指標/);
-    assert.match(html, /<th scope="row">A<\/th><td class="num">0<\/td><td class="num">10<\/td><td class="num">▼ -10<\/td><td class="num">-100\.0%<\/td>/);
-    assert.match(html, /B &lt;x&gt;<\/th><td class="num">5<\/td><td class="num">—<\/td><td class="num">—<\/td>/);
-    assert.match(html, /class="table-wrap"/);
+  const template = fs.readFileSync(path.join(skillDir('meeting-minutes'), 'references', 'template.html'), 'utf8');
+  const edited = template.replace('.doc-foot {', '.doc-foot { color: red;');
+  assert.notEqual(inlineHouseStyle(edited, css), edited, 'an edit below the tokens block must count as drift');
+  const sample = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-minutes.html'), 'utf8');
+  const rebranded = sample.replace(/--brand: #[0-9a-f]{6}/, '--brand: #7a1f3d');
+  assert.equal(inlineHouseStyle(rebranded, css, { keepTokens: true }), rebranded, 'a sample keeps its own tokens');
+});
 
-    const first = execFileSync('node', [script, csv, '--month', '2025-12'], { encoding: 'utf8' });
-    assert.match(first, /前月（2025-11）のデータがないため/);
+test('standard-doc skeletons contain every chapter SKILL.md lists, in order', () => {
+  const md = fs.readFileSync(path.join(skillDir('standard-doc'), 'SKILL.md'), 'utf8');
+  const rows = [...md.matchAll(/^\s*\| [^|]+ \| \[(skeleton-[a-z]+\.html)\]\([^)]+\) \| ([^|]+) \|$/gm)];
+  assert.equal(rows.length, 3, 'SKILL.md must list three skeletons');
+  for (const [, file, chapters] of rows) {
+    const html = fs.readFileSync(path.join(skillDir('standard-doc'), 'references', file), 'utf8');
+    const h2s = [...html.matchAll(/<h2[^>]*>(?:\d+\. )?([^<（]+)/g)].map((m) => m[1].trim()).filter((h) => h !== '前提');
+    assert.deepEqual(h2s, chapters.split('→').map((c) => c.trim()), `${file}: h2 chapters differ from SKILL.md`);
+  }
+  assert.match(fs.readFileSync(path.join(skillDir('standard-doc'), 'references', 'skeleton-proposal.html'), 'utf8'), /class="ask"[\s\S]*決めること[\s\S]*期限[\s\S]*選択肢[\s\S]*承認後の動き/);
+});
 
-    const missing = spawnSync('node', [script, path.join(tmpDir, 'none.csv')], { encoding: 'utf8' });
+test('meeting minutes put the meeting facts in the title block and decisions first', () => {
+  const html = fs.readFileSync(path.join(skillDir('meeting-minutes'), 'references', 'template.html'), 'utf8');
+  const head = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
+  for (const label of ['日時', '場所', '出席', '欠席', '確認者', '取り扱い']) assert.match(head, new RegExp(`<dt>${label}</dt>`));
+  const h2s = [...html.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  assert.deepEqual(h2s, ['決定事項', 'ToDo', '前回 ToDo の状況', '論点', '次回']);
+});
+
+test('showcase samples are finished documents', () => {
+  for (const file of fs.readdirSync(STARTER_SAMPLES_DIR)) {
+    const html = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, file), 'utf8');
+    assert.doesNotMatch(html, /\{\{|<!-- 記入メモ/, `${file}: placeholder or template note left`);
+    assert.doesNotMatch(html, /[▲▼]/, `${file}: use signed numbers, not triangles`);
+    assert.match(html, /<img src="data:image\/svg\+xml;base64,/, `${file}: needs the fictional company's logo`);
+  }
+});
+
+const monthlyScript = path.join(skillDir('monthly-report'), 'scripts', 'monthly-changes.mjs');
+const sampleCsv = path.join(skillDir('monthly-report'), 'references', 'sample-metrics.csv');
+const runMonthly = (args) => spawnSync('node', [monthlyScript, ...args], { encoding: 'utf8' });
+
+test('monthly-report rates each change by the polarity and threshold in metrics.json', () => {
+  const json = JSON.parse(execFileSync('node', [monthlyScript, sampleCsv, '--format', 'json'], { encoding: 'utf8' }));
+  assert.equal(json.month, '2026-11');
+  assert.equal(json.previousMonth, '2026-10');
+  const pick = (name) => {
+    const it = json.items.find((item) => item.name === name);
+    return { value: it.value, previous: it.previous, diff: it.diff, pct: it.pct, evaluation: it.evaluation };
+  };
+  assert.deepEqual(pick('売上'), { value: 1310, previous: 1245, diff: 65, pct: 5.2, evaluation: '—' });
+  assert.deepEqual(pick('新規顧客'), { value: 12, previous: 17, diff: -5, pct: -29.4, evaluation: '悪化' });
+  assert.deepEqual(pick('解約'), { value: 4, previous: 2, diff: 2, pct: 100, evaluation: '悪化' });
+  assert.deepEqual(pick('問い合わせ'), { value: 240, previous: 198, diff: 42, pct: 21.2, evaluation: '注目' });
+
+  const html = execFileSync('node', [monthlyScript, sampleCsv], { encoding: 'utf8' });
+  assert.match(html, /<th scope="row">解約<span class="unit">（社）<\/span><\/th><td class="num">2<\/td><td class="num">4<\/td><td class="num">\+2<\/td><td class="num">\+100\.0%<\/td><td class="rating rating-worse">悪化<\/td>/);
+  assert.doesNotMatch(html, /[▲▼]|<ul/);
+  assert.doesNotMatch(html, /の推移/, 'no trend table without --trail');
+});
+
+test('monthly-report --trail shows earlier months so streaks can be checked', () => {
+  const html = execFileSync('node', [monthlyScript, sampleCsv, '--trail', '2'], { encoding: 'utf8' });
+  assert.match(html, /<caption>2026-08〜2026-11 の推移<\/caption>/);
+  assert.match(html, /売上<span class="unit">（万円）<\/span><\/th><td class="num">1,120<\/td><td class="num">1,180<\/td><td class="num">1,245<\/td><td class="num">1,310<\/td>/);
+  const sample = fs.readFileSync(path.join(STARTER_SAMPLES_DIR, 'sample-monthly.html'), 'utf8');
+  const squash = (s) => s.replace(/\s+/g, ' ');
+  assert.ok(squash(sample).includes(squash(html).trim()), 'sample-monthly.html must embed the script output for the sample CSV');
+});
+
+test('monthly-report refuses malformed CSV and warns on unreadable cells', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'monthly-report-'));
+  const write = (name, text) => {
+    const file = path.join(tmpDir, name);
+    fs.writeFileSync(file, text);
+    return file;
+  };
+  try {
+    const dup = runMonthly([write('dup.csv', '月,売上（万円）\n2026-10,1\n2026-10,2\n')]);
+    assert.equal(dup.status, 1);
+    assert.match(dup.stderr, /2026-10 の行が 2 つあります/);
+
+    const cols = runMonthly([write('cols.csv', '月,売上（万円）,解約（社）\n2026-10,1\n')]);
+    assert.equal(cols.status, 1);
+    assert.match(cols.stderr, /2 行目の列の数が見出しと違います/);
+
+    const odd = runMonthly([write('odd.csv', '月,A,"B <x>"\n2026/1,0,N/A\n2025-12,10,3\n')]);
+    assert.equal(odd.status, 0);
+    assert.match(odd.stderr, /2026-01 の「B <x>」の値「N\/A」を数として読めません/);
+    assert.match(odd.stderr, /「A」は metrics\.json にない/);
+    assert.match(odd.stdout, /<th scope="row">A<\/th><td class="num">10<\/td><td class="num">0<\/td><td class="num">-10<\/td><td class="num">-100\.0%<\/td><td class="rating">—<\/td>/);
+    assert.match(odd.stdout, /B &lt;x&gt;<\/th><td class="num">3<\/td><td class="num">—<\/td><td class="num">—<\/td>/);
+
+    const zero = runMonthly([write('zero.csv', '月,解約（社）\n2026-01,0\n2026-02,2\n')]);
+    assert.match(zero.stdout, /解約は前月が 0 のため、増減率を出していません/);
+    assert.match(zero.stdout, /<td class="num">\+2<\/td><td class="num">—<\/td><td class="rating rating-worse">悪化<\/td>/);
+
+    const first = runMonthly([write('one.csv', '月,売上（万円）\n2025-12,10\n')]);
+    assert.match(first.stdout, /前月（2025-11）のデータがないため/);
+
+    const missing = runMonthly([path.join(tmpDir, 'none.csv')]);
     assert.equal(missing.status, 1);
     assert.match(missing.stderr, /CSV を読めません/);
   } finally {
