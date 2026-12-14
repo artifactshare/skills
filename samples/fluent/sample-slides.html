@@ -167,7 +167,7 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table{table-layout:auto}
 .fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
 .fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
-.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
 .fui-TableBody .fui-TableHeaderCell,.fj-table__foot .fui-TableHeaderCell{text-align:start}
@@ -192,7 +192,7 @@ html{print-color-adjust:exact}
 }
 .fj-chart{display:flex;min-width:0;flex-direction:column;gap:var(--spacingVerticalM);margin:0;container-type:inline-size;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
 .fj-chart__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacingHorizontalM)}
-.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400)}
+.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);font-feature-settings:"palt" 1;text-wrap:balance}
 .fj-chart__toggle{flex:none;margin-block:calc(-1 * var(--spacingVerticalXS))}
 .fj-chart__plot{display:grid;grid-template-columns:auto minmax(0, 1fr)}
 .fj-chart__graph,.fj-chart__axis,.fj-chart__stretch{display:block;overflow:visible}
@@ -221,6 +221,7 @@ html:has(.fj-body--slides),.fj-body--slides{background-color:var(--colorNeutralB
 .fj-slide :where(p:not([class]), li){font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
 .fj-slide .fj-slide__lead{color:var(--colorNeutralForeground2);font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
 .fj-slide :where(ul, ol):not([class]){display:grid;gap:var(--spacingVerticalS)}
+.fj-slide :where(ul, ol):not([class]) > li + li{margin-block-start:0}
 .fj-slide--cover{justify-content:flex-end;gap:var(--spacingVerticalL);padding-block:calc(var(--spacingVerticalXXXL) * 2) var(--spacingVerticalXXXL)}
 .fj-slide__meta{color:var(--colorNeutralForeground2)}
 .fj-cols{display:grid;grid-template-columns:minmax(0, 1fr);gap:var(--spacingVerticalXXL) var(--spacingHorizontalXXL);align-items:start}
@@ -255,6 +256,7 @@ html:has(.fj-body--slides),.fj-body--slides{overflow:hidden;height:100%}
 .fj-slide--cover .fj-slide__lead{font-size:var(--fontSizeBase600);line-height:var(--lineHeightBase600)}
 .fj-slide .fj-slide__meta,.fj-slide .fj-stat__label{font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
 .fj-slide__body{min-height:0}
+.fj-cols > *{gap:var(--spacingVerticalL)}
 .fj-slide__body:has(> .fui-Card){flex:1}
 .fj-slide__body.fj-cols:has(> .fui-Card){align-items:stretch}
 .fj-slide .fui-Card{padding:var(--spacingVerticalXXL)}
@@ -263,7 +265,7 @@ html:has(.fj-body--slides),.fj-body--slides{overflow:hidden;height:100%}
 .fj-slide .fj-slide__note{font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
 .fj-slide .fui-Table{font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase400)}
 .fj-slide .fj-chart{font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase400)}
-.fj-slide .fj-chart__title{font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase500)}
+.fj-slide .fj-chart__title,.fj-slide .fui-Table caption:not(.fj-visually-hidden){font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase500)}
 .fj-slide :is(.fj-chart__axis, .fj-chart__xaxis) text,.fj-slide :is(.fj-chart__value, .fj-chart__arc-label, .fj-chart__target-label),.fj-slide .fj-legend{font-size:var(--fontSizeBase300)}
 .fj-cols--2{grid-template-columns:repeat(2, minmax(0, 1fr))}
 .fj-cols--3{grid-template-columns:repeat(3, minmax(0, 1fr))}

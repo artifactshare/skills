@@ -109,6 +109,7 @@
 
 - 軸と値のラベルは 12px（`caption1Strong`）にする。Fluent UI React Charts の軸の文字は 10px（`caption2Strong`）だが、10px の漢字は読みにくい。スライドでは 14px にする。
 - グラフの題は Card の見出しのように左に置き、`subtitle2`（16px）にする。Fluent UI React Charts の題（ChartTitle）は中央の小さな文字で、題に「言えること」を書くこのスキルの使い方には小さすぎる。
+- グラフの題は見出しなので、`h1`〜`h6` と同じく行の長さをそろえて折り返し（`text-wrap: balance`）、括弧などの約物を詰める（`palt`）。題の最後の「（%）」だけが次の行に落ちることがない。表の `caption` も同じ。
 - 縦軸の題は、日本語を横に倒さないよう、軸の上に横書きで置く。
 - 目標線（`target`）は `colorNeutralForeground2` の破線にしてラベルを付ける。Fluent UI React Charts には目標線の決まりがない。状態の色は目標の線には使わない。
 - 値ラベルには背景色の縁取りを付け、格子の線と重なっても読めるようにする。横棒の値ラベルは棒の右に専用の列を取る。

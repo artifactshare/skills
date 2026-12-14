@@ -177,7 +177,7 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table{table-layout:auto}
 .fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
 .fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
-.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
 .fui-TableBody .fui-TableHeaderCell,.fj-table__foot .fui-TableHeaderCell{text-align:start}
@@ -201,7 +201,7 @@ html{print-color-adjust:exact}
 }
 .fj-chart{display:flex;min-width:0;flex-direction:column;gap:var(--spacingVerticalM);margin:0;container-type:inline-size;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
 .fj-chart__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacingHorizontalM)}
-.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400)}
+.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);font-feature-settings:"palt" 1;text-wrap:balance}
 .fj-chart__toggle{flex:none;margin-block:calc(-1 * var(--spacingVerticalXS))}
 .fj-chart__plot{display:grid;grid-template-columns:auto minmax(0, 1fr)}
 .fj-chart__plot--values{grid-template-columns:auto minmax(0, 1fr) var(--fj-value-room, 0)}

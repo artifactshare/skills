@@ -168,6 +168,8 @@ pre {
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
   text-align: start;
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
 }
 
 .fui-Table .fj-num {

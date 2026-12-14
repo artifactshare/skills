@@ -22,12 +22,15 @@
   gap: var(--spacingHorizontalM);
 }
 
-/* The chart's name, as the title of a Card header: subtitle2. */
+/* The chart's name, as the title of a Card header: subtitle2. It is a heading (role="heading"),
+   so it breaks lines as the h1 to h6 do. */
 .fj-chart__title {
   color: var(--colorNeutralForeground1);
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
+  font-feature-settings: "palt" 1;
+  text-wrap: balance;
 }
 
 .fj-chart__toggle {

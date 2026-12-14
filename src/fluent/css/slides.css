@@ -60,9 +60,15 @@ html:has(.fj-body--slides),
   line-height: var(--lineHeightBase500);
 }
 
+/* The grid gap alone spaces the items. It stays smaller than the gap between the blocks of a
+   column, so a paragraph after a list does not read as one more item. */
 .fj-slide :where(ul, ol):not([class]) {
   display: grid;
   gap: var(--spacingVerticalS);
+}
+
+.fj-slide :where(ul, ol):not([class]) > li + li {
+  margin-block-start: 0;
 }
 
 .fj-slide--cover {
@@ -294,6 +300,11 @@ html:has(.fj-body--slides),
     min-height: 0;
   }
 
+  /* Blocks in a column sit one step farther apart than list items (M), as on a phone (M and S). */
+  .fj-cols > * {
+    gap: var(--spacingVerticalL);
+  }
+
   .fj-slide__body:has(> .fui-Card) {
     flex: 1;
   }
@@ -334,7 +345,8 @@ html:has(.fj-body--slides),
     line-height: var(--lineHeightBase400);
   }
 
-  .fj-slide .fj-chart__title {
+  .fj-slide .fj-chart__title,
+  .fj-slide .fui-Table caption:not(.fj-visually-hidden) {
     font-size: var(--fontSizeBase500);
     line-height: var(--lineHeightBase500);
   }
