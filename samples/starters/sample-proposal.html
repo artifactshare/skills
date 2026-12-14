@@ -134,10 +134,15 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 }
 @media print {
   body { font-size: 10.5pt; }
+  h2 { margin-top: 32px; }
+  .doc-foot { margin-top: 32px; }
   .page { max-width: none; padding: 0; }
   .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  h1, h2, h3, caption, p:has(+ .table-wrap) { break-after: avoid; }
-  .table-wrap + .source, .table-wrap + .note { break-before: avoid; }
+  h1, h2, h3, caption { break-after: avoid; }
+  /* 表の直前の文と表の下の出典は表から離さない。8 行までの表は途中で切らない */
+  p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
+  .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
+  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
   li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
@@ -223,34 +228,22 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
     <section aria-labelledby="h-3">
       <h2 id="h-3">3. 費用と効果</h2>
       <p>全面導入すると、毎月の効果 20 万円が利用料 10 万円を上回り、初期費用 60 万円を 6 か月目に回収できます。試行の 3 か月にかかるのは 90 万円です。</p>
-      <div class="table-wrap">
-        <table>
-          <caption>費用（全面導入した場合の初年度）</caption>
-          <thead>
-            <tr><th scope="col">項目</th><th scope="col" class="num">金額<span class="unit">（万円）</span></th><th scope="col">内訳</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">初期設定</th><td class="num">60</td><td>過去の回答の取り込み、伏せ字の設定</td></tr>
-            <tr><th scope="row">利用料</th><td class="num">120</td><td>月 10 万円 × 12 か月</td></tr>
-            <tr><th scope="row">合計</th><td class="num">180</td><td>試行の 3 か月分は 90 万円（初期設定 60 万円 ＋ 利用料 30 万円）</td></tr>
-          </tbody>
-        </table>
-      </div>
       <p>効果は、1 件あたり 5 分（12 分から 7 分）の短縮が月 800 件で 4,000 分、約 67 時間です。時間単価 3,000 円で月 20 万円になります。7 分は、2026 年 11 月に 2 名で 200 件を試したときの平均です。</p>
-      <p>回収までの計算は次のとおりです。</p>
       <div class="table-wrap">
         <table>
-          <caption>回収までの計算（全面導入した場合）</caption>
+          <caption>費用と回収の計算（全面導入した場合）</caption>
           <thead>
-            <tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">計算</th></tr>
+            <tr><th scope="col">項目</th><th scope="col" class="num">値</th><th scope="col">計算・内訳</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">初期費用<span class="unit">（万円）</span></th><td class="num">60</td><td>初期設定</td></tr>
+            <tr><th scope="row">初期費用<span class="unit">（万円）</span></th><td class="num">60</td><td>過去の回答の取り込み、伏せ字の設定</td></tr>
             <tr><th scope="row">毎月の費用<span class="unit">（万円）</span></th><td class="num">10</td><td>利用料</td></tr>
-            <tr><th scope="row">毎月の効果<span class="unit">（万円）</span></th><td class="num">20</td><td>人件費の削減</td></tr>
+            <tr><th scope="row">毎月の効果<span class="unit">（万円）</span></th><td class="num">20</td><td>人件費の削減（上の計算）</td></tr>
             <tr><th scope="row">毎月の差し引き<span class="unit">（万円）</span></th><td class="num">10</td><td>20 − 10</td></tr>
             <tr><th scope="row">回収する月<span class="unit">（か月目）</span></th><td class="num">6</td><td>60 ÷ 10</td></tr>
+            <tr><th scope="row">初年度の費用<span class="unit">（万円）</span></th><td class="num">180</td><td>60 ＋ 10 × 12</td></tr>
             <tr><th scope="row">初年度の差し引き<span class="unit">（万円）</span></th><td class="num">+60</td><td>20 × 12 − 180</td></tr>
+            <tr><th scope="row">試行 3 か月の費用<span class="unit">（万円）</span></th><td class="num">90</td><td>60 ＋ 10 × 3</td></tr>
           </tbody>
         </table>
       </div>

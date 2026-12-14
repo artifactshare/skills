@@ -135,10 +135,15 @@ td.nowrap, .nowrap, td.rating { min-width: 0; white-space: nowrap; }
 }
 @media print {
   body { font-size: 10.5pt; }
+  h2 { margin-top: 32px; }
+  .doc-foot { margin-top: 32px; }
   .page { max-width: none; padding: 0; }
   .summary, .ask { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  h1, h2, h3, caption, p:has(+ .table-wrap) { break-after: avoid; }
-  .table-wrap + .source, .table-wrap + .note { break-before: avoid; }
+  h1, h2, h3, caption { break-after: avoid; }
+  /* 表の直前の文と表の下の出典は表から離さない。8 行までの表は途中で切らない */
+  p:not(.note):has(+ .table-wrap) { break-inside: avoid; break-after: avoid; }
+  .table-wrap + .source, .table-wrap + .note, .note + .note { break-before: avoid; }
+  .table-wrap:not(:has(tbody tr:nth-child(9))) { break-inside: avoid; }
   li, .summary, .ask, .premise, .facts, tr { break-inside: avoid; }
   thead { display: table-header-group; }
   .table-wrap { overflow: visible; }
