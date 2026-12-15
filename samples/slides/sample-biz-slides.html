@@ -578,6 +578,12 @@ table :is(td, th)[data-num] {
     background: none;
   }
 
+  /* The caption stays a full-width heading above the cards. */
+  table[data-stack] > caption {
+    display: block;
+    width: 100%;
+  }
+
   table[data-stack] > thead {
     position: absolute;
     width: 1px;
@@ -619,8 +625,9 @@ table :is(td, th)[data-num] {
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }
@@ -1266,7 +1273,7 @@ table :is(td, th)[data-num] {
   padding: 12px 14px;
 }
 .dads-slide .dads-chart-svg {
-  max-height: 270px;
+  max-height: 400px;
 }
 
 /* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
@@ -1384,9 +1391,10 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  font-size: clamp(var(--font-size-14), 1.55vw, var(--font-size-20));
+  justify-content: flex-start;
+  padding-top: 8px;
+  gap: 20px;
+  font-size: clamp(var(--font-size-14), 1.7vw, var(--font-size-22));
   line-height: var(--line-height-160);
 }
 
@@ -1415,13 +1423,13 @@ body {
 
 .dads-slide-card h3 {
   margin: 0 0 8px;
-  font-size: clamp(var(--font-size-16), 1.6vw, var(--font-size-20));
+  font-size: clamp(var(--font-size-16), 1.8vw, var(--font-size-24));
   color: var(--dads-text-strong);
 }
 
 .dads-slide-card p {
   margin: 0;
-  font-size: clamp(var(--font-size-14), 1.35vw, var(--font-size-17));
+  font-size: clamp(var(--font-size-14), 1.5vw, var(--font-size-20));
 }
 
 .dads-slide-stat {
@@ -1616,13 +1624,13 @@ body {
     </div>
     <div class="dads-slide-body">
       <div class="dads-slide-cols">
-        <div class="dads-chart" data-chart="line" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">月間新規契約社数の推移</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="月間新規契約社数の推移"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="160.5" x2="556" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="164.5" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="115.0" x2="556" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="119.0" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="69.5" x2="556" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="73.5" text-anchor="end" font-size="11" fill="#626266">60</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">80</text><line x1="50" y1="35.4" x2="556" y2="35.4" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="56" y="30.4" font-size="11" font-weight="700" fill="#ce0000">Q1 目標 75社/月</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,112.7 151.2,103.6 252.4,87.7 353.6,94.5 454.8,78.6 556.0,60.4" /><circle cx="50.0" cy="112.7" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="50.0" y="103.7" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">41社</text><circle cx="151.2" cy="103.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="151.2" y="94.6" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">45社</text><circle cx="252.4" cy="87.7" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="252.4" y="78.7" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">52社</text><circle cx="353.6" cy="94.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="353.6" y="85.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">49社</text><circle cx="454.8" cy="78.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="454.8" y="69.6" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">56社</text><circle cx="556.0" cy="60.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="51.4" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">64社</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div></div>
+        <div class="dads-chart" data-chart="line" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">月間新規契約社数の推移</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 300" role="img" aria-label="月間新規契約社数の推移"><line x1="50" y1="266.0" x2="556" y2="266.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="270.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="205.5" x2="556" y2="205.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="209.5" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="145.0" x2="556" y2="145.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="149.0" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="84.5" x2="556" y2="84.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="88.5" text-anchor="end" font-size="11" fill="#626266">60</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">80</text><line x1="50" y1="39.1" x2="556" y2="39.1" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="56" y="34.1" font-size="11" font-weight="700" fill="#ce0000">Q1 目標 75社/月</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,142.0 151.2,129.9 252.4,108.7 353.6,117.8 454.8,96.6 556.0,72.4" /><circle cx="50.0" cy="142.0" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="50.0" y="133.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">41社</text><circle cx="151.2" cy="129.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="151.2" y="120.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">45社</text><circle cx="252.4" cy="108.7" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="252.4" y="99.7" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">52社</text><circle cx="353.6" cy="117.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="353.6" y="108.8" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">49社</text><circle cx="454.8" cy="96.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="454.8" y="87.6" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">56社</text><circle cx="556.0" cy="72.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="63.4" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">64社</text><text x="50.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div></div>
         <div style="display: flex; flex-direction: column; gap: 12px">
           <div class="dads-slide-card dads-slide-card--accent">
             <h3>月次継続率（NRR ベース）</h3>
@@ -1796,6 +1804,11 @@ body {
 
   document.querySelector('[data-slide-prev]')?.addEventListener('click', () => update(index - 1));
   document.querySelector('[data-slide-next]')?.addEventListener('click', () => update(index + 1));
+
+  window.addEventListener('hashchange', () => {
+    const n = Number.parseInt(location.hash.replace('#', ''), 10);
+    if (Number.isFinite(n) && n >= 1) update(n - 1);
+  });
 
   const initial = Number.parseInt(location.hash.replace('#', ''), 10);
   update(Number.isFinite(initial) && initial >= 1 ? initial - 1 : 0);

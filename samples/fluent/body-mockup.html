@@ -32,7 +32,7 @@
             </ol>
           </nav>
           <h1>経費・稟議の申請</h1>
-          <p class="fj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直してから出し直してください。</p>
+          <p class="fj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
         </div>
 
         <div role="tablist" class="fui-TabList" aria-label="表示の切り替え">
@@ -113,7 +113,7 @@
                 <input id="subject" class="fui-Input__input" type="text" required aria-required="true" placeholder="例：名古屋出張の交通費" aria-describedby="subject-hint" />
               </span>
               <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>件名を入力してください</div>
-              <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入れてください</div>
+              <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
             </div>
             <div class="fui-Field" id="amount-field">
               <label for="amount" class="fui-Label fui-Field__label">金額（円）<span class="fui-Label__required" aria-hidden="true">*</span></label>
@@ -134,7 +134,7 @@
               <label for="memo" class="fui-Label fui-Field__label">備考</label>
               <span class="fui-Textarea"><textarea id="memo" class="fui-Textarea__textarea" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
             </div>
-            <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付した</label></span>
+            <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付しました</label></span>
             <div class="fj-form__actions">
               <button type="submit" class="fui-Button fui-Button--primary">申請する</button>
               <button type="button" class="fui-Button" id="save-draft">下書き保存</button>

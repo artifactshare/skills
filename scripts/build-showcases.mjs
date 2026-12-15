@@ -441,9 +441,11 @@ const FRAME_JS = `
     const [id, ...rest] = location.hash.slice(1).split('/');
     const p = panels.get(id);
     if (!p) return;
-    p.sub = rest.join('/');
+    // Show the tab first: showing it refits a deck, which writes the deck's current slide back.
     select(id, false);
+    p.sub = rest.join('/');
     p.hashchange.forEach((fn) => fn.call(window, new Event('hashchange')));
+    window.__scSyncUrl();
   });
 
   const dialog = document.querySelector('.sc-dialog');

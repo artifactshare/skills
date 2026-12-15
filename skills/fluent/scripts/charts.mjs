@@ -26,7 +26,7 @@
  * 12px from a phone to a wide dashboard.
  */
 
-import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, tickStep } from './shared/chart-data.mjs';
+import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, tickStep, valueTitle } from './shared/chart-data.mjs';
 import { escapeHtml as esc } from './shared/html.mjs';
 
 export { formatNumber };
@@ -87,11 +87,11 @@ function legends(items, { centered = false } = {}) {
 function dataTable(id, caption, head, rows) {
   const th = head.map((h, i) => `<th${i ? ' class="fj-num"' : ''}>${esc(h)}</th>`).join('');
   const body = rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
-  return `<div class="fj-chart__table fj-visually-hidden" id="${id}-table"><table data-size="small"><caption class="fj-visually-hidden">${esc(caption)}のデータ</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="fj-chart__table fj-visually-hidden" id="${id}-table"><table data-size="small"><caption class="fj-visually-hidden">「${esc(caption)}」のデータ</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function seriesTable(id, spec, labels, series, unit) {
-  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || '値')];
+  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || valueTitle(spec))];
   const rows = labels.map((label, i) => [label, ...series.map((s) => formatNumber(s.values[i], { unit: s.unit ?? unit, decimals: spec.decimals }))]);
   return dataTable(id, spec.title ?? 'グラフ', head, rows);
 }
@@ -370,7 +370,7 @@ function renderDonut(id, spec, ctx) {
   const svg = `<svg class="fj-chart__donut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${arcs.join('')}${labels.join('')}${center}</svg>`;
   const rows = items.map((d) => [d.label, formatNumber(d.value, { unit, decimals: spec.decimals }), `${formatNumber((d.value / total) * 100, { decimals: 1 })}%`]);
   const legendHtml = legends(items.map((d, i) => ({ name: d.label, color: colors[i] })), { centered: true });
-  return frame({ id, spec, ctx, kind: 'donut', body: `<div class="fj-chart__donut-wrap">${svg}</div>`, legendHtml, table: dataTable(id, spec.title ?? 'グラフ', [spec.categoryTitle ?? '', '値', '構成比'], rows) });
+  return frame({ id, spec, ctx, kind: 'donut', body: `<div class="fj-chart__donut-wrap">${svg}</div>`, legendHtml, table: dataTable(id, spec.title ?? 'グラフ', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows) });
 }
 
 const STATUS = {
@@ -405,7 +405,7 @@ function renderMeter(id, spec, ctx) {
       kind: 'meter',
       body: `${title(spec.label ?? '', right)}${bar}`,
       legendHtml: legends(items.map((d, i) => ({ name: d.label, color: colors[i] }))),
-      table: dataTable(id, spec.title ?? spec.label ?? 'メーター', [spec.categoryTitle ?? '', '値', '構成比'], rows),
+      table: dataTable(id, spec.title ?? spec.label ?? 'メーター', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows),
     });
   }
   const value = Number(spec.value) || 0;

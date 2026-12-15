@@ -394,6 +394,11 @@ async function auditShowcase(browser, sc) {
     const counter = () => page.evaluate(() => document.querySelector('[data-sc-panel="slides"] [data-slide-counter]')?.textContent.trim());
     assertCheck((await counter())?.startsWith('3 /'), `${tag}: #slides/3 shows ${await counter()}`);
     assertCheck((await page.locator('iframe').count()) === 0, `${tag}: has iframes`);
+    await page.evaluate(() => {
+      location.hash = '#slides/5';
+    });
+    await page.waitForTimeout(50);
+    assertCheck((await counter())?.startsWith('5 /'), `${tag}: changing the hash to #slides/5 shows ${await counter()}`);
 
     const tabs = await page.$$eval('.sc-tab', (list) => list.map((t) => t.dataset.scTab));
     for (const tab of tabs) {
@@ -441,6 +446,30 @@ async function auditShowcase(browser, sc) {
       await page.waitForTimeout(100);
       const scrolled = await page.evaluate(() => document.querySelector('[data-sc-panel="report"] > .sc-html').scrollTop);
       assertCheck(scrolled > 0, `${tag}: the table of contents does not scroll the report`);
+    }
+
+    if (!options.isMobile) {
+      // A slide's data table takes the chart's place inside the slide.
+      await page.click('[data-sc-tab="slides"]');
+      for (let i = 1; ; i += 1) {
+        await page.evaluate((n) => {
+          location.hash = `#slides/${n}`;
+        }, i);
+        await page.waitForTimeout(30);
+        const toggles = page.locator('[data-sc-panel="slides"] [data-table-toggle]:visible');
+        for (let k = 0; k < (await toggles.count()); k += 1) {
+          await toggles.nth(k).click();
+          const out = await page.evaluate(() => {
+            const slide = [...document.querySelectorAll('[data-sc-panel="slides"] :is(.cj-slide, .fj-slide, .dads-slide)')].find((s) => s.checkVisibility());
+            const box = slide.getBoundingClientRect();
+            return [...slide.querySelectorAll('td, th')].filter((c) => c.checkVisibility() && c.getBoundingClientRect().bottom > box.bottom + 1).length;
+          });
+          assertCheck(out === 0, `${tag}: slide ${i} data table ${k + 1} runs past the slide (${out} cells)`);
+          await toggles.nth(k).click();
+        }
+        const total = Number((await counter()).split('/')[1]);
+        if (i >= total) break;
+      }
     }
 
     await page.click('.sc-use');

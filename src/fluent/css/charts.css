@@ -208,8 +208,19 @@
 }
 
 .fj-chart__table {
+  position: relative;
   max-height: 20rem;
   overflow: auto;
+}
+
+/* On a phone the table stacks into one card per row; it grows with the page instead of scrolling
+   inside the page. */
+@media (max-width: 48rem) {
+  .fj-chart__table,
+  .fj-slide .fj-chart__table {
+    max-height: none;
+    overflow: clip;
+  }
 }
 
 /* HorizontalBarChart (useHorizontalBarChartStyles): title caption1 on the left, the value in

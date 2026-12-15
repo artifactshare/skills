@@ -326,3 +326,14 @@
     display: none;
   }
 }
+
+/* On a slide the data table takes the chart's place instead of pushing past the slide's bottom
+   edge: the toggle swaps the plot and legend for the table, in the same height. */
+.cj-slide .cj-chart:has(.cj-chart__toggle[aria-expanded="true"]) .cds--cc--chart-wrapper > :not(.cj-chart__header, .cj-chart__table) {
+  display: none;
+}
+
+.cj-slide .cj-chart__table {
+  max-height: 22rem;
+  overflow: auto;
+}

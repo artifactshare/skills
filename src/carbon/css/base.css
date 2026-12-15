@@ -350,3 +350,10 @@ h6,
     break-inside: avoid;
   }
 }
+
+/* A row header (<th scope="row">) sits on its row like the other cells: Carbon gives every th
+   the header row's background, which made the first column a gray stripe. */
+.cds--data-table tbody th {
+  background-color: inherit;
+  font-weight: inherit;
+}

@@ -578,6 +578,12 @@ table :is(td, th)[data-num] {
     background: none;
   }
 
+  /* The caption stays a full-width heading above the cards. */
+  table[data-stack] > caption {
+    display: block;
+    width: 100%;
+  }
+
   table[data-stack] > thead {
     position: absolute;
     width: 1px;
@@ -619,8 +625,9 @@ table :is(td, th)[data-num] {
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }
@@ -1266,7 +1273,7 @@ table :is(td, th)[data-num] {
   padding: 12px 14px;
 }
 .dads-slide .dads-chart-svg {
-  max-height: 270px;
+  max-height: 400px;
 }
 
 /* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
@@ -2019,7 +2026,7 @@ pre {
 
   <section class="dads-section">
     <h2>提案の内容</h2>
-    <p>スマートフォンで撮った領収書から金額と日付を読み取り、会計システムへ自動で連携するクラウド精算サービスを導入します。候補 3社を比べ、会計システムとの連携実績と費用から B社を推します。</p>
+    <p>スマートフォンで撮った領収書から金額と日付を読み取り、会計システムへ自動で連携するクラウド精算サービスを導入します。候補 3社を比べ、会計システムとの連携実績と費用から B社を推奨します。</p>
     <h3>導入でなくなる作業</h3>
     <ul>
       <li>紙の領収書の回収と保管（電子保存に切り替え）</li>
@@ -2042,7 +2049,7 @@ pre {
 
   <section class="dads-section">
     <h2>費用</h2>
-    <p>初年度は初期費用と年額の合計 1,100万円です。2年目からは年額 420万円だけになります。</p>
+    <p>初年度は初期費用と年額の合計 1,100万円です。2年目からは年額 420万円のみになります。</p>
     <div class="dads-table-wrap" role="region" aria-label="導入にかかる費用" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">導入にかかる費用（税抜）</caption>
@@ -2075,12 +2082,12 @@ pre {
     <div class="dads-table-wrap" role="region" aria-label="切り替えまでの予定" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">2027年4月の切り替えまでの予定</caption>
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">時期</th><th scope="col" role="columnheader">やること</th><th scope="col" role="columnheader">担当</th></tr></thead>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">時期</th><th scope="col" role="columnheader">内容</th><th scope="col" role="columnheader">担当</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2027年1月</th><td role="cell" data-label="やること">契約、勘定科目と承認経路の設計</td><td role="cell" data-label="担当">経理部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2月</th><td role="cell" data-label="やること">会計システムとの連携の設定と試験</td><td role="cell" data-label="担当">情報システム部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">3月</th><td role="cell" data-label="やること">営業部で先行して利用、説明会</td><td role="cell" data-label="担当">経理部・営業部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">4月</th><td role="cell" data-label="やること">全社で切り替え、紙の申請を終了</td><td role="cell" data-label="担当">経理部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2027年1月</th><td role="cell" data-label="内容">契約、勘定科目と承認経路の設計</td><td role="cell" data-label="担当">経理部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2月</th><td role="cell" data-label="内容">会計システムとの連携の設定と試験</td><td role="cell" data-label="担当">情報システム部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">3月</th><td role="cell" data-label="内容">営業部で先行して利用、説明会</td><td role="cell" data-label="担当">経理部・営業部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">4月</th><td role="cell" data-label="内容">全社で切り替え、紙の申請を終了</td><td role="cell" data-label="担当">経理部</td></tr>
         </tbody>
       </table>
     </div>

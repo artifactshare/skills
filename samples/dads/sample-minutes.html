@@ -578,6 +578,12 @@ table :is(td, th)[data-num] {
     background: none;
   }
 
+  /* The caption stays a full-width heading above the cards. */
+  table[data-stack] > caption {
+    display: block;
+    width: 100%;
+  }
+
   table[data-stack] > thead {
     position: absolute;
     width: 1px;
@@ -619,8 +625,9 @@ table :is(td, th)[data-num] {
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }
@@ -1266,7 +1273,7 @@ table :is(td, th)[data-num] {
   padding: 12px 14px;
 }
 .dads-slide .dads-chart-svg {
-  max-height: 270px;
+  max-height: 400px;
 }
 
 /* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
@@ -1869,7 +1876,7 @@ pre {
           <tr role="row"><td role="cell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td role="cell" data-label="担当">佐藤</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
           <tr role="row"><td role="cell" data-label="内容">予約ルールの変更を全社に案内する</td><td role="cell" data-label="担当">伊藤</td><td role="cell" data-label="期限">12月18日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">未着手</span></td></tr>
           <tr role="row"><td role="cell" data-label="内容">経営会議の資料を仕上げる</td><td role="cell" data-label="担当">高橋</td><td role="cell" data-label="期限">12月2日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">完了</span></td></tr>
-          <tr role="row"><td role="cell" data-label="内容">通信費の補助額の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">通信費補助の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
         </tbody>
       </table>
     </div>

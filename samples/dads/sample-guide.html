@@ -578,6 +578,12 @@ table :is(td, th)[data-num] {
     background: none;
   }
 
+  /* The caption stays a full-width heading above the cards. */
+  table[data-stack] > caption {
+    display: block;
+    width: 100%;
+  }
+
   table[data-stack] > thead {
     position: absolute;
     width: 1px;
@@ -619,8 +625,9 @@ table :is(td, th)[data-num] {
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }
@@ -1266,7 +1273,7 @@ table :is(td, th)[data-num] {
   padding: 12px 14px;
 }
 .dads-slide .dads-chart-svg {
-  max-height: 270px;
+  max-height: 400px;
 }
 
 /* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
@@ -2138,7 +2145,7 @@ pre {
 
   <section class="dads-section">
     <h2>始める前に</h2>
-    <p>在宅勤務は、入社 3か月を過ぎた人が週 3日まで選べます。初めての人は、次の順に手続きをしてください。</p>
+    <p>在宅勤務は、入社 3か月を過ぎた社員が週 3日まで利用できます。初めての人は、次の順に手続きをしてください。</p>
     <ol class="dads-steps">
       <li>上長と、在宅勤務にする曜日と仕事の内容を話し合う。</li>
       <li>人事システムの「在宅勤務の申請」から申請する。</li>
@@ -2180,15 +2187,15 @@ pre {
       </div>
     </div>
     <ul style="margin-top: 20px">
-      <li>カフェや電車など、人の目がある場所では顧客の情報を画面に出さないでください。</li>
-      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、終わったら会社で廃棄してください。</li>
+      <li>カフェや電車など、人目のある場所では、顧客の情報を画面に表示しないでください。</li>
+      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、使い終わったら会社で廃棄してください。</li>
       <li>オンライン会議では、背景に書類やホワイトボードが映らないようにしてください。</li>
     </ul>
   </section>
 
   <section class="dads-section">
     <h2>費用の補助</h2>
-    <p>在宅勤務の日がある月は、次の補助を給与と一緒に支払います。申請は不要です。</p>
+    <p>在宅勤務の日がある月は、通信費と光熱費の補助を給与と一緒に支払います。申請は不要です。机や椅子の購入の補助は、領収書を添えて経費精算で申請してください。</p>
     <div class="dads-table-wrap" role="region" aria-label="在宅勤務の補助" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">在宅勤務の補助</caption>
@@ -2212,7 +2219,7 @@ pre {
         実家や旅行先で働いてもよいですか
       </summary>
       <div class="dads-accordion__content">
-        <p>国内で、情報の扱いのルールを守れる場所なら認めます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p>
+        <p>国内で、情報の扱いのルールを守れる場所であれば利用できます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p>
       </div>
     </details>
     <details class="dads-accordion">
@@ -2253,10 +2260,10 @@ pre {
         <span class="dads-accordion__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
         </span>
-        机や椅子の補助は、もう持っている物にも出ますか
+        机や椅子の補助は、すでに持っている物にも出ますか
       </summary>
       <div class="dads-accordion__content">
-        <p>出ません。2027年1月1日以降に買った物が対象です。</p>
+        <p>出ません。2027年1月1日以降に購入した物が対象です。</p>
       </div>
     </details>
   </section>
