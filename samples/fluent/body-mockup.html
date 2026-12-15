@@ -2,9 +2,9 @@
   <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">本文へ移動</a>
   <header class="fj-shell__header">
     <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
-    <p class="fj-shell__title"><span>申請管理</span><span class="fj-shell__org">総務部</span></p>
+    <p class="fj-shell__title"><a href="#screen-requests" class="fj-shell__home">申請管理</a><span class="fj-shell__org">総務部</span></p>
     <div class="fj-shell__actions">
-      <button type="button" class="fui-Button fui-Button--subtle" aria-label="お知らせ"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></button>
+      <a href="#screen-approvals" class="fui-Button fui-Button--subtle" aria-label="お知らせ（承認待ちの申請）"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></a>
       <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="鈴木 一郎"></span>
     </div>
   </header>
@@ -12,134 +12,241 @@
     <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="メインメニュー">
       <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="メニューを閉じる" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
       <div class="fui-NavDrawerBody">
-          <a href="#" class="fui-NavItem" aria-current="page"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>申請一覧</a>
-          <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
-          <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="data_bar_vertical" width="20"></svg></span>集計レポート</a>
+          <a href="#screen-requests" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>申請一覧</a>
+          <a href="#screen-approvals" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
+          <a href="#screen-reports" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="data_bar_vertical" width="20"></svg></span>集計レポート</a>
         <div class="fui-Divider fui-NavDivider" role="separator"></div>
-          <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
-          <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="question_circle" width="20"></svg></span>使い方</a>
+          <a href="#screen-settings" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
+          <a href="#screen-help" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="question_circle" width="20"></svg></span>使い方</a>
       </div>
     </nav>
     <div class="fj-shell__backdrop"></div>
     <main id="main-content" class="fj-shell__main">
-      <div class="fj-page">
+      <div class="fj-page" id="screen-requests" data-screen="screen-requests">
         <div class="fj-page__header">
-          <nav aria-label="パンくずリスト">
-            <ol class="fui-Breadcrumb__list">
-              <li class="fui-BreadcrumbItem"><a href="#" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">ホーム</a></li>
-              <li class="fui-BreadcrumbDivider" aria-hidden="true"></li>
-              <li class="fui-BreadcrumbItem"><a href="#" class="fui-Button fui-Button--subtle fui-BreadcrumbButton" aria-current="page">総務部の窓口</a></li>
-            </ol>
-          </nav>
-          <h1>経費・稟議の申請</h1>
+          <h1>申請一覧</h1>
           <p class="fj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
         </div>
 
-        <div role="tablist" class="fui-TabList" aria-label="表示の切り替え">
-          <button type="button" role="tab" id="tab-list" class="fui-Tab" aria-controls="panel-list" aria-selected="true" tabindex="0"><span class="fui-Tab__icon"><svg data-icon="task_list_ltr" width="20"></svg></span><span class="fui-Tab__content">申請一覧</span></button>
-          <button type="button" role="tab" id="tab-new" class="fui-Tab" aria-controls="panel-new" aria-selected="false" tabindex="-1"><span class="fui-Tab__icon"><svg data-icon="add" width="20"></svg></span><span class="fui-Tab__content">新規申請</span></button>
-        </div>
+      <div id="notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+        <span class="fui-MessageBar__icon"></span>
+        <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="notice-title">申請しました</span><span id="notice-text"></span></div>
+      </div>
 
-        <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="fj-panel">
-          <div id="notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
-            <span class="fui-MessageBar__icon"></span>
-            <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="notice-title">申請しました</span><span id="notice-text"></span></div>
+      <section class="fj-panel" aria-labelledby="list-title">
+        <div class="fj-section__header">
+          <h2 id="list-title">今月の申請</h2>
+          <p class="fj-section__count" id="list-count" aria-live="polite">7件を表示しています</p>
+        </div>
+        <div role="toolbar" class="fui-Toolbar" aria-label="一覧の操作">
+          <div class="fj-toolbar__search">
+            <label for="search" class="fj-visually-hidden">申請を絞り込む</label>
+            <span class="fui-Input">
+              <span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span>
+              <input id="search" class="fui-Input__input" type="search" autocomplete="off" placeholder="件名や申請者で絞り込み" />
+            </span>
           </div>
-
-          <section class="fj-panel" aria-labelledby="list-title">
-            <div class="fj-section__header">
-              <h2 id="list-title">今月の申請</h2>
-              <p class="fj-section__count" id="list-count" aria-live="polite">7件を表示しています</p>
-            </div>
-            <div role="toolbar" class="fui-Toolbar" aria-label="一覧の操作">
-              <div class="fj-toolbar__search">
-                <label for="search" class="fj-visually-hidden">申請を絞り込む</label>
-                <span class="fui-Input">
-                  <span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span>
-                  <input id="search" class="fui-Input__input" type="search" autocomplete="off" placeholder="件名や申請者で絞り込み" />
-                </span>
-              </div>
-              <button type="button" class="fui-Button fui-Button--primary fj-toolbar__end" id="to-new"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規申請</button>
-            </div>
-            <table>
-              <thead>
-                <tr><th>申請番号</th><th>件名</th><th>種別</th><th>申請者</th><th>金額</th><th>申請日</th><th>状況</th></tr>
-              </thead>
-              <tbody id="rows">
-            <tr><td>A-1023</td><td>大阪出張の交通費</td><td>出張</td><td>佐藤 健</td><td>38,420円</td><td>12月9日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">審査中</span></td></tr>
-            <tr><td>A-1022</td><td>会議用モニターの購入</td><td>備品購入</td><td>高橋 美咲</td><td>54,780円</td><td>12月8日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
-            <tr><td>A-1021</td><td>顧客との会食費</td><td>経費精算</td><td>田中 翔</td><td>18,600円</td><td>12月5日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--danger">差し戻し</span></td></tr>
-            <tr><td>A-1020</td><td>業務委託契約の締結</td><td>稟議</td><td>伊藤 直子</td><td>1,200,000円</td><td>12月4日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">審査中</span></td></tr>
-            <tr><td>A-1019</td><td>展示会の出展料</td><td>稟議</td><td>渡辺 大輔</td><td>330,000円</td><td>12月2日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
-            <tr><td>A-1018</td><td>書籍の購入</td><td>経費精算</td><td>山本 彩</td><td>6,270円</td><td>12月1日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
-            <tr><td>A-1017</td><td>福岡出張の宿泊費</td><td>出張</td><td>中村 拓也</td><td>24,000円</td><td>11月28日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">下書き</span></td></tr>
-              </tbody>
-            </table>
-            <div id="list-empty" class="fui-MessageBar" hidden>
-              <span class="fui-MessageBar__icon"></span>
-              <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">当てはまる申請はありません</span>申請番号、件名、種別、申請者のどれかの言葉で探せます。</div>
-              <div class="fui-MessageBarActions"><button type="button" class="fui-Button fui-Button--small" id="clear-search">絞り込みを解除</button></div>
-            </div>
-          </section>
+          <a href="#screen-new" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規申請</a>
         </div>
+        <table>
+          <thead>
+            <tr><th>申請番号</th><th>件名</th><th>種別</th><th>申請者</th><th>金額</th><th>申請日</th><th>状況</th></tr>
+          </thead>
+          <tbody id="rows">
+        <tr><td>A-1023</td><td>大阪出張の交通費</td><td>出張</td><td>佐藤 健</td><td>38,420円</td><td>12月9日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">審査中</span></td></tr>
+        <tr><td>A-1022</td><td>会議用モニターの購入</td><td>備品購入</td><td>高橋 美咲</td><td>54,780円</td><td>12月8日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
+        <tr><td>A-1021</td><td>顧客との会食費</td><td>経費精算</td><td>田中 翔</td><td>18,600円</td><td>12月5日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--danger">差し戻し</span></td></tr>
+        <tr><td>A-1020</td><td>業務委託契約の締結</td><td>稟議</td><td>伊藤 直子</td><td>1,200,000円</td><td>12月4日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">審査中</span></td></tr>
+        <tr><td>A-1019</td><td>展示会の出展料</td><td>稟議</td><td>渡辺 大輔</td><td>330,000円</td><td>12月2日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
+        <tr><td>A-1018</td><td>書籍の購入</td><td>経費精算</td><td>山本 彩</td><td>6,270円</td><td>12月1日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">承認済み</span></td></tr>
+        <tr><td>A-1017</td><td>福岡出張の宿泊費</td><td>出張</td><td>中村 拓也</td><td>24,000円</td><td>11月28日</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">下書き</span></td></tr>
+          </tbody>
+        </table>
+        <div id="list-empty" class="fui-MessageBar" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">当てはまる申請はありません</span>申請番号、件名、種別、申請者のどれかの言葉で探せます。</div>
+          <div class="fui-MessageBarActions"><button type="button" class="fui-Button fui-Button--small" id="clear-search">絞り込みを解除</button></div>
+        </div>
+      </section>
+      </div>
 
-        <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="fj-panel" hidden>
-          <form class="fj-form" id="form" novalidate>
-            <h2>新規申請</h2>
-            <div class="fj-form__row fj-form__row--2">
-              <div class="fui-Field">
-                <label for="kind" class="fui-Label fui-Field__label">種別</label>
-                <span class="fui-Select">
-                  <select id="kind" class="fui-Select__select">
-                    <option value="経費精算">経費精算</option>
-                    <option value="出張">出張</option>
-                    <option value="備品購入">備品購入</option>
-                    <option value="稟議">稟議</option>
-                  </select>
-                  <span class="fui-Select__icon"></span>
-                </span>
-              </div>
-              <div class="fui-Field">
-                <label for="date" class="fui-Label fui-Field__label">利用日</label>
-                <span class="fui-Input">
-                  <input id="date" class="fui-Input__input" type="text" placeholder="例：2026/12/14" />
-                  <span class="fui-Input__contentAfter"><svg data-icon="calendar_ltr" width="20"></svg></span>
-                </span>
-              </div>
+      <div class="fj-page" id="screen-new" data-screen="screen-requests" hidden>
+        <div class="fj-page__header">
+          <nav aria-label="パンくずリスト">
+            <ol class="fui-Breadcrumb__list">
+              <li class="fui-BreadcrumbItem"><a href="#screen-requests" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">申請一覧</a></li>
+            </ol>
+          </nav>
+          <h1>新規申請</h1>
+          <p class="fj-page__description">申請すると、承認者に届きます。あとで続きを書くときは、下書きとして保存してください。</p>
+        </div>
+      <form class="fj-form" id="form" novalidate>
+        <div class="fj-form__row fj-form__row--2">
+          <div class="fui-Field">
+            <label for="kind" class="fui-Label fui-Field__label">種別</label>
+            <span class="fui-Select">
+              <select id="kind" class="fui-Select__select">
+                <option value="経費精算">経費精算</option>
+                <option value="出張">出張</option>
+                <option value="備品購入">備品購入</option>
+                <option value="稟議">稟議</option>
+              </select>
+              <span class="fui-Select__icon"></span>
+            </span>
+          </div>
+          <div class="fui-Field">
+            <label for="date" class="fui-Label fui-Field__label">利用日</label>
+            <span class="fui-Input">
+              <input id="date" class="fui-Input__input" type="text" placeholder="例：2026/12/14" />
+              <span class="fui-Input__contentAfter"><svg data-icon="calendar_ltr" width="20"></svg></span>
+            </span>
+          </div>
+        </div>
+        <div class="fui-Field" id="subject-field">
+          <label for="subject" class="fui-Label fui-Field__label">件名<span class="fui-Label__required" aria-hidden="true">*</span></label>
+          <span class="fui-Input">
+            <input id="subject" class="fui-Input__input" type="text" required aria-required="true" placeholder="例：名古屋出張の交通費" aria-describedby="subject-hint" />
+          </span>
+          <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>件名を入力してください</div>
+          <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
+        </div>
+        <div class="fui-Field" id="amount-field">
+          <label for="amount" class="fui-Label fui-Field__label">金額（円）<span class="fui-Label__required" aria-hidden="true">*</span></label>
+          <span class="fui-Input">
+            <input id="amount" class="fui-Input__input" type="text" inputmode="numeric" required aria-required="true" placeholder="例：12800" />
+            <span class="fui-Input__contentAfter">円</span>
+          </span>
+          <div class="fui-Field__validationMessage" id="amount-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>金額を数字で入力してください（例：12800）</div>
+        </div>
+        <div class="fui-Field">
+          <span class="fui-Label fui-Field__label" id="pay-label">支払い方法</span>
+          <div class="fui-RadioGroup fui-RadioGroup--horizontal" role="radiogroup" aria-labelledby="pay-label">
+            <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-self" name="pay" value="立替" checked /><span class="fui-Radio__indicator"></span><label for="pay-self" class="fui-Label fui-Radio__label">立替</label></span>
+            <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-card" name="pay" value="法人カード" /><span class="fui-Radio__indicator"></span><label for="pay-card" class="fui-Label fui-Radio__label">法人カード</label></span>
+          </div>
+        </div>
+        <div class="fui-Field">
+          <label for="memo" class="fui-Label fui-Field__label">備考</label>
+          <span class="fui-Textarea"><textarea id="memo" class="fui-Textarea__textarea" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
+        </div>
+        <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付しました</label></span>
+        <div class="fj-form__actions">
+          <button type="submit" class="fui-Button fui-Button--primary">申請する</button>
+          <button type="button" class="fui-Button" id="save-draft">下書き保存</button>
+          <a href="#screen-requests" class="fui-Button fui-Button--subtle">キャンセル</a>
+        </div>
+      </form>
+      </div>
+
+      <div class="fj-page" id="screen-approvals" data-screen="screen-approvals" hidden>
+        <div class="fj-page__header">
+          <h1>承認待ち</h1>
+          <p class="fj-page__description">承認待ちの申請です。内容を確かめて、承認か差し戻しを選んでください。</p>
+        </div>
+        <div id="approve-notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="approve-notice-title">承認しました</span><span id="approve-notice-text"></span></div>
+        </div>
+        <section class="fj-panel" aria-labelledby="approve-title">
+          <div class="fj-section__header">
+            <h2 id="approve-title">承認待ちの申請</h2>
+            <p class="fj-section__count" id="approve-count" aria-live="polite">3件</p>
+          </div>
+          <table>
+            <thead><tr><th>申請番号</th><th>件名</th><th>申請者</th><th>金額</th><th>申請日</th><th>操作</th></tr></thead>
+            <tbody id="approve-rows">
+              <tr data-id="A-1023"><td>A-1023</td><td>大阪出張の交通費</td><td>佐藤 健</td><td>38,420円</td><td>12月9日</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>承認</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>差し戻し</button></div></td></tr>
+              <tr data-id="A-1020"><td>A-1020</td><td>業務委託契約の締結</td><td>伊藤 直子</td><td>1,200,000円</td><td>12月4日</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>承認</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>差し戻し</button></div></td></tr>
+              <tr data-id="A-1016"><td>A-1016</td><td>新入社員用ノートPCの購入</td><td>小林 優</td><td>264,000円</td><td>11月27日</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>承認</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>差し戻し</button></div></td></tr>
+            </tbody>
+          </table>
+          <p class="fj-empty" id="approve-empty" hidden>承認を待っている申請はありません。</p>
+        </section>
+      </div>
+
+      <div class="fj-page" id="screen-reports" data-screen="screen-reports" hidden>
+        <div class="fj-page__header">
+          <h1>集計レポート</h1>
+          <p class="fj-page__description">今月の申請を、種別ごと・状況ごとに集計しています。下書きは含みません。</p>
+        </div>
+        <section class="fj-panel fj-panel--narrow" aria-labelledby="report-kind">
+          <div class="fj-section__header"><h2 id="report-kind">種別ごと</h2></div>
+          <table>
+            <thead><tr><th>種別</th><th>件数</th><th>金額</th></tr></thead>
+            <tbody id="report-kind-rows">
+              <tr><td>経費精算</td><td>2件</td><td>24,870円</td></tr>
+              <tr><td>出張</td><td>1件</td><td>38,420円</td></tr>
+              <tr><td>備品購入</td><td>1件</td><td>54,780円</td></tr>
+              <tr><td>稟議</td><td>2件</td><td>1,530,000円</td></tr>
+              <tr><td>合計</td><td>6件</td><td>1,648,070円</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="fj-panel fj-panel--narrow" aria-labelledby="report-state">
+          <div class="fj-section__header"><h2 id="report-state">状況ごと</h2></div>
+          <table>
+            <thead><tr><th>状況</th><th>件数</th><th>金額</th></tr></thead>
+            <tbody id="report-state-rows">
+              <tr><td>審査中</td><td>2件</td><td>1,238,420円</td></tr>
+              <tr><td>承認済み</td><td>3件</td><td>391,050円</td></tr>
+              <tr><td>差し戻し</td><td>1件</td><td>18,600円</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="fj-page" id="screen-settings" data-screen="screen-settings" hidden>
+        <div class="fj-page__header">
+          <h1>設定</h1>
+          <p class="fj-page__description">お知らせの受け取り方と、申請するときの承認者を設定します。</p>
+        </div>
+        <div id="settings-notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="settings-notice-title">設定を保存しました</span><span id="settings-notice-text"></span></div>
+        </div>
+        <form class="fj-form" id="settings-form" novalidate>
+          <div class="fui-Field">
+            <span class="fui-Label fui-Field__label" id="mail-label">お知らせ</span>
+            <div class="fj-stack" role="group" aria-labelledby="mail-label">
+              <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="mail-result" checked /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="mail-result" class="fui-Label fui-Checkbox__label">申請の結果をメールで受け取る</label></span>
+              <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="mail-daily" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="mail-daily" class="fui-Label fui-Checkbox__label">承認待ちの申請の一覧を、毎朝 9時にメールで受け取る</label></span>
             </div>
-            <div class="fui-Field" id="subject-field">
-              <label for="subject" class="fui-Label fui-Field__label">件名<span class="fui-Label__required" aria-hidden="true">*</span></label>
-              <span class="fui-Input">
-                <input id="subject" class="fui-Input__input" type="text" required aria-required="true" placeholder="例：名古屋出張の交通費" aria-describedby="subject-hint" />
-              </span>
-              <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>件名を入力してください</div>
-              <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
-            </div>
-            <div class="fui-Field" id="amount-field">
-              <label for="amount" class="fui-Label fui-Field__label">金額（円）<span class="fui-Label__required" aria-hidden="true">*</span></label>
-              <span class="fui-Input">
-                <input id="amount" class="fui-Input__input" type="text" inputmode="numeric" required aria-required="true" placeholder="例：12800" />
-                <span class="fui-Input__contentAfter">円</span>
-              </span>
-              <div class="fui-Field__validationMessage" id="amount-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>金額を数字で入力してください（例：12800）</div>
-            </div>
-            <div class="fui-Field">
-              <span class="fui-Label fui-Field__label" id="pay-label">支払い方法</span>
-              <div class="fui-RadioGroup fui-RadioGroup--horizontal" role="radiogroup" aria-labelledby="pay-label">
-                <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-self" name="pay" value="立替" checked /><span class="fui-Radio__indicator"></span><label for="pay-self" class="fui-Label fui-Radio__label">立替</label></span>
-                <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-card" name="pay" value="法人カード" /><span class="fui-Radio__indicator"></span><label for="pay-card" class="fui-Label fui-Radio__label">法人カード</label></span>
-              </div>
-            </div>
-            <div class="fui-Field">
-              <label for="memo" class="fui-Label fui-Field__label">備考</label>
-              <span class="fui-Textarea"><textarea id="memo" class="fui-Textarea__textarea" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
-            </div>
-            <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付しました</label></span>
-            <div class="fj-form__actions">
-              <button type="submit" class="fui-Button fui-Button--primary">申請する</button>
-              <button type="button" class="fui-Button" id="save-draft">下書き保存</button>
-            </div>
-          </form>
+          </div>
+          <div class="fui-Field">
+            <label for="approver" class="fui-Label fui-Field__label">いつもの承認者</label>
+            <span class="fui-Select">
+              <select id="approver" class="fui-Select__select" aria-describedby="approver-hint">
+                <option value="木村 誠">木村 誠（営業部長）</option>
+                <option value="松本 恵">松本 恵（営業課長）</option>
+              </select>
+              <span class="fui-Select__icon"></span>
+            </span>
+            <div class="fui-Field__hint" id="approver-hint">新しい申請は、この承認者に届きます。</div>
+          </div>
+          <div class="fj-form__actions">
+            <button type="submit" class="fui-Button fui-Button--primary">保存する</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="fj-page" id="screen-help" data-screen="screen-help" hidden>
+        <div class="fj-page__header">
+          <h1>使い方</h1>
+          <p class="fj-page__description">よくある質問です。ほかに分からないことは、総務部（内線 2100）に問い合わせてください。</p>
+        </div>
+        <div class="fui-Accordion">
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-1"><span class="fui-AccordionHeader__expandIcon"></span>申請を取り下げたいときは</button></h2>
+            <div class="fui-AccordionPanel" id="help-1" role="region" hidden><p>審査中の申請は取り下げられません。承認者に連絡して、差し戻してもらってください。</p></div>
+          </div>
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-2"><span class="fui-AccordionHeader__expandIcon"></span>領収書をなくしたときは</button></h2>
+            <div class="fui-AccordionPanel" id="help-2" role="region" hidden><p>カードの利用明細など、支払ったことが分かるものを添付してください。そうしたものがないときは、備考に事情を書いて申請してください。</p></div>
+          </div>
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-3"><span class="fui-AccordionHeader__expandIcon"></span>承認されるまで何日かかりますか</button></h2>
+            <div class="fui-AccordionPanel" id="help-3" role="region" hidden><p>経費精算と出張は 3営業日、備品購入と稟議は 5営業日が目安です。</p></div>
+          </div>
         </div>
       </div>
     </main>

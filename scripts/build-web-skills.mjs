@@ -427,7 +427,8 @@ const CARBON_WEB_TYPES = [
     components: ['Button', 'Link', 'List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Text input', 'Select', 'Text area', 'Checkbox', 'Radio button', 'Date picker', 'Toggle', 'Breadcrumb', 'Progress indicator'],
     rules: [
       'Carbon の UI shell（Header、Side nav、`main.cds--content`）の中に、`div.cj-page` で画面を組む。',
-      'Tabs の `aria-controls` に panel の id を書き、2 つ目以降の panel に `hidden` を付ける。',
+      'Side nav の項目ごとに `div.cj-page` の画面を作り、`id` と `data-screen` を付け、最初のほかは `hidden` にする。Side nav、パンくず、Header、画面を移るボタンは、行き先の画面の id への `<a href="#…">` で書く（ボタンの見た目なら `a.cds--btn`）。切り替えはテンプレートの `<script>` が行う。',
+      '`data-screen` には、Side nav のどの項目を選ばれた状態にするかを書く（新規作成の画面なら一覧の画面の id）。Side nav にある項目の画面は、すべて中身を作る。',
       '動きを足す `<script>` は、`document.createElement` と `textContent` で要素を作り、通信しない。',
     ],
   },
@@ -621,7 +622,8 @@ const FLUENT_WEB_TYPES = [
     components: ['Button', 'Link', 'Badge', 'Card', 'MessageBar', 'Accordion', 'Table', 'Avatar', 'TabList', 'Breadcrumb', 'フォーム', 'ProgressBar', 'Divider', 'Toolbar', 'Tag'],
     rules: [
       '例のとおり、`div.fj-shell` の中に、上のヘッダー（`fj-shell__header`）、左の NavDrawer（`fj-shell__nav`）、`main.fj-shell__main` を置き、`div.fj-page` で画面を組む。',
-      'TabList の `aria-controls` に panel の id を書き、2 つ目以降の panel に `hidden` を付ける。',
+      'Nav の項目ごとに `div.fj-page` の画面を作り、`id` と `data-screen` を付け、最初のほかは `hidden` にする。Nav、パンくず、ヘッダー、画面を移るボタンは、行き先の画面の id への `<a href="#…">` で書く（ボタンの見た目なら `a.fui-Button`）。切り替えはテンプレートの `<script>` が行う。',
+      '`data-screen` には、Nav のどの項目を選ばれた状態にするかを書く（新規作成の画面なら一覧の画面の id）。Nav にある項目の画面は、すべて中身を作る。',
       '動きを足す `<script>` は、`document.createElement` と `textContent` で要素を作り、通信しない。',
     ],
   },

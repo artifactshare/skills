@@ -18,7 +18,7 @@
  * And the tabbed showcase of each design-system skill (samples/showcases/<skill>/index.html) at 1440 and 390:
  *   - 0 console.error / pageerror, 0 iframes, the page never scrolls, no tab overflows sideways
  *   - #slides/3 opens slide 3, arrow keys move the deck only while the slides tab is shown
- *   - the mockup search and a table-of-contents link work inside their own tab
+ *   - the mockup search, its screens and a table-of-contents link work inside their own tab
  * Google Fonts requests are answered locally with empty CSS so the audit runs offline.
  */
 
@@ -327,6 +327,15 @@ async function auditDesignSystem(browser, ds) {
         await page.click(ds.menu.close, { position: { x: 360, y: 400 } });
         if (ds.menu.wait) await page.waitForTimeout(ds.menu.wait);
         assertCheck((await width(ds.menu.panel)) < 1, `${tag}: the backdrop does not close the navigation`);
+        if (await page.locator('[data-screen]').count()) {
+          // Choosing a screen in the opened menu shows it and closes the menu.
+          await page.click(ds.menu.open);
+          if (ds.menu.wait) await page.waitForTimeout(ds.menu.wait);
+          await page.locator('nav a[href="#screen-approvals"]').click();
+          await page.waitForTimeout(ds.menu.wait + 100);
+          const moved = await page.evaluate(() => !document.getElementById('screen-approvals').hidden);
+          assertCheck(moved && (await width(ds.menu.panel)) < 1, `${tag}: a menu link does not open its screen and close the menu`);
+        }
       }
       assertCheck(errors.length === 0, `${tag}: console/page errors: ${errors.join('; ')}`);
       await page.close();
@@ -358,15 +367,42 @@ async function sampleBehavior(page, ds, name, tag) {
     const found = await page.evaluate(() => [...document.querySelectorAll('#rows tr')].filter((row) => !row.hidden).length);
     assertCheck(found === 2, `${tag}: searching 出張 shows ${found} rows, expected 2`);
     await page.fill('#search', '');
-    await page.click('#tab-new');
+    if (await page.locator('[data-screen]').count()) {
+      // Every link goes somewhere, and every menu item opens its own screen and marks itself current.
+      const screens = await page.evaluate(() => {
+        const dead = [...document.querySelectorAll('a[href="#"]')].length;
+        const visits = [...document.querySelectorAll('nav a[href^="#screen-"]')].map((link) => {
+          link.click();
+          return link.getAttribute('href');
+        });
+        return { dead, visits };
+      });
+      assertCheck(screens.dead === 0, `${tag}: ${screens.dead} links go nowhere (href="#")`);
+      for (const href of new Set(screens.visits)) {
+        await page.evaluate((h) => document.querySelector(`nav a[href="${h}"]`).click(), href);
+        await page.waitForTimeout(30);
+        const shown = await page.evaluate((h) => {
+          const visible = [...document.querySelectorAll('[data-screen]')].filter((s) => !s.hidden);
+          const current = [...document.querySelectorAll('nav a[aria-current="page"]')].map((a) => a.getAttribute('href'));
+          return visible.length === 1 && `#${visible[0].id}` === h && visible[0].querySelector('h1') && current.includes(h);
+        }, href);
+        assertCheck(shown, `${tag}: the menu link ${href} does not open its screen`);
+      }
+      await page.evaluate(() => document.querySelector('nav a[href="#screen-requests"]').click());
+      await page.waitForTimeout(30);
+      await page.click('a[href="#screen-new"]');
+    } else {
+      await page.click('#tab-new');
+    }
     await page.click('#form [type="submit"]');
     const invalid = await page.evaluate(() => ['subject', 'amount'].every((id) => document.getElementById(`${id}-error`).checkVisibility()));
     assertCheck(invalid, `${tag}: an empty form does not show both errors`);
     await page.fill('#subject', '名古屋出張の交通費');
     await page.fill('#amount', '12800');
     await page.click('#form [type="submit"]');
+    await page.waitForTimeout(30);
     const added = await page.evaluate(() => ({
-      list: document.getElementById('panel-list').checkVisibility(),
+      list: document.getElementById('rows').checkVisibility(),
       notice: document.getElementById('notice').checkVisibility(),
       first: document.querySelector('#rows tr td:nth-child(2)')?.textContent,
     }));
@@ -436,8 +472,16 @@ async function auditShowcase(browser, sc) {
 
     await page.click('[data-sc-tab="mockup"]');
     await page.locator('[data-sc-panel="mockup"] input[id$="search"]').fill('出張');
-    const found = await page.evaluate(() => [...document.querySelectorAll('[data-sc-panel="mockup"] [id$="rows"] tr')].filter((row) => !row.hidden).length);
+    const found = await page.evaluate(() => [...document.querySelectorAll('[data-sc-panel="mockup"] :is(#rows, #mockup--rows) tr')].filter((row) => !row.hidden).length);
     assertCheck(found === 2, `${tag}: mockup search for 出張 shows ${found} rows, expected 2`);
+    // The mockup's own screens switch inside its tab, and the URL names the screen.
+    await page.locator('[data-sc-panel="mockup"] a[href="#screen-new"]').click();
+    const screen = await page.evaluate(() => ({
+      hash: location.hash,
+      heading: [...document.querySelectorAll('[data-sc-panel="mockup"] [data-screen]')].find((s) => !s.hidden)?.querySelector('h1')?.textContent,
+    }));
+    assertCheck(screen.hash === '#mockup/screen-new' && screen.heading === '新規申請', `${tag}: the mockup's 新規申請 link does not open its screen (${JSON.stringify(screen)})`);
+    await page.locator('[data-sc-panel="mockup"] [data-screen]:not([hidden]) a[href="#screen-requests"]').first().click();
 
     await page.click('[data-sc-tab="report"]');
     const link = page.locator('[data-sc-panel="report"] a[href^="#"]:visible').nth(2);

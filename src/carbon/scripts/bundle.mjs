@@ -93,7 +93,7 @@ function loadAssets() {
     known,
     palettes: JSON.parse(readAsset('carbon-charts', 'palettes.json')),
     icons: JSON.parse(readAsset('carbon-icons', 'icons.json')).icons,
-    runtime: { disclosure: readAsset('runtime', 'disclosure.js'), deck: readAsset('runtime', 'deck.js'), carbon: readAsset('runtime', 'core.js') },
+    runtime: { disclosure: readAsset('runtime', 'disclosure.js'), deck: readAsset('runtime', 'deck.js'), screens: readAsset('runtime', 'screens.js'), carbon: readAsset('runtime', 'core.js') },
   };
   return cachedAssets;
 }
@@ -180,7 +180,7 @@ export function bundle({ type = 'doc', theme = 'white', title = '文書', body, 
 
   const bodyClass = `cj-body cj-body--${type}`;
   const classes = runtimeClasses(new Set([...usedClasses(html), `cds--${theme}`, 'cj-body', `cj-body--${type}`]), script);
-  const runtime = [assets.runtime.disclosure, ...(type === 'slides' ? [assets.runtime.deck, "cjDeck('cj');"] : []), assets.runtime.carbon];
+  const runtime = [assets.runtime.disclosure, ...(type === 'slides' ? [assets.runtime.deck, "cjDeck('cj');"] : []), ...(type === 'mockup' ? [assets.runtime.screens, "cjScreens({ menuLink: '.cds--side-nav__link', currentClass: 'cds--side-nav__link--current' });"] : []), assets.runtime.carbon];
   const sheets = [assets.carbon, ...(classes.has('cds--chart-holder') ? [assets.charts] : []), assets.tokens, assets.base, assets.types[type]];
   const css = shakeCss(sheets, { classes, theme, themeAttribute: 'data-carbon-theme', pageText: html + script }).filter(Boolean).join('\n');
 

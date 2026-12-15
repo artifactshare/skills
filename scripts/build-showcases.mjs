@@ -274,7 +274,11 @@ const FRAME_ENV_JS = `
   const hash = location.hash.slice(1);
   const [first, ...rest] = hash.split('/');
 
-  window.__scEnv = (id) => {
+  // One environment per panel, shared by all of that document's scripts: a second script must add
+  // its listeners to the same panel state, not replace it.
+  const envs = new Map();
+  window.__scEnv = (id) => envs.get(id) || envs.set(id, makeEnv(id)).get(id);
+  const makeEnv = (id) => {
     const section = document.querySelector('[data-sc-panel="' + id + '"]');
     const html = section.querySelector(':scope > .sc-html');
     const body = html.querySelector(':scope > .sc-body');
@@ -298,6 +302,9 @@ const FRAME_ENV_JS = `
       createTextNode: (t) => document.createTextNode(t),
       createDocumentFragment: () => document.createDocumentFragment(),
       addEventListener: (t, fn, o) => document.addEventListener(t, gate(fn, /^key/.test(t)), o),
+      dispatchEvent: (e) => document.dispatchEvent(e),
+      // A document's own title (a mockup names its screen there) stays with its panel.
+      title: '',
       removeEventListener: () => {},
       get activeElement() {
         return document.activeElement;
@@ -312,6 +319,10 @@ const FRAME_ENV_JS = `
     const loc = {
       get hash() {
         return p.sub ? '#' + p.sub : '';
+      },
+      set hash(v) {
+        setHash('#' + String(v).replace(/^#/, ''));
+        p.hashchange.forEach((fn) => fn.call(window, new Event('hashchange')));
       },
       get search() {
         return location.search;
@@ -351,6 +362,8 @@ const FRAME_ENV_JS = `
             return html.scrollTop;
           case 'innerHeight':
             return html.clientHeight;
+          case 'scrollTo':
+            return (x, y) => html.scrollTo(typeof x === 'object' ? x : { left: x, top: y });
           case 'addEventListener':
             return addListener;
           case 'removeEventListener':

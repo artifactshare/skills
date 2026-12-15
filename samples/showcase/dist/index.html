@@ -2947,6 +2947,24 @@ body {
   color: var(--color-neutral-solid-gray-900);
 }
 
+/* The app name goes back to the first screen, like a home link. */
+.dads-mock-home {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.dads-mock-home:hover {
+  text-decoration: underline;
+}
+
+/* A row's own actions (承認, 差し戻し) side by side in the last cell. */
+.dads-mock-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .dads-mock-panel {
   background: var(--color-neutral-white);
   border: 1px solid var(--color-neutral-solid-gray-200);
@@ -3030,6 +3048,13 @@ body {
   .dads-mock-main {
     padding: 20px 16px 48px;
   }
+}
+
+/* Moving to a screen puts focus on its heading, so a screen reader starts there; the heading is not
+   a control, so it shows no focus ring. */
+[data-screen] h1[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
 }
 
 /* Project / Team Theme Override */
@@ -5864,6 +5889,38 @@ body { background: var(--color-neutral-white); overflow: hidden; }
       });
     });
   });
+})();
+
+(() => {
+  const screens = Array.from(document.querySelectorAll('[data-screen]'));
+  if (!screens.length) return;
+  const menu = Array.from(document.querySelectorAll('.dads-menu-list__item[href^="#"]'));
+  const show = (moved) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const screen = screens.find((s) => s.id === id) || screens[0];
+    screens.forEach((s) => {
+      s.hidden = s !== screen;
+    });
+    const section = '#' + (screen.dataset.screen || screen.id);
+    menu.forEach((link) => {
+      const on = link.getAttribute('href') === section;
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      link.toggleAttribute('data-current', on);
+    });
+    const heading = screen.querySelector('h1');
+    if (heading) document.title = heading.textContent.trim() + ' | ' + document.title.split(' | ').pop();
+    document.querySelectorAll('dialog.dads-drawer[open]').forEach((drawer) => drawer.close());
+    document.dispatchEvent(new CustomEvent('cj-screen', { detail: { screen } }));
+    if (!moved) return;
+    window.scrollTo(0, 0);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
 })();
 
 (() => {

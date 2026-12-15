@@ -9,9 +9,9 @@
   <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">本文へ移動</a>
   <header class="fj-shell__header">
     <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
-    <p class="fj-shell__title"><span>申請管理</span><span class="fj-shell__org">総務部</span></p>
+    <p class="fj-shell__title"><a href="#screen-requests" class="fj-shell__home">申請管理</a><span class="fj-shell__org">総務部</span></p>
     <div class="fj-shell__actions">
-      <button type="button" class="fui-Button fui-Button--subtle" aria-label="お知らせ"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></button>
+      <a href="#screen-approvals" class="fui-Button fui-Button--subtle" aria-label="お知らせ（承認待ちの申請）"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></a>
       <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="鈴木 一郎"></span>
     </div>
   </header>
@@ -19,22 +19,24 @@
     <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="メインメニュー">
       <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="メニューを閉じる" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
       <div class="fui-NavDrawerBody">
-        <a href="#" class="fui-NavItem" aria-current="page"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>申請一覧</a>
-        <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
+        <a href="#screen-requests" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>申請一覧</a>
+        <a href="#screen-approvals" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
         <div class="fui-Divider fui-NavDivider" role="separator"></div>
-        <a href="#" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
+        <a href="#screen-settings" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
       </div>
     </nav>
     <div class="fj-shell__backdrop"></div>
     <main id="main-content" class="fj-shell__main">
-      <div class="fj-page">
+      <div class="fj-page" id="screen-requests" data-screen="screen-requests">
         <div class="fj-page__header">
-          <nav aria-label="パンくずリスト"> Breadcrumb </nav>
-          <h1>経費・稟議の申請</h1>
+          <h1>申請一覧</h1>
           <p class="fj-page__description">この画面でできることを 1〜2 文で書く。</p>
         </div>
-        … TabList、Toolbar、表、フォーム …
+        … Toolbar、表 …
       </div>
+      <div class="fj-page" id="screen-new" data-screen="screen-requests" hidden> … </div>
+      <div class="fj-page" id="screen-approvals" data-screen="screen-approvals" hidden> … </div>
+      <div class="fj-page" id="screen-settings" data-screen="screen-settings" hidden> … </div>
     </main>
   </div>
 </div>
@@ -42,22 +44,36 @@
 
 - 幅 1024px（Fluent 2 の x-large）以上では Nav が内容の横に並ぶ（inline drawer）。それより狭い画面では、ヘッダーのメニューボタンで Nav が内容の上に開く（overlay drawer、`shadow64`、背景に `colorBackgroundOverlay`）。閉じるのは Nav の中のボタン、背景、Esc キー。動きは同梱の実行時スクリプトが行う。
 - 最初の `a.fj-shell__skip` は、キーボードで最初に Tab を押したときだけ現れる「本文へ移動」のリンク。ヘッダーと Nav を飛ばして `main` に移る。
-- 選ばれている NavItem には `aria-current="page"` を付ける。アイコンは Fluent UI と同じく、選ばれると塗りの形（filled）に替わる。
+- 選ばれている NavItem には、実行時スクリプトが `aria-current="page"` を付ける（下の「画面を切り替える」）。アイコンは Fluent UI と同じく、選ばれると塗りの形（filled）に替わる。
 - 画面の題は `h1`（`title3`、24px）、まとまりの題は `h2`（`subtitle1`、20px）。
 - ページ全体が 1 つの文書としてスクロールする。ヘッダーは上に、Nav は左に留まる。
 
-## 一覧と入力を TabList で切り替える
+## 画面を切り替える
+
+Nav の項目ごとに画面を持つ。`main` の中に `div.fj-page` を画面の数だけ並べ、それぞれに `id` と `data-screen` を付け、最初の画面のほかは `hidden` にする。切り替えは同梱の実行時スクリプトが URL の `#` で行う。
 
 ```html
-<div role="tablist" class="fui-TabList" aria-label="表示の切り替え">
-  <button type="button" role="tab" id="tab-list" class="fui-Tab" aria-controls="panel-list" aria-selected="true" tabindex="0"><span class="fui-Tab__icon"><svg data-icon="task_list_ltr" width="20"></svg></span><span class="fui-Tab__content">申請一覧</span></button>
-  <button type="button" role="tab" id="tab-new" class="fui-Tab" aria-controls="panel-new" aria-selected="false" tabindex="-1"><span class="fui-Tab__icon"><svg data-icon="add" width="20"></svg></span><span class="fui-Tab__content">新規申請</span></button>
+<div class="fj-page" id="screen-new" data-screen="screen-requests" hidden>
+  <div class="fj-page__header">
+    <nav aria-label="パンくずリスト">
+      <ol class="fui-Breadcrumb__list">
+        <li class="fui-BreadcrumbItem"><a href="#screen-requests" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">申請一覧</a></li>
+      </ol>
+    </nav>
+    <h1>新規申請</h1>
+  </div>
+  <form class="fj-form" novalidate> … <a href="#screen-requests" class="fui-Button fui-Button--subtle">キャンセル</a> … </form>
 </div>
-<div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="fj-panel"> … </div>
-<div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="fj-panel" hidden> … </div>
 ```
 
-切り替えは同梱の実行時スクリプトが行う。
+- Nav、パンくず、ヘッダーのアプリ名（`a.fj-shell__home`）や「お知らせ」、画面を移るボタンは、行き先の画面の `id` への `<a href="#…">` で書く。見た目がボタンでも `a.fui-Button` にする。行き先のない `#` だけのリンクを置かない。
+- パンくずには、いまの画面より上の階層だけを書く。メニューから直接開く画面には付けない。
+- `data-screen` には、その画面で Nav のどの項目を選ばれた状態にするかを書く。新規作成のように一覧から開く画面は、一覧の画面の id を書く。
+- 画面を移ると、NavItem に `aria-current="page"` が付き、重ねて開いた Nav が閉じ、`h1` にフォーカスが移り、ページの先頭に戻る。ブラウザーの戻る・進むでも画面が戻る。
+- スクリプトから画面を移るときは `location.hash = '#screen-requests'` と書く。画面が替わるたびに `document` に `cj-screen` イベントが届くので、前の画面のお知らせを消す、集計を数え直す、といった処理はそこに書く。
+- Nav にある項目の画面は、すべて中身を作る。作らない項目は Nav に置かない。
+- 行ごとの操作（承認、差し戻しなど）は、最後の列に `div.fj-actions` で小さいボタン（`fui-Button--small`）を並べる。
+- TabList は、同じ画面の中で表示を切り替えるときに使う。Nav の行き先の代わりにしない。
 
 ## 一覧
 
@@ -72,7 +88,7 @@
       <label for="search" class="fj-visually-hidden">申請を絞り込む</label>
       <span class="fui-Input"><span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span><input id="search" class="fui-Input__input" type="search" placeholder="件名や申請者で絞り込み" /></span>
     </div>
-    <button type="button" class="fui-Button fui-Button--primary fj-toolbar__end" id="to-new"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規申請</button>
+    <a href="#screen-new" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規申請</a>
   </div>
   <table> … 状況の列は Badge（tint、rounded） … </table>
 </section>

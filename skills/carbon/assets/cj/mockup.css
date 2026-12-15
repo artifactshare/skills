@@ -18,6 +18,11 @@
   min-width: 0;
 }
 
+/* One screen at a time: the screens runtime hides the others. */
+.cj-page[hidden] {
+  display: none;
+}
+
 .cj-page > .cds--tab-content {
   padding-inline: 0;
 }
@@ -76,6 +81,24 @@
   min-width: 0;
 }
 
+/* Summary tables with a few short columns stay readable instead of spreading across the page. */
+.cj-detail--narrow {
+  max-width: 40rem;
+}
+
+/* A row's own actions (承認, 差し戻し) side by side in the last cell. */
+.cj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cds-spacing-03);
+}
+
+.cj-empty {
+  padding: var(--cds-spacing-07) var(--cds-spacing-05);
+  background-color: var(--cds-layer);
+  color: var(--cds-text-secondary);
+}
+
 .cj-body--mockup .cds--tag {
   white-space: nowrap;
 }
@@ -92,4 +115,10 @@
     margin-inline-start: 16rem;
     padding: var(--cds-spacing-07) var(--cds-spacing-07) var(--cds-spacing-10);
   }
+}
+
+/* Moving to a screen puts focus on its heading, so a screen reader starts there; the heading is not
+   a control, so it shows no focus ring. */
+[data-screen] h1[tabindex="-1"]:focus {
+  outline: none;
 }

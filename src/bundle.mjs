@@ -361,6 +361,44 @@ const MOCKUP_TABS_RUNTIME_JS = `
 })();
 `.trim();
 
+// Screens of a mockup: each [data-screen] element is one screen and the URL hash names the one shown,
+// so menu links, breadcrumbs and buttons written as links to a screen's id all work, as do the
+// browser's back and forward buttons. The menu link whose href names the screen's data-screen value
+// is marked current (aria-current and DADS's data-current), and an open drawer closes.
+const MOCKUP_SCREENS_RUNTIME_JS = `
+(() => {
+  const screens = Array.from(document.querySelectorAll('[data-screen]'));
+  if (!screens.length) return;
+  const menu = Array.from(document.querySelectorAll('.dads-menu-list__item[href^="#"]'));
+  const show = (moved) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const screen = screens.find((s) => s.id === id) || screens[0];
+    screens.forEach((s) => {
+      s.hidden = s !== screen;
+    });
+    const section = '#' + (screen.dataset.screen || screen.id);
+    menu.forEach((link) => {
+      const on = link.getAttribute('href') === section;
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      link.toggleAttribute('data-current', on);
+    });
+    const heading = screen.querySelector('h1');
+    if (heading) document.title = heading.textContent.trim() + ' | ' + document.title.split(' | ').pop();
+    document.querySelectorAll('dialog.dads-drawer[open]').forEach((drawer) => drawer.close());
+    document.dispatchEvent(new CustomEvent('cj-screen', { detail: { screen } }));
+    if (!moved) return;
+    window.scrollTo(0, 0);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
+})();
+`.trim();
+
 const WALKTHROUGH_RUNTIME_JS = `
 (() => {
   document.querySelectorAll('.dads-walkthrough').forEach((root) => {
@@ -815,7 +853,7 @@ function main() {
   ];
   if (args.type === 'doc') scripts.push(DOC_TOC_RUNTIME_JS);
   if (args.type === 'slides') scripts.push(SLIDE_RUNTIME_JS);
-  if (args.type === 'mockup') scripts.push(MOCKUP_TABS_RUNTIME_JS);
+  if (args.type === 'mockup') scripts.push(MOCKUP_TABS_RUNTIME_JS, MOCKUP_SCREENS_RUNTIME_JS);
   if (bodyHtml.includes('dads-walkthrough')) scripts.push(WALKTHROUGH_RUNTIME_JS);
   if (extraJs) scripts.push(extraJs);
 
