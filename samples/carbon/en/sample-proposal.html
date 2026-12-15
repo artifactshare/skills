@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en" class="cds--white">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<title>Proposal to replace the expense reimbursement system</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600&amp;family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap" />
+<style>
+/* IBM Carbon Design System: @carbon/styles and @carbon/charts (Apache-2.0), only the rules this page uses. */
+@charset "UTF-8";
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,img,ins,kbd,q,s,samp,small,strike,strong,sub,sup,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td,article,aside,canvas,details,embed,figure,figcaption,footer,header,hgroup,menu,nav,output,ruby,section,summary,time,mark,audio,video{padding:0;border:0;margin:0;font:inherit;font-feature-settings:"liga" 1;font-size:100%;vertical-align:baseline}
+sup{vertical-align:super}
+sub{vertical-align:sub}
+button,select,input,textarea{border-radius:0;font-family:inherit}
+:root{color-scheme:var(--cds-color-scheme, light)}
+article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}
+body{background-color:var(--cds-background, #ffffff);color:var(--cds-text-primary, #161616);line-height:1}
+ol,ul{list-style:none}
+blockquote,q{quotes:none}
+blockquote::before,blockquote::after,q::before,q::after{content:none}
+table{border-collapse:collapse;border-spacing:0}
+html{box-sizing:border-box}
+*,*::before,*::after{box-sizing:inherit}
+html{font-size:100%}
+body{font-weight:400;font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+code{font-family:'IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace}
+strong{font-weight:600}
+@media screen and (-ms-high-contrast: active){
+svg{fill:ButtonText}
+}
+h1{font-size:var(--cds-heading-06-font-size, 2.625rem);font-weight:var(--cds-heading-06-font-weight, 300);line-height:var(--cds-heading-06-line-height, 1.199);letter-spacing:var(--cds-heading-06-letter-spacing, 0)}
+h2{font-size:var(--cds-heading-05-font-size, 2rem);font-weight:var(--cds-heading-05-font-weight, 400);line-height:var(--cds-heading-05-line-height, 1.25);letter-spacing:var(--cds-heading-05-letter-spacing, 0)}
+h3{font-size:var(--cds-heading-04-font-size, 1.75rem);font-weight:var(--cds-heading-04-font-weight, 400);line-height:var(--cds-heading-04-line-height, 1.28572);letter-spacing:var(--cds-heading-04-letter-spacing, 0)}
+h4{font-size:var(--cds-heading-03-font-size, 1.25rem);font-weight:var(--cds-heading-03-font-weight, 400);line-height:var(--cds-heading-03-line-height, 1.4);letter-spacing:var(--cds-heading-03-letter-spacing, 0)}
+h5{font-size:var(--cds-heading-02-font-size, 1rem);font-weight:var(--cds-heading-02-font-weight, 600);line-height:var(--cds-heading-02-line-height, 1.5);letter-spacing:var(--cds-heading-02-letter-spacing, 0)}
+h6{font-size:var(--cds-heading-01-font-size, 0.875rem);font-weight:var(--cds-heading-01-font-weight, 600);line-height:var(--cds-heading-01-line-height, 1.42857);letter-spacing:var(--cds-heading-01-letter-spacing, 0.16px)}
+p{font-size:var(--cds-body-02-font-size, 1rem);font-weight:var(--cds-body-02-font-weight, 400);line-height:var(--cds-body-02-line-height, 1.5);letter-spacing:var(--cds-body-02-letter-spacing, 0)}
+a{color:var(--cds-link-primary, #0062fe)}
+em{font-style:italic}
+:root{--cds-grid-gutter:2rem;--cds-grid-columns:4;--cds-grid-margin:0}
+@media (min-width: 42rem){
+:root{--cds-grid-columns:8;--cds-grid-margin:1rem}
+}
+@media (min-width: 66rem){
+:root{--cds-grid-columns:16}
+}
+@media (min-width: 99rem){
+:root{--cds-grid-margin:1.5rem}
+}
+.cds--css-grid{--cds-grid-gutter-start:calc(var(--cds-grid-gutter) / 2);--cds-grid-gutter-end:calc(var(--cds-grid-gutter) / 2);display:grid;box-sizing:border-box;grid-template-columns:repeat(var(--cds-grid-columns), minmax(0, 1fr));inline-size:100%;margin-inline:auto;max-inline-size:99rem;padding-inline:var(--cds-grid-margin)}
+.cds--css-grid-column{margin-inline:var(--cds-grid-gutter-start) var(--cds-grid-gutter-end)}
+[dir=rtl] .cds--css-grid-column{margin-inline:var(--cds-grid-gutter-end) var(--cds-grid-gutter-start)}
+.cds--sm\:col-span-4{--cds-grid-columns:4;display:block;grid-column:span 4/span 4}
+@media (min-width: 42rem){
+.cds--md\:col-span-8{--cds-grid-columns:8;display:block;grid-column:span 8/span 8}
+}
+@media (min-width: 66rem){
+.cds--lg\:col-span-4{--cds-grid-columns:4;display:block;grid-column:span 4/span 4}
+}
+@media (min-width: 66rem){
+.cds--lg\:col-span-11{--cds-grid-columns:11;display:block;grid-column:span 11/span 11}
+}
+@media (min-width: 82rem){
+.cds--xlg\:col-span-10{--cds-grid-columns:10;display:block;grid-column:span 10/span 10}
+}
+@media (min-width: 66rem){
+.cds--lg\:col-start-5{grid-column-start:5}
+}
+:root{--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d)}
+:root{--cds-layout-size-height-xs:1.5rem;--cds-layout-size-height-sm:2rem;--cds-layout-size-height-md:2.5rem;--cds-layout-size-height-lg:3rem;--cds-layout-size-height-2xl:5rem;--cds-layout-size-height-min:0px;--cds-layout-size-height-max:999999999px;--cds-layout-density-padding-inline-normal:1rem;--cds-layout-density-padding-inline-min:0px;--cds-layout-density-padding-inline-max:999999999px}
+.cds--white{background-color:var(--cds-background);color:var(--cds-text-primary);--cds-background:#ffffff;--cds-background-active:rgba(141, 141, 141, 0.5);--cds-background-hover:rgba(141, 141, 141, 0.12);--cds-background-inverse:#393939;--cds-border-strong-01:#8d8d8d;--cds-border-subtle-00:#e0e0e0;--cds-border-subtle-01:#c6c6c6;--cds-color-scheme:light;color-scheme:var(--cds-color-scheme, light);--cds-focus:#0f62fe;--cds-icon-disabled:rgba(22, 22, 22, 0.25);--cds-icon-primary:#161616;--cds-layer-01:#f4f4f4;--cds-layer-accent-01:#e0e0e0;--cds-layer-hover-01:#e8e8e8;--cds-link-inverse:#78a9ff;--cds-link-primary:#0f62fe;--cds-link-primary-hover:#0043ce;--cds-link-secondary:#0043ce;--cds-support-error:#da1e28;--cds-support-warning:#f1c21b;--cds-support-warning-inverse:#f1c21b;--cds-text-disabled:rgba(22, 22, 22, 0.25);--cds-text-inverse:#ffffff;--cds-text-on-color-disabled:#8d8d8d;--cds-text-primary:#161616;--cds-text-secondary:#525252;--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d);--cds-button-disabled:#c6c6c6;--cds-notification-background-warning:#fcf4d6}
+.cds--accordion{--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-sm)), var(--cds-layout-size-height, var(--cds-layout-size-height-md)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-lg)));--cds-layout-density-padding-inline-local:clamp(var(--cds-layout-density-padding-inline-min), var(--cds-layout-density-padding-inline, var(--cds-layout-density-padding-inline-normal)), var(--cds-layout-density-padding-inline-max));box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--accordion *,.cds--accordion *::before,.cds--accordion *::after{box-sizing:inherit}
+.cds--accordion{inline-size:100%;list-style:none}
+.cds--accordion__item{display:list-item;overflow:visible;border-block-start:1px solid var(--cds-border-subtle);transition:border-color cubic-bezier(0.2, 0, 0.38, 0.9) 110ms}
+.cds--accordion__item:last-child{border-block-end:1px solid var(--cds-border-subtle)}
+@media (any-hover: hover){
+.cds--accordion__item:not(.cds--accordion__item--active):hover,.cds--accordion__item:not(.cds--accordion__item--active):hover + .cds--accordion__item{border-block-start-color:var(--cds-layer-hover)}
+.cds--accordion__item:not(.cds--accordion__item--active):last-child:hover{border-block-end-color:var(--cds-layer-hover)}
+}
+.cds--accordion__heading{transition:background-color cubic-bezier(0.2, 0, 0.38, 0.9) 110ms;display:inline-block;padding:0;border:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:none;cursor:pointer;text-align:start;inline-size:100%;box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--accordion__heading *,.cds--accordion__heading *::before,.cds--accordion__heading *::after{box-sizing:inherit}
+.cds--accordion__heading::-moz-focus-inner{border:0}
+.cds--accordion__heading{position:relative;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;margin:0;color:var(--cds-text-primary, #161616);cursor:pointer;inline-size:100%;min-block-size:var(--cds-layout-size-height-local);padding-inline-end:var(--cds-layout-density-padding-inline-local)}
+@media (any-hover: hover){
+.cds--accordion__heading:hover{background-color:var(--cds-layer-hover);outline:none}
+}
+.cds--accordion__heading:focus{position:relative;z-index:2;box-shadow:0 -1px 0 0 var(--cds-focus, #0f62fe), inset 0 1px 0 0 var(--cds-focus, #0f62fe), inset 2px 0 0 0 var(--cds-focus, #0f62fe), 0 1px 0 0 var(--cds-focus, #0f62fe), inset 0 -1px 0 0 var(--cds-focus, #0f62fe), inset -2px 0 0 0 var(--cds-focus, #0f62fe);outline:none}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--accordion__heading:focus{outline:2px solid Highlight}
+}
+.cds--accordion__heading[disabled]{background-color:transparent;color:var(--cds-text-disabled, rgba(22, 22, 22, 0.25));cursor:not-allowed}
+.cds--accordion__heading[disabled] .cds--accordion__arrow{fill:var(--cds-icon-disabled, rgba(22, 22, 22, 0.25))}
+@media (any-hover: hover){
+.cds--accordion__heading[disabled]:hover::before{background-color:transparent}
+}
+.cds--accordion__arrow{outline:2px solid transparent;outline-offset:-2px;transition:all 110ms cubic-bezier(0.2, 0, 0.38, 0.9)}
+.cds--accordion__arrow{flex:0 0 1rem;block-size:1rem;fill:var(--cds-icon-primary, #161616);inline-size:1rem;transform:rotate(-270deg)}
+.cds--accordion__title{font-size:var(--cds-body-01-font-size, 0.875rem);font-weight:var(--cds-body-01-font-weight, 400);line-height:var(--cds-body-01-line-height, 1.42857);letter-spacing:var(--cds-body-01-letter-spacing, 0.16px)}
+.cds--accordion__title{z-index:1;inline-size:100%;padding-inline-start:1rem;text-align:start}
+.cds--accordion__wrapper{display:none;overflow:hidden;padding:0;max-block-size:0;opacity:0;transition:all 110ms cubic-bezier(0, 0, 0.38, 0.9) allow-discrete;writing-mode:horizontal-tb}
+.cds--accordion__content{padding-inline:var(--cds-layout-density-padding-inline-local)}
+@media (min-width: 480px){
+.cds--accordion__content{padding-inline-end:3rem}
+}
+@media (min-width: 640px){
+.cds--accordion__content{padding-inline-end:25%}
+}
+.cds--accordion__content > p{font-size:var(--cds-body-01-font-size, 0.875rem);font-weight:var(--cds-body-01-font-weight, 400);line-height:var(--cds-body-01-line-height, 1.42857);letter-spacing:var(--cds-body-01-letter-spacing, 0.16px)}
+.cds--accordion__item--active{overflow:visible}
+.cds--accordion__item--active > .cds--accordion__wrapper{display:block;overflow:visible;max-block-size:-moz-fit-content;max-block-size:fit-content;opacity:1;padding-block:0.5rem;padding-block-end:1.5rem}
+.cds--accordion__item--active > .cds--accordion__heading > .cds--accordion__arrow{fill:var(--cds-icon-primary, #161616);transform:rotate(-90deg)}
+@starting-style{
+.cds--accordion__item--active > .cds--accordion__wrapper{padding:0;max-block-size:0;opacity:0}
+}
+.cds--visually-hidden{position:absolute;overflow:hidden;padding:0;border:0;margin:-1px;block-size:1px;clip:rect(0, 0, 0, 0);inline-size:1px;visibility:inherit;white-space:nowrap}
+.cds--btn{--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-xs)), var(--cds-layout-size-height, var(--cds-layout-size-height-lg)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-2xl)));--cds-layout-density-padding-inline-local:clamp(var(--cds-layout-density-padding-inline-min), var(--cds-layout-density-padding-inline, var(--cds-layout-density-padding-inline-normal)), var(--cds-layout-density-padding-inline-max));--temp-1lh:( var(--cds-body-compact-01-line-height, 1.28572) * 1em );--temp-padding-block-max:calc( (var(--cds-layout-size-height-lg) - var(--temp-1lh)) / 2 - 0.0625rem );box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--btn *,.cds--btn *::before,.cds--btn *::after{box-sizing:inherit}
+.cds--btn{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);border-end-end-radius:var(--cds-button-radius-ee, var(--cds-button-radius, 0));border-end-start-radius:var(--cds-button-radius-es, var(--cds-button-radius, 0));border-start-end-radius:var(--cds-button-radius-se, var(--cds-button-radius, 0));border-start-start-radius:var(--cds-button-radius-ss, var(--cds-button-radius, 0));position:relative;display:inline-flex;flex-shrink:0;justify-content:space-between;margin:0;cursor:pointer;inline-size:-moz-max-content;inline-size:max-content;max-inline-size:20rem;min-block-size:var(--cds-layout-size-height-local);outline:none;padding-block:min((var(--cds-layout-size-height-local) - var(--temp-1lh)) / 2 - 0.0625rem, var(--temp-padding-block-max));padding-inline:calc(var(--cds-layout-density-padding-inline-local) - 0.0625rem) calc(var(--cds-layout-density-padding-inline-local) * 3 + 1rem - 0.0625rem);text-align:start;text-decoration:none;transition:background 70ms cubic-bezier(0, 0, 0.38, 0.9), box-shadow 70ms cubic-bezier(0, 0, 0.38, 0.9), border-color 70ms cubic-bezier(0, 0, 0.38, 0.9), outline 70ms cubic-bezier(0, 0, 0.38, 0.9);vertical-align:top}
+.cds--btn:disabled,.cds--btn:hover:disabled,.cds--btn:focus:disabled{border-color:var(--cds-button-disabled, #c6c6c6);background:var(--cds-button-disabled, #c6c6c6);box-shadow:none;color:var(--cds-text-on-color-disabled, #8d8d8d);cursor:not-allowed}
+.cds--btn .cds--btn__icon{position:absolute;flex-shrink:0;block-size:1rem;inline-size:1rem;inset-block-start:min((var(--cds-layout-size-height-local) - 1rem) / 2 - 0.0625rem, var(--temp-padding-block-max));inset-inline-end:var(--cds-layout-density-padding-inline-local);margin-block-start:0.0625rem}
+.cds--btn::-moz-focus-inner{padding:0;border:0}
+.cds--btn--ghost{border-width:1px;border-style:solid;border-color:transparent;background-color:transparent;color:var(--cds-link-primary, #0f62fe)}
+@media (any-hover: hover){
+.cds--btn--ghost:hover{background-color:var(--cds-background-hover, rgba(141, 141, 141, 0.12))}
+}
+.cds--btn--ghost:focus{border-color:var(--cds-button-focus-color, var(--cds-focus, #0f62fe));box-shadow:inset 0 0 0 1px var(--cds-button-focus-color, var(--cds-focus, #0f62fe)), inset 0 0 0 2px var(--cds-background, #ffffff)}
+.cds--btn--ghost:active{background-color:var(--cds-background-active, rgba(141, 141, 141, 0.5))}
+.cds--btn--ghost .cds--btn__icon,.cds--btn--ghost .cds--btn__icon path:not([data-icon-path]):not([fill=none]){fill:currentColor}
+.cds--btn--ghost{padding-inline-end:calc(var(--cds-layout-density-padding-inline-local) - 0.0625rem)}
+.cds--btn--ghost .cds--btn__icon{position:static;align-self:center;margin-inline-start:0.5rem}
+@media (hover: hover){
+.cds--btn--ghost:hover{color:var(--cds-link-primary-hover, #0043ce)}
+}
+.cds--btn--ghost:active{background-color:var(--cds-background-active, rgba(141, 141, 141, 0.5));color:var(--cds-link-primary-hover, #0043ce)}
+.cds--btn--ghost:disabled,.cds--btn--ghost:hover:disabled,.cds--btn--ghost:focus:disabled{border-color:transparent;background:transparent;color:var(--cds-text-disabled, rgba(22, 22, 22, 0.25));outline:none}
+.cds--btn--ghost:not([disabled]) svg{fill:var(--cds-icon-primary, #161616)}
+.cds--btn--sm:not(.cds--btn--icon-only) .cds--btn__icon{margin-block-start:0}
+.cds--btn path[data-icon-path=inner-path]{fill:none}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--btn:focus{color:Highlight;outline:1px solid Highlight}
+}
+.cds--link{box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--link *,.cds--link *::before,.cds--link *::after{box-sizing:inherit}
+.cds--link{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);display:inline-flex;color:var(--cds-link-text-color, var(--cds-link-primary, #0f62fe));outline:none;text-decoration:none;transition:color 70ms cubic-bezier(0.2, 0, 0.38, 0.9)}
+@media (any-hover: hover){
+.cds--link:hover{color:var(--cds-link-hover-text-color, var(--cds-link-primary-hover, #0043ce));text-decoration:underline}
+}
+.cds--link:active:not(.cds--link--disabled),.cds--link:active:visited{outline:1px solid var(--cds-focus, #0f62fe)}
+@media screen and (prefers-contrast){
+.cds--link:active:not(.cds--link--disabled),.cds--link:active:visited{outline-style:dotted}
+}
+.cds--link:active:not(.cds--link--disabled),.cds--link:active:visited{color:var(--cds-link-text-color, var(--cds-link-primary, #0f62fe));outline-color:var(--cds-link-focus-text-color, var(--cds-focus, #0f62fe));text-decoration:underline}
+.cds--link:focus:not(.cds--link--disabled){outline:1px solid var(--cds-focus, #0f62fe)}
+@media screen and (prefers-contrast){
+.cds--link:focus:not(.cds--link--disabled){outline-style:dotted}
+}
+.cds--link:focus:not(.cds--link--disabled){outline-color:var(--cds-link-focus-text-color, var(--cds-focus, #0f62fe));text-decoration:underline}
+.cds--link:visited{color:var(--cds-link-text-color, var(--cds-link-primary, #0f62fe))}
+@media (any-hover: hover){
+.cds--link:visited:hover{color:var(--cds-link-hover-text-color, var(--cds-link-primary-hover, #0043ce))}
+.cds--link:active:not(.cds--link--disabled):visited:hover{color:var(--cds-link-text-color, var(--cds-link-primary, #0f62fe))}
+}
+input[type=number]{font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif}
+input[data-invalid]:not(:focus){outline:2px solid var(--cds-support-error, #da1e28);outline-offset:-2px}
+@media screen and (prefers-contrast){
+input[data-invalid]:not(:focus){outline-style:dotted}
+}
+input:not(output, [data-invalid]):-moz-ui-invalid{box-shadow:none}
+.cds--data-table-content{display:block;overflow-x:auto}
+.cds--data-table-content:focus{outline:2px solid var(--cds-focus, #0f62fe);outline-offset:-2px}
+@media screen and (prefers-contrast){
+.cds--data-table-content:focus{outline-style:dotted}
+}
+.cds--data-table{border-collapse:collapse;border-spacing:0;inline-size:100%}
+.cds--data-table thead{font-size:var(--cds-heading-compact-01-font-size, 0.875rem);font-weight:var(--cds-heading-compact-01-font-weight, 600);line-height:var(--cds-heading-compact-01-line-height, 1.28572);letter-spacing:var(--cds-heading-compact-01-letter-spacing, 0.16px);background-color:var(--cds-layer-accent)}
+.cds--data-table tbody{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);background-color:var(--cds-layer);inline-size:100%}
+.cds--data-table tr{border:none;block-size:3rem;inline-size:100%}
+.cds--data-table tbody tr,.cds--data-table tbody tr td,.cds--data-table tbody tr th{transition:background-color 70ms cubic-bezier(0, 0, 0.38, 0.9)}
+@media (any-hover: hover){
+.cds--data-table tbody tr:not([data-child-row]):hover,.cds--data-table tbody tr[data-child-row]:hover > td{background-color:var(--cds-layer-hover)}
+.cds--data-table tbody tr:hover td,.cds--data-table tbody tr:hover th{border-block-end:1px solid var(--cds-layer-hover);border-block-start:1px solid var(--cds-layer-hover);color:var(--cds-text-primary, #161616)}
+.cds--data-table tr:hover .cds--link:not(.cds--popover-container .cds--link){color:var(--cds-link-secondary, #0043ce)}
+}
+.cds--data-table th,.cds--data-table td{text-align:start;vertical-align:middle}
+.cds--data-table th[align=right],.cds--data-table td[align=right]{text-align:end}
+.cds--data-table th[align=center],.cds--data-table td[align=center]{text-align:center}
+.cds--data-table th{background-color:var(--cds-layer-accent);color:var(--cds-text-primary, #161616);padding-inline:1rem 1rem}
+.cds--data-table th:last-of-type{position:static;inline-size:auto}
+.cds--data-table .cds--table-header-label{text-align:start}
+.cds--data-table td,.cds--data-table tbody th{border-block-end:1px solid var(--cds-border-subtle-01, #c6c6c6);border-block-start:1px solid var(--cds-layer);color:var(--cds-text-secondary, #525252);padding-inline:1rem 1rem}
+.cds--data-table td + td:first-of-type,.cds--data-table tbody th + td:first-of-type{padding-inline-start:0.75rem}
+@supports (-moz-appearance: none){
+.cds--data-table td{background-clip:padding-box}
+}
+.cds--data-table--sm thead tr,.cds--data-table--sm tbody tr,.cds--data-table--sm tbody tr th{block-size:2rem}
+.cds--data-table--sm .cds--table-header-label{padding-block:0.4375rem 0.4375rem}
+.cds--data-table--sm td,.cds--data-table--sm tbody tr th{padding-block:0.4375rem 0.375rem}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--data-table-content{outline:1px solid transparent}
+}
+.cds--data-table th[aria-sort]{padding:0;block-size:3rem;border-block-end:none;border-block-start:none}
+.cds--list--unordered,.cds--list--ordered{box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--list--unordered *,.cds--list--unordered *::before,.cds--list--unordered *::after,.cds--list--ordered *,.cds--list--ordered *::before,.cds--list--ordered *::after{box-sizing:inherit}
+.cds--list--unordered,.cds--list--ordered{font-size:var(--cds-body-01-font-size, 0.875rem);font-weight:var(--cds-body-01-font-weight, 400);line-height:var(--cds-body-01-line-height, 1.42857);letter-spacing:var(--cds-body-01-letter-spacing, 0.16px);list-style:none}
+.cds--list--unordered:not(.cds--list--nested){margin-inline-start:1rem}
+.cds--list--ordered:not(.cds--list--nested){padding-inline-start:1.5rem}
+.cds--list__item{color:var(--cds-text-primary, #161616)}
+.cds--list--ordered:not(.cds--list--nested){counter-reset:item}
+.cds--list--ordered:not(.cds--list--nested) > .cds--list__item{position:relative}
+.cds--list--ordered:not(.cds--list--nested) > .cds--list__item::before{position:absolute;content:counter(item) ".";counter-increment:item;inset-inline-start:-1.5rem}
+.cds--list--unordered > .cds--list__item{position:relative}
+.cds--list--unordered > .cds--list__item::before{position:absolute;content:"–";inset-inline-start:calc(-1 * 1rem)}
+.cds--inline-notification html{font-size:100%}
+.cds--inline-notification body{font-weight:400;font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.cds--inline-notification code{font-family:'IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace}
+.cds--inline-notification strong{font-weight:600}
+.cds--inline-notification{position:relative;display:flex;flex-wrap:wrap;block-size:auto;color:var(--cds-text-inverse, #ffffff);inline-size:100%;max-inline-size:18rem;min-block-size:3rem;min-inline-size:18rem}
+@media (min-width: 42rem){
+.cds--inline-notification{flex-wrap:nowrap;max-inline-size:38rem}
+}
+@media (min-width: 66rem){
+.cds--inline-notification{max-inline-size:46rem}
+}
+@media (min-width: 99rem){
+.cds--inline-notification{max-inline-size:52rem}
+}
+.cds--inline-notification:not(.cds--inline-notification--low-contrast) a{color:var(--cds-link-inverse, #78a9ff)}
+.cds--inline-notification a{text-decoration:none}
+.cds--inline-notification a:hover{text-decoration:underline}
+.cds--inline-notification a:focus{outline:1px solid var(--cds-link-inverse, #78a9ff)}
+.cds--inline-notification.cds--inline-notification--low-contrast a:focus{outline:1px solid var(--cds-focus, #0f62fe)}
+@media screen and (prefers-contrast){
+.cds--inline-notification.cds--inline-notification--low-contrast a:focus{outline-style:dotted}
+}
+.cds--inline-notification--low-contrast{color:var(--cds-text-primary, #161616)}
+.cds--inline-notification--low-contrast::before{position:absolute;box-sizing:border-box;border-width:1px 1px 1px 0;border-style:solid;block-size:100%;content:"";filter:opacity(0.4);inline-size:100%;inset-block-start:0;inset-inline-start:0;pointer-events:none}
+.cds--inline-notification--warning{background:var(--cds-background-inverse, #393939);border-inline-start:3px solid var(--cds-support-warning-inverse, #f1c21b)}
+.cds--inline-notification--warning .cds--inline-notification__icon{fill:var(--cds-support-warning-inverse, #f1c21b)}
+.cds--inline-notification--low-contrast.cds--inline-notification--warning{background:var(--cds-notification-background-warning, #fcf4d6);border-inline-start:3px solid var(--cds-support-warning, #f1c21b)}
+.cds--inline-notification--low-contrast.cds--inline-notification--warning .cds--inline-notification__icon{fill:var(--cds-support-warning, #f1c21b)}
+.cds--inline-notification--low-contrast.cds--inline-notification--warning::before{border-color:var(--cds-support-warning, #f1c21b)}
+.cds--inline-notification--warning .cds--inline-notification__icon path[opacity="0"]{fill:#000000;opacity:1}
+.cds--inline-notification__details{display:flex;flex-grow:1;margin-inline:0.8125rem 3rem}
+@media (min-width: 42rem){
+.cds--inline-notification__details{margin:0 0.8125rem}
+}
+.cds--inline-notification__icon{flex-shrink:0;margin-block-start:0.875rem;margin-inline-end:1rem}
+.cds--inline-notification__text-wrapper{display:flex;flex-wrap:wrap;padding:0.9375rem 0}
+.cds--inline-notification__title{font-size:var(--cds-heading-compact-01-font-size, 0.875rem);font-weight:var(--cds-heading-compact-01-font-weight, 600);line-height:var(--cds-heading-compact-01-line-height, 1.28572);letter-spacing:var(--cds-heading-compact-01-letter-spacing, 0.16px);margin-inline-end:0.25rem}
+.cds--inline-notification__subtitle{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);word-break:break-word}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--inline-notification{outline:1px solid transparent}
+}
+.cds--chart-holder{--cds-charts-1-1-1:#6929c4;--cds-charts-2-1-1:#6929c4;--cds-charts-2-1-2:#009d9a}
+.cds--cc--chart-wrapper .fill-1-1-1{fill:var(--cds-charts-1-1-1, #6929c4)}
+.cds--cc--chart-wrapper .background-2-1-1{background-color:var(--cds-charts-2-1-1, #6929c4)}
+.cds--cc--chart-wrapper .stroke-2-1-1{stroke:var(--cds-charts-2-1-1, #6929c4)}
+.cds--cc--chart-wrapper .background-2-1-2{background-color:var(--cds-charts-2-1-2, #009d9a)}
+.cds--cc--chart-wrapper .stroke-2-1-2{stroke:var(--cds-charts-2-1-2, #009d9a)}
+.cds--cc--axes{font-family:var(--cds-charts-font-family-condensed);overflow:visible}
+.cds--cc--axes g.axis g.tick text{fill:var(--cds-text-secondary, #525252);font-family:var(--cds-charts-font-family-condensed)}
+.cds--cc--axes g.axis g.tick line{display:none}
+.cds--cc--axes g.axis path.domain{stroke:var(--cds-border-strong-01, #8d8d8d)}
+.cds--cc--grid rect.chart-grid-backdrop{fill:var(--cds-grid-bg, #ffffff)}
+.cds--cc--grid rect.chart-grid-backdrop.stroked{stroke:var(--cds-layer-accent-01, #e0e0e0)}
+.cds--cc--grid g.x.grid g.tick line,.cds--cc--grid g.y.grid g.tick line{pointer-events:none;stroke-width:1px;stroke:var(--cds-layer-accent-01, #e0e0e0)}
+.cds--cc--grid g.x.grid g.tick.active line,.cds--cc--grid g.y.grid g.tick.active line{stroke-dasharray:2px;stroke:var(--cds-focus, #0f62fe)}
+div.cds--cc--legend{font-family:var(--cds-charts-font-family-condensed);display:flex;user-select:none;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+div.cds--cc--legend[data-name=legend-items]{margin:-5px}
+div.cds--cc--legend[data-name=legend-items].horizontal{width:100%}
+div.cds--cc--legend div.legend-item{display:flex;align-items:center;margin:5px}
+div.cds--cc--legend div.legend-item div.checkbox{width:13px;height:13px;margin-right:4px;border-radius:2px;border:solid 1px var(--cds-background, #ffffff);box-shadow:0 0 0 2px transparent}
+@media (forced-colors: active){
+div.cds--cc--legend div.legend-item div.checkbox{forced-color-adjust:none}
+}
+div.cds--cc--legend div.legend-item div.checkbox:not(.active){border-color:var(--cds-text-secondary, #525252);background:var(--cds-background, #ffffff)}
+div.cds--cc--legend div.legend-item div.checkbox svg{display:none;vertical-align:text-top;fill:var(--cds-background, #ffffff);stroke:var(--cds-background, #ffffff)}
+div.cds--cc--legend div.legend-item p{font-size:12px;fill:var(--cds-text-secondary, #525252);line-height:1rem}
+.cds--cc--title p.title{color:var(--cds-text-primary, #161616);font-size:16px;font-family:var(--cds-charts-font-family);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:15px}
+.cds--chart-holder{--cds-layout-size-height-min:0px;--cds-layout-size-height-lg:3rem;--cds-layout-size-height-max:999999999px;--cds-layout-density-padding-inline-min:0px;--cds-layout-density-padding-inline-normal:1rem;--cds-layout-density-padding-inline-max:999999999px;--cds-layout-size-height-lg:3rem}
+@supports (-moz-appearance: none){
+.cds--data-table td{background-clip:padding-box}
+}
+.cds--cc--line path.line{pointer-events:none;fill:none;stroke-width:1.5}
+.cds--cc--scatter{overflow:visible}
+.cds--cc--scatter circle.dot.unfilled{fill:var(--cds-layer-01, #f4f4f4);stroke-width:1.5}
+.cds--chart-holder{--cds-charts-font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;--cds-charts-font-family-condensed:'IBM Plex Sans Condensed', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;font-family:var(--cds-charts-font-family)}
+.cds--cc--chart-wrapper p{padding:0;margin:0;font-size:12px;font-weight:400;color:var(--cds-text-secondary, #525252)}
+.cds--cc--chart-wrapper text{font-size:12px;font-weight:400;fill:var(--cds-text-secondary, #525252)}
+.cds--chart-holder{position:relative;display:block;width:100%;height:100%}
+.cds--chart-holder{--cds-background:#ffffff;--cds-background-active:rgba(141, 141, 141, 0.5);--cds-background-hover:rgba(141, 141, 141, 0.12);--cds-background-inverse:#393939;--cds-border-strong-01:#8d8d8d;--cds-border-subtle-00:#e0e0e0;--cds-border-subtle-01:#c6c6c6;--cds-focus:#0f62fe;--cds-icon-disabled:rgba(22, 22, 22, 0.25);--cds-icon-primary:#161616;--cds-layer-01:#f4f4f4;--cds-layer-accent-01:#e0e0e0;--cds-layer-hover-01:#e8e8e8;--cds-link-inverse:#78a9ff;--cds-link-primary:#0f62fe;--cds-link-primary-hover:#0043ce;--cds-link-secondary:#0043ce;--cds-support-error:#da1e28;--cds-support-warning:#f1c21b;--cds-support-warning-inverse:#f1c21b;--cds-text-disabled:rgba(22, 22, 22, 0.25);--cds-text-inverse:#ffffff;--cds-text-on-color-disabled:#8d8d8d;--cds-text-primary:#161616;--cds-text-secondary:#525252;--cds-spacing-02:0.25rem;--cds-spacing-03:0.5rem;--cds-spacing-04:0.75rem;--cds-spacing-05:1rem;--cds-spacing-06:1.5rem;--cds-spacing-07:2rem;--cds-spacing-08:2.5rem;--cds-spacing-09:3rem;--cds-spacing-10:4rem;--cds-spacing-12:6rem;--cds-label-01-font-size:0.75rem;--cds-label-01-line-height:1.33333;--cds-helper-text-01-font-size:0.75rem;--cds-helper-text-01-line-height:1.33333;--cds-heading-01-font-size:0.875rem;--cds-heading-01-font-weight:600;--cds-heading-01-line-height:1.42857;--cds-heading-01-letter-spacing:0.16px;--cds-heading-02-font-size:1rem;--cds-heading-02-font-weight:600;--cds-heading-02-line-height:1.5;--cds-heading-02-letter-spacing:0;--cds-body-compact-01-font-size:0.875rem;--cds-body-compact-01-font-weight:400;--cds-body-compact-01-line-height:1.28572;--cds-body-compact-01-letter-spacing:0.16px;--cds-heading-compact-01-font-size:0.875rem;--cds-heading-compact-01-font-weight:600;--cds-heading-compact-01-line-height:1.28572;--cds-heading-compact-01-letter-spacing:0.16px;--cds-heading-compact-02-line-height:1.375;--cds-body-01-font-size:0.875rem;--cds-body-01-font-weight:400;--cds-body-01-line-height:1.42857;--cds-body-01-letter-spacing:0.16px;--cds-body-02-font-size:1rem;--cds-body-02-font-weight:400;--cds-body-02-line-height:1.5;--cds-body-02-letter-spacing:0;--cds-heading-03-font-size:1.25rem;--cds-heading-03-font-weight:400;--cds-heading-03-line-height:1.4;--cds-heading-03-letter-spacing:0;--cds-heading-04-font-size:1.75rem;--cds-heading-04-font-weight:400;--cds-heading-04-line-height:1.28572;--cds-heading-04-letter-spacing:0;--cds-heading-05-font-size:2rem;--cds-heading-05-font-weight:400;--cds-heading-05-line-height:1.25;--cds-heading-05-letter-spacing:0;--cds-heading-06-font-size:2.625rem;--cds-heading-06-font-weight:300;--cds-heading-06-line-height:1.199;--cds-heading-06-letter-spacing:0;--cds-color-scheme:light;--cds-grid-bg:#ffffff;--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d)}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--chart-holder{--cds-icon-primary:ButtonText;--cds-icon-disabled:GrayText;--cds-button-disabled:GrayText;--cds-link-primary:LinkText;--cds-link-primary-hover:LinkText;--cds-link-secondary:LinkText;--cds-link-inverse:SelectedItemText;--cds-background-inverse:SelectedItem}
+}
+.cds--cc--chart-wrapper{overflow:visible;font-family:var(--cds-charts-font-family-condensed)}
+:root{--cds-spacing-02:0.25rem;--cds-spacing-03:0.5rem;--cds-spacing-04:0.75rem;--cds-spacing-05:1rem;--cds-spacing-06:1.5rem;--cds-spacing-07:2rem;--cds-spacing-08:2.5rem;--cds-spacing-09:3rem;--cds-spacing-10:4rem;--cds-spacing-12:6rem;--cds-label-01-font-size:0.75rem;--cds-label-01-line-height:1.33333;--cds-helper-text-01-font-size:0.75rem;--cds-helper-text-01-line-height:1.33333;--cds-heading-01-font-size:0.875rem;--cds-heading-01-font-weight:600;--cds-heading-01-line-height:1.42857;--cds-heading-01-letter-spacing:0.16px;--cds-heading-02-font-size:1rem;--cds-heading-02-font-weight:600;--cds-heading-02-line-height:1.5;--cds-heading-02-letter-spacing:0;--cds-body-compact-01-font-size:0.875rem;--cds-body-compact-01-font-weight:400;--cds-body-compact-01-line-height:1.28572;--cds-body-compact-01-letter-spacing:0.16px;--cds-heading-compact-01-font-size:0.875rem;--cds-heading-compact-01-font-weight:600;--cds-heading-compact-01-line-height:1.28572;--cds-heading-compact-01-letter-spacing:0.16px;--cds-heading-compact-02-line-height:1.375;--cds-body-01-font-size:0.875rem;--cds-body-01-font-weight:400;--cds-body-01-line-height:1.42857;--cds-body-01-letter-spacing:0.16px;--cds-body-02-font-size:1rem;--cds-body-02-font-weight:400;--cds-body-02-line-height:1.5;--cds-body-02-letter-spacing:0;--cds-heading-03-font-size:1.25rem;--cds-heading-03-font-weight:400;--cds-heading-03-line-height:1.4;--cds-heading-03-letter-spacing:0;--cds-heading-04-font-size:1.75rem;--cds-heading-04-font-weight:400;--cds-heading-04-line-height:1.28572;--cds-heading-04-letter-spacing:0;--cds-heading-05-font-size:2rem;--cds-heading-05-font-weight:400;--cds-heading-05-line-height:1.25;--cds-heading-05-letter-spacing:0;--cds-heading-06-font-size:2.625rem;--cds-heading-06-font-weight:300;--cds-heading-06-line-height:1.199;--cds-heading-06-letter-spacing:0}
+:root{--cj-font-sans:'IBM Plex Sans', 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;--cj-font-condensed:'IBM Plex Sans Condensed', 'IBM Plex Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Yu Gothic', Meiryo, system-ui, sans-serif;--cj-font-mono:'IBM Plex Mono', 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, ui-monospace, monospace}
+body,input[type=number]{font-family:var(--cj-font-sans)}
+code,pre,kbd,samp{font-family:var(--cj-font-mono)}
+[hidden]{display:none !important}
+body{overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
+h1,h2,h3,h4,h5,h6,.title{text-wrap:balance}
+h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)),.title:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
+.cds--data-table .cj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
+.cds--data-table th.cj-num .cds--table-header-label{text-align:end}
+.cj-body--doc .cds--data-table td,.cds--inline-notification__title,.cds--inline-notification__subtitle{line-height:var(--cds-body-01-line-height)}
+.cds--data-table tfoot :is(td, th){border-block-start:1px solid var(--cds-border-strong);background-color:var(--cds-layer);color:var(--cds-text-primary);font-weight:600}
+.cds--data-table caption:not(.cds--visually-hidden){padding:var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-06);background-color:var(--cds-layer);caption-side:top;color:var(--cds-text-primary);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height);text-align:start}
+.cds--data-table-content:focus-visible{outline:2px solid var(--cds-focus);outline-offset:-2px}
+@media (max-width: 37.5rem){
+.cds--data-table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.cds--data-table[data-stack],.cds--data-table[data-stack] caption,.cds--data-table[data-stack] :is(tbody, tfoot),.cds--data-table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
+.cds--data-table[data-stack] :is(tbody, tfoot) tr{height:auto;padding-block:var(--cds-spacing-03);border-block-end:1px solid var(--cds-border-subtle)}
+.cds--data-table[data-stack] :is(tbody, tfoot) tr :is(td, th){display:grid;height:auto;padding:var(--cds-spacing-02) var(--cds-spacing-05);border:0;grid-template-columns:minmax(5.5rem, 38%) minmax(0, 1fr);column-gap:var(--cds-spacing-04);text-align:start;white-space:normal}
+.cds--data-table[data-stack] :is(tbody, tfoot) :is(td, th) > *{justify-self:start}
+.cds--data-table[data-stack] tr > [data-label]::before{color:var(--cds-text-secondary);content:attr(data-label);font-size:var(--cds-label-01-font-size);line-height:var(--cds-body-compact-01-line-height)}
+.cds--data-table[data-stack] tr > :first-child{font-size:var(--cds-heading-compact-01-font-size);font-weight:var(--cds-heading-compact-01-font-weight);grid-template-columns:minmax(0, 1fr)}
+.cds--data-table[data-stack] tr > :first-child::before{content:none}
+}
+.cj-chart{min-width:0;height:auto;margin:0;container-type:inline-size}
+.cj-chart .cds--cc--chart-wrapper{display:flex;flex-direction:column;gap:var(--cds-spacing-05)}
+.cj-chart__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--cds-spacing-05)}
+.cj-chart .cds--cc--title p.title{overflow:visible;padding-right:0;line-height:var(--cds-heading-compact-02-line-height);text-overflow:clip;white-space:normal}
+.cj-chart__toggle{flex:none;margin-block:calc(-1 * var(--cds-spacing-03))}
+.cj-chart__plot{display:grid;grid-template-columns:auto minmax(0, 1fr)}
+.cj-chart__plot--values{grid-template-columns:auto minmax(0, 1fr) var(--cj-value-room, 0)}
+.cj-chart__stretch{overflow:visible}
+.cj-chart__graph,.cj-chart__axis{display:block;overflow:visible}
+.cj-chart__axis-titles{display:flex;justify-content:space-between;gap:var(--cds-spacing-05);margin-block-end:calc(-1 * var(--cds-spacing-03))}
+.cds--cc--chart-wrapper p.cj-chart__axis-title{color:var(--cds-text-primary);font-weight:600;line-height:var(--cds-label-01-line-height)}
+.cds--cc--chart-wrapper text.cj-chart__value{fill:var(--cds-text-primary)}
+.cds--cc--chart-wrapper text:is(.cj-chart__value, .cj-chart__target-label){paint-order:stroke;stroke:var(--cds-grid-bg);stroke-linejoin:round;stroke-width:3px}
+.cj-chart__note{margin-block-start:var(--cds-spacing-03);color:var(--cds-text-secondary);font-size:var(--cds-helper-text-01-font-size);line-height:var(--cds-helper-text-01-line-height)}
+.cj-chart__table .cds--data-table-content{max-height:20rem}
+.cds--chart-holder{--cds-charts-font-family:var(--cj-font-sans);--cds-charts-font-family-condensed:var(--cj-font-condensed)}
+@container (width < 30rem){
+.cj-tick--minor{display:none}
+}
+@media print{
+html{print-color-adjust:exact}
+.cj-chart__toggle,.cj-toc,.cj-toc-accordion{display:none}
+.cds--accordion__wrapper{display:block;max-block-size:none;opacity:1;visibility:visible}
+.cj-chart,.cds--data-table tr{break-inside:avoid}
+}
+.cds--data-table tbody th{background-color:inherit;font-weight:inherit}
+.cj-doc :where(p:not([class*="cds--"]):not(.cds--chart-holder p)),.cj-doc .cds--list__item{font-size:var(--cds-body-02-font-size);font-weight:var(--cds-body-02-font-weight);letter-spacing:var(--cds-body-02-letter-spacing);line-height:var(--cds-body-02-line-height)}
+.cj-doc:not(:lang(ja)) :where(p:not([class*="cds--"]):not(.cds--chart-holder p), .cds--list__item, .cj-doc__lead){max-inline-size:34em;text-wrap:pretty}
+.cj-doc-grid{padding-block:var(--cds-spacing-09) var(--cds-spacing-12)}
+.cj-doc{min-width:0}
+.cj-doc__header{padding-block-end:var(--cds-spacing-07);border-block-end:1px solid var(--cds-border-subtle);margin-block-end:var(--cds-spacing-09)}
+.cj-doc__header h1{font-size:var(--cds-heading-05-font-size);font-weight:var(--cds-heading-05-font-weight);line-height:var(--cds-heading-05-line-height)}
+.cj-doc__lead{margin-block-start:var(--cds-spacing-06);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height)}
+.cj-doc__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-spacing-03) var(--cds-spacing-07);margin-block-start:var(--cds-spacing-06)}
+.cj-doc__meta > div{display:flex;align-items:baseline;gap:var(--cds-spacing-03)}
+.cj-doc__meta dt{color:var(--cds-text-secondary);font-size:var(--cds-label-01-font-size);line-height:var(--cds-label-01-line-height)}
+.cj-doc__meta dd{font-size:var(--cds-body-01-font-size);line-height:var(--cds-body-01-line-height)}
+.cj-section + .cj-section{margin-block-start:var(--cds-spacing-10)}
+.cj-section > h2{margin-block-end:var(--cds-spacing-06);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height);scroll-margin-block-start:var(--cds-spacing-07)}
+.cj-doc h3{margin-block:var(--cds-spacing-08) var(--cds-spacing-04);font-size:var(--cds-heading-02-font-size);font-weight:var(--cds-heading-02-font-weight);line-height:var(--cds-heading-02-line-height)}
+.cj-doc h2 + h3{margin-block-start:0}
+.cj-section > * + *{margin-block-start:var(--cds-spacing-05)}
+.cj-section > * + :is(.cj-chart, .cds--data-table-container, .cds--data-table-content, .cds--accordion, .cds--tile){margin-block-start:var(--cds-spacing-07)}
+.cj-section > :is(.cj-chart, .cds--data-table-container, .cds--data-table-content, .cds--tile) + *{margin-block-start:var(--cds-spacing-07)}
+.cj-section > h2 + *{margin-block-start:0}
+.cj-doc .cds--list__item + .cds--list__item{margin-block-start:var(--cds-spacing-03)}
+.cj-doc__footer{padding-block-start:var(--cds-spacing-06);border-block-start:1px solid var(--cds-border-subtle);margin-block-start:var(--cds-spacing-10);color:var(--cds-text-secondary)}
+.cj-doc .cj-doc__footer p{font-size:var(--cds-helper-text-01-font-size);line-height:var(--cds-helper-text-01-line-height)}
+.cj-toc{position:sticky;display:none;align-self:start;inset-block-start:var(--cds-spacing-07)}
+.cj-toc__title{margin-block-end:var(--cds-spacing-04);color:var(--cds-text-secondary);font-size:var(--cds-label-01-font-size);line-height:var(--cds-label-01-line-height)}
+.cj-toc__list{display:grid;gap:var(--cds-spacing-04)}
+.cj-toc__list .cds--link{font-size:var(--cds-body-compact-01-font-size);line-height:var(--cds-body-compact-01-line-height)}
+.cj-doc__header:has(+ .cj-toc-accordion){margin-block-end:var(--cds-spacing-06)}
+.cj-toc-accordion{margin-block-end:var(--cds-spacing-09)}
+@media (min-width: 42rem){
+.cj-doc__header h1{font-size:var(--cds-heading-06-font-size);font-weight:var(--cds-heading-06-font-weight);line-height:var(--cds-heading-06-line-height)}
+.cj-section > h2{font-size:var(--cds-heading-04-font-size);font-weight:var(--cds-heading-04-font-weight);line-height:var(--cds-heading-04-line-height)}
+.cj-doc h3{font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height)}
+}
+@media (min-width: 66rem){
+.cj-toc{display:block}
+.cj-toc-accordion{display:none}
+}
+</style>
+</head>
+<body class="cj-body cj-body--doc">
+<div class="cds--css-grid cj-doc-grid"><nav class="cj-toc cds--css-grid-column cds--lg:col-span-4" aria-label="Contents"><p class="cj-toc__title">Contents</p><ol class="cj-toc__list"><li class="cj-toc__item"><a class="cds--link" href="#section-1">Decisions requested</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-2">Current problems</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-3">What we propose</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-4">Cost</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-5">Benefits</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-6">Timeline</a></li></ol></nav><main class="cj-doc cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-11 cds--xlg:col-span-10 cds--lg:col-start-5">
+  <header class="cj-doc__header">
+    <h1>Proposal to replace the expense reimbursement system</h1>
+    <p class="cj-doc__lead">We propose moving expense reimbursement from paper and spreadsheets to a cloud expense service. At ¥6.8M up front and ¥4.2M a year, it saves finance staff and employees 3,100 hours a year and pays for itself during the second year.</p>
+    <dl class="cj-doc__meta">
+      <div><dt>For</dt><dd>Executive Committee, December 2026</dd></div>
+      <div><dt>From</dt><dd>Finance and IT, Corporate Administration</dd></div>
+      <div><dt>Submitted</dt><dd>Dec 2, 2026</dd></div>
+    </dl>
+  </header><ul class="cds--accordion cds--accordion--end cj-toc-accordion"><li class="cds--accordion__item"><button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="cj-toc-panel"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--accordion__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M11 8 6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"/></svg><div class="cds--accordion__title">Contents</div></button><div class="cds--accordion__wrapper"><div id="cj-toc-panel" class="cds--accordion__content"><ol class="cj-toc__list"><li class="cj-toc__item"><a class="cds--link" href="#section-1">Decisions requested</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-2">Current problems</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-3">What we propose</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-4">Cost</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-5">Benefits</a></li><li class="cj-toc__item"><a class="cds--link" href="#section-6">Timeline</a></li></ol></div></div></li></ul>
+
+  <section class="cj-section">
+    <h2 id="section-1">Decisions requested</h2>
+    <ol class="cds--list--ordered">
+      <li class="cds--list__item">Approve the cloud expense service (¥6.8M upfront, ¥4.2M a year).</li>
+      <li class="cds--list__item">Assign 2 Finance staff to preparation from January, ahead of the company-wide switch in April 2027.</li>
+    </ol>
+  </section>
+
+  <section class="cj-section">
+    <h2 id="section-2">Current problems</h2>
+    <p>We process 2,600 expense claims a month, and each takes 9 days on average from submission to payment. Most of the time goes into checking paper receipts and keying entries into the accounting system by hand.</p>
+    <figure class="cds--chart-holder cj-chart cj-chart--hbar" data-carbon-theme="white" aria-labelledby="chart-1-title"><div class="cds--cc--chart-wrapper"><div class="cj-chart__header"><div class="cds--cc--title"><p class="title" id="chart-1-title" role="heading" aria-level="3">Staff time per expense claim (minutes)</p></div><button type="button" class="cds--btn cds--btn--ghost cds--btn--sm cj-chart__toggle" aria-expanded="false" aria-controls="chart-1-table" data-table-toggle>Data table<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M8 18H12V20H8z"/><path d="M14 18H18V20H14z"/><path d="M8 14H12V16H8z"/><path d="M14 22H18V24H14z"/><path d="M20 14H24V16H20z"/><path d="M20 22H24V24H20z"/><path d="M27,3H5A2.0025,2.0025,0,0,0,3,5V27a2.0025,2.0025,0,0,0,2,2H27a2.0025,2.0025,0,0,0,2-2V5A2.0025,2.0025,0,0,0,27,3Zm0,2,0,4H5V5ZM5,27V11H27l0,16Z"/></svg></button></div><div class="cj-chart__plot cj-chart__plot--values" style="--cj-value-room:46px"><svg class="cds--cc--axes cj-chart__axis cj-chart__axis--left" width="160" height="186" aria-hidden="true"><g class="axis left"><g class="ticks"><path class="domain" d="M159.5,0V160"></path><g class="tick"><text x="152" y="16" dy="0.32em" text-anchor="end">Checking receipts</text></g><g class="tick"><text x="152" y="48" dy="0.32em" text-anchor="end">Entering into accounting</text></g><g class="tick"><text x="152" y="80" dy="0.32em" text-anchor="end">Filling in the claim</text></g><g class="tick"><text x="152" y="112" dy="0.32em" text-anchor="end">Handling returned claims</text></g><g class="tick"><text x="152" y="144" dy="0.32em" text-anchor="end">Approval</text></g></g></g></svg><svg class="cj-chart__graph cds--cc--grid" width="100%" height="186" aria-hidden="true"><rect class="chart-grid-backdrop stroked" x="0" y="0" width="100%" height="160"></rect><g class="x grid"><g class="tick"><line x1="0%" x2="0%" y1="0" y2="160"></line></g><g class="tick"><line x1="12.987%" x2="12.987%" y1="0" y2="160"></line></g><g class="tick"><line x1="25.974%" x2="25.974%" y1="0" y2="160"></line></g><g class="tick"><line x1="38.961%" x2="38.961%" y1="0" y2="160"></line></g><g class="tick"><line x1="51.948%" x2="51.948%" y1="0" y2="160"></line></g><g class="tick"><line x1="64.935%" x2="64.935%" y1="0" y2="160"></line></g><g class="tick"><line x1="77.922%" x2="77.922%" y1="0" y2="160"></line></g><g class="tick"><line x1="90.909%" x2="90.909%" y1="0" y2="160"></line></g></g><g class="cds--cc--simple-bar"><rect class="bar fill-1-1-1" x="0%" y="8" width="90.909%" height="16"></rect><text class="cj-chart__value" x="90.909%" y="16" dx="6" dy="0.32em">14 min</text><rect class="bar fill-1-1-1" x="0%" y="40" width="71.429%" height="16"></rect><text class="cj-chart__value" x="71.429%" y="48" dx="6" dy="0.32em">11 min</text><rect class="bar fill-1-1-1" x="0%" y="72" width="58.442%" height="16"></rect><text class="cj-chart__value" x="58.442%" y="80" dx="6" dy="0.32em">9 min</text><rect class="bar fill-1-1-1" x="0%" y="104" width="38.961%" height="16"></rect><text class="cj-chart__value" x="38.961%" y="112" dx="6" dy="0.32em">6 min</text><rect class="bar fill-1-1-1" x="0%" y="136" width="19.481%" height="16"></rect><text class="cj-chart__value" x="19.481%" y="144" dx="6" dy="0.32em">3 min</text></g><g class="cds--cc--axes"><g class="axis bottom"><svg class="cj-chart__stretch" viewBox="0 0 1000 186" preserveAspectRatio="none" width="100%" height="186"><path class="domain" d="M0,160.5H1000" vector-effect="non-scaling-stroke"></path></svg></g></g><g class="cds--cc--axes"><g class="axis bottom"><g class="ticks"><g class="tick"><text x="0%" y="169" dy="0.71em" text-anchor="middle">0</text></g><g class="tick cj-tick--minor"><text x="12.987%" y="169" dy="0.71em" text-anchor="middle">2</text></g><g class="tick"><text x="25.974%" y="169" dy="0.71em" text-anchor="middle">4</text></g><g class="tick cj-tick--minor"><text x="38.961%" y="169" dy="0.71em" text-anchor="middle">6</text></g><g class="tick"><text x="51.948%" y="169" dy="0.71em" text-anchor="middle">8</text></g><g class="tick cj-tick--minor"><text x="64.935%" y="169" dy="0.71em" text-anchor="middle">10</text></g><g class="tick"><text x="77.922%" y="169" dy="0.71em" text-anchor="middle">12</text></g><g class="tick cj-tick--minor"><text x="90.909%" y="169" dy="0.71em" text-anchor="middle">14</text></g></g></g></g></svg></div><div class="cj-chart__table cds--visually-hidden" id="chart-1-table"><div class="cds--data-table-content" role="region" aria-label="Data for &quot;Staff time per expense claim (minutes)&quot;" tabindex="0"><table class="cds--data-table cds--data-table--sm"><caption class="cds--visually-hidden">Staff time per expense claim (minutes)</caption><thead><tr><th scope="col"><div class="cds--table-header-label">Task</div></th><th scope="col" class="cj-num"><div class="cds--table-header-label">Time</div></th></tr></thead><tbody><tr><th scope="row">Checking receipts</th><td class="cj-num">14 min</td></tr><tr><th scope="row">Entering into accounting</th><td class="cj-num">11 min</td></tr><tr><th scope="row">Filling in the claim</th><td class="cj-num">9 min</td></tr><tr><th scope="row">Handling returned claims</th><td class="cj-num">6 min</td></tr><tr><th scope="row">Approval</th><td class="cj-num">3 min</td></tr></tbody></table></div></div></div><figcaption class="cj-chart__note">Calculated from Finance work logs (400 claims, September 2026)</figcaption></figure>
+    <ul class="cds--list--unordered">
+      <li class="cds--list__item">310 claims a month are sent back because the receipt and the claimed amount do not match.</li>
+      <li class="cds--list__item">To meet Japan's Electronic Bookkeeping Act, we keep paper originals for 7 years, at a storage cost of ¥0.6M a year.</li>
+      <li class="cds--list__item">Sales staff who travel often spend about 2 hours a month on expense paperwork.</li>
+    </ul>
+  </section>
+
+  <section class="cj-section">
+    <h2 id="section-3">What we propose</h2>
+    <p>We will adopt a cloud expense service that reads the amount and date from a smartphone photo of the receipt and posts entries to the accounting system automatically. Of the 3 vendors we compared, we recommend Vendor B for its track record integrating with our accounting system and its cost.</p>
+    <h3>Work that goes away</h3>
+    <ul class="cds--list--unordered">
+      <li class="cds--list__item">Collecting and storing paper receipts (replaced by electronic storage)</li>
+      <li class="cds--list__item">Manual entry into the accounting system (journal entries post automatically)</li>
+      <li class="cds--list__item">Checking train fares by hand (matched against route-finder data)</li>
+    </ul>
+    <div role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--warning cds--inline-notification--hide-close-button">
+      <div class="cds--inline-notification__details">
+        <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 20 20" role="img" class="cds--inline-notification__icon" aria-label="Warning" xmlns="http://www.w3.org/2000/svg"><path d="M10,1c-5,0-9,4-9,9s4,9,9,9s9-4,9-9S15,1,10,1z M9.2,5h1.5v7H9.2V5z M10,16c-0.6,0-1-0.4-1-1s0.4-1,1-1 s1,0.4,1,1S10.6,16,10,16z"/><path d="M9.2,5h1.5v7H9.2V5z M10,16c-0.6,0-1-0.4-1-1s0.4-1,1-1s1,0.4,1,1S10.6,16,10,16z" data-icon-path="inner-path" opacity="0"/><title>Warning</title></svg>
+        <div class="cds--inline-notification__text-wrapper">
+          <div class="cds--inline-notification__title">Decide before the switch</div>
+          <div class="cds--inline-notification__subtitle">The mapping of account codes and department codes must be final by the end of February. Any delay puts the April switch at risk.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cj-section">
+    <h2 id="section-4">Cost</h2>
+    <p>The first year costs ¥11M in total, upfront plus annual fees. From the second year, only the ¥4.2M annual fee remains.</p>
+    <div class="cds--data-table-content" role="region" aria-label="Cost of adoption (excluding tax)" tabindex="0"><table class="cds--data-table" data-stack>
+      <caption>Cost of adoption (excluding tax)</caption>
+      <thead><tr><th scope="col"><div class="cds--table-header-label">Item</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">Upfront (¥M)</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">Annual (¥M)</div></th><th scope="col"><div class="cds--table-header-label">Details</div></th></tr></thead>
+      <tbody>
+        <tr><td data-label="Item">Service subscription</td><td class="cj-num" data-label="Upfront (¥M)">—</td><td class="cj-num" data-label="Annual (¥M)">3.6</td><td data-label="Details">600 users</td></tr>
+        <tr><td data-label="Item">Accounting system integration</td><td class="cj-num" data-label="Upfront (¥M)">2.8</td><td class="cj-num" data-label="Annual (¥M)">0.6</td><td data-label="Details">Automatic journal posting and maintenance</td></tr>
+        <tr><td data-label="Item">Setup and migration</td><td class="cj-num" data-label="Upfront (¥M)">2.5</td><td class="cj-num" data-label="Annual (¥M)">—</td><td data-label="Details">Account codes, approval routes, historical data</td></tr>
+        <tr><td data-label="Item">Employee briefings</td><td class="cj-num" data-label="Upfront (¥M)">1.5</td><td class="cj-num" data-label="Annual (¥M)">—</td><td data-label="Details">12 sessions across all sites</td></tr>
+      </tbody>
+      <tfoot><tr><td data-label="Item">Total</td><td class="cj-num" data-label="Upfront (¥M)">6.8</td><td class="cj-num" data-label="Annual (¥M)">4.2</td><td data-label="Details"></td></tr></tfoot>
+    </table></div>
+  </section>
+
+  <section class="cj-section">
+    <h2 id="section-5">Benefits</h2>
+    <p>Staff time falls by 3,100 hours a year, worth ¥9.3M in labor cost. With the ¥0.6M paper storage cost also gone, cumulative benefits overtake cumulative costs during the second year.</p>
+    <figure class="cds--chart-holder cj-chart cj-chart--line" data-carbon-theme="white" aria-labelledby="chart-2-title"><div class="cds--cc--chart-wrapper"><div class="cj-chart__header"><div class="cds--cc--title"><p class="title" id="chart-2-title" role="heading" aria-level="3">Cumulative cost and benefit (¥M)</p></div><button type="button" class="cds--btn cds--btn--ghost cds--btn--sm cj-chart__toggle" aria-expanded="false" aria-controls="chart-2-table" data-table-toggle>Data table<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M8 18H12V20H8z"/><path d="M14 18H18V20H14z"/><path d="M8 14H12V16H8z"/><path d="M14 22H18V24H14z"/><path d="M20 14H24V16H20z"/><path d="M20 22H24V24H20z"/><path d="M27,3H5A2.0025,2.0025,0,0,0,3,5V27a2.0025,2.0025,0,0,0,2,2H27a2.0025,2.0025,0,0,0,2-2V5A2.0025,2.0025,0,0,0,27,3Zm0,2,0,4H5V5ZM5,27V11H27l0,16Z"/></svg></button></div><div class="cj-chart__axis-titles"><p class="cj-chart__axis-title cj-chart__axis-title--left">¥M</p></div><div class="cj-chart__plot"><svg class="cds--cc--axes cj-chart__axis cj-chart__axis--left" width="27" height="240" aria-hidden="true"><g class="axis left"><g class="ticks"><path class="domain" d="M26.5,10V214"></path><g class="tick" transform="translate(0,214)"><text x="19" dy="0.32em" text-anchor="end">0</text></g><g class="tick" transform="translate(0,174.54)"><text x="19" dy="0.32em" text-anchor="end">10</text></g><g class="tick" transform="translate(0,135.08)"><text x="19" dy="0.32em" text-anchor="end">20</text></g><g class="tick" transform="translate(0,95.62)"><text x="19" dy="0.32em" text-anchor="end">30</text></g><g class="tick" transform="translate(0,56.17)"><text x="19" dy="0.32em" text-anchor="end">40</text></g><g class="tick" transform="translate(0,16.71)"><text x="19" dy="0.32em" text-anchor="end">50</text></g></g></g></svg><svg class="cj-chart__graph cds--cc--grid cds--cc--line" width="100%" height="240" aria-hidden="true"><rect class="chart-grid-backdrop stroked" x="0" y="10" width="100%" height="204"></rect><g class="x grid"><g class="tick"><line x1="10%" x2="10%" y1="10" y2="214"></line></g><g class="tick"><line x1="30%" x2="30%" y1="10" y2="214"></line></g><g class="tick"><line x1="50%" x2="50%" y1="10" y2="214"></line></g><g class="tick"><line x1="70%" x2="70%" y1="10" y2="214"></line></g><g class="tick"><line x1="90%" x2="90%" y1="10" y2="214"></line></g></g><g class="y grid"><g class="tick"><line x1="0" x2="100%" y1="214" y2="214"></line></g><g class="tick"><line x1="0" x2="100%" y1="174.54" y2="174.54"></line></g><g class="tick"><line x1="0" x2="100%" y1="135.08" y2="135.08"></line></g><g class="tick"><line x1="0" x2="100%" y1="95.62" y2="95.62"></line></g><g class="tick"><line x1="0" x2="100%" y1="56.17" y2="56.17"></line></g><g class="tick"><line x1="0" x2="100%" y1="16.71" y2="16.71"></line></g></g><g class="cds--cc--axes"><g class="axis bottom"><svg class="cj-chart__stretch" viewBox="0 0 1000 240" preserveAspectRatio="none" width="100%" height="240"><path class="domain" d="M0,214.5H1000" vector-effect="non-scaling-stroke"></path></svg></g></g><svg class="cj-chart__stretch" viewBox="0 0 1000 240" preserveAspectRatio="none" width="100%" height="240"><path class="line stroke-2-1-1" d="M100,170.6L300,154.02L500,137.45L700,120.88L900,104.31" vector-effect="non-scaling-stroke"></path></svg><g class="cds--cc--scatter"><circle class="dot unfilled stroke-2-1-1" cx="10%" cy="170.6" r="3"></circle><circle class="dot unfilled stroke-2-1-1" cx="30%" cy="154.02" r="3"></circle><circle class="dot unfilled stroke-2-1-1" cx="50%" cy="137.45" r="3"></circle><circle class="dot unfilled stroke-2-1-1" cx="70%" cy="120.88" r="3"></circle><circle class="dot unfilled stroke-2-1-1" cx="90%" cy="104.31" r="3"></circle></g><svg class="cj-chart__stretch" viewBox="0 0 1000 240" preserveAspectRatio="none" width="100%" height="240"><path class="line stroke-2-1-2" d="M100,184.8L300,145.74L500,106.67L700,67.61L900,28.55" vector-effect="non-scaling-stroke"></path></svg><g class="cds--cc--scatter"><circle class="dot unfilled stroke-2-1-2" cx="10%" cy="184.8" r="3"></circle><circle class="dot unfilled stroke-2-1-2" cx="30%" cy="145.74" r="3"></circle><circle class="dot unfilled stroke-2-1-2" cx="50%" cy="106.67" r="3"></circle><circle class="dot unfilled stroke-2-1-2" cx="70%" cy="67.61" r="3"></circle><circle class="dot unfilled stroke-2-1-2" cx="90%" cy="28.55" r="3"></circle></g><g class="cds--cc--axes"><g class="axis bottom"><g class="ticks"><g class="tick"><text x="10%" y="223" dy="0.71em" text-anchor="middle">Year 1</text></g><g class="tick"><text x="30%" y="223" dy="0.71em" text-anchor="middle">Year 2</text></g><g class="tick"><text x="50%" y="223" dy="0.71em" text-anchor="middle">Year 3</text></g><g class="tick"><text x="70%" y="223" dy="0.71em" text-anchor="middle">Year 4</text></g><g class="tick"><text x="90%" y="223" dy="0.71em" text-anchor="middle">Year 5</text></g></g></g></g></svg></div><div class="cds--cc--legend horizontal cj-chart__legend cj-chart__legend--bottom" role="list" aria-label="Legend" data-name="legend-items"><div class="legend-item active" role="listitem"><div class="checkbox active background-2-1-1"></div><p>Cumulative cost</p></div><div class="legend-item active" role="listitem"><div class="checkbox active background-2-1-2"></div><p>Cumulative benefit</p></div></div><div class="cj-chart__table cds--visually-hidden" id="chart-2-table"><div class="cds--data-table-content" role="region" aria-label="Data for &quot;Cumulative cost and benefit (¥M)&quot;" tabindex="0"><table class="cds--data-table cds--data-table--sm"><caption class="cds--visually-hidden">Cumulative cost and benefit (¥M)</caption><thead><tr><th scope="col"><div class="cds--table-header-label">Year</div></th><th scope="col" class="cj-num"><div class="cds--table-header-label">Cumulative cost</div></th><th scope="col" class="cj-num"><div class="cds--table-header-label">Cumulative benefit</div></th></tr></thead><tbody><tr><th scope="row">Year 1</th><td class="cj-num">11.0</td><td class="cj-num">7.4</td></tr><tr><th scope="row">Year 2</th><td class="cj-num">15.2</td><td class="cj-num">17.3</td></tr><tr><th scope="row">Year 3</th><td class="cj-num">19.4</td><td class="cj-num">27.2</td></tr><tr><th scope="row">Year 4</th><td class="cj-num">23.6</td><td class="cj-num">37.1</td></tr><tr><th scope="row">Year 5</th><td class="cj-num">27.8</td><td class="cj-num">47.0</td></tr></tbody></table></div></div></div><figcaption class="cj-chart__note">Year 1 benefit covers the 9 months after the switch</figcaption></figure>
+  </section>
+
+  <section class="cj-section">
+    <h2 id="section-6">Timeline</h2>
+    <div class="cds--data-table-content" role="region" aria-label="Schedule to the April 2027 switch" tabindex="0"><table class="cds--data-table" data-stack>
+      <caption>Schedule to the April 2027 switch</caption>
+      <thead><tr><th scope="col"><div class="cds--table-header-label">When</div></th><th scope="col"><div class="cds--table-header-label">What</div></th><th scope="col"><div class="cds--table-header-label">Owner</div></th></tr></thead>
+      <tbody>
+        <tr><td data-label="When">January 2027</td><td data-label="What">Sign the contract; design account codes and approval routes</td><td data-label="Owner">Finance</td></tr>
+        <tr><td data-label="When">February</td><td data-label="What">Configure and test the accounting system integration</td><td data-label="Owner">IT</td></tr>
+        <tr><td data-label="When">March</td><td data-label="What">Early rollout to Sales; employee briefings</td><td data-label="Owner">Finance, Sales</td></tr>
+        <tr><td data-label="When">April</td><td data-label="What">Company-wide switch; paper claims end</td><td data-label="Owner">Finance</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer class="cj-doc__footer">
+    <p>Costs are from Vendor B's quote as of November 2026. Time savings are estimated from Vendor B's customer case studies and Finance work logs.</p>
+  </footer>
+</main></div>
+
+<script>
+(() => {
+/* Static-page behavior shared by the design-system skills: accordions, tab lists and content
+   switchers, and the chart data-table button. Each skill calls cjDisclosure with the classes its
+   design system toggles. No network, no HTML strings. */
+function cjDisclosure(c) {
+  document.querySelectorAll(c.accordionButton).forEach((button) => {
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      if (c.accordionItem) button.closest(c.accordionItem)?.classList.toggle(c.accordionOpen, open);
+      if (c.hidePanels) {
+        const panel = document.getElementById(button.getAttribute('aria-controls') || '');
+        if (panel) panel.hidden = !open;
+      }
+    });
+  });
+
+  const selectedClass = (tab) => (c.tabSelected || []).find(([match]) => !match || tab.classList.contains(match))?.[1];
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const select = (tab, focus) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        const selected = selectedClass(t);
+        if (selected) t.classList.toggle(selected, on);
+        (t.getAttribute('aria-controls') || '').split(/\s+/).forEach((id) => {
+          const panel = id && document.getElementById(id);
+          if (panel) panel.hidden = !on;
+        });
+      });
+      if (focus) tab.focus();
+      list.dispatchEvent(new CustomEvent('cj-select', { bubbles: true, detail: { tab } }));
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!step) return;
+        e.preventDefault();
+        select(tabs[(i + step + tabs.length) % tabs.length], true);
+      });
+    });
+  });
+
+  // The data table opens in the flow, or, where the skill's CSS lifts it out (a slide), as a popover
+  // under its button: then Escape and a click outside close it, as with any popover.
+  const tables = [];
+  const setOpen = (button, table, open) => {
+    button.setAttribute('aria-expanded', String(open));
+    table.classList.toggle(c.visuallyHidden, !open);
+    if (open && getComputedStyle(table).position === 'absolute' && table.offsetParent) place(button, table);
+  };
+  // Beside the chart, level with its button, on whichever side of the slide has room, so the whole
+  // plot stays in view; otherwise under the button. The slide may be scaled to fit, so positions
+  // are converted back to its own units.
+  const place = (button, table) => {
+    const parent = table.offsetParent.getBoundingClientRect();
+    const scale = parent.height / table.offsetParent.offsetHeight || 1;
+    const at = button.getBoundingClientRect();
+    const chart = (button.closest('figure') || button).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
+    const need = table.getBoundingClientRect().width + 24 * scale;
+    const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
+    const px = (v) => `${v / scale}px`;
+    table.style.insetBlockStart = px(side ? at.top - parent.top : at.bottom - parent.top + 4 * scale);
+    table.style.insetInlineStart = side === 'right' ? px(chart.right - parent.left + 8 * scale) : 'auto';
+    table.style.insetInlineEnd = side === 'left' ? px(parent.right - chart.left + 8 * scale) : side ? 'auto' : '0px';
+    table.style.maxInlineSize = side ? 'none' : '';
+  };
+  const isPopover = (table) => !table.classList.contains(c.visuallyHidden) && getComputedStyle(table).position === 'absolute';
+  document.querySelectorAll('[data-table-toggle]').forEach((button) => {
+    const table = document.getElementById(button.getAttribute('aria-controls') || '');
+    if (!table) return;
+    tables.push([button, table]);
+    button.addEventListener('click', () => setOpen(button, table, button.getAttribute('aria-expanded') !== 'true'));
+  });
+  if (!tables.length) return;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    tables.forEach(([button, table]) => {
+      if (!isPopover(table)) return;
+      setOpen(button, table, false);
+      if (table.contains(document.activeElement)) button.focus();
+    });
+  });
+  document.addEventListener('click', (e) => {
+    tables.forEach(([button, table]) => {
+      if (isPopover(table) && !button.contains(e.target) && !table.contains(e.target)) setOpen(button, table, false);
+    });
+  });
+}
+
+/* Carbon's part of the page behavior: which Carbon classes the shared accordion, tab and
+   data-table runtime toggles, and the UI shell menu button. No network, no HTML strings. */
+cjDisclosure({
+  accordionButton: '.cds--accordion__heading',
+  accordionItem: '.cds--accordion__item',
+  accordionOpen: 'cds--accordion__item--active',
+  tabSelected: [['cds--content-switcher-btn', 'cds--content-switcher--selected'], ['', 'cds--tabs__nav-item--selected']],
+  visuallyHidden: 'cds--visually-hidden',
+});
+
+document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
+  const nav = document.getElementById(button.getAttribute('aria-controls') || '');
+  if (!nav) return;
+  const overlay = document.querySelector('.cds--side-nav__overlay');
+  const setOpen = (open) => {
+    button.setAttribute('aria-expanded', String(open));
+    button.classList.toggle('cds--header__action--active', open);
+    nav.classList.toggle('cds--side-nav--expanded', open);
+    overlay?.classList.toggle('cds--side-nav__overlay-active', open);
+  };
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  overlay?.addEventListener('click', () => setOpen(false));
+  // Choosing a screen in the menu closes the overlaid menu, as a page load would.
+  document.addEventListener('cj-screen', () => {
+    if (button.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      button.focus();
+    }
+  });
+});
+
+})();
+</script>
+</body>
+</html>

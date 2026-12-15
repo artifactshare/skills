@@ -8,8 +8,9 @@
 /* Microsoft's Japanese UI fonts first, as @fluentui/theme (Fluent UI React v8, createFontStyles for "ja")
    writes them, then the Fluent 2 base stack. Hiragino is added for macOS and iOS, where Microsoft's
    list would otherwise fall to Osaka. Segoe UI and Yu Gothic UI are not bundled: the page uses
-   the fonts the reader's device has. */
-[data-fluent-theme] {
+   the fonts the reader's device has. A page in another language keeps the official Fluent 2 stack
+   of @fluentui/tokens. */
+[data-fluent-theme]:where(:lang(ja)) {
   --fontFamilyBase: 'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif;
 }
 
@@ -32,9 +33,14 @@ body {
   font-weight: var(--fontWeightRegular);
   line-height: var(--lineHeightBase300);
   text-align: start;
+  overflow-wrap: break-word;
+}
+
+/* Japanese line breaking and proportional kana apply to a Japanese page only (<html lang="ja">);
+   :where() keeps the selectors' weight as it was. */
+body:where(:lang(ja)) {
   line-break: strict;
   word-break: auto-phrase;
-  overflow-wrap: break-word;
   text-autospace: normal;
 }
 
@@ -43,8 +49,11 @@ body {
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
-  font-feature-settings: "palt" 1;
   text-wrap: balance;
+}
+
+:where(h1, h2, h3, h4, h5, h6):where(:lang(ja)) {
+  font-feature-settings: "palt" 1;
 }
 
 :where(button, input, select, textarea) {
@@ -168,8 +177,11 @@ pre {
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
   text-align: start;
-  font-feature-settings: "palt" 1;
   text-wrap: balance;
+}
+
+.fui-Table caption:not(.fj-visually-hidden):where(:lang(ja)) {
+  font-feature-settings: "palt" 1;
 }
 
 .fui-Table .fj-num {

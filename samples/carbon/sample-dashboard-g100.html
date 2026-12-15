@@ -353,8 +353,10 @@ div.cds--cc--legend.vertical div.legend-item{margin-right:0;margin-bottom:10px;w
 body,.cds--content-switcher-btn,input[type=number]{font-family:var(--cj-font-sans)}
 code,pre,kbd,samp{font-family:var(--cj-font-mono)}
 [hidden]{display:none !important}
-body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
-h1,h2,h3,h4,h5,h6,.title{font-feature-settings:"liga" 1, "palt" 1;text-wrap:balance}
+body{overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
+h1,h2,h3,h4,h5,h6,.title{text-wrap:balance}
+h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)),.title:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
 .cds--data-table .cj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .cds--data-table th.cj-num .cds--table-header-label{text-align:end}
 .cds--data-table tfoot :is(td, th){border-block-start:1px solid var(--cds-border-strong);background-color:var(--cds-layer);color:var(--cds-text-primary);font-weight:600}
@@ -627,7 +629,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;

@@ -8,7 +8,10 @@
  * Usage:
  *   node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html
  *     [--title "..."] [--palette blue|light-blue|cyan|green|orange|red|solid-gray]
- *     [--components auto|all|button,table,...] [--theme custom.css] [--script extra.js]
+ *     [--components auto|all|button,table,...] [--theme custom.css] [--script extra.js] [--lang ja|en]
+ *
+ * --lang (default ja) is the document's language: it goes to <html lang>, and the words the
+ * bundler writes itself (contents, chart names, table labels) are Japanese for ja, English otherwise.
  */
 
 import fs from 'node:fs';
@@ -85,7 +88,7 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-function checkAntiSlop(bodyHtml, components) {
+function checkAntiSlop(bodyHtml, components, lang = 'ja') {
   const warnings = [];
   if (/border-(left|right|top)\s*:\s*[3-9]\d*px/i.test(bodyHtml)) {
     warnings.push(
@@ -97,6 +100,18 @@ function checkAntiSlop(bodyHtml, components) {
   }
   if (/class="[^"]*dads-slide-kicker[^"]*"/i.test(bodyHtml)) {
     warnings.push('Eyebrow/kicker label above heading detected; let the heading speak without a kicker.');
+  }
+  // A short label right above a heading: in a Japanese document an English one, in any other
+  // language any label above the page title (h1).
+  for (const m of bodyHtml.matchAll(/<(p|span|div|small)\b[^>]*>([^<]{2,40})<\/\1>\s*<(h[1-3])\b/gi)) {
+    const text = m[2].trim();
+    if (/^ja\b/i.test(lang)) {
+      if (/^[\x20-\x7e]+$/.test(text) && /[A-Za-z]{2}/.test(text)) {
+        warnings.push(`English kicker "${text}" above a heading; write the heading in Japanese and drop the kicker.`);
+      }
+    } else if (m[3].toLowerCase() === 'h1') {
+      warnings.push(`Kicker "${text}" above the page title; drop the label and let the h1 speak.`);
+    }
   }
   if (
     bodyHtml.includes('dads-notification-banner') &&
@@ -198,12 +213,13 @@ const DOC_TOC_RUNTIME_JS = `
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -211,7 +227,7 @@ const DOC_TOC_RUNTIME_JS = `
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);
@@ -427,6 +443,14 @@ const CHART_COLORS = [
   'var(--color-neutral-solid-gray-500)',
 ];
 
+// The words the bundler writes itself, in the document's language (--lang): Japanese for ja,
+// English otherwise. Set once in main(), as plotHeight is.
+const WORDS = {
+  ja: { hbar: '横棒グラフ', bar: '縦棒グラフ', stacked: '100% 積み上げ帯グラフ', line: '折れ線グラフ', donut: 'ドーナツグラフ', sparkline: '推移スパークライン', scatter: '散布図', target: '目標: ', total: '合計', table: '表' },
+  en: { hbar: 'Horizontal bar chart', bar: 'Bar chart', stacked: '100% stacked bar chart', line: 'Line chart', donut: 'Donut chart', sparkline: 'Trend sparkline', scatter: 'Scatter plot', target: 'Target: ', total: 'Total', table: 'Table' },
+};
+let words = WORDS.ja;
+
 function fmtNum(n) {
   return Number.isFinite(n) ? n.toLocaleString('ja-JP') : String(n);
 }
@@ -491,7 +515,7 @@ function renderHbarChart(spec) {
         <text x="${labelW + barW + 8}" y="${y + 17}" font-size="12.5" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(val) + unit)}</text>`;
     })
     .join('');
-  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '横棒グラフ')}">${rows}</svg></div>`;
+  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || words.hbar)}">${rows}</svg></div>`;
 }
 
 // Bar and line charts are taller on a slide, where the chart fills a column of the 16:9 frame.
@@ -536,7 +560,7 @@ function renderBarChart(spec) {
       return `${rects}<text x="${lx.toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" fill="#4a4a4f">${escapeHtml(label)}</text>`;
     })
     .join('');
-  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '縦棒グラフ')}">${grid}${bars}</svg></div>${chartLegend(series.map((s) => s.name))}`;
+  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || words.bar)}">${grid}${bars}</svg></div>${chartLegend(series.map((s) => s.name))}`;
 }
 
 function renderStackedChart(spec) {
@@ -566,7 +590,7 @@ function renderStackedChart(spec) {
       return `<text x="${labelW - 10}" y="${y + 15}" text-anchor="end" font-size="12.5" font-weight="600" fill="#1a1a1c">${escapeHtml(row.label)}</text>${segs}`;
     })
     .join('');
-  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '100% 積み上げ帯グラフ')}">${content}</svg></div>${chartLegend(names)}`;
+  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || words.stacked)}">${content}</svg></div>${chartLegend(names)}`;
 }
 
 function renderLineChart(spec) {
@@ -604,7 +628,7 @@ function renderLineChart(spec) {
   if (spec.target && Number.isFinite(Number(spec.target.value))) {
     const ty = yPos(Number(spec.target.value));
     targetLine = `<line x1="${pad.left}" y1="${ty.toFixed(1)}" x2="${W - pad.right}" y2="${ty.toFixed(1)}" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="${pad.left + 6}" y="${(ty - 5).toFixed(1)}" font-size="11" font-weight="700" fill="#ce0000">${escapeHtml(spec.target.label || '目標: ' + fmtNum(spec.target.value) + unit)}</text>`;
+      <text x="${pad.left + 6}" y="${(ty - 5).toFixed(1)}" font-size="11" font-weight="700" fill="#ce0000">${escapeHtml(spec.target.label || words.target + fmtNum(spec.target.value) + unit)}</text>`;
   }
   const paths = series
     .map((s, si) => {
@@ -625,7 +649,7 @@ function renderLineChart(spec) {
       return `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts}" />${dots}`;
     })
     .join('');
-  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '折れ線グラフ')}">${grid}${targetLine}${paths}${xLabels}</svg></div>${chartLegend(series.map((s) => s.name))}`;
+  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || words.line)}">${grid}${targetLine}${paths}${xLabels}</svg></div>${chartLegend(series.map((s) => s.name))}`;
 }
 
 function renderDonutChart(spec) {
@@ -652,10 +676,10 @@ function renderDonutChart(spec) {
     })
     .join('');
   return `<div class="dads-chart-donut-layout">
-    <svg class="dads-chart-svg" viewBox="0 0 180 180" style="max-width:180px;margin:0 auto" role="img" aria-label="${escapeHtml(spec.title || 'ドーナツグラフ')}">
+    <svg class="dads-chart-svg" viewBox="0 0 180 180" style="max-width:180px;margin:0 auto" role="img" aria-label="${escapeHtml(spec.title || words.donut)}">
       <circle cx="90" cy="90" r="${r}" fill="none" stroke="#e8e8ee" stroke-width="24" />
       ${circles}
-      <text x="90" y="86" text-anchor="middle" font-size="11" fill="#626266">${escapeHtml(spec.centerLabel || '合計')}</text>
+      <text x="90" y="86" text-anchor="middle" font-size="11" fill="#626266">${escapeHtml(spec.centerLabel || words.total)}</text>
       <text x="90" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(total) + unit)}</text>
     </svg>
     <ul class="dads-chart-donut-list">${list}</ul>
@@ -678,7 +702,7 @@ function renderSparklineChart(spec) {
   });
   const poly = pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
   const [lx, ly] = pts[pts.length - 1];
-  return `<svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" style="max-width:160px" role="img" aria-label="${escapeHtml(spec.ariaLabel || '推移スパークライン')}">
+  return `<svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" style="max-width:160px" role="img" aria-label="${escapeHtml(spec.ariaLabel || words.sparkline)}">
     <polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />
     <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="3.5" fill="var(--dads-chart-1)" />
   </svg>`;
@@ -712,7 +736,7 @@ function renderScatterChart(spec) {
         <text x="${(cx + 9).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-size="11.5" font-weight="${p.highlight ? '700' : '500'}" fill="#1a1a1c">${escapeHtml(p.label)}</text>`;
     })
     .join('');
-  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '散布図')}">
+  return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || words.scatter)}">
     <rect x="${pad.left}" y="${pad.top}" width="${plotW}" height="${plotH}" fill="#ffffff" stroke="#d5d5dc" stroke-width="1" rx="6" />
     <line x1="${midX}" y1="${pad.top}" x2="${midX}" y2="${H - pad.bottom}" stroke="#d5d5dc" stroke-dasharray="4 4" />
     <line x1="${pad.left}" y1="${midY}" x2="${W - pad.right}" y2="${midY}" stroke="#d5d5dc" stroke-dasharray="4 4" />
@@ -806,7 +830,7 @@ function wrapBareTables(html) {
     const end = m.index + m[0].length;
     const before = html.slice(last, openAt);
     const table = stackTable(html.slice(openAt, end));
-    out += wrapOpen.test(before) ? before + table : `${before}<div class="dads-table-wrap" role="region" aria-label="表" tabindex="0">${table}</div>`;
+    out += wrapOpen.test(before) ? before + table : `${before}<div class="dads-table-wrap" role="region" aria-label="${escapeHtml(words.table)}" tabindex="0">${table}</div>`;
     last = end;
   }
   return out + html.slice(last);
@@ -816,6 +840,10 @@ function main() {
   const args = parseArgs(process.argv);
   if (!VALID_TYPES.has(args.type)) {
     console.error(`Invalid --type: ${args.type}. Expected: doc, dashboard, slides, mockup`);
+    process.exit(1);
+  }
+  if (!/^[a-z]{2,3}(-[a-z0-9]{1,8})*$/i.test(args.lang)) {
+    console.error(`Invalid --lang: ${args.lang}. Expected a language tag such as ja or en`);
     process.exit(1);
   }
   if (!VALID_PALETTES.has(args.palette)) {
@@ -835,6 +863,7 @@ function main() {
   const themeCss = args.theme ? fs.readFileSync(args.theme, 'utf8') : '';
   const rawBodyHtml = fs.readFileSync(args.input, 'utf8');
   plotHeight = args.type === 'slides' ? 300 : 240;
+  words = /^ja\b/i.test(args.lang) ? WORDS.ja : WORDS.en;
   const bodyHtml = wrapBareTables(expandDeclarativeCharts(rawBodyHtml));
   const extraJs = args.script ? fs.readFileSync(args.script, 'utf8') : '';
 
@@ -844,7 +873,7 @@ function main() {
     comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
   );
 
-  for (const w of checkAntiSlop(bodyHtml, components)) {
+  for (const w of checkAntiSlop(bodyHtml, components, args.lang)) {
     console.warn(`[anti-slop] ${w}`);
   }
 

@@ -1,112 +1,112 @@
-# charts — グラフとメーター
+# charts — charts and meters
 
-グラフは JSON で書き、バンドラーが静的な SVG に描く。Carbon Charts（@carbon/charts）の JavaScript は使わず、Carbon Charts の CSS とパレットをそのまま使う。読み込み後に動くものはなく、ツールチップもない。値は各グラフの「データ表」ボタンで表として読める。
+Write charts as JSON; the bundler draws them as static SVG. It does not use the Carbon Charts (@carbon/charts) JavaScript; it uses the Carbon Charts CSS and palettes as they are. Nothing moves after the page loads, and there are no tooltips. Each chart's values can be read as a table with its data table button.
 
 ```html
 <div data-chart="bar"><script type="application/json">
-{"title": "月別の売上高（百万円）", "labels": ["4月", "5月", "6月"], "series": [{"name": "売上高", "values": [190, 196, 202]}], "categoryTitle": "月"}
+{"title": "Monthly revenue (¥M)", "labels": ["Apr", "May", "Jun"], "series": [{"name": "Revenue", "values": [190, 196, 202]}], "categoryTitle": "Month"}
 </script></div>
 ```
 
-`data-chart` の種類は `bar`、`line`、`area`、`combo`、`donut`、`meter`、`sparkline` の 7 つ。
+There are 7 `data-chart` kinds: `bar`, `line`, `area`, `combo`, `donut`, `meter` and `sparkline`.
 
-## グラフの選び方
+## Choosing a chart
 
-| 伝えたいこと | 種類 | 書き方 |
+| What you want to show | Chart | How to write it |
 |---|---|---|
-| 項目の大小を比べる | 棒（縦） | `bar` |
-| 項目名が長い、項目が多い、順位 | 棒（横） | `bar` ＋ `"horizontal": true` |
-| 計画と実績など、2〜3 系列を並べて比べる | 集合棒 | `bar` に系列を 2 つ以上 |
-| 合計とその内訳の推移 | 積み上げ棒 | `bar` ＋ `"stacked": true` |
-| 時間による変化 | 折れ線 | `line` |
-| 1 系列の量の推移を強調する | 面 | `area` |
-| 金額と率など単位の違う 2 つの指標 | 棒と折れ線 | `combo` |
-| 全体に占める割合（5 項目まで） | ドーナツ | `donut` |
-| 目標に対する進み具合 | メーター | `meter` ＋ `value` |
-| 上限に対する内訳 | 比例メーター | `meter` ＋ `items` |
-| KPI の Tile の中の小さな推移 | スパークライン | `sparkline` |
+| Compare sizes across items | Bar (vertical) | `bar` |
+| Long item names, many items, a ranking | Bar (horizontal) | `bar` + `"horizontal": true` |
+| Compare 2–3 series side by side, such as plan and actual | Grouped bar | `bar` with two or more series |
+| A total and how its breakdown changes | Stacked bar | `bar` + `"stacked": true` |
+| Change over time | Line | `line` |
+| Emphasize how one series' volume changes | Area | `area` |
+| Two measures in different units, such as amount and rate | Bar and line | `combo` |
+| Share of a whole (up to 5 items) | Donut | `donut` |
+| Progress toward a target | Meter | `meter` + `value` |
+| A breakdown against a limit | Proportional meter | `meter` + `items` |
+| A small trend inside a KPI Tile | Sparkline | `sparkline` |
 
-割合の比べ合いでも、項目が 6 つ以上ならドーナツではなく横棒にする。
+Even for comparing shares, use a horizontal bar instead of a donut when there are 6 or more items.
 
-## Carbon のデータ可視化の決まりで守ること
+## Carbon data visualization rules to keep
 
-- **色は系列の数で決まる。** 色を指定しない。系列が 1〜5 なら Carbon Charts のその数用のパレット、6 以上なら 14 色のパレットを順に使う。`"option": 2` のようにパレットの組み合わせの番号だけは選べる（1 系列 4 種、2・3 系列 5 種、4 系列 3 種、5 系列 2 種）。テーマが `g90` / `g100` なら暗い背景用のパレットに替わる。
-- **状態の色（赤・黄・緑）は状態にだけ使う。** 系列の色に使わない。メーターの `status` だけが状態の色になり、必ずアイコンと言葉が付く。
-- **棒は 0 から描く。** 棒・面・積み上げは常に 0 が基準。折れ線だけは `"includeZero": false` で 0 を省ける。
-- **棒の幅は Carbon Charts と同じ最大 16px。** 項目が少なくても太くしない。
-- **凡例は系列が 2 つ以上のときだけ出る。** 場所は doc では下、dashboard と slides では上。`"legend": "top" | "bottom" | "none"` で変えられる。
-- **グリッドと軸は Carbon のトークンの色。** 軸の目盛りは日本語の桁（万・億）で短くする。
-- **データ表がつく。** すべてのグラフ（スパークラインを除く）に、同じ値の表が見えない形で入り、「データ表」ボタンで開く。読み上げソフトはこの表を読む。
-- **数字は 3 桁区切り。** 負の数は「−」で書く。小数の桁は `decimals` で揃える。
+- **The number of series sets the colors.** Do not set colors. With 1–5 series, the Carbon Charts palette for that count is used; with 6 or more, the 14-color palette in order. You can choose only the palette option number, as in `"option": 2` (4 options for 1 series, 5 for 2 or 3 series, 3 for 4 series, 2 for 5 series). With theme `g90` / `g100`, the palettes for dark backgrounds are used.
+- **Status colors (red, yellow, green) are for status only.** Do not use them for series. Only the meter's `status` takes a status color, and it always comes with an icon and words.
+- **Bars start at 0.** Bars, areas and stacks always use 0 as the baseline. Only lines can leave out 0, with `"includeZero": false`.
+- **Bars are at most 16px wide, as in Carbon Charts.** Do not make them wider even with few items.
+- **The legend appears only with two or more series.** It goes at the bottom in doc and at the top in dashboard and slides. Change it with `"legend": "top" | "bottom" | "none"`.
+- **Grid and axes use Carbon token colors.** The bundler shortens long axis numbers (万 and 億 in Japanese documents, K, M and B in English ones).
+- **Every chart has a data table.** Every chart except the sparkline carries a hidden table of the same values, opened with its data table button. Screen readers read this table.
+- **Numbers have thousands separators.** Negative numbers use "−". Align decimals with `decimals`.
 
-## 共通の項目
+## Common fields
 
-| 項目 | 意味 |
+| Field | Meaning |
 |---|---|
-| `title` | グラフの題。見出しとして読み上げられる。言えることを書く（例：「新規受注は3部門とも計画を下回った」） |
-| `level` | 題の見出しのレベル。既定は doc・slides・mockup が 3、dashboard が 2 |
-| `labels` | 項目（横軸）の名前の配列 |
-| `series` | `[{"name": "既存顧客", "values": [166, 170]}]`。値がない所は `null` |
-| `categoryTitle` | データ表の 1 列目の見出し（例：「月」） |
-| `valueTitle` | データ表の値の列の見出し（例：「件数」）。系列名がないときに使う。省くと単位から決める（件→件数、円→金額、%→割合） |
-| `unit` | 値の後ろに付ける単位（例：`"%"`、`"件"`）。値ラベルとデータ表に付く |
-| `decimals` | 小数の桁数 |
-| `yTitle` | 縦軸の題（単位）。軸の上に横書きで出る |
-| `xTitle` | 横棒の横軸の題 |
-| `values` | 棒の上に値を出すか。系列が 1 つの棒と積み上げ棒（合計を出す）だけで効く。既定は系列 1 つなら出す |
-| `target` | `{"value": 25, "label": "下期の目標 25%"}`。目標の横線を引く |
-| `includeZero` | 折れ線と combo の右軸で `false` にすると 0 を含めない |
-| `height` | 描く高さ（px）。既定は doc 240、dashboard 200、slides 320 |
-| `legend` | `"top"`、`"bottom"`、`"none"` |
-| `option` | パレットの組み合わせの番号 |
-| `note` | 出典などの注記。グラフの下に出る |
-| `ariaLabel` | `title` がないときの読み上げ用の名前 |
+| `title` | Chart title. Read out as a heading. State the takeaway (for example "New orders missed plan in all three divisions") |
+| `level` | Heading level of the title. Default 3 in doc, slides and mockup, 2 in dashboard |
+| `labels` | Array of item (x-axis) names |
+| `series` | `[{"name": "Existing customers", "values": [166, 170]}]`. Use `null` for a missing value |
+| `categoryTitle` | Header of the data table's first column (for example "Month") |
+| `valueTitle` | Header of the data table's value column (for example "Count"), used when there is no series name. If omitted, it is derived from the unit (Japanese: 件→件数, 円→金額, %→割合; English: % → Percent, ¥ or yen → Amount, hours → Hours, and so on) |
+| `unit` | Unit appended to values (for example `"%"`, `"deals"`, `"件"`). Shown on value labels and in the data table |
+| `decimals` | Number of decimal places |
+| `yTitle` | Y-axis title (the unit). Shown horizontally above the axis |
+| `xTitle` | X-axis title of a horizontal bar |
+| `values` | Whether to show values on bars. Works only for single-series bars and stacked bars (shows the total). Default: shown with one series |
+| `target` | `{"value": 25, "label": "H2 target 25%"}`. Draws a horizontal target line |
+| `includeZero` | `false` leaves 0 out of a line chart or a combo's right axis |
+| `height` | Drawing height (px). Defaults: doc 240, dashboard 200, slides 320 |
+| `legend` | `"top"`, `"bottom"`, `"none"` |
+| `option` | Palette option number |
+| `note` | A note such as the source. Shown under the chart |
+| `ariaLabel` | Name read out when there is no `title` |
 
-## 種類ごとの項目
+## Fields by kind
 
-**combo**（棒と折れ線）
+**combo** (bar and line)
 
 ```json
-{"title": "売上高と粗利率", "labels": ["6月", "7月"], "bars": [{"name": "売上高（百万円）", "values": [202, 208]}], "lines": [{"name": "粗利率（%）", "values": [39.6, 40.4]}], "yTitle": "百万円", "y2Title": "%", "unit2": "%", "includeZero": false}
+{"title": "Revenue and gross margin", "labels": ["Jun", "Jul"], "bars": [{"name": "Revenue (¥M)", "values": [202, 208]}], "lines": [{"name": "Gross margin (%)", "values": [39.6, 40.4]}], "yTitle": "¥M", "y2Title": "%", "unit2": "%", "includeZero": false}
 ```
 
-`y2Title` か `unit2` を書くと、折れ線は右の軸で読む。
+With `y2Title` or `unit2`, the line is read on the right axis.
 
 **donut**
 
 ```json
-{"title": "進行中の商談 96件の段階", "items": [{"label": "初回面談", "value": 42}, {"label": "提案", "value": 28}], "unit": "件", "centerLabel": "件", "categoryTitle": "段階"}
+{"title": "Stages of 96 open deals", "items": [{"label": "First meeting", "value": 42}, {"label": "Proposal", "value": 28}], "unit": "deals", "centerLabel": "deals", "categoryTitle": "Stage"}
 ```
 
-中央には合計（`total` で上書きできる）と `centerLabel` が出る。4% 未満の項目には割合のラベルを付けない。
+The center shows the total (override with `total`) and `centerLabel`. Items under 4% get no percentage label.
 
-**meter**（メーター）
+**meter** (meter)
 
 ```json
-{"title": "年間売上目標の達成率", "label": "達成率", "value": 62, "max": 100, "unit": "%", "peak": 67, "peakLabel": "11月末の計画", "status": "warning", "statusLabel": "計画を5pt下回る"}
+{"title": "Progress toward the annual revenue target", "label": "Achieved", "value": 62, "max": 100, "unit": "%", "peak": 67, "peakLabel": "Plan for end of Nov", "status": "warning", "statusLabel": "5 pt behind plan"}
 ```
 
-`status` は `success`、`warning`、`danger`。`"ranges": [{"upTo": 50, "status": "danger"}, {"upTo": 80, "status": "warning"}, {"upTo": 100, "status": "success"}]` と書けば値から決まる。
+`status` is `success`, `warning` or `danger`. Write `"ranges": [{"upTo": 50, "status": "danger"}, {"upTo": 80, "status": "warning"}, {"upTo": 100, "status": "success"}]` to derive it from the value.
 
-**meter**（比例メーター）
+**meter** (proportional meter)
 
 ```json
-{"title": "営業担当の稼働時間（11月）", "label": "稼働時間", "items": [{"label": "商談", "value": 420}, {"label": "移動", "value": 160}], "total": 880, "unit": "時間"}
+{"title": "Sales rep working hours (November)", "label": "Working hours", "items": [{"label": "Meetings", "value": 420}, {"label": "Travel", "value": 160}], "total": 880, "unit": "hours"}
 ```
 
 **sparkline**
 
 ```json
-{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "6月から11月の売上高 202、208、214、231、226、238 百万円"}
+{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "Revenue Jun to Nov: 202, 208, 214, 231, 226, 238 (¥M)"}
 ```
 
-軸も題もないので、`ariaLabel` に期間と値を書く。
+It has no axes or title, so write the period and the values in `ariaLabel`.
 
-## Carbon に決まりがなく、このスキルで足したこと
+## What this skill adds where Carbon has no rule
 
-- 縦軸の題は、日本語を横に倒さないよう、軸の上に横書きで置く。
-- 題が長いときは省略せずに折り返す。
-- 目標線（`target`）は Carbon Charts の閾値線（赤の破線）の形を使い、色だけを中立の `--cds-text-primary` に替えてラベルを付ける。赤は状態を表す色なので、目標の線には使わない。
-- 値ラベルには背景色の縁取りを付け、グリッドの線と重なっても読めるようにする。
-- 横棒の値ラベルは棒の右に専用の列を取り、はみ出さない。
-- 幅の狭い画面では、項目のラベルを 1 つおきに隠し、棒を細くする。
+- The y-axis title sits horizontally above the axis so that Japanese text is not turned on its side (English titles sit the same way).
+- Long titles wrap instead of being truncated.
+- The target line (`target`) takes the shape of Carbon Charts' threshold line (a red dashed line), with only the color changed to the neutral `--cds-text-primary`, and gets a label. Red means status, so it is not used for target lines.
+- Value labels get an outline in the background color, so they stay readable over grid lines.
+- Horizontal bar value labels get their own column to the right of the bars and never overflow.
+- On narrow screens, every other item label is hidden and bars get thinner.

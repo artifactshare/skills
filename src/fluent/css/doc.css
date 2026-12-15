@@ -20,6 +20,21 @@
   line-height: var(--lineHeightBase500);
 }
 
+/* 45rem holds about 45 Japanese characters a line but about 90 Latin ones, so a page in any other
+   language narrows the column to about 70 characters and avoids a lone last word. */
+.fj-doc:not(:lang(ja)) {
+  max-width: 36rem;
+}
+
+.fj-doc:not(:lang(ja)) :where(p, li) {
+  text-wrap: pretty;
+}
+
+/* The small print of the footer stays near 70 characters too. */
+.fj-doc:not(:lang(ja)) .fj-doc__footer p {
+  max-inline-size: 34em;
+}
+
 .fj-doc__header {
   padding-block-end: var(--spacingVerticalXXL);
   border-block-end: var(--strokeWidthThin) solid var(--colorNeutralStroke2);
@@ -195,6 +210,10 @@
     grid-template-columns: 13rem minmax(0, 45rem);
     justify-content: center;
     gap: var(--spacingHorizontalXXXL) calc(var(--spacingHorizontalXXXL) * 2);
+  }
+
+  .fj-doc-layout--toc:not(:lang(ja)) {
+    grid-template-columns: 13rem minmax(0, 36rem);
   }
 
   .fj-doc-layout--toc .fj-doc {

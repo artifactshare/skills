@@ -131,6 +131,9 @@ test('anti-slop warns about decoration Carbon does not use and about status show
   assert.match(warn('<div style="border-radius: 8px"></div>'), /border-radius/);
   assert.match(warn('<div style="border-left: 4px solid var(--cds-border-strong)"></div>'), /thick one-side border/);
   assert.match(warn('<p>OVERVIEW</p><h2>概要</h2>'), /English kicker/);
+  const warnEn = (body) => antiSlop(body, { type: 'doc', known, lang: 'en' }).join('\n');
+  assert.match(warnEn('<p>Quarterly review</p><h1>Sales report</h1>'), /kicker "Quarterly review" above the page title/);
+  assert.doesNotMatch(warnEn('<h1>Sales report</h1><p>Summary</p><h2>Overview</h2>'), /kicker/);
   assert.match(warn('<p>売上 🚀</p>'), /emoji/);
   assert.match(warn('<p style="color: var(--cds-support-error)">未達</p>'), /status color/);
   assert.match(warn('<p class="cj-kpi__delta">+5%</p>'), /no arrow icon/);

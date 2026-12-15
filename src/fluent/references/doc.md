@@ -1,80 +1,80 @@
-# doc — 報告書・提案書・議事録・社内ガイド
+# doc — reports, proposals, meeting minutes and internal guides
 
-`--type doc` は、Word や Loop のページのような 1 列の読み物を作る。本文は 16px／行の高さ 28px、見出しは Fluent の型の段（`h1` は `title1`、`h2` は `title3`、`h3` は `subtitle1`）で組む。
+`--type doc` builds a single-column reading page like a Word or Loop page. Body text is 16px with a 28px line height; headings use Fluent's type ramp (`h1` is `title1`, `h2` is `title3`, `h3` is `subtitle1`).
 
-## 骨組み
+## Skeleton
 
 ```html
 <main class="fj-doc">
   <header class="fj-doc__header">
-    <h1>2026年度 上期 営業活動報告書</h1>
-    <p class="fj-doc__lead">結論を 2〜3 文で書く。読み手が最初に知りたいことから書く。</p>
+    <h1>FY2026 first-half sales report</h1>
+    <p class="fj-doc__lead">State the conclusion in 2–3 sentences. Start with what the reader wants to know first.</p>
     <dl class="fj-doc__meta">
-      <div><dt>作成</dt><dd>営業企画部</dd></div>
-      <div><dt>発行日</dt><dd>2026年10月15日</dd></div>
+      <div><dt>Prepared by</dt><dd>Sales Planning</dd></div>
+      <div><dt>Issued</dt><dd>Oct 15, 2026</dd></div>
     </dl>
   </header>
 
   <section class="fj-section">
-    <h2>要約</h2>
+    <h2>Summary</h2>
     <p>…</p>
   </section>
 
-  <footer class="fj-doc__footer"><p>問い合わせ先や改訂の予定</p></footer>
+  <footer class="fj-doc__footer"><p>Contact and planned revisions</p></footer>
 </main>
 ```
 
-- `h1` は 1 つだけにする。章は `section.fj-section > h2`、節は `h3` で書く。
-- `section.fj-section` が 2 つ以上あると、バンドラーが目次を作る。幅 66rem 以上では左の列に固定の目次（`Link` の subtle）、それより狭い画面では見出しの下に開閉できる目次（Accordion）が入る。左の列の目次は、いま読んでいる章を太字で示す（`aria-current="location"`）。目次を手で書かない。
-- 本文の `<ul>` `<ol>` は、素のまま書く。Fluent にはリストの部品がないので、このスキルの CSS が Fluent のトークンで組む。
-- `<main class="fj-doc">` を省くと、バンドラーが本文全体を包む。
+- Use exactly one `h1`. Write chapters as `section.fj-section > h2` and sections as `h3`.
+- With two or more `section.fj-section`, the bundler builds a table of contents: a fixed contents column on the left at 66rem and wider (subtle `Link`s), and a collapsible contents list (Accordion) under the heading on narrower screens. The left contents column shows the chapter being read in bold (`aria-current="location"`). Do not write the contents by hand.
+- Write `<ul>` and `<ol>` in the body as they are. Fluent has no list component, so this skill's CSS sets them with Fluent tokens.
+- If you leave out `<main class="fj-doc">`, the bundler wraps the whole body.
 
-## 文書の型ごとの書き方
+## By document type
 
-| 文書 | 冒頭に置くもの | よく使う部品 |
+| Document | Put first | Common components |
 |---|---|---|
-| 報告書 | 結論のリード文、対象期間 | グラフ、表（`tfoot` に合計）、Card |
-| 提案書 | 頼みたいこと（判断事項）を最初の章に | 費用の表、効果のグラフ、注意の MessageBar（warning） |
-| 議事録 | 決まったことを最初の章に、日時・出席者は `dl.fj-doc__meta` | 宿題の表（状況は Badge）、`fj-doc__footer` に訂正の連絡先 |
-| 社内ガイド | 誰が・いつから・何をするかをリード文に | 手順の `<ol>`、連絡先の表、禁止事項の MessageBar（error）、よくある質問の Accordion |
+| Report | Conclusion lead, period covered | Charts, tables (totals in `tfoot`), Card |
+| Proposal | What you are asking for (the decision) in the first chapter | Cost table, impact chart, a cautionary MessageBar (warning) |
+| Meeting minutes | Decisions in the first chapter; date, time and attendees in `dl.fj-doc__meta` | Action item table (status as a Badge), correction contact in `fj-doc__footer` |
+| Internal guide | Who does what, from when, in the lead | Steps as `<ol>`, contact table, a MessageBar (error) for prohibitions, FAQ Accordion |
 
-## 表
+## Tables
 
-素の `<table>` を書けば、バンドラーが Fluent の Table（`fui-Table`、`fui-TableRow`、`fui-TableCell` …）にする。
+Write a plain `<table>` and the bundler turns it into a Fluent Table (`fui-Table`, `fui-TableRow`, `fui-TableCell` …).
 
 ```html
 <table>
-  <caption>部門別の売上高</caption>
-  <thead><tr><th>部門</th><th>売上高（百万円）</th><th>計画比</th></tr></thead>
+  <caption>Revenue by division</caption>
+  <thead><tr><th>Division</th><th>Revenue (¥M)</th><th>vs. plan</th></tr></thead>
   <tbody>
-    <tr><td>法人ソリューション部</td><td>540</td><td>106%</td></tr>
+    <tr><td>Enterprise Solutions</td><td>540</td><td>106%</td></tr>
   </tbody>
-  <tfoot><tr><td>合計</td><td>1,241</td><td>104%</td></tr></tfoot>
+  <tfoot><tr><td>Total</td><td>1,241</td><td>104%</td></tr></tfoot>
 </table>
 ```
 
-- 必ず `<thead>` と `<th>` を書く。単位は見出しに書き、セルには数字だけを書く。
-- 行の高さは Fluent の Table と同じ 44px。行の多い表は `<table data-size="small">`（34px）にできる。
-- 数字だけの列は自動で右寄せになる（`fj-num`）。
-- 見出しが 1 行で 3 列以上の表は、幅 600px 以下で 1 行ずつのカードに組み替わる。各セルには見出しが `data-label` として付く。`colspan` や `rowspan` を使う表は組み替えず、横にスクロールさせる。
-- `<caption>` は表の題として表の上に出る。
+- Always write `<thead>` and `<th>`. Put units in the header and only numbers in the cells.
+- Rows are 44px tall, as in Fluent's Table. A table with many rows can use `<table data-size="small">` (34px).
+- Columns of numbers only are right-aligned automatically (`fj-num`).
+- A table with a single header row and three or more columns turns into one card per row at 600px and narrower. Each cell gets its header as `data-label`. Tables that use `colspan` or `rowspan` are not rearranged; they scroll sideways.
+- `<caption>` shows above the table as its title.
 
-## 注意と補足
+## Cautions and asides
 
-- 読み手に止まってほしい注意は MessageBar（`fui-MessageBar--warning` か `--error`）で 1 つの章に 1 つまでにする。色だけで伝えず、題（`fui-MessageBarTitle`）に「〜しないでください」のように言葉で書く。
-- 補足のまとまりは Card（`fui-Card`）に入れる。並べるときは `<div class="fj-cards">` で包む。Card に色の帯や太い片側の線を足さない。
-- よくある質問は Accordion（[components.md](components.md)）で書く。文書の中では `fui-AccordionHeader--large`（16px）にすると本文と大きさがそろう。
+- Put a caution the reader must stop at in a MessageBar (`fui-MessageBar--warning` or `--error`), at most one per chapter. Do not rely on color; say it in words in the title (`fui-MessageBarTitle`), as in "Do not …".
+- Put asides in a Card (`fui-Card`). To place several, wrap them in `<div class="fj-cards">`. Do not add a color stripe or a thick one-sided line to a Card.
+- Write FAQs as an Accordion ([components.md](components.md)). In a document, `fui-AccordionHeader--large` (16px) matches the body text size.
 
-## バンドル
+## Bundle
 
 ```sh
-node scripts/bundle.mjs --type doc --title "2026年度 上期 営業活動報告書" --input body.html --output report.html
+node scripts/bundle.mjs --type doc --title "FY2026 first-half sales report" --lang en --input body.html --output report.html
 ```
 
-## Fluent に決まりがなく、このスキルで足したこと
+## What this skill adds where Fluent has no rule
 
-- 本文の大きさと行の高さ（16px／28px）。Fluent の `body1`（14px／20px）は画面の部品の文字で、日本語の長い文章には詰まりすぎる。
-- 目次の置き方（広い画面では左の列、狭い画面では Accordion）と、読んでいる章の示し方（太字と `colorNeutralForeground1`。NavItem の選択の印のような横の棒は付けない）。
-- Accordion の見出しが 2 行に折り返したときは、上下に `spacingVerticalS` を足す。Fluent の AccordionHeader は上下の余白が 0 で高さ 44px の最小値だけなので、折り返した見出しが隣とくっつく。1 行の見出しの高さは 44px のまま変わらない。
-- 表の合計行（`tfoot`）は太字にし、上に線を引く。Fluent の Table には合計行の決まりがない。
-- Fluent の Table は列の幅を固定し、スクリプトで幅を決める（`table-layout: fixed`）。静的なページでは列の幅を中身に合わせる（`auto`）。
+- Body size and line height (16px / 28px). Fluent's `body1` (14px / 20px) is text for UI components and too tight for long Japanese text.
+- Placement of the table of contents (a left column on wide screens, an Accordion on narrow ones), and how the chapter being read is marked (bold and `colorNeutralForeground1`; no side bar like the NavItem selection mark).
+- When an Accordion heading wraps to two lines, `spacingVerticalS` is added above and below. Fluent's AccordionHeader has zero vertical padding and only a 44px minimum height, so a wrapped heading touches its neighbors. One-line headings stay 44px tall.
+- The table total row (`tfoot`) is bold with a rule above it. Fluent's Table has no rule for total rows.
+- Fluent's Table fixes column widths and sets them from script (`table-layout: fixed`). On a static page, columns size to their content (`auto`).

@@ -9,16 +9,20 @@
  *   - 0 card overflow outside slide boundaries on mobile
  *   - Desktop single-scroll check (no double scrollbar)
  *   - Install modal open/close & 7-palette switching
- * And every bundled sample (samples/<type>/sample-*.html) at 390px: 0 horizontal overflow.
- * And every carbon and fluent sample (samples/carbon/sample-*.html, samples/fluent/sample-*.html) at 1440, 768 and 390:
+ * And every bundled sample (samples/<type>/sample-*.html and samples/<type>/en/sample-*.html) at 390px: 0 horizontal overflow.
+ * And every carbon and fluent sample, Japanese and English (samples/carbon/sample-*.html, samples/carbon/en/sample-*.html,
+ * and the same under samples/fluent/) at 1440, 768 and 390:
  *   - 0 console.error / pageerror, 0 iframes, 0 horizontal overflow
  *   - multi-column grids (dashboard tiles, slide columns, form rows) in 1 column at 768px and below
  *   - every slide (1 through N) fits its 1280x720 frame on desktop and the phone width on mobile
  *   - the dashboard switcher and filter, chart data tables, and the mockup search, form and menu work
- * And the tabbed showcase of each design-system skill (samples/showcases/<skill>/index.html) at 1440 and 390:
+ *   - an English sample is <html lang="en"> and shows no Japanese text, its own or the bundler's
+ * And the tabbed showcase of each design-system skill, Japanese and English (samples/showcases/<skill>/index.html,
+ * index.en.html) at 1440 and 390:
  *   - 0 console.error / pageerror, 0 iframes, the page never scrolls, no tab overflows sideways
  *   - #slides/3 opens slide 3, arrow keys move the deck only while the slides tab is shown
  *   - the mockup search, its screens and a table-of-contents link work inside their own tab
+ *   - the page's <html lang> is its language, and the JA / EN switch (when links.json has the other page) keeps the tab
  * Google Fonts requests are answered locally with empty CSS so the audit runs offline.
  */
 
@@ -30,6 +34,40 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const showcaseHtml = path.join(rootDir, 'samples', 'showcase', 'dist', 'index.html');
+
+// What the behavior checks type and expect, per language of the sample documents.
+const FIXTURES = {
+  ja: { dept: '法人', search: '出張', newScreen: '新規申請', subject: '名古屋出張の交通費' },
+  en: { dept: 'Enterprise', search: 'trip', newScreen: 'New request', subject: 'Train fare for Nagoya trip' },
+};
+
+// Kana and kanji: an English document shows none, in its text or in the labels a screen reader reads,
+// outside a part marked lang="ja".
+const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+async function japaneseLeft(page, root = 'html') {
+  return page.evaluate(
+    ([selector, source]) => {
+      const re = new RegExp(source);
+      const el = document.querySelector(selector);
+      const found = [];
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        // A part marked as Japanese (the language switch names Japanese in Japanese) is fine.
+        if (n.parentElement.closest('script, style') || n.parentElement.closest('[lang]').lang.startsWith('ja')) continue;
+        if (re.test(n.textContent)) found.push(n.textContent.trim().slice(0, 40));
+      }
+      for (const node of el.querySelectorAll('[aria-label], [aria-roledescription], [title], [placeholder], [alt]')) {
+        if (node.closest('[lang]').lang.startsWith('ja')) continue;
+        for (const name of ['aria-label', 'aria-roledescription', 'title', 'placeholder', 'alt']) {
+          const value = node.getAttribute(name);
+          if (value && re.test(value)) found.push(`${name}="${value.slice(0, 40)}"`);
+        }
+      }
+      return found.slice(0, 3);
+    },
+    [root, JAPANESE.source],
+  );
+}
 
 function loadPlaywright() {
   const require = createRequire(import.meta.url);
@@ -174,8 +212,9 @@ async function auditSamples(browser) {
     .filter((entry) => entry.isDirectory())
     .flatMap((dir) =>
       fs
-        .readdirSync(path.join(rootDir, 'samples', dir.name))
-        .filter((name) => /^sample-.+\.html$/.test(name))
+        .readdirSync(path.join(rootDir, 'samples', dir.name), { withFileTypes: true })
+        .flatMap((entry) => (entry.isDirectory() && entry.name === 'en' ? fs.readdirSync(path.join(rootDir, 'samples', dir.name, 'en')).map((name) => path.join('en', name)) : [entry.name]))
+        .filter((name) => /^sample-.+\.html$/.test(path.basename(name)))
         .map((name) => path.join(rootDir, 'samples', dir.name, name)),
     );
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
@@ -189,14 +228,30 @@ async function auditSamples(browser) {
       docW <= vw,
       `[mobile-390] ${path.relative(rootDir, file)}: horizontal overflow (scrollWidth=${docW} > clientWidth=${vw})`,
     );
+    // A mockup shows one screen at a time, so each of its other screens (the request form, its
+    // button set, the settings) is opened through the hash and checked for overflow too.
+    const screens = await page.evaluate(() => [...document.querySelectorAll('[data-screen]')].map((s) => s.id).filter(Boolean));
+    for (const id of screens) {
+      const overflow = await page.evaluate(async (screenId) => {
+        location.hash = `#${screenId}`;
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const shown = !document.getElementById(screenId).hidden;
+        return { shown, docW: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth };
+      }, id);
+      assertCheck(overflow.shown, `[mobile-390] ${path.relative(rootDir, file)}#${id}: the screen does not open from its hash`);
+      assertCheck(
+        overflow.docW <= overflow.vw,
+        `[mobile-390] ${path.relative(rootDir, file)}#${id}: horizontal overflow (scrollWidth=${overflow.docW} > clientWidth=${overflow.vw})`,
+      );
+    }
   }
   await page.close();
   console.log(`OK: [mobile-390] audited ${files.length} bundled samples`);
 }
 
 // The design-system skills (carbon, fluent) share one audit. Each entry names its samples folder,
-// its class prefix and the parts its behavior checks click.
-const DESIGN_SYSTEMS = [
+// its class prefix and the parts its behavior checks click; each runs in Japanese and in English.
+const DESIGN_SYSTEM_SKILLS = [
   {
     name: 'carbon',
     dir: path.join(rootDir, 'samples', 'carbon'),
@@ -226,6 +281,10 @@ const DESIGN_SYSTEMS = [
     },
   },
 ];
+const DESIGN_SYSTEMS = DESIGN_SYSTEM_SKILLS.flatMap((ds) => [
+  { ...ds, lang: 'ja' },
+  { ...ds, name: `${ds.name} en`, lang: 'en', dir: path.join(ds.dir, 'en') },
+]);
 
 async function samplePage(browser, file, options) {
   const page = await browser.newPage({ deviceScaleFactor: 1, ...options });
@@ -281,7 +340,7 @@ async function slideOverflow(page, ds, index) {
 }
 
 async function auditDesignSystem(browser, ds) {
-  const files = fs.readdirSync(ds.dir).filter((name) => /^sample-.+\.html$/.test(name));
+  const files = fs.existsSync(ds.dir) ? fs.readdirSync(ds.dir).filter((name) => /^sample-.+\.html$/.test(name)) : [];
   assertCheck(files.length >= 8, `[${ds.name}] expected >= 8 samples, found ${files.length}`);
   const viewports = [
     ['desktop-1440', { viewport: { width: 1440, height: 900 } }],
@@ -297,6 +356,14 @@ async function auditDesignSystem(browser, ds) {
       const layout = await sampleLayout(page, ds);
       assertCheck(layout.iframes === 0, `${tag}: ${layout.iframes} iframes`);
       assertCheck(layout.docW <= layout.vw, `${tag}: horizontal overflow (scrollWidth=${layout.docW} > clientWidth=${layout.vw})`);
+      if (label === 'desktop-1440') {
+        const lang = await page.evaluate(() => document.documentElement.lang);
+        assertCheck(lang === ds.lang, `${tag}: <html lang="${lang}">, expected ${ds.lang}`);
+        if (ds.lang !== 'ja') {
+          const left = await japaneseLeft(page);
+          assertCheck(!left.length, `${tag}: Japanese text in an English document: ${left.join(' | ')}`);
+        }
+      }
       if (options.viewport.width <= 768) {
         for (const grid of layout.grids) assertCheck(grid.columns <= 1, `${tag}: ${grid.name} has ${grid.columns} columns at ${options.viewport.width}px`);
       }
@@ -345,6 +412,7 @@ async function auditDesignSystem(browser, ds) {
 }
 
 async function sampleBehavior(page, ds, name, tag) {
+  const fx = FIXTURES[ds.lang];
   const toggle = page.locator('[data-table-toggle]:visible').first();
   if (await toggle.count()) {
     await toggle.click();
@@ -352,20 +420,20 @@ async function sampleBehavior(page, ds, name, tag) {
       const table = document.getElementById(button.getAttribute('aria-controls'));
       return button.getAttribute('aria-expanded') === 'true' && !table.classList.contains(hidden);
     }, ds.hidden);
-    assertCheck(shown, `${tag}: the データ表 button does not show the chart's table`);
+    assertCheck(shown, `${tag}: the data table button does not show the chart's table`);
   }
   if (name.startsWith('sample-dashboard')) {
     await page.click(ds.switcher);
     const switched = await page.evaluate(() => !document.getElementById('trend-month').checkVisibility() && document.getElementById('trend-quarter').checkVisibility());
     assertCheck(switched, `${tag}: the month / quarter switcher does not swap the panels`);
-    await page.selectOption('#dept', '法人');
+    await page.selectOption('#dept', fx.dept);
     const rows = await page.evaluate(() => [...document.querySelectorAll('#people tr')].filter((row) => !row.hidden).length);
     assertCheck(rows === 2, `${tag}: the department filter shows ${rows} rows, expected 2`);
   }
   if (name === 'sample-mockup.html') {
-    await page.fill('#search', '出張');
+    await page.fill('#search', fx.search);
     const found = await page.evaluate(() => [...document.querySelectorAll('#rows tr')].filter((row) => !row.hidden).length);
-    assertCheck(found === 2, `${tag}: searching 出張 shows ${found} rows, expected 2`);
+    assertCheck(found === 2, `${tag}: searching ${fx.search} shows ${found} rows, expected 2`);
     await page.fill('#search', '');
     if (await page.locator('[data-screen]').count()) {
       // Every link goes somewhere, and every menu item opens its own screen and marks itself current.
@@ -397,7 +465,7 @@ async function sampleBehavior(page, ds, name, tag) {
     await page.click('#form [type="submit"]');
     const invalid = await page.evaluate(() => ['subject', 'amount'].every((id) => document.getElementById(`${id}-error`).checkVisibility()));
     assertCheck(invalid, `${tag}: an empty form does not show both errors`);
-    await page.fill('#subject', '名古屋出張の交通費');
+    await page.fill('#subject', fx.subject);
     await page.fill('#amount', '12800');
     await page.click('#form [type="submit"]');
     await page.waitForTimeout(30);
@@ -406,13 +474,21 @@ async function sampleBehavior(page, ds, name, tag) {
       notice: document.getElementById('notice').checkVisibility(),
       first: document.querySelector('#rows tr td:nth-child(2)')?.textContent,
     }));
-    assertCheck(added.list && added.notice && added.first === '名古屋出張の交通費', `${tag}: submitting the form does not add the row (${JSON.stringify(added)})`);
+    assertCheck(added.list && added.notice && added.first === fx.subject, `${tag}: submitting the form does not add the row (${JSON.stringify(added)})`);
   }
 }
 
-const SHOWCASES = ['carbon', 'fluent', 'dads'].map((name) => ({ name, file: path.join(rootDir, 'samples', 'showcases', name, 'index.html') }));
+const SHOWCASES = ['carbon', 'fluent', 'dads'].flatMap((name) => [
+  { name, lang: 'ja', file: path.join(rootDir, 'samples', 'showcases', name, 'index.html') },
+  { name: `${name} en`, lang: 'en', file: path.join(rootDir, 'samples', 'showcases', name, 'index.en.html') },
+]);
 
 async function auditShowcase(browser, sc) {
+  if (!fs.existsSync(sc.file)) {
+    assertCheck(false, `[showcase ${sc.name}] ${path.relative(rootDir, sc.file)} is not built (run npm run build:samples once every sample exists)`);
+    return;
+  }
+  const fx = FIXTURES[sc.lang];
   const viewports = [
     ['desktop-1440', { viewport: { width: 1440, height: 900 } }],
     ['mobile-390', { viewport: { width: 390, height: 844 }, isMobile: true }],
@@ -430,6 +506,12 @@ async function auditShowcase(browser, sc) {
     const counter = () => page.evaluate(() => document.querySelector('[data-sc-panel="slides"] [data-slide-counter]')?.textContent.trim());
     assertCheck((await counter())?.startsWith('3 /'), `${tag}: #slides/3 shows ${await counter()}`);
     assertCheck((await page.locator('iframe').count()) === 0, `${tag}: has iframes`);
+    const lang = await page.evaluate(() => document.documentElement.lang);
+    assertCheck(lang === sc.lang, `${tag}: <html lang="${lang}">, expected ${sc.lang}`);
+    if (sc.lang !== 'ja') {
+      const left = await japaneseLeft(page, '.sc-chrome');
+      assertCheck(!left.length, `${tag}: Japanese text in the English page's header: ${left.join(' | ')}`);
+    }
     await page.evaluate(() => {
       location.hash = '#slides/5';
     });
@@ -452,6 +534,10 @@ async function auditShowcase(browser, sc) {
       assertCheck(state.shown && state.hash.startsWith(`#${tab}`), `${tag} ${tab}: tab not shown (${state.hash})`);
       assertCheck(state.inner <= 0 && state.docW <= 0, `${tag} ${tab}: horizontal overflow (${state.inner}, ${state.docW})`);
       assertCheck(state.docH <= 0, `${tag} ${tab}: the page itself scrolls (double scroll)`);
+      // The language switch and the skill switch go to the same tab of the other page.
+      const links = await page.$$eval('[data-sc-link]', (list) => list.map((a) => a.getAttribute('href')));
+      const stale = links.filter((href) => !new URL(href).hash.startsWith(`#${tab}`));
+      assertCheck(!stale.length, `${tag} ${tab}: switch links do not keep the tab: ${stale.join(', ')}`);
     }
 
     if (!options.isMobile) {
@@ -471,16 +557,16 @@ async function auditShowcase(browser, sc) {
     }
 
     await page.click('[data-sc-tab="mockup"]');
-    await page.locator('[data-sc-panel="mockup"] input[id$="search"]').fill('出張');
+    await page.locator('[data-sc-panel="mockup"] input[id$="search"]').fill(fx.search);
     const found = await page.evaluate(() => [...document.querySelectorAll('[data-sc-panel="mockup"] :is(#rows, #mockup--rows) tr')].filter((row) => !row.hidden).length);
-    assertCheck(found === 2, `${tag}: mockup search for 出張 shows ${found} rows, expected 2`);
+    assertCheck(found === 2, `${tag}: mockup search for ${fx.search} shows ${found} rows, expected 2`);
     // The mockup's own screens switch inside its tab, and the URL names the screen.
     await page.locator('[data-sc-panel="mockup"] a[href="#screen-new"]').click();
     const screen = await page.evaluate(() => ({
       hash: location.hash,
       heading: [...document.querySelectorAll('[data-sc-panel="mockup"] [data-screen]')].find((s) => !s.hidden)?.querySelector('h1')?.textContent,
     }));
-    assertCheck(screen.hash === '#mockup/screen-new' && screen.heading === '新規申請', `${tag}: the mockup's 新規申請 link does not open its screen (${JSON.stringify(screen)})`);
+    assertCheck(screen.hash === '#mockup/screen-new' && screen.heading?.trim() === fx.newScreen, `${tag}: the mockup's ${fx.newScreen} link does not open its screen (${JSON.stringify(screen)})`);
     await page.locator('[data-sc-panel="mockup"] [data-screen]:not([hidden]) a[href="#screen-requests"]').first().click();
     // A drawer opened as a modal dialog stays inside the mockup's tab, not over the showcase's header.
     const opener = page.locator('[data-sc-panel="mockup"] [aria-haspopup="dialog"]:visible');
@@ -541,7 +627,7 @@ async function auditShowcase(browser, sc) {
     }
 
     await page.click('.sc-use');
-    assertCheck(await page.locator('.sc-dialog').isVisible(), `${tag}: このスキルを使う does not open the dialog`);
+    assertCheck(await page.locator('.sc-dialog').isVisible(), `${tag}: the use-this-skill button does not open the dialog`);
     await page.click('.sc-close');
     assertCheck(!(await page.locator('.sc-dialog').isVisible()), `${tag}: the dialog does not close`);
 

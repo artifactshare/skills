@@ -8,6 +8,14 @@
   line-height: var(--cds-body-02-line-height);
 }
 
+/* The main column spans 10 of 16 grid columns, about 115 Latin characters a line. In a page in any
+   other language than Japanese, running text keeps to about 70 characters (tables and charts keep
+   the full column) and avoids a lone last word. */
+.cj-doc:not(:lang(ja)) :where(p:not([class*="cds--"]):not(.cds--chart-holder p), .cds--list__item, .cj-doc__lead) {
+  max-inline-size: 34em;
+  text-wrap: pretty;
+}
+
 .cj-doc-grid {
   padding-block: var(--cds-spacing-09) var(--cds-spacing-12);
 }
@@ -55,9 +63,10 @@
   line-height: var(--cds-label-01-line-height);
 }
 
+/* A value such as the attendee list can wrap, so it takes body-01's leading, not the compact one. */
 .cj-doc__meta dd {
-  font-size: var(--cds-body-compact-01-font-size);
-  line-height: var(--cds-body-compact-01-line-height);
+  font-size: var(--cds-body-01-font-size);
+  line-height: var(--cds-body-01-line-height);
 }
 
 .cj-section + .cj-section {

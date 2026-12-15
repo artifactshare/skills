@@ -1,7 +1,7 @@
 /**
  * The design-system-agnostic half of the static charts, shared by the skills (src/shared/, copied
  * into each skill's scripts/shared/): reading `<div data-chart="kind"><script type="application/json">`
- * blocks, Japanese number formatting (万 / 億 on axes), tick steps, label widths, and SVG geometry
+ * blocks, number formatting (万 / 億 on Japanese axes, K / M / B on others), tick steps, label widths, and SVG geometry
  * helpers. How a chart looks stays in each skill's charts.mjs.
  */
 
@@ -13,9 +13,16 @@ export function formatNumber(value, { unit = '', decimals } = {}) {
   return `${text.replace('-', '−')}${unit}`;
 }
 
-/** Axis ticks: Japanese 万 / 億 for long numbers, so a phone-width axis stays narrow. */
-export function formatTick(value, top) {
+/** Axis ticks: 万 / 億 (Japanese) or K / M / B (other languages) for long numbers, so a phone-width axis stays narrow. */
+export function formatTick(value, top, lang = 'ja') {
   const abs = Math.abs(top);
+  const short = (scale, suffix) => `${formatNumber(value / scale, { decimals: value % scale ? 1 : 0 })}${suffix}`;
+  if (!/^ja\b/i.test(lang)) {
+    if (abs >= 1e9) return short(1e9, 'B');
+    if (abs >= 1e6) return short(1e6, 'M');
+    if (abs >= 1e4) return short(1e3, 'K');
+    return formatNumber(value, { decimals: Number.isInteger(value) ? 0 : 1 });
+  }
   if (abs >= 1e9) return `${formatNumber(value / 1e8, { decimals: value % 1e8 ? 1 : 0 })}億`;
   if (abs >= 1e5) return `${formatNumber(value / 1e4, { decimals: value % 1e4 ? 1 : 0 })}万`;
   return formatNumber(value, { decimals: Number.isInteger(value) ? 0 : 1 });
@@ -56,9 +63,20 @@ export const num = (n) => Number(n.toFixed(2));
 
 /** `series: [{ name, values }]`, values as numbers (null and text become NaN, a gap). */
 // The data table's value column, when the chart does not name it: from the unit (件 → 件数,
-// 円 → 金額, % → 割合), not a bare 値.
-export function valueTitle(spec, unit = spec.unit ?? '') {
+// 円 → 金額, % → 割合; in English yen → Amount, % → Percent), not a bare 値 / Value.
+export function valueTitle(spec, unit = spec.unit ?? '', lang = 'ja') {
   if (spec.valueTitle) return spec.valueTitle;
+  if (!/^ja\b/i.test(lang)) {
+    const u = unit.toLowerCase();
+    if (u === '%') return 'Percent';
+    if (/[¥$€£円]|yen|jpy|usd/.test(u)) return 'Amount';
+    if (/^(h|hr|hrs|hours?)$|時間/.test(u)) return 'Hours';
+    if (/^(min|mins|minutes?)$|^分$/.test(u)) return 'Minutes';
+    if (/^(d|days?)$|^日$/.test(u)) return 'Days';
+    if (/people|persons?|staff|users?|^人$/.test(u)) return 'People';
+    if (/^件$|件数|cases?|items?|count|tickets?|requests?/.test(u)) return 'Count';
+    return 'Value';
+  }
   if (/^件$|件数/.test(unit)) return '件数';
   if (/円$/.test(unit)) return '金額';
   if (unit === '%') return '割合';

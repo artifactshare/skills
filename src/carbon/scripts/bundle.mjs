@@ -7,7 +7,10 @@
  *
  * Usage:
  *   node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html
- *     [--title "..."] [--theme white|g10|g90|g100] [--fonts google|none] [--script behavior.js]
+ *     [--title "..."] [--theme white|g10|g90|g100] [--fonts google|none] [--script behavior.js] [--lang ja|en]
+ *
+ * --lang (default ja) is the document's language: it goes to <html lang>, and the words the
+ * bundler writes itself (contents, deck controls, chart tables) are Japanese for ja, English otherwise.
  *
  * The body is plain HTML with official Carbon classes. The bundler draws icons and charts,
  * turns tables into Carbon data tables, lays out the document type, keeps only the CSS rules
@@ -21,6 +24,7 @@ import { expandCharts } from './charts.mjs';
 import { classifyLists, expandIcons, layoutDoc, processTables } from './markup.mjs';
 import { authorCss, commonSlop, shadowBlurs } from './shared/anti-slop.mjs';
 import { kb, parseArgs, runIfMain } from './shared/cli.mjs';
+import { checkLang, isJapanese, words } from './shared/i18n.mjs';
 import { parseCss, shakeCss, stylesheetClasses } from './shared/css.mjs';
 import { escapeHtml, layoutSlides as layoutSharedSlides, usedClasses } from './shared/html.mjs';
 
@@ -31,11 +35,15 @@ export const TYPES = ['doc', 'dashboard', 'slides', 'mockup'];
 export const THEMES = ['white', 'g10', 'g90', 'g100'];
 const FONTS = ['google', 'none'];
 
-const GOOGLE_FONTS = [
-  '<link rel="preconnect" href="https://fonts.googleapis.com" />',
-  '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans+Condensed:wght@400;600&amp;family=IBM+Plex+Sans+JP:wght@300;400;600&amp;family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap" />',
-];
+// IBM Plex Sans JP is a large download, so only a Japanese page asks for it.
+function googleFonts(lang) {
+  const families = ['IBM+Plex+Mono:wght@400;600', 'IBM+Plex+Sans+Condensed:wght@400;600', ...(isJapanese(lang) ? ['IBM+Plex+Sans+JP:wght@300;400;600'] : []), 'IBM+Plex+Sans:wght@300;400;600'];
+  return [
+    '<link rel="preconnect" href="https://fonts.googleapis.com" />',
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />',
+    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&amp;')}&amp;display=swap" />`,
+  ];
+}
 
 // Classes the runtime adds after load, kept when the component that receives them is on the page.
 const RUNTIME_CLASSES = {
@@ -115,8 +123,8 @@ const DS = {
  * Warnings about the author's body HTML and script: decoration Carbon does not use, status shown
  * by color alone, classes that are not Carbon or cj, and markup the bundler cannot draw.
  */
-export function antiSlop(body, { type, script = '', known }) {
-  const out = commonSlop(body, { type, script, known, ds: DS });
+export function antiSlop(body, { type, script = '', known, lang = 'ja' }) {
+  const out = commonSlop(body, { type, script, known, ds: DS, lang });
   const { css } = authorCss(body, script);
   for (const m of css.matchAll(/box-shadow\s*:\s*([^;"]+)/gi)) {
     if (shadowBlurs(m[1]).some((blur) => blur >= 16)) out.push(`heavy shadow "${m[1].trim()}": Carbon uses no blur of 16px or more`);
@@ -132,19 +140,19 @@ export function antiSlop(body, { type, script = '', known }) {
   return out;
 }
 
-const DECK_NAV = (total) =>
+const DECK_NAV = (t) => (total) =>
   [
-    '<nav class="cj-deck__nav" aria-label="スライドの操作">',
-    `<div class="cds--progress-bar cds--progress-bar--small cj-deck__progress"><div class="cds--progress-bar__track" role="progressbar" aria-label="スライドの位置" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="1"><div class="cds--progress-bar__bar" data-slide-progress></div></div></div>`,
-    '<button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="前のスライド" data-slide-prev><svg data-icon="chevron--left" width="16" height="16" class="cds--btn__icon"></svg></button>',
+    `<nav class="cj-deck__nav" aria-label="${escapeHtml(t.deckNav)}">`,
+    `<div class="cds--progress-bar cds--progress-bar--small cj-deck__progress"><div class="cds--progress-bar__track" role="progressbar" aria-label="${escapeHtml(t.deckPosition)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="1"><div class="cds--progress-bar__bar" data-slide-progress></div></div></div>`,
+    `<button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="${escapeHtml(t.prevSlide)}" data-slide-prev><svg data-icon="chevron--left" width="16" height="16" class="cds--btn__icon"></svg></button>`,
     `<span class="cj-deck__counter" data-slide-counter aria-live="polite">1 / ${total}</span>`,
-    '<button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="次のスライド" data-slide-next><svg data-icon="chevron--right" width="16" height="16" class="cds--btn__icon"></svg></button>',
+    `<button type="button" class="cds--btn cds--btn--ghost cds--btn--md cds--btn--icon-only" aria-label="${escapeHtml(t.nextSlide)}" data-slide-next><svg data-icon="chevron--right" width="16" height="16" class="cds--btn__icon"></svg></button>`,
     '</nav>',
   ].join('');
 
 /** Number each slide, give it a footer, wrap the slides in a deck and add the deck controls. */
-export function layoutSlides(html, title) {
-  return layoutSharedSlides(html, title, { prefix: 'cj', nav: DECK_NAV });
+export function layoutSlides(html, title, t = words('ja')) {
+  return layoutSharedSlides(html, title, { prefix: 'cj', nav: DECK_NAV(t), slideLabel: t.slide });
 }
 
 function runtimeClasses(classes, script) {
@@ -158,22 +166,25 @@ function runtimeClasses(classes, script) {
 /**
  * Build one HTML document. Returns the HTML, the warnings, and the sizes of the page and its CSS.
  */
-export function bundle({ type = 'doc', theme = 'white', title = '文書', body, script = '', fonts = 'google' }) {
+export function bundle({ type = 'doc', theme = 'white', title, body, script = '', fonts = 'google', lang = 'ja' }) {
+  checkLang(lang);
+  const t = words(lang);
+  title ??= t.title;
   if (!TYPES.includes(type)) throw new Error(`--type must be one of ${TYPES.join(', ')}`);
   if (!THEMES.includes(theme)) throw new Error(`--theme must be one of ${THEMES.join(', ')}`);
   if (!FONTS.includes(fonts)) throw new Error(`--fonts must be one of ${FONTS.join(', ')}`);
   const assets = loadAssets();
-  const warnings = antiSlop(body, { type, script, known: assets.known });
+  const warnings = antiSlop(body, { type, script, known: assets.known, lang });
 
   let html = body;
   if (type === 'doc' && !/<main\b[^>]*\bcj-doc\b/.test(html)) html = `<main class="cj-doc">${html}</main>`;
   html = classifyLists(html);
-  html = processTables(html);
-  const charts = expandCharts(html, { type, theme, palettes: assets.palettes });
+  html = processTables(html, t);
+  const charts = expandCharts(html, { type, theme, palettes: assets.palettes, lang });
   html = charts.html;
   warnings.push(...charts.problems.map((p) => `chart: ${p}`));
-  if (type === 'doc') html = layoutDoc(html);
-  if (type === 'slides') html = layoutSlides(html, title);
+  if (type === 'doc') html = layoutDoc(html, t);
+  if (type === 'slides') html = layoutSlides(html, title, t);
   const icons = expandIcons(html, assets.icons);
   html = icons.html;
   warnings.push(...icons.problems.map((p) => `icon: ${p}`));
@@ -185,13 +196,13 @@ export function bundle({ type = 'doc', theme = 'white', title = '文書', body, 
   const css = shakeCss(sheets, { classes, theme, themeAttribute: 'data-carbon-theme', pageText: html + script }).filter(Boolean).join('\n');
 
   const doc = `<!doctype html>
-<html lang="ja" class="cds--${theme}">
+<html lang="${escapeHtml(lang)}" class="cds--${theme}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="${theme === 'g90' || theme === 'g100' ? 'dark' : 'light'}" />
 <title>${escapeHtml(title)}</title>
-${fonts === 'google' ? `${GOOGLE_FONTS.join('\n')}\n` : ''}<style>
+${fonts === 'google' ? `${googleFonts(lang).join('\n')}\n` : ''}<style>
 /* IBM Carbon Design System: @carbon/styles and @carbon/charts (Apache-2.0), only the rules this page uses. */
 ${css}
 </style>
@@ -209,12 +220,12 @@ ${script ? `<script>\n${script}\n</script>\n` : ''}</body>
   return { html: doc, warnings, bytes: Buffer.byteLength(doc), cssBytes: Buffer.byteLength(css) };
 }
 
-const USAGE = 'Usage: node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html [--title "…"] [--theme white|g10|g90|g100] [--fonts google|none] [--script behavior.js]';
+const USAGE = 'Usage: node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html [--title "…"] [--theme white|g10|g90|g100] [--fonts google|none] [--script behavior.js] [--lang ja|en]';
 
 function main() {
   let args;
   try {
-    args = parseArgs(process.argv.slice(2), { type: 'doc', theme: 'white', title: '文書', fonts: 'google', input: '', output: '', script: '' }, ['input', 'output']);
+    args = parseArgs(process.argv.slice(2), { type: 'doc', theme: 'white', title: '', fonts: 'google', input: '', output: '', script: '', lang: 'ja' }, ['input', 'output']);
   } catch (err) {
     console.error(`${err.message}\n${USAGE}`);
     process.exit(1);
@@ -222,8 +233,9 @@ function main() {
   const result = bundle({
     type: args.type,
     theme: args.theme,
-    title: args.title,
+    title: args.title || undefined,
     fonts: args.fonts,
+    lang: args.lang,
     body: fs.readFileSync(args.input, 'utf8'),
     script: args.script ? fs.readFileSync(args.script, 'utf8') : '',
   });

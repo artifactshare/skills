@@ -59,7 +59,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;

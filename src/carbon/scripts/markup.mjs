@@ -5,6 +5,7 @@
  */
 
 import { addClass, attr, escapeHtml, expandIcons as expandSharedIcons, numberSections, processTables as processSharedTables } from './shared/html.mjs';
+import { words } from './shared/i18n.mjs';
 
 /**
  * `<svg data-icon="warning--filled" width="20" height="20" class="…"></svg>` becomes the official
@@ -26,15 +27,15 @@ const TABLE = {
 };
 
 /** Give every top-level <table> the Carbon data table classes and a keyboard-scrollable region. */
-export function processTables(html) {
-  return processSharedTables(html, TABLE);
+export function processTables(html, t = words('ja')) {
+  return processSharedTables(html, TABLE, t.table);
 }
 
 /**
  * Document layout on the Carbon 2x Grid. With two or more `section.cj-section > h2`, a sticky
  * contents column sits on the left from the lg breakpoint and an accordion holds it below lg.
  */
-export function layoutDoc(html) {
+export function layoutDoc(html, t = words('ja')) {
   const { html: withIds, sections } = numberSections(html, 'cj-section');
   const toc = sections.length >= 2;
   const mainCols = toc
@@ -43,8 +44,8 @@ export function layoutDoc(html) {
   let out = withIds.replace(/<main\b[^>]*class="[^"]*\bcj-doc\b[^"]*"[^>]*>/, (tag) => addClass(tag, ...mainCols.split(' ')));
   if (!toc) return out.replace(/(<main\b[^>]*\bcj-doc\b[^>]*>)([\s\S]*<\/main>)/, '<div class="cds--css-grid cj-doc-grid">$1$2</div>');
   const links = sections.map(({ id, text }) => `<li class="cj-toc__item"><a class="cds--link" href="#${id}">${escapeHtml(text)}</a></li>`).join('');
-  const nav = `<nav class="cj-toc cds--css-grid-column cds--lg:col-span-4" aria-label="目次"><p class="cj-toc__title">目次</p><ol class="cj-toc__list">${links}</ol></nav>`;
-  const accordion = `<ul class="cds--accordion cds--accordion--end cj-toc-accordion"><li class="cds--accordion__item"><button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="cj-toc-panel"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">目次</div></button><div class="cds--accordion__wrapper"><div id="cj-toc-panel" class="cds--accordion__content"><ol class="cj-toc__list">${links}</ol></div></div></li></ul>`;
+  const nav = `<nav class="cj-toc cds--css-grid-column cds--lg:col-span-4" aria-label="${escapeHtml(t.toc)}"><p class="cj-toc__title">${escapeHtml(t.toc)}</p><ol class="cj-toc__list">${links}</ol></nav>`;
+  const accordion = `<ul class="cds--accordion cds--accordion--end cj-toc-accordion"><li class="cds--accordion__item"><button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="cj-toc-panel"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">${escapeHtml(t.toc)}</div></button><div class="cds--accordion__wrapper"><div id="cj-toc-panel" class="cds--accordion__content"><ol class="cj-toc__list">${links}</ol></div></div></li></ul>`;
   out = out.replace(/(<header\b[^>]*class="[^"]*\bcj-doc__header\b[^"]*"[^>]*>[\s\S]*?<\/header>)/, `$1${accordion}`);
   return out.replace(/(<main\b[^>]*\bcj-doc\b[^>]*>)([\s\S]*<\/main>)/, `<div class="cds--css-grid cj-doc-grid">${nav}$1$2</div>`);
 }

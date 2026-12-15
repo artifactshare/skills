@@ -4,6 +4,7 @@
  */
 
 import { addClass, attr, escapeHtml, mapElements, numberSections, processTables as processSharedTables, stripTags } from './shared/html.mjs';
+import { words } from './shared/i18n.mjs';
 
 // ---- icons --------------------------------------------------------------------------------------
 
@@ -149,7 +150,7 @@ function wrapLooseText(part) {
  * divider, MessageBar and Field validation icons, PresenceBadge icons, Avatar initials, and the
  * reserved-space copy of each tab label. Text beside an icon in a Button or Badge goes in a <span>.
  */
-export function fillSlots(html) {
+export function fillSlots(html, t = words('ja')) {
   let out = html;
   for (const tag of ['button', 'a']) out = mapElements(out, tag, 'fui-Button', wrapLooseText);
   for (const tag of ['span', 'div']) out = mapElements(out, tag, 'fui-Badge', wrapLooseText);
@@ -170,7 +171,7 @@ export function fillSlots(html) {
   out = out.replace(EMPTY('fui-PresenceBadge'), (m, open, tag, close) => {
     const status = open.match(/\bfui-PresenceBadge--([a-z-]+)\b/)?.[1];
     const name = PRESENCE_ICON[status] ?? PRESENCE_ICON.available;
-    const label = attr(open, 'aria-label') ? open : open.replace(/>$/, ' role="img" aria-label="在席状況">');
+    const label = attr(open, 'aria-label') ? open : open.replace(/>$/, ` role="img" aria-label="${escapeHtml(t.presence)}">`);
     return `${label}${icon(name)}${close}`;
   });
   out = out.replace(/(<span\b[^>]*class="[^"]*\bfui-Avatar\b[^"]*"[^>]*>)\s*(<\/span>)/g, (m, open, close) => {
@@ -205,8 +206,8 @@ const TABLE = {
  * keyboard-scrollable region. `<table data-size="small">` uses the small rows (34px), as
  * `<Table size="small">` does.
  */
-export function processTables(html) {
-  const out = processSharedTables(html, TABLE);
+export function processTables(html, t = words('ja')) {
+  const out = processSharedTables(html, TABLE, t.table);
   return out.replace(/<table\b[^>]*\bdata-size="(small|extra-small)"[^>]*>[\s\S]*?<\/table>/g, (table, size) =>
     table.replace(/class="([^"]*)\b(fui-TableRow|fui-TableCell)\b(?!-)/g, (m, before, name) => `class="${before}${name} ${name}--${size}`),
   );
@@ -219,14 +220,14 @@ export function processTables(html) {
  * a sticky list of links beside the text on wide screens, and a Fluent Accordion under the header
  * on narrower ones.
  */
-export function layoutDoc(html) {
+export function layoutDoc(html, t = words('ja')) {
   const { html: withIds, sections } = numberSections(html, 'fj-section');
   if (sections.length < 2) return withIds.replace(/(<main\b[^>]*\bfj-doc\b[^>]*>[\s\S]*<\/main>)/, '<div class="fj-doc-layout">$1</div>');
   const links = sections.map(({ id, text }) => `<li><a class="fui-Link fui-Link--subtle" href="#${id}">${escapeHtml(text)}</a></li>`).join('');
-  const nav = `<nav class="fj-toc" aria-label="目次"><p class="fj-toc__title">目次</p><ol class="fj-toc__list">${links}</ol></nav>`;
+  const nav = `<nav class="fj-toc" aria-label="${escapeHtml(t.toc)}"><p class="fj-toc__title">${escapeHtml(t.toc)}</p><ol class="fj-toc__list">${links}</ol></nav>`;
   const accordion = [
     '<div class="fui-Accordion fj-toc-accordion"><div class="fui-AccordionItem">',
-    '<div class="fui-AccordionHeader" role="heading" aria-level="2"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="fj-toc-panel"><span class="fui-AccordionHeader__expandIcon"></span>目次</button></div>',
+    `<div class="fui-AccordionHeader" role="heading" aria-level="2"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="fj-toc-panel"><span class="fui-AccordionHeader__expandIcon"></span>${escapeHtml(t.toc)}</button></div>`,
     `<div class="fui-AccordionPanel" id="fj-toc-panel" role="region" hidden><ol class="fj-toc__list">${links}</ol></div>`,
     '</div></div>',
   ].join('');

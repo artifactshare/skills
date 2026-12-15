@@ -28,6 +28,7 @@
 
 import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, tickStep, valueTitle } from './shared/chart-data.mjs';
 import { escapeHtml as esc } from './shared/html.mjs';
+import { words } from './shared/i18n.mjs';
 
 export { formatNumber };
 
@@ -78,40 +79,40 @@ function swatch(color, line = false) {
   return `<svg class="fj-legend__shape" width="14" height="${h}" aria-hidden="true"><rect x="0" y="0" width="14" height="${h}" fill="${color}"></rect></svg>`;
 }
 
-function legends(items, { centered = false } = {}) {
+function legends(items, t, { centered = false } = {}) {
   if (items.length < 2) return '';
   const list = items.map(({ name, color, line }) => `<div class="fj-legend" role="listitem">${swatch(color, line)}<span class="fj-legend__text">${esc(name)}</span></div>`).join('');
-  return `<div class="fj-legends${centered ? ' fj-legends--centered' : ''}" role="list" aria-label="凡例">${list}</div>`;
+  return `<div class="fj-legends${centered ? ' fj-legends--centered' : ''}" role="list" aria-label="${esc(t.legend)}">${list}</div>`;
 }
 
-function dataTable(id, caption, head, rows) {
+function dataTable(id, caption, head, rows, t) {
   const th = head.map((h, i) => `<th${i ? ' class="fj-num"' : ''}>${esc(h)}</th>`).join('');
   const body = rows.map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
-  return `<div class="fj-chart__table fj-visually-hidden" id="${id}-table"><table data-size="small"><caption class="fj-visually-hidden">「${esc(caption)}」のデータ</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="fj-chart__table fj-visually-hidden" id="${id}-table"><table data-size="small"><caption class="fj-visually-hidden">${esc(t.dataOf(caption))}</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
-function seriesTable(id, spec, labels, series, unit) {
-  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || valueTitle(spec))];
+function seriesTable(id, spec, labels, series, unit, ctx) {
+  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || valueTitle(spec, spec.unit ?? '', ctx.lang))];
   const rows = labels.map((label, i) => [label, ...series.map((s) => formatNumber(s.values[i], { unit: s.unit ?? unit, decimals: spec.decimals }))]);
-  return dataTable(id, spec.title ?? 'グラフ', head, rows);
+  return dataTable(id, spec.title ?? ctx.t.chart, head, rows, ctx.t);
 }
 
 function frame({ id, spec, ctx, kind, body, legendHtml = '', table = '' }) {
   const level = Number(spec.level) || HEADING_LEVEL[ctx.type];
   const title = spec.title ? `<p class="fj-chart__title" id="${id}-title" role="heading" aria-level="${level}">${esc(spec.title)}</p>` : '';
   const toggle = table
-    ? `<button type="button" class="fui-Button fui-Button--subtle fui-Button--small fj-chart__toggle" aria-expanded="false" aria-controls="${id}-table" data-table-toggle><span class="fui-Button__icon"><svg data-icon="table" width="16"></svg></span>データ表</button>`
+    ? `<button type="button" class="fui-Button fui-Button--subtle fui-Button--small fj-chart__toggle" aria-expanded="false" aria-controls="${id}-table" data-table-toggle><span class="fui-Button__icon"><svg data-icon="table" width="16"></svg></span>${ctx.t.dataTable}</button>`
     : '';
   const header = title || toggle ? `<div class="fj-chart__header">${title}${toggle}</div>` : '';
   const note = spec.note ? `<figcaption class="fj-chart__note">${esc(spec.note)}</figcaption>` : '';
-  const label = spec.title ? ` aria-labelledby="${id}-title"` : ` aria-label="${esc(spec.ariaLabel ?? 'グラフ')}"`;
+  const label = spec.title ? ` aria-labelledby="${id}-title"` : ` aria-label="${esc(spec.ariaLabel ?? ctx.t.chart)}"`;
   return `<figure class="fj-chart fj-chart--${kind}"${label}>${header}${body}${legendHtml}${table}${note}</figure>`;
 }
 
 // The value axis: its labels in a fixed-width SVG beside the plot, 12px from the grid.
-function valueAxis({ lo, hi, step, height, side, title, font }) {
+function valueAxis({ lo, hi, step, height, side, title, font, lang }) {
   const values = tickList(lo, hi, step);
-  const texts = values.map((v) => formatTick(v, Math.max(Math.abs(lo), Math.abs(hi))));
+  const texts = values.map((v) => formatTick(v, Math.max(Math.abs(lo), Math.abs(hi)), lang));
   const width = Math.max(...texts.map((t) => textWidth(t, font))) + Y_TICK_PAD;
   const y = (v) => PAD_TOP + (1 - (v - lo) / (hi - lo)) * (height - PAD_TOP - PAD_BOTTOM);
   const x = side === 'left' ? width - Y_TICK_PAD : Y_TICK_PAD;
@@ -222,8 +223,8 @@ function renderCartesian(id, spec, ctx, kind) {
   const includeZero = kind !== 'line' || spec.includeZero !== false;
   const font = LABEL_PX[ctx.type];
   const leftDomain = niceDomain(leftValues, includeZero);
-  const left = valueAxis({ ...leftDomain, height, side: 'left', title: spec.yTitle, font });
-  const right = rightAxis ? valueAxis({ ...niceDomain(lineValues, spec.includeZero !== false), height, side: 'right', title: spec.y2Title, font }) : null;
+  const left = valueAxis({ ...leftDomain, height, side: 'left', title: spec.yTitle, font, lang: ctx.lang });
+  const right = rightAxis ? valueAxis({ ...niceDomain(lineValues, spec.includeZero !== false), height, side: 'right', title: spec.y2Title, font, lang: ctx.lang }) : null;
   const showValues = (stacked || bars.length === 1) && kind !== 'combo' && (spec.values ?? (bars.length === 1 && labels.length <= 12));
   const layout = barLayout(labels.length, stacked ? 1 : bars.length, ctx.type);
   const marks = [];
@@ -267,7 +268,7 @@ function renderCartesian(id, spec, ctx, kind) {
   const body = `${titles}<div class="fj-chart__plot${right ? ' fj-chart__plot--dual' : ''}">${left.svg}${graph}${right?.svg ?? ''}</div>`;
   const legendItems = all.map((s, i) => ({ name: s.name, color: colors[i].hex, line: kind === 'combo' && i >= bars.length }));
   const tableSeries = [...bars.map((s) => ({ ...s, unit })), ...lines.map((s) => ({ ...s, unit: kind === 'combo' ? spec.unit2 ?? unit : unit }))];
-  return frame({ id, spec, ctx, kind, body, legendHtml: spec.legend === 'none' ? '' : legends(legendItems), table: seriesTable(id, spec, labels, tableSeries, unit) });
+  return frame({ id, spec, ctx, kind, body, legendHtml: spec.legend === 'none' ? '' : legends(legendItems, ctx.t), table: seriesTable(id, spec, labels, tableSeries, unit, ctx) });
 }
 
 function renderHorizontalBar(id, spec, ctx) {
@@ -293,7 +294,7 @@ function renderHorizontalBar(id, spec, ctx) {
   const grid = `<g class="fj-chart__grid">${values.map((v) => `<line x1="${pct(x(v))}" x2="${pct(x(v))}" y1="0" y2="${height - PAD_BOTTOM}"></line>`).join('')}</g>`;
   const base = height - PAD_BOTTOM;
   const ticks = values
-    .map((v) => `<text x="${pct(x(v))}" y="${base + TICK_PAD}" dy="0.71em" text-anchor="middle">${esc(formatTick(v, hi))}</text>`)
+    .map((v) => `<text x="${pct(x(v))}" y="${base + TICK_PAD}" dy="0.71em" text-anchor="middle">${esc(formatTick(v, hi, ctx.lang))}</text>`)
     .join('');
   const bars = labels
     .map((_, i) => {
@@ -323,7 +324,7 @@ function renderHorizontalBar(id, spec, ctx) {
   const plot = showValues ? `<div class="fj-chart__plot fj-chart__plot--values" style="--fj-value-room:${valueRoom}px">` : '<div class="fj-chart__plot">';
   const body = `${plot}${axisSvg}${graph}</div>${xTitle}`;
   const legendItems = series.map((s, i) => ({ name: s.name, color: colors[i] }));
-  return frame({ id, spec, ctx, kind: 'hbar', body, legendHtml: spec.legend === 'none' ? '' : legends(legendItems), table: seriesTable(id, spec, labels, series, unit) });
+  return frame({ id, spec, ctx, kind: 'hbar', body, legendHtml: spec.legend === 'none' ? '' : legends(legendItems, ctx.t), table: seriesTable(id, spec, labels, series, unit, ctx) });
 }
 
 function arcPath(cx, cy, r, inner, a0, a1) {
@@ -369,14 +370,14 @@ function renderDonut(id, spec, ctx) {
   const center = `<text class="fj-chart__donut-value" x="${c}" y="${c - 4}" text-anchor="middle">${esc(formatNumber(spec.total ?? total, { decimals: spec.decimals }))}</text><text class="fj-chart__donut-label" x="${c}" y="${c + 20}" text-anchor="middle">${esc(spec.centerLabel ?? unit)}</text>`;
   const svg = `<svg class="fj-chart__donut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true">${arcs.join('')}${labels.join('')}${center}</svg>`;
   const rows = items.map((d) => [d.label, formatNumber(d.value, { unit, decimals: spec.decimals }), `${formatNumber((d.value / total) * 100, { decimals: 1 })}%`]);
-  const legendHtml = legends(items.map((d, i) => ({ name: d.label, color: colors[i] })), { centered: true });
-  return frame({ id, spec, ctx, kind: 'donut', body: `<div class="fj-chart__donut-wrap">${svg}</div>`, legendHtml, table: dataTable(id, spec.title ?? 'グラフ', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows) });
+  const legendHtml = legends(items.map((d, i) => ({ name: d.label, color: colors[i] })), ctx.t, { centered: true });
+  return frame({ id, spec, ctx, kind: 'donut', body: `<div class="fj-chart__donut-wrap">${svg}</div>`, legendHtml, table: dataTable(id, spec.title ?? ctx.t.chart, [spec.categoryTitle ?? '', valueTitle(spec, unit, ctx.lang), ctx.t.share], rows, ctx.t) });
 }
 
 const STATUS = {
-  success: { icon: 'checkmark_circle_filled', text: '良好', key: 'success' },
-  warning: { icon: 'warning_filled', text: '注意', key: 'warning' },
-  danger: { icon: 'error_circle_filled', text: '要対応', key: 'error' },
+  success: { icon: 'checkmark_circle_filled', key: 'success' },
+  warning: { icon: 'warning_filled', key: 'warning' },
+  danger: { icon: 'error_circle_filled', key: 'error' },
 };
 
 function meterStatus(spec, value) {
@@ -404,8 +405,8 @@ function renderMeter(id, spec, ctx) {
       ctx,
       kind: 'meter',
       body: `${title(spec.label ?? '', right)}${bar}`,
-      legendHtml: legends(items.map((d, i) => ({ name: d.label, color: colors[i] }))),
-      table: dataTable(id, spec.title ?? spec.label ?? 'メーター', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows),
+      legendHtml: legends(items.map((d, i) => ({ name: d.label, color: colors[i] })), ctx.t),
+      table: dataTable(id, spec.title ?? spec.label ?? ctx.t.meter, [spec.categoryTitle ?? '', valueTitle(spec, unit, ctx.lang), ctx.t.share], rows, ctx.t),
     });
   }
   const value = Number(spec.value) || 0;
@@ -422,18 +423,18 @@ function renderMeter(id, spec, ctx) {
   const bar = `<svg class="fj-meter__bar" width="100%" height="12" aria-hidden="true">${meterSegments(parts, max)}</svg>`;
   const words = [spec.label ?? '', `${fmt(value)} / ${fmt(max)}`];
   const notes = [];
-  if (spec.peak !== undefined) notes.push(`${spec.peakLabel ?? '目標'} ${fmt(Number(spec.peak))}`);
+  if (spec.peak !== undefined) notes.push(`${spec.peakLabel ?? ctx.t.target} ${fmt(Number(spec.peak))}`);
   const statusHtml = status
-    ? `<span class="fj-meter__status fj-meter__status--${status}"><svg data-icon="${STATUS[status].icon}" width="16"></svg>${esc(spec.statusLabel ?? STATUS[status].text)}</span>`
+    ? `<span class="fj-meter__status fj-meter__status--${status}"><svg data-icon="${STATUS[status].icon}" width="16"></svg>${esc(spec.statusLabel ?? ctx.t.status[status])}</span>`
     : '';
-  if (status) notes.push(spec.statusLabel ?? STATUS[status].text);
-  const helper = notes.length ? `<p class="fj-meter__helper">${statusHtml}${spec.peak !== undefined ? `<span class="fj-meter__target"><span class="fj-meter__triangle fj-meter__triangle--key" aria-hidden="true"></span>${esc(`${spec.peakLabel ?? '目標'} ${fmt(Number(spec.peak))}`)}</span>` : ''}</p>` : '';
+  if (status) notes.push(spec.statusLabel ?? ctx.t.status[status]);
+  const helper = notes.length ? `<p class="fj-meter__helper">${statusHtml}${spec.peak !== undefined ? `<span class="fj-meter__target"><span class="fj-meter__triangle fj-meter__triangle--key" aria-hidden="true"></span>${esc(`${spec.peakLabel ?? ctx.t.target} ${fmt(Number(spec.peak))}`)}</span>` : ''}</p>` : '';
   return frame({
     id,
     spec,
     ctx,
     kind: 'meter',
-    body: `<div role="img" aria-label="${esc([...words, ...notes].filter(Boolean).join('、'))}">${title(spec.label ?? '', right)}${benchmark}${bar}</div>${helper}`,
+    body: `<div role="img" aria-label="${esc([...words, ...notes].filter(Boolean).join(ctx.t.listSeparator))}">${title(spec.label ?? '', right)}${benchmark}${bar}</div>${helper}`,
   });
 }
 
@@ -467,7 +468,7 @@ function renderSparkline(id, spec, ctx) {
   const pts = values.map((v, i) => [values.length === 1 ? width / 2 : (i / (values.length - 1)) * width, 1 + (1 - (v - lo) / span) * (height - 2)]);
   const d = `M${pts.map(([x, y]) => `${num(x)},${num(y)}`).join('L')}`;
   const area = `${d}L${width},${height}L0,${height}Z`;
-  const label = spec.ariaLabel ?? `推移 ${values.map((v) => formatNumber(v)).join('、')}`;
+  const label = spec.ariaLabel ?? `${ctx.t.trend} ${values.map((v) => formatNumber(v)).join(ctx.t.listSeparator)}`;
   return `<svg class="fj-sparkline" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(label)}"><path d="${area}" fill="${color}" fill-opacity="0.2"></path><path d="${d}" fill="none" stroke="${color}" stroke-width="2"></path></svg>`;
 }
 
@@ -485,5 +486,6 @@ export const CHART_TYPES = Object.keys(RENDERERS);
 
 /** Replace each `<div data-chart="kind"><script type="application/json">{…}</script></div>` with a chart. */
 export function expandCharts(html, ctx) {
-  return expandSharedCharts(html, RENDERERS, ctx);
+  const lang = ctx.lang ?? 'ja';
+  return expandSharedCharts(html, RENDERERS, { ...ctx, lang, t: words(lang) });
 }

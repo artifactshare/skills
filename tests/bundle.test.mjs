@@ -358,6 +358,26 @@ test('bundler warns when a chip label lacks a valid data-style or data-color', (
   }
 });
 
+test('bundler warns about an English kicker in Japanese and about any label above the h1 in English', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-kicker-'));
+  const kickers = (body, lang) => {
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-doc">${body}</main>`);
+    const { stderr } = spawnSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'doc', '--lang', lang, '--input', 'body.html', '--output', 'out.html'],
+      { cwd: tmpDir, encoding: 'utf8' },
+    );
+    return stderr.split('\n').filter((line) => /\[anti-slop\].*kicker/i.test(line));
+  };
+  try {
+    assert.match(kickers('<h1>報告書</h1><p>OVERVIEW</p><h2>概要</h2>', 'ja').join('\n'), /English kicker "OVERVIEW"/);
+    assert.match(kickers('<p>Quarterly review</p><h1>Sales report</h1>', 'en').join('\n'), /Kicker "Quarterly review" above the page title/);
+    assert.deepEqual(kickers('<h1>Sales report</h1><p>Summary</p><h2>Overview</h2>', 'en'), []);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
 test('bundler warns once per component whose root element lacks a required attribute value', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-required-'));
   const warnings = (body) => {

@@ -1,33 +1,34 @@
-# dashboard — KPI・分析ダッシュボードガイド
+# dashboard — KPI and analytics dashboard guide
 
-## 目的
+## Purpose
 
-デジタル庁「ダッシュボードデザインの実践ガイドブック」の 7 色テーマ定義（白背景 `#FFFFFF` ＋ ボーダーレス `#F8F8FB` 角丸 `12px` パネル ＋ コントロール領域 `#F1F1F4` ＋ パレット別 KPI Good/Bad 配色）に沿った、ゼロ依存の単一 HTML ダッシュボードを生成する。
+Generate a zero-dependency single HTML dashboard that follows the 7 color themes defined in the Digital Agency's practical dashboard design guidebook (ダッシュボードデザインの実践ガイドブック): a white `#FFFFFF` background, borderless `#F8F8FB` panels with `12px` corners, a `#F1F1F4` control area, and per-palette KPI Good/Bad colors.
 
-## 設計原則
+## Design principles
 
-1. **7 色パレットの選定（`--palette`）**：
-   - `blue`（標準・全社 KPI）、`light-blue`（軽快・サービス指標）、`cyan`（技術・プロダクト分析）、`green`（成長・健全性）、`orange`（営業・キャンペーン）、`red`（障害・アラート）、`solid-gray`（中立比較）
-2. **色だけに頼らない**：
-   - 増減は `.dads-kpi-delta--up` / `--down` に加え、`+14.2% ▲` / `-3.1% ▼` の記号と数値を必ず併記する。
-   - グラフには必ず実数ラベルを付け、棒グラフは意味のある順序（降順または時系列）で並べる。
-3. **視線誘導**：左上最重要 KPI（`.dads-kpi-grid`）→ 中段グラフ（`.dads-panel-grid`：横棒 `.dads-bars`、積み上げ棒 `.dads-stacked-bar`、原点 0 基準の SVG 折れ線 `.dads-svg-chart`）→ 下段明細表（`.dads-dash-table`）。
-4. **出典・集計期間・更新日時**をヘッダーと `.dads-footnote` に明記する。
+1. **Choose one of the 7 palettes (`--palette`)**:
+   - `blue` (standard, company-wide KPIs), `light-blue` (light, service metrics), `cyan` (technology, product analytics), `green` (growth, health), `orange` (sales, campaigns), `red` (incidents, alerts), `solid-gray` (neutral comparison)
+2. **Do not rely on color alone**:
+   - Besides `.dads-kpi-delta--up` / `--down`, always write the symbol and the number, as in `+14.2% ▲` / `-3.1% ▼`.
+   - Always label charts with actual values, and order bars meaningfully (descending or chronological).
+3. **Guide the eye**: most important KPIs at the top left (`.dads-kpi-grid`) → charts in the middle (`.dads-panel-grid`: horizontal bars `.dads-bars`, stacked bars `.dads-stacked-bar`, zero-based SVG line charts `.dads-svg-chart`) → detail table at the bottom (`.dads-dash-table`).
+4. State the **source, period covered and update time** in the header and in `.dads-footnote`.
 
-## レイアウト注意点
+## Layout notes
 
-- KPI カードに上辺太線（`border-top: 4px`）を足さない。強調は Highlight 背景（`.dads-kpi-card--highlight`）を使う。
-- ページ背景とカード背景を逆転させない（白地 `#FFFFFF` の上にボーダーレス `#F8F8FB` パネル）。
-- 円グラフの多用を避け、比較は横棒や積み上げ棒を使う。
-- ルート要素は `<main class="dads-dash">...</main>` とする。
+- Do not add a thick top border (`border-top: 4px`) to KPI cards. For emphasis, use the highlight background (`.dads-kpi-card--highlight`).
+- Do not swap the page and card backgrounds (borderless `#F8F8FB` panels on a white `#FFFFFF` page).
+- Avoid many pie charts; use horizontal or stacked bars for comparisons.
+- The root element is `<main class="dads-dash">...</main>`.
 
-## バンドル例
+## Bundle example
 
 ```sh
 node scripts/bundle.mjs \
   --type dashboard \
   --palette cyan \
-  --title "KPI ダッシュボード" \
+  --title "KPI dashboard" \
+  --lang en \
   --input body.html \
   --output output.html \
   [--script filter.js]

@@ -1,86 +1,98 @@
 ---
 name: fluent
-description: Microsoft の Fluent 2 デザインシステムの公式アセット（@fluentui/tokens、Fluent UI React v9 の部品のスタイル、Fluent UI React Charts の DataVizPalette、Fluent System Icons。いずれも MIT）をそのまま使い、日本語の報告書・提案書・議事録・社内ガイド（doc）、月次 KPI ダッシュボード（dashboard）、16:9 の会議スライド（slides）、業務画面のモック（mockup）を、Word・PowerPoint・Teams と並べて違和感のない依存なしの単一 HTML として生成する独立サードパーティ製スキル。グラフは Fluent UI React Charts の形と色の決まりに沿った静的な SVG で描く。
+description: Independent third-party skill that uses the official assets of Microsoft's Fluent 2 design system as they are (@fluentui/tokens, the Fluent UI React v9 component styles, the Fluent UI React Charts DataVizPalette and Fluent System Icons, all MIT) to generate business documents as dependency-free single HTML files that sit naturally next to Word, PowerPoint and Teams - reports, proposals, meeting minutes and internal guides (doc), monthly KPI dashboards (dashboard), 16:9 meeting slides (slides) and business-app screen mockups (mockup). Charts are static SVG that follow the shapes and colors of Fluent UI React Charts. Writes the document in the language of the request, Japanese or English (報告書・提案書・議事録・社内ガイド・KPI ダッシュボード・スライド・業務画面のモック).
 license: MIT
 metadata:
   author: artifactshare
   version: "1.0.0"
 ---
 
-# fluent — Fluent 2 で日本語の業務文書を作る
+# fluent — business documents with Fluent 2
 
 > Independent third-party skill maintained by Artifact Share. Not affiliated with, sponsored by, or endorsed by Microsoft. It bundles MIT-licensed assets from Fluent UI (`@fluentui/tokens`, the Fluent UI React v9 component styles, the `@fluentui/react-charts` DataVizPalette and `@fluentui/svg-icons`) with their LICENSE files kept intact. Microsoft, Microsoft 365, Fluent and Segoe are trademarks of the Microsoft group of companies. Segoe UI is not bundled.
 > 本スキルは Artifact Share が公開する独立したサードパーティ製スキルで、Microsoft が提供・承認したものではありません。Fluent UI の MIT ライセンスのアセットを、LICENSE を付けたまま同梱しています。Microsoft、Microsoft 365、Fluent、Segoe は Microsoft グループの商標です。Segoe UI は同梱していません。
 
-見た目に関わるものは、すべて Fluent UI の公式のアセットから取る。色・余白・角丸・影・文字の大きさは FluentProvider と同じ名前の CSS 変数（`--colorNeutralForeground1`、`--spacingHorizontalM`、`--shadow4` など）、部品は Fluent UI React v9 が出す `fui-` のクラス、アイコンは Fluent System Icons、グラフの色は DataVizPalette。Fluent に決まりがない所（日本語の組み方、スライド、ダッシュボードの並べ方）だけを、Fluent のトークンで足している。
+Everything that affects the look comes from Fluent UI's official assets: colors, spacing, corner radii, shadows and type sizes from CSS variables named as in FluentProvider (`--colorNeutralForeground1`, `--spacingHorizontalM`, `--shadow4` and so on), components from the `fui-` classes that Fluent UI React v9 emits, icons from Fluent System Icons, and chart colors from the DataVizPalette. Only what Fluent has no rule for (Japanese typesetting, slides, dashboard layout) is added, and only with Fluent tokens.
 
-## 1. 文書の種類を選ぶ
+## Language
 
-依頼の内容から `--type` を決め、対応するガイドを 1 つ読んでから本文を書く。
+- Write the document in the language the user writes in, or in the language they ask for. A Japanese request gets a Japanese document; an English request gets an English document.
+- Pass that language to the bundler with `--lang` (`ja` is the default, `en` for English). It becomes `<html lang>`, which screen readers and the browser's line breaking rely on.
+- Rules marked **Japanese documents** apply only when the document is Japanese. The guides' examples are in English; write the same structure in the document's language.
+- In an English document, write headings in sentence case, numbers with comma separators (`1,241`), dates as `Dec 3, 2026` and months as `Jun` or `November 2026`. Keep the currency of the source figures (for yen, `¥238M` or `JPY 238 million`).
 
-| 依頼の例 | `--type` | 読むガイド |
+## 1. Choose the document type
+
+Decide `--type` from the request, and read the matching guide before you write the body.
+
+| Request examples | `--type` | Guide to read |
 |---|---|---|
-| 報告書、提案書、稟議の説明資料、議事録、社内ガイド、手順書、規程の解説 | `doc` | [references/doc.md](references/doc.md) |
-| 月次・週次の KPI、売上や進捗のダッシュボード、定点観測の画面 | `dashboard` | [references/dashboard.md](references/dashboard.md) |
-| 経営会議・定例会議・提案のスライド（16:9、印刷・PDF 可） | `slides` | [references/slides.md](references/slides.md) |
-| 申請・承認、一覧と入力フォームなど、業務システムの画面のモック | `mockup` | [references/mockup.md](references/mockup.md) |
+| Report, proposal, approval request explainer, meeting minutes, internal guide, procedure, policy explainer | `doc` | [references/doc.md](references/doc.md) |
+| Monthly or weekly KPIs, sales or progress dashboard, a screen for regular monitoring | `dashboard` | [references/dashboard.md](references/dashboard.md) |
+| Slides for an executive meeting, a regular meeting or a proposal (16:9, printable to PDF) | `slides` | [references/slides.md](references/slides.md) |
+| Mockups of business-system screens such as request and approval, lists and input forms | `mockup` | [references/mockup.md](references/mockup.md) |
 
-- グラフやメーターを入れるときは [references/charts.md](references/charts.md) を読む。どの種類でも同じ書き方で入る。
-- 部品のマークアップは [references/components.md](references/components.md) のとおりに書く。クラス名を作らない。
+- To add charts or meters, read [references/charts.md](references/charts.md). They are written the same way in every type.
+- Write component markup exactly as in [references/components.md](references/components.md). Do not invent class names.
 
-## 2. 書き方の流れ
+## 2. How to write
 
-1. 読み手と、読み手に決めてほしいこと・知ってほしいことを 1 文にする。それを `h1`（スライドでは各 `h2`）とリード文にする。
-2. 本文（`body.html`）だけを書く。`<html>`、`<head>`、`<style>`、CSS は書かない。素の `<table>` は、バンドラーが Fluent の Table にする。
-3. グラフは `<div data-chart="…"><script type="application/json">{…}</script></div>` で書く。色は指定しない。
-4. 画面の動きが要るとき（表の絞り込み、フォームの送信など）だけ、別の JS ファイルを書く。`document.createElement` と `textContent` で要素を作り、通信はしない。
-5. 同梱のバンドラーで 1 つの HTML ファイルにする。
-6. 標準エラーに `[anti-slop]` が出たら、本文を直してからもう一度バンドルする。
+1. Put the reader, and what you want the reader to decide or know, into one sentence. Make that the `h1` (each `h2` in slides) and the lead.
+2. Write only the body (`body.html`). Do not write `<html>`, `<head>`, `<style>` or any CSS. The bundler turns a plain `<table>` into a Fluent Table.
+3. Write charts as `<div data-chart="…"><script type="application/json">{…}</script></div>`. Do not set colors.
+4. Only when the screen needs behavior (filtering a table, submitting a form), write a separate JS file. Create elements with `document.createElement` and `textContent`, and make no network requests.
+5. Combine everything into one HTML file with the bundled bundler.
+6. If `[anti-slop]` appears on standard error, fix the body and bundle again.
 
-## 3. バンドル
+## 3. Bundle
 
 ```sh
 node scripts/bundle.mjs \
   --type doc|dashboard|slides|mockup \
-  --title "文書の題" \
+  --title "Document title" \
   --input body.html \
   --output output.html \
+  [--lang ja|en] \
   [--theme light|dark] \
   [--script behavior.js]
 ```
 
-- 本文で使った部品の CSS だけを、Fluent UI React v9 のスタイルから訳した CSS から取り出して埋め込む。出力は 1 つの HTML ファイルで、画像や CSS の別ファイルも、外部への通信もない。
-- `--theme` は Fluent の Web のライトテーマ（`webLightTheme`）とダークテーマ（`webDarkTheme`）。既定は `light`。グラフの色もテーマに合わせて替わる。一部だけを暗くするときは、その要素に `data-fluent-theme="dark"` を付ける（スライドの表紙など）。
-- アイコンや、Fluent UI が自分で入れる中身（Checkbox のチェック、Select の矢印、MessageBar の意図のアイコン、Avatar の頭文字）はバンドラーが入れる。
-- 本文は書き終えてから一度にバンドルする。細かい修正のたびに実行しない。
+- Only the CSS for the components the body uses is taken from the CSS translated from the Fluent UI React v9 styles and embedded. The output is one HTML file, with no separate image or CSS files and no external requests.
+- `--theme` is Fluent's web light theme (`webLightTheme`) or dark theme (`webDarkTheme`). The default is `light`. Chart colors follow the theme. To make only part of the page dark, put `data-fluent-theme="dark"` on that element (for example a slide cover).
+- The bundler adds icons and the content Fluent UI inserts itself (the Checkbox check mark, the Select arrow, the MessageBar intent icon, Avatar initials).
+- Bundle once, after the body is finished. Do not run it after every small edit.
 
-## 4. 文字と日本語の組み方（自動で入る）
+## 4. Type and Japanese typesetting (applied automatically)
 
-- Web フォントは読み込まない。Segoe UI は配布できず、使えるのは利用者の端末にある字形だけだからである。字形の順は Fluent UI が日本語に使う並び（Yu Gothic UI、Meiryo UI、Meiryo）を先にし、macOS と iOS のヒラギノ角ゴシック、Segoe UI、Android などの Noto Sans JP を後に続ける。Windows では Microsoft 365 の日本語の画面と同じ字形で出る。
-- 行頭に句読点や小さい「っ」が来ない改行（`line-break: strict`）、文節で折り返す改行（`word-break: auto-phrase`）、和文と英数字の間の空き（`text-autospace`）。
-- 見出しだけ文字の詰め（`palt`）を入れ、本文は詰めない。
-- 文の大きさは Fluent の型の段（`body1` 14px、`subtitle1` 20px、`title1` 32px など）。doc の本文だけは 16px／行の高さ 28px にする。漢字かなの文章は、`body1` の行の高さでは詰まりすぎるため。
-- 数字は桁のそろう字形（`tabular-nums`）。表の数字の列は右寄せになる。
+- No web fonts are loaded. Segoe UI cannot be redistributed, so only the fonts on the reader's device can be used. An English page uses Fluent 2's own font stack (Segoe UI first). A Japanese page puts the order Fluent UI uses for Japanese first (Yu Gothic UI, Meiryo UI, Meiryo), followed by Hiragino Kaku Gothic for macOS and iOS, Segoe UI, and Noto Sans JP for Android and others. On Windows the page uses the same fonts as Microsoft 365.
+- Type sizes follow Fluent's type ramp (`body1` 14px, `subtitle1` 20px, `title1` 32px and so on). Only doc body text is 16px with a 28px line height, because `body1`'s line height is too tight for running Japanese text.
+- Numbers use tabular figures (`tabular-nums`). Numeric table columns are right-aligned.
 
-## 5. してはいけないこと
+Japanese documents also get:
 
-多くは、バンドルするときに `[anti-slop]` で知らせる。
+- Line breaks that never start a line with punctuation or a small っ (`line-break: strict`), breaks between phrases (`word-break: auto-phrase`), and space between Japanese and Latin letters or digits (`text-autospace`).
+- Tighter spacing (`palt`) on headings only; body text is not tightened.
 
-- 影は Fluent の影のトークン（`var(--shadow2)` 〜 `var(--shadow64)`）だけにする。Card にはもう `shadow4` が付いている。ぼかしの大きい影、光るような影、グラデーション、文字の影を付けない。
-- 角丸は Fluent の角丸のトークン（`var(--borderRadiusMedium)` など）だけにする。カードに太い片側の線（色の帯）を足さない。
-- ブランドの青（`colorBrandBackground`）を広い面に塗らない。主ボタン、選択中の印、小さな強調にだけ使う。
-- 見出しの上に英語の小見出し（`OVERVIEW` など）を置かない。
-- 絵文字をアイコンの代わりに使わない。Fluent System Icons（`<svg data-icon="…">`）を使う。
-- 色をじかに書かない（`#0f6cbd`、`rgb()` など）。UI の色は `--color*` のトークン、グラフの色は DataVizPalette だけ。
-- 状態（達成・注意・未達）を色だけで示さない。Badge、MessageBar、Field の検証メッセージで、アイコンや言葉と一緒に示す。KPI の増減には矢印のアイコンを付ける。
-- 文字の種類（`font-family`）を指定しない。
-- 表には必ず `<thead>` を付ける。`h1` は 1 つにする（スライドを除く）。
+## 5. Don'ts
 
-## 6. 仕上げの確認
+The bundler reports most of these as `[anti-slop]` when it bundles.
 
-- [ ] `h1` とリード文だけで、何の文書で何を伝えたいかがわかる。
-- [ ] 数字には単位と、何と比べた数字かが書いてある。グラフの題は「言えること」になっている。
-- [ ] バンドルで `[anti-slop]` が 1 つも出ない。
-- [ ] `--theme dark` でも読める（色をじかに書いていなければ、そのまま読める）。
-- [ ] 幅 390px で横にはみ出さない（表はカードに組み替わるか、横にスクロールする）。スライドは全枚数を確かめる。
-- [ ] 実在の顧客名・個人の連絡先・社外秘の数字をサンプルや例に書いていない。
+- Use only Fluent's shadow tokens (`var(--shadow2)` to `var(--shadow64)`). Card already has `shadow4`. No large blurred shadows, glows, gradients or text shadows.
+- Use only Fluent's corner radius tokens (`var(--borderRadiusMedium)` and so on). Do not add a thick one-sided line (a color stripe) to cards.
+- Do not paint large areas in the brand blue (`colorBrandBackground`). Use it only for the primary button, selection marks and small accents.
+- No small label above a heading (eyebrow, such as `OVERVIEW`) in either language: in English, no label above the `h1`; in Japanese, no English label above any heading.
+- No emoji in place of icons. Use Fluent System Icons (`<svg data-icon="…">`).
+- No hard-coded colors (`#0f6cbd`, `rgb()` and so on). UI colors come only from the `--color*` tokens, chart colors only from the DataVizPalette.
+- Do not show a status (met, caution, missed) by color alone. Show it with a Badge, a MessageBar or a Field validation message, together with an icon and words. Put an arrow icon on KPI changes.
+- Do not set `font-family`.
+- Every table has a `<thead>`. Use one `h1` (except in slides).
+
+## 6. Final check
+
+- [ ] The `h1` and the lead alone tell what the document is and what it wants to say.
+- [ ] Every number has its unit and says what it is compared with. Chart titles state the takeaway.
+- [ ] Bundling prints no `[anti-slop]`.
+- [ ] It reads with `--theme dark` too (it does as long as no color is hard-coded).
+- [ ] Nothing overflows sideways at 390px wide (tables turn into cards or scroll sideways). For slides, check every slide.
+- [ ] `--lang` matches the language the document is written in.
+- [ ] No real customer names, personal contact details or confidential figures appear in samples or examples.

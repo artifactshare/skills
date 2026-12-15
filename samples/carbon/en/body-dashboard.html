@@ -1,0 +1,128 @@
+<header class="cj-dash__header cds--css-grid">
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__heading">
+    <h1>Sales Division monthly KPIs</h1>
+    <p class="cj-dash__meta">November 2026 · Updated Dec 3 · Amounts in ¥M</p>
+  </div>
+  <div class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cj-dash__toolbar">
+    <div class="cds--form-item">
+    <span class="cds--label" id="unit-label">Period for the revenue charts</span>
+    <div role="tablist" aria-labelledby="unit-label" class="cds--content-switcher cds--content-switcher--sm">
+      <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="trend-month mix-month" class="cds--content-switcher-btn cds--content-switcher--selected"><span class="cds--content-switcher__label">Monthly</span></button>
+      <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="trend-quarter mix-quarter" class="cds--content-switcher-btn"><span class="cds--content-switcher__label">Quarterly</span></button>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main class="cds--css-grid cds--css-grid--condensed cds--css-grid--with-row-gap cj-dash__grid">
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-sales">
+    <h2 class="cj-kpi__label" id="kpi-sales">Revenue</h2>
+    <p class="cj-kpi__value">238<span class="cj-kpi__unit">¥M</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>+5.3% vs. last month</p>
+    <div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>Beat plan of 230</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "Revenue, June to November: 202, 208, 214, 231, 226, 238 (¥M)"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-orders">
+    <h2 class="cj-kpi__label" id="kpi-orders">New orders</h2>
+    <p class="cj-kpi__value">8<span class="cj-kpi__unit">deals</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--down" width="16" height="16"></svg>−2 vs. last month</p>
+    <div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>Short of plan of 11</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [6, 7, 8, 6, 10, 8], "ariaLabel": "New orders, June to November: 6, 7, 8, 6, 10, 8 deals"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-margin">
+    <h2 class="cj-kpi__label" id="kpi-margin">Gross margin</h2>
+    <p class="cj-kpi__value">41.8<span class="cj-kpi__unit">%</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>+0.6 pts vs. last month</p>
+    <div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>Holding above 40% target</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [39.6, 40.4, 41.0, 41.5, 41.2, 41.8], "ariaLabel": "Gross margin, June to November: 39.6, 40.4, 41.0, 41.5, 41.2, 41.8 %"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-4 cds--tile cj-kpi" aria-labelledby="kpi-churn">
+    <h2 class="cj-kpi__label" id="kpi-churn">Churn rate</h2>
+    <p class="cj-kpi__value">1.9<span class="cj-kpi__unit">%</span></p>
+    <p class="cj-kpi__delta"><svg data-icon="arrow--up" width="16" height="16"></svg>+0.4 pts vs. last month</p>
+    <div class="cds--icon-indicator"><svg data-icon="error--filled" width="16" height="16" class="cds--icon-indicator--failed"></svg>Above 1.5% ceiling</div>
+    <div data-chart="sparkline"><script type="application/json">{"values": [1.2, 1.3, 1.4, 1.4, 1.5, 1.9], "ariaLabel": "Churn rate, June to November: 1.2, 1.3, 1.4, 1.4, 1.5, 1.9 %"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-8 cds--tile">
+    <div id="trend-month" role="tabpanel" aria-label="Monthly">
+      <div data-chart="combo"><script type="application/json">{"title": "November revenue was the highest in six months, and margin is rising", "labels": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], "bars": [{"name": "Revenue (¥M)", "values": [202, 208, 214, 231, 226, 238]}], "lines": [{"name": "Gross margin (%)", "values": [39.6, 40.4, 41.0, 41.5, 41.2, 41.8]}], "yTitle": "¥M", "y2Title": "%", "unit2": "%", "includeZero": false, "categoryTitle": "Month"}</script></div>
+    </div>
+    <div id="trend-quarter" role="tabpanel" aria-label="Quarterly" hidden>
+      <div data-chart="combo"><script type="application/json">{"title": "FY26 Q2 revenue rose 11% over the previous quarter", "labels": ["FY25 Q3", "FY25 Q4", "FY26 Q1", "FY26 Q2"], "bars": [{"name": "Revenue (¥M)", "values": [560, 601, 588, 653]}], "lines": [{"name": "Gross margin (%)", "values": [38.9, 39.5, 39.8, 41.0]}], "yTitle": "¥M", "y2Title": "%", "unit2": "%", "includeZero": false, "categoryTitle": "Quarter"}</script></div>
+    </div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-8 cds--tile">
+    <div id="mix-month" role="tabpanel" aria-label="Monthly">
+      <div data-chart="bar"><script type="application/json">{"title": "Revenue by division (¥M)", "stacked": true, "labels": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], "series": [{"name": "East Japan", "values": [88, 90, 93, 100, 99, 104]}, {"name": "West Japan", "values": [68, 70, 72, 77, 75, 80]}, {"name": "Enterprise", "values": [46, 48, 49, 54, 52, 54]}], "values": true, "categoryTitle": "Month"}</script></div>
+    </div>
+    <div id="mix-quarter" role="tabpanel" aria-label="Quarterly" hidden>
+      <div data-chart="bar"><script type="application/json">{"title": "Revenue by division (¥M)", "stacked": true, "labels": ["FY25 Q3", "FY25 Q4", "FY26 Q1", "FY26 Q2"], "series": [{"name": "East Japan", "values": [245, 263, 257, 283]}, {"name": "West Japan", "values": [189, 202, 198, 219]}, {"name": "Enterprise", "values": [126, 136, 133, 151]}], "values": true, "categoryTitle": "Quarter"}</script></div>
+    </div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-6 cds--tile">
+    <div data-chart="bar"><script type="application/json">{"title": "New orders fell short of plan in all three divisions", "labels": ["East Japan", "West Japan", "Enterprise"], "series": [{"name": "Plan", "values": [5, 3, 3]}, {"name": "Actual", "values": [4, 2, 2]}], "categoryTitle": "Division", "valueTitle": "Deals"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="line"><script type="application/json">{"title": "Referrals convert best (%)", "labels": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], "series": [{"name": "Referrals", "values": [31, 29, 33, 32, 34, 35]}, {"name": "Web inquiries", "values": [18, 19, 17, 20, 21, 22]}, {"name": "Trade shows", "values": [12, 14, 13, 15, 11, 16]}], "unit": "%", "categoryTitle": "Month"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="area"><script type="application/json">{"title": "Inquiries rose for the third month in a row", "labels": ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov"], "series": [{"name": "Inquiries", "values": [120, 132, 128, 150, 161, 170]}], "categoryTitle": "Month"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-6 cds--tile">
+    <div data-chart="bar"><script type="application/json">{"title": "November revenue by product (¥M)", "horizontal": true, "labels": ["Cloud Accounting", "Time & Attendance", "Expense Management", "E-Contract", "Onboarding services"], "series": [{"name": "Revenue", "values": [78, 61, 47, 32, 20]}], "categoryTitle": "Product"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile">
+    <div data-chart="donut"><script type="application/json">{"title": "96 open opportunities by stage", "items": [{"label": "First meeting", "value": 42}, {"label": "Proposal", "value": 28}, {"label": "Quote", "value": 17}, {"label": "Final negotiation", "value": 9}], "centerLabel": "deals", "categoryTitle": "Stage", "valueTitle": "Deals"}</script></div>
+  </section>
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-5 cds--tile cj-dash__stack">
+    <div data-chart="meter"><script type="application/json">{"title": "Progress toward the annual revenue target", "label": "Achieved", "value": 62, "max": 100, "unit": "%", "peak": 67, "peakLabel": "Plan for end of November", "status": "warning", "statusLabel": "5 pts behind plan"}</script></div>
+    <div data-chart="meter"><script type="application/json">{"title": "Sales rep hours (November)", "label": "Hours worked", "items": [{"label": "Customer meetings", "value": 420}, {"label": "Travel", "value": 160}, {"label": "Internal admin", "value": 220}], "total": 880, "unit": " h", "categoryTitle": "Breakdown"}</script></div>
+  </section>
+
+  <section class="cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-16 cds--data-table-container" aria-labelledby="table-title">
+    <div class="cds--data-table-header">
+      <div class="cds--data-table-header__content">
+        <h2 class="cds--data-table-header__title" id="table-title">Results by sales rep (November)</h2>
+        <p class="cds--data-table-header__description" id="table-count">Showing 8 reps</p>
+      </div>
+    </div>
+    <section role="group" aria-label="Filter the table" class="cds--table-toolbar">
+      <div class="cds--toolbar-content">
+        <div class="cds--form-item">
+          <div class="cds--select cds--select--inline">
+            <label for="dept" class="cds--label">Division</label>
+            <div class="cds--select-input--inline__wrapper">
+              <div class="cds--select-input__wrapper">
+                <select id="dept" class="cds--select-input">
+                  <option class="cds--select-option" value="">All</option>
+                  <option class="cds--select-option" value="East Japan">East Japan</option>
+                  <option class="cds--select-option" value="West Japan">West Japan</option>
+                  <option class="cds--select-option" value="Enterprise">Enterprise</option>
+                </select>
+                <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <table>
+      <thead>
+        <tr><th>Rep</th><th>Division</th><th>Revenue (¥M)</th><th>vs. plan</th><th>New orders</th><th>Status</th></tr>
+      </thead>
+      <tbody id="people">
+        <tr><td>Ken Sato</td><td>East Japan</td><td>38</td><td>112%</td><td>2</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>On target</div></td></tr>
+        <tr><td>Misaki Takahashi</td><td>East Japan</td><td>35</td><td>103%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>On target</div></td></tr>
+        <tr><td>Sho Tanaka</td><td>East Japan</td><td>31</td><td>97%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>Watch</div></td></tr>
+        <tr><td>Naoko Ito</td><td>West Japan</td><td>29</td><td>104%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>On target</div></td></tr>
+        <tr><td>Daisuke Watanabe</td><td>West Japan</td><td>27</td><td>96%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>Watch</div></td></tr>
+        <tr><td>Aya Yamamoto</td><td>West Japan</td><td>24</td><td>92%</td><td>0</td><td><div class="cds--icon-indicator"><svg data-icon="error--filled" width="16" height="16" class="cds--icon-indicator--failed"></svg>Needs action</div></td></tr>
+        <tr><td>Takuya Nakamura</td><td>Enterprise</td><td>30</td><td>105%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="checkmark--filled" width="16" height="16" class="cds--icon-indicator--succeeded"></svg>On target</div></td></tr>
+        <tr><td>Yu Kobayashi</td><td>Enterprise</td><td>24</td><td>97%</td><td>1</td><td><div class="cds--icon-indicator"><svg data-icon="warning--alt--filled" width="16" height="16" class="cds--icon-indicator--caution-minor"></svg>Watch</div></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>

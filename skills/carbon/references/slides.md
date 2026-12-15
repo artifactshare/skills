@@ -1,75 +1,75 @@
-# slides — 会議スライド（16:9）
+# slides — meeting slides (16:9)
 
-Carbon にはスライドの決まりがない。このスキルは Carbon のトークン（文字の大きさ、余白、色、テーマ）だけを使って 16:9 のスライドを組む。決まりを足した所は最後にまとめる。
+Carbon has no rules for slides. This skill builds 16:9 slides with Carbon tokens only (type sizes, spacing, color, themes). What it adds is listed at the end.
 
-## 骨組み
+## Skeleton
 
-1 枚のスライドを `section.cj-slide` で書く。表紙は `cj-slide--cover` を付け、`cds--g100` で暗いテーマの区画にする。
+Write each slide as a `section.cj-slide`. Give the cover `cj-slide--cover` and make it a dark theme zone with `cds--g100`.
 
 ```html
 <section class="cj-slide cj-slide--cover cds--g100">
-  <p class="cj-slide__meta">2026年12月 経営会議</p>
-  <h1>下期の営業施策と追加投資のお願い</h1>
-  <p class="cj-slide__lead">新規開拓の商談化率を上げ、来期の売上 30億円を確実にします</p>
-  <p class="cj-slide__meta">営業本部 経営企画グループ</p>
+  <p class="cj-slide__meta">Executive meeting, December 2026</p>
+  <h1>Second-half sales plan and a request for additional investment</h1>
+  <p class="cj-slide__lead">Raise the new-business conversion rate and secure ¥3.0B in revenue next year</p>
+  <p class="cj-slide__meta">Sales Division, Planning Group</p>
 </section>
 
 <section class="cj-slide">
-  <h2>新規開拓に 2,400万円を追加し、来期の売上 30億円を確実にしたい</h2>
+  <h2>Add ¥24M to new-business development to secure ¥3.0B in revenue next year</h2>
   <div class="cj-slide__body cj-cols cj-cols--3">
-    <div><h3>いまの状況</h3><p>…</p></div>
-    <div><h3>打ち手</h3><p>…</p></div>
-    <div><h3>お願いしたいこと</h3><p>…</p></div>
+    <div><h3>Where we are</h3><p>…</p></div>
+    <div><h3>What we will do</h3><p>…</p></div>
+    <div><h3>What we ask</h3><p>…</p></div>
   </div>
 </section>
 ```
 
-- `h1` は表紙だけに書く。2 枚目からは `h2` に、そのスライドで言いたいことを 1 文で書く（「売上の推移」ではなく「伸びは既存顧客の追加受注が支えた」）。
-- 1 枚のスライドに載せるのは、`h2` と、列にして 3 つまでのまとまり。収まらないときはスライドを分ける。
-- 表紙以外のスライドの下には、資料の題（`--title`）とページ番号が自動で入る。
-- 8〜12 枚を目安にする。最後のスライドには、決めてほしいことと次の予定を書く。
+- Write `h1` only on the cover. From the second slide on, write the slide's point as one sentence in the `h2` ("Growth came from add-on orders from existing customers", not "Revenue trend").
+- A slide holds the `h2` and up to three blocks, as columns. If it does not fit, split the slide.
+- Every slide except the cover gets the deck title (`--title`) and the page number at the bottom automatically.
+- Aim for 8–12 slides. On the last slide, write what you need decided and the next steps.
 
-## 列
+## Columns
 
-| クラス | 並び |
+| Class | Layout |
 |---|---|
-| `cj-cols cj-cols--2` | 2 等分（表とグラフを並べる） |
-| `cj-cols cj-cols--3` | 3 等分（3 つの論点、3 つの数字、3 つの施策） |
-| `cj-cols cj-cols--wide-left` | 左 2：右 1（左にグラフ、右に読み取れること） |
+| `cj-cols cj-cols--2` | Two equal columns (a table beside a chart) |
+| `cj-cols cj-cols--3` | Three equal columns (three points, three numbers, three actions) |
+| `cj-cols cj-cols--wide-left` | Left 2 : right 1 (chart on the left, takeaways on the right) |
 
-列は幅 768px 以下で 1 列になる。
+Columns become one column at 768px and narrower.
 
-## 大きな数字
+## Big numbers
 
 ```html
 <div class="cj-slide__body cj-cols cj-cols--3">
-  <div class="cds--tile"><h3>売上高</h3><p class="cj-stat__value">12.4<span class="cj-stat__unit">億円</span></p><p class="cj-stat__label">計画 11.9億円を 4.2% 上回った</p></div>
+  <div class="cds--tile"><h3>Revenue</h3><p class="cj-stat__value">1.24<span class="cj-stat__unit">¥B</span></p><p class="cj-stat__label">4.2% above the ¥1.19B plan</p></div>
   …
 </div>
-<p class="cj-slide__note">数字は 10月1日時点の販売管理システムから集計した。</p>
+<p class="cj-slide__note">Figures from the sales management system as of Oct 1.</p>
 ```
 
-- 数字のスライドは、数字ごとに `div.cds--tile` に入れる。Tile は版面の下まで伸び、見出し（`h3`、何の数字か）が上端に、数字が下端にそろう。数字だけを並べて下に空いた帯を作らない。
-- 数字と単位は分け、単位（億円、件、%）は `cj-stat__unit` に入れる。Tile の中の数字は大きく（display-04 の lg の段）なり、単位は小さくなる。
-- 数字には必ず、何と比べてどうかを `cj-stat__label` で添える。
-- 出典や集計の時点は `cj-slide__note`（小さな添え書き）に書く。`cj-slide__lead` はスライドの結論を書く所で、出典には使わない。
+- On a numbers slide, put each number in its own `div.cds--tile`. Tiles stretch to the bottom of the slide area; the heading (`h3`, what the number is) aligns to the top and the number to the bottom. Do not line up bare numbers and leave an empty band below them.
+- Separate the number from its unit, and put the unit (億円, 件, %, ¥B, deals) in `cj-stat__unit`. The number in a Tile is set large (the lg step of display-04) and the unit small.
+- Always add what the number is compared with, and how, in `cj-stat__label`.
+- Put sources and the as-of date in `cj-slide__note` (a small note). `cj-slide__lead` is for the slide's conclusion, not for sources.
 
-## グラフ・表・進め方
+## Charts, tables and timelines
 
-- グラフは [charts.md](charts.md) と同じ JSON で書く。スライドでは描く高さが 320px になり、凡例は上に出る。
-- 表は素の `<table>` で書く（[doc.md](doc.md) と同じ）。行は 6 行までにする。
-- 進め方は Carbon の Progress indicator を縦にして書く（[components.md](components.md)）。スライドでは押しても何も起きないので、手順は `button` ではなく `div` で書く。
-- グラフは表紙（`cds--g100` の区画）に置かない。グラフの色は資料全体の `--theme` で決まる。
+- Write charts with the same JSON as in [charts.md](charts.md). On slides they are drawn 320px tall with the legend on top.
+- Write tables as plain `<table>` (as in [doc.md](doc.md)). Keep them to 6 rows.
+- Write a timeline as a vertical Carbon Progress indicator ([components.md](components.md)). On slides nothing happens when it is pressed, so write each step as a `div`, not a `button`.
+- Do not put charts on the cover (the `cds--g100` zone). Chart colors follow the deck's `--theme`.
 
-## 見せ方
+## Presenting
 
-- 幅 768px より広い画面では 1 枚ずつ表示し、画面に合わせて 1280×720 を拡大・縮小する。← → ↑ ↓、PageUp / PageDown、Space、Home、End と、画面下のボタンでめくる。URL の `#3` で 3 枚目を開く。
-- 幅 768px 以下（スマートフォン）では、すべてのスライドを縦に並べてスクロールで読む。
-- 印刷すると 1 枚が 1 ページ（1280×720）になる。PDF にするときはブラウザの印刷を使う。
+- Wider than 768px, slides show one at a time, scaling 1280×720 to the screen. Move with ← → ↑ ↓, PageUp / PageDown, Space, Home, End and the buttons at the bottom. `#3` in the URL opens slide 3.
+- At 768px and narrower (phones), all slides stack vertically and scroll.
+- When printed, each slide is one page (1280×720). To make a PDF, use the browser's print.
 
-## Carbon に決まりがなく、このスキルで足したこと
+## What this skill adds where Carbon has no rule
 
-- 1280×720 の版面と、幅 768px（48rem）でのスライド表示と縦並びの切り替え。768px は Carbon のブレークポイント（md 672px、lg 1056px）にはない。
-- 見出しの大きさ：表紙の `h1` は `heading-07`、各スライドの `h2` は `heading-06`、本文は `heading-03`、リード文は `expressive-paragraph-01`、添え書きは `body-compact-01`、大きな数字は `heading-07`（Tile の中では `display-04` の lg の段 92px）。
-- 版面の使い方：本文は見出しのすぐ下から続け、リード文と添え書きはその下に続ける。Tile を並べた列だけは版面の下まで伸ばす。
-- 画面下のめくる操作は、Carbon の Progress bar（small）と ghost の icon-only button で組む。
+- The 1280×720 slide area, and the switch between one-at-a-time display and the vertical stack at 768px (48rem). 768px is not one of Carbon's breakpoints (md 672px, lg 1056px).
+- Heading sizes: cover `h1` is `heading-07`, each slide's `h2` is `heading-06`, body text `heading-03`, the lead `expressive-paragraph-01`, notes `body-compact-01`, big numbers `heading-07` (in a Tile, the lg step of `display-04`, 92px).
+- Use of the slide area: body text continues right under the heading, with the lead and notes after it. Only columns of Tiles stretch to the bottom of the area.
+- The page-turning controls at the bottom are built from Carbon's Progress bar (small) and ghost icon-only buttons.

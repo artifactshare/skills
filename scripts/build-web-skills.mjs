@@ -39,28 +39,28 @@ const WEB_SKILLS = [
   {
     id: 'dads-doc',
     type: 'doc',
-    title: 'DADS ドキュメント（Web AI 版）',
+    title: 'DADS document (web AI edition)',
     components: 'accordion,button,notification-banner,table',
     description:
-      'デジタル庁デザインシステム（DADS）公式トークン準拠の日本語 HTML ドキュメント（技術検討書・PR レビューガイド・社内規定・議事録）を単一 HTML で生成する。スクリプト不要の Web AI（Gemini / Claude.ai）向け。',
-    usage: '技術検討レポート、PR 内容説明、社内ガイドライン、議事録、調査報告書',
+      'Generates business HTML documents (technical evaluations, PR review guides, internal rules, meeting minutes) as single HTML files with the official tokens of Japan\'s Digital Agency Design System (DADS), in the language of the request. For web AIs (Gemini / Claude.ai) that cannot run scripts.',
+    usage: 'Technical evaluation reports, PR explainers, internal guidelines, meeting minutes, research reports',
     bodyGuide: `\`\`\`html
 <main class="dads-doc">
   <header class="dads-doc-header">
     <div class="dads-doc-kicker">
-      <span class="dads-badge dads-badge--primary">種別バッジ</span>
+      <span class="dads-badge dads-badge--primary">Type badge</span>
     </div>
-    <h1>タイトル（40 字以内）</h1>
-    <p class="dads-doc-lead">結論と目的を 2〜3 文で要約。</p>
+    <h1>Title (short, one line)</h1>
+    <p class="dads-doc-lead">Summarize the conclusion and purpose in 2–3 sentences.</p>
     <dl class="dads-doc-meta">
-      <div><dt>作成日</dt><dd>YYYY-MM-DD</dd></div>
-      <div><dt>対象</dt><dd>対象読者</dd></div>
+      <div><dt>Date</dt><dd>YYYY-MM-DD</dd></div>
+      <div><dt>Audience</dt><dd>Intended readers</dd></div>
     </dl>
   </header>
 
   <section class="dads-section">
-    <h2>1. 結論・サマリ</h2>
-    <p>本文...</p>
+    <h2>1. Conclusion and summary</h2>
+    <p>Body text...</p>
   </section>
 </main>
 \`\`\``,
@@ -68,33 +68,33 @@ const WEB_SKILLS = [
   {
     id: 'dads-kpi-dashboard',
     type: 'dashboard',
-    title: 'DADS KPI ダッシュボード（Web AI 版）',
+    title: 'DADS KPI dashboard (web AI edition)',
     components: 'button,table',
     description:
-      'デジタル庁「ダッシュボードデザインの実践ガイドブック」2026 年版公式 7 色テーマ準拠の KPI ダッシュボードを単一 HTML で生成する。スクリプト不要の Web AI（Gemini / Claude.ai）向け。',
-    usage: '月次 KPI 定点モニター、売上・利用状況レポート、施策効果分析ダッシュボード',
+      'Generates KPI dashboards as single HTML files that follow the official 7 color themes of the Digital Agency\'s practical dashboard design guidebook (2026 edition), in the language of the request. For web AIs (Gemini / Claude.ai) that cannot run scripts.',
+    usage: 'Monthly KPI monitoring, sales and usage reports, campaign impact dashboards',
     bodyGuide: `\`\`\`html
 <main class="dads-dash">
   <header class="dads-dash-header">
-    <div><h1>ダッシュボードタイトル</h1></div>
+    <div><h1>Dashboard title</h1></div>
     <div class="dads-dash-meta">
-      <span class="dads-badge dads-badge--primary">月次 KPI</span>
-      <span>集計期間: YYYY-MM-DD 〜 YYYY-MM-DD</span>
+      <span class="dads-badge dads-badge--primary">Monthly KPIs</span>
+      <span>Period: YYYY-MM-DD to YYYY-MM-DD</span>
     </div>
   </header>
 
-  <section class="dads-kpi-grid" aria-label="主要指標">
+  <section class="dads-kpi-grid" aria-label="Key metrics">
     <article class="dads-kpi-card dads-kpi-card--highlight">
-      <span class="dads-kpi-label">最重要 KPI</span>
-      <div class="dads-kpi-value">48<span class="dads-kpi-unit">件</span></div>
-      <span class="dads-kpi-delta dads-kpi-delta--up">前月比 +12.5% ▲</span>
+      <span class="dads-kpi-label">Top KPI</span>
+      <div class="dads-kpi-value">48<span class="dads-kpi-unit">deals</span></div>
+      <span class="dads-kpi-delta dads-kpi-delta--up">+12.5% ▲ vs. last month</span>
     </article>
   </section>
 
   <section class="dads-dash-grid">
     <article class="dads-dash-panel">
-      <div class="dads-dash-panel-head"><h2>内訳グラフ</h2></div>
-      <!-- 横棒グラフ .dads-bar-row や SVG 折れ線グラフ（原点 0 基準）を配置 -->
+      <div class="dads-dash-panel-head"><h2>Breakdown chart</h2></div>
+      <!-- Place horizontal bars (.dads-bar-row) or an SVG line chart (zero baseline) -->
     </article>
   </section>
 </main>
@@ -103,36 +103,36 @@ const WEB_SKILLS = [
   {
     id: 'dads-slides',
     type: 'slides',
-    title: 'DADS プレゼンスライド（Web AI 版）',
+    title: 'DADS presentation slides (web AI edition)',
     components: 'table',
     description:
-      'デジタル庁デザインシステム（DADS）準拠の 16:9 HTML スライド（キーボード操作・スマホ 1 カラム対応・1 枚 1 ページ PDF 印刷対応）を単一 HTML で生成する。スクリプト不要の Web AI（Gemini / Claude.ai）向け。',
-    usage: '経営会議・定例 MTG 資料、技術発表スライド、提案書、振り返り資料',
+      'Generates 16:9 HTML slides that follow Japan\'s Digital Agency Design System (DADS) as a single HTML file (keyboard control, one column on phones, one slide per page when printed to PDF), in the language of the request. For web AIs (Gemini / Claude.ai) that cannot run scripts.',
+    usage: 'Executive and regular meeting decks, tech talk slides, proposals, retrospectives',
     bodyGuide: `\`\`\`html
-<div class="dads-deck" role="region" aria-label="スライド">
+<div class="dads-deck" role="region" aria-label="Slides">
   <section class="dads-slide dads-slide--cover is-active">
-    <h1>プレゼンタイトル</h1>
-    <p class="dads-slide-sub">サブタイトル・日付・発表者</p>
+    <h1>Presentation title</h1>
+    <p class="dads-slide-sub">Subtitle, date, presenter</p>
   </section>
 
   <section class="dads-slide">
-    <div class="dads-slide-head"><h2>結論を言い切る見出し</h2></div>
+    <div class="dads-slide-head"><h2>A heading that states the conclusion</h2></div>
     <div class="dads-slide-body">
       <div class="dads-slide-cols">
-        <div class="dads-slide-card"><h3>ポイント 1</h3><p>説明...</p></div>
-        <div class="dads-slide-card dads-slide-card--accent"><h3>ポイント 2</h3><p>説明...</p></div>
+        <div class="dads-slide-card"><h3>Point 1</h3><p>Explanation...</p></div>
+        <div class="dads-slide-card dads-slide-card--accent"><h3>Point 2</h3><p>Explanation...</p></div>
       </div>
     </div>
-    <div class="dads-slide-foot"><span>タイトル</span><span>2</span></div>
+    <div class="dads-slide-foot"><span>Title</span><span>2</span></div>
   </section>
 </div>
 <div class="dads-slide-progress-bar"><div class="dads-slide-progress-fill" data-slide-progress></div></div>
-<nav class="dads-slide-nav" aria-label="スライド操作">
-  <span>← → / Space で移動・ブラウザ印刷でそのまま PDF 化</span>
+<nav class="dads-slide-nav" aria-label="Slide controls">
+  <span>Move with ← → / Space; print from the browser to make a PDF</span>
   <div class="dads-slide-nav-btns">
-    <button type="button" data-slide-prev>前へ</button>
+    <button type="button" data-slide-prev>Previous</button>
     <span data-slide-counter>1 / 2</span>
-    <button type="button" data-slide-next>次へ</button>
+    <button type="button" data-slide-next>Next</button>
   </div>
 </nav>
 \`\`\``,
@@ -140,23 +140,23 @@ const WEB_SKILLS = [
   {
     id: 'dads-mockup',
     type: 'mockup',
-    title: 'DADS 業務 UI モック（Web AI 版）',
+    title: 'DADS business UI mockup (web AI edition)',
     components: 'button,checkbox,form-control-label,input-text,notification-banner,select,table,textarea',
     description:
-      'デジタル庁デザインシステム（DADS）公式フォーム・ボタン・テーブル・通知バナー準拠の操作可能な業務 UI モックアップを単一 HTML で生成する。スクリプト不要の Web AI（Gemini / Claude.ai）向け。',
-    usage: '申請フォーム、管理画面プロトタイプ、承認ワークフロー UI モック',
+      'Generates interactive business UI mockups as single HTML files with the official forms, buttons, tables and notification banners of Japan\'s Digital Agency Design System (DADS), in the language of the request. For web AIs (Gemini / Claude.ai) that cannot run scripts.',
+    usage: 'Application forms, admin screen prototypes, approval workflow UI mockups',
     bodyGuide: `\`\`\`html
 <div class="dads-mock-shell">
   <header class="dads-mock-topbar">
     <div class="dads-mock-brand">
-      <span>アプリ名</span>
-      <span class="dads-badge dads-badge--primary">UI モック</span>
+      <span>App name</span>
+      <span class="dads-badge dads-badge--primary">UI mockup</span>
     </div>
   </header>
   <main class="dads-mock-main">
-    <div class="dads-mock-heading"><h1>画面タイトル</h1></div>
+    <div class="dads-mock-heading"><h1>Screen title</h1></div>
     <div class="dads-mock-card">
-      <!-- 公式 .dads-input-text / .dads-select / .dads-checkbox / .dads-button / .dads-table を配置 -->
+      <!-- Place the official .dads-input-text / .dads-select / .dads-checkbox / .dads-button / .dads-table -->
     </div>
   </main>
 </div>
@@ -279,20 +279,21 @@ function generateHtmlShell(skill) {
 }
 
 function buildTemplateMarkdown(skill, htmlShell) {
-  return `# ${skill.title} — 公式 DADS 単一 HTML テンプレート
+  return `# ${skill.title} — official DADS single HTML template
 
-以下の HTML テンプレートの \`<style>\` および \`<script>\` はデジタル庁デザインシステム公式トークン（\`@digital-go-jp/design-tokens@2.1.0\`）および公式コンポーネント CSS から自動生成されたものです。
+The \`<style>\` and \`<script>\` of the HTML template below were generated automatically from the official tokens of the Digital Agency Design System (\`@digital-go-jp/design-tokens@2.1.0\`) and the official component CSS.
 
-**出力ルール**:
-- \`<style>\` ブロックの内容は省略・改変せず、そのまま出力 HTML の \`<head>\` に含めてください。
-- \`data-palette="blue"\` はユーザーの指定に応じて \`blue\` / \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` に変更できます（未指定時は \`blue\`）。
-- \`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` のみをユーザーの依頼内容に合わせて置き換えてください。
+**Output rules**:
+- Include the contents of the \`<style>\` block in the output HTML's \`<head>\` as they are, without leaving anything out or changing it.
+- \`data-palette="blue"\` can be changed to \`blue\` / \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` as the user asks (\`blue\` when not specified).
+- Set \`lang\` on \`<html>\` to the document's language: keep \`lang="ja"\` for Japanese, change it to \`lang="en"\` for English.
+- Replace only \`{{TITLE}}\` and \`<!-- CONTENT_HERE -->\` to fit the user's request.
 
-## 本文 HTML の基本構造
+## Basic structure of the body HTML
 
 ${skill.bodyGuide}
 
-## 完全 HTML テンプレート
+## Complete HTML template
 
 \`\`\`html
 ${htmlShell.trim()}
@@ -310,53 +311,59 @@ compatibility: gemini, gemini-in-chrome, claude-web
 
 # ${skill.title}
 
-## 用途
+## Use
 ${skill.usage}
 
-## 手順（スクリプト実行不要・Web / クラウド AI 向け）
+## Steps (no scripts, for web / cloud AI)
 
-1. 添付の \`references/dads-template.md\` を読み込む。
-2. テンプレート内の \`<style>\` と \`<script>\` を改変・省略せずそのまま使い、\`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` だけを日本語コンテンツで埋めた **完全な単一 HTML ファイル** を生成する。
-3. Gemini の Canvas や Claude の Artifacts が使える場合は、そのままプレビュー可能な単一 HTML として出力する。
+1. Read the attached \`references/dads-template.md\`.
+2. Use the template's \`<style>\` and \`<script>\` as they are, without changing or leaving anything out, and generate a **complete single HTML file** with only \`{{TITLE}}\` and \`<!-- CONTENT_HERE -->\` filled in, in the language of the user's request.
+3. Where Gemini's Canvas or Claude's Artifacts are available, output it as a single HTML file that previews as it is.
 
-## デザイン・品質ルール（厳守）
-- **公式 7 色パレット**: \`<html lang="ja" data-palette="...">\` に \`blue\`（既定）/ \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` を指定する。
-- **AI スロップ禁止**: 装飾目的のグラデーション（\`linear-gradient\`）、紫系ネオン配色、見出し上の装飾キッカー、角丸カードへの太い片側ボーダー（\`border-left: 8px\` 等）は使わない。
-- **アクセシビリティ**: コントラスト比 4.5:1 以上、表には \`<thead>\` / \`<th>\`、数値には半角数字を使う。
+## Design and quality rules (required)
+- **Language**: write in the language the user writes in, or asks for, and set \`lang\` on \`<html>\` to match (\`ja\` or \`en\`).
+- **Official 7-color palette**: set \`blue\` (default) / \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` in \`<html data-palette="...">\`.
+- **No AI slop**: no decorative gradients (\`linear-gradient\`), purple neon color schemes, decorative kickers above headings, or thick one-sided borders on rounded cards (\`border-left: 8px\` and the like).
+- **Accessibility**: contrast of 4.5:1 or more, \`<thead>\` / \`<th>\` in tables, half-width digits for numbers.
 `;
 }
 
 function buildAllInOneSkillMd() {
   return `---
 name: dads
-description: デジタル庁デザインシステム（DADS）の公開 MIT アセットを使い、単一 HTML（ドキュメント・KPI ダッシュボード・16:9 スライド・業務 UI モック）を生成する独立サードパーティ製スキル（Web / クラウド AI 版）。
+description: Independent third-party skill (web / cloud AI edition) that uses the public MIT assets of Japan's Digital Agency Design System (DADS) to generate single HTML documents, KPI dashboards, 16:9 slides and business UI mockups. Writes the document in the language of the request, Japanese or English (デジタル庁デザインシステム・ドキュメント・KPI ダッシュボード・スライド・UI モック).
 license: MIT
 compatibility: gemini, gemini-in-chrome, claude-web
 ---
 
-# dads — DADS ベース単一 HTML 生成スキル（Web / クラウド AI 版）
+# dads — single HTML generation with DADS (web / cloud AI edition)
 
 > Independent third-party skill maintained by Artifact Share (not affiliated with or endorsed by Japan's Digital Agency). Uses public MIT-licensed design tokens and component CSS from \`digital-go-jp\`.
 > 本スキルは Artifact Share が公開する独立したサードパーティ製スキルです（デジタル庁の公式提供物ではありません）。
 
-1 つのスキルで 4 種類の単一 HTML 資料を生成できます。ユーザーの引数（\`doc\` / \`dashboard\` / \`slides\` / \`mockup\`）または依頼内容に合わせて、対応するテンプレートを \`references/\` から 1 つ選んでください。
+One skill generates four kinds of single HTML file. Pick one matching template from \`references/\` by the user's argument (\`doc\` / \`dashboard\` / \`slides\` / \`mockup\`) or by the request.
 
-| 用途 | 依頼内容の例 | 使用するテンプレート |
+| Type | Request examples | Template |
 |---|---|---|
-| \`doc\` | 技術検討書、PR レビューガイド、社内ルール、議事録、報告書 | \`references/template-doc.md\` |
-| \`dashboard\` | KPI ダッシュボード、月次レポート、数値モニター、グラフ分析 | \`references/template-dashboard.md\` |
-| \`slides\` | 発表スライド、社内 MTG 資料、提案スライド（16:9・PDF 印刷対応） | \`references/template-slides.md\` |
-| \`mockup\` | 申請フォーム、管理画面、動く業務 UI モックアップ | \`references/template-mockup.md\` |
+| \`doc\` | Technical evaluation, PR review guide, internal rules, meeting minutes, report | \`references/template-doc.md\` |
+| \`dashboard\` | KPI dashboard, monthly report, metrics monitor, chart analysis | \`references/template-dashboard.md\` |
+| \`slides\` | Presentation slides, internal meeting deck, proposal slides (16:9, printable to PDF) | \`references/template-slides.md\` |
+| \`mockup\` | Application form, admin screen, working business UI mockup | \`references/template-mockup.md\` |
 
-## 生成手順
-1. 上表から該当する \`references/template-*.md\` を 1 つ読み込む。
-2. テンプレート内の \`<style>\` と \`<script>\` を改変・省略せずそのまま使い、\`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` だけを日本語コンテンツで埋めた **完全な単一 HTML ファイル** を生成する。
-3. Gemini の Canvas や Claude の Artifacts が使える場合は、そのままプレビュー可能な単一 HTML として出力する。
+## Language
+- Write the document in the language the user writes in, or in the language they ask for. A Japanese request gets a Japanese document; an English request gets an English document.
+- Set \`lang\` on \`<html>\` to match: keep \`lang="ja"\` for Japanese, change it to \`lang="en"\` for English.
+- Japanese typesetting rules apply only to Japanese documents. In an English document, write headings in sentence case, numbers with comma separators (\`1,241\`) and dates as \`Dec 3, 2026\`.
 
-## デザイン・品質ルール（厳守）
-- **7 色パレット**: \`<html lang="ja" data-palette="...">\` に \`blue\`（既定）/ \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` を指定する。
-- **AI スロップ禁止**: 装飾目的のグラデーション（\`linear-gradient\`）、紫系ネオン配色、見出し上の装飾キッカー、角丸カードへの太い片側ボーダーは使わない。
-- **日本語の読みやすさ**: 見出しは結論ベースで簡潔にし、数値・比較は表やグラフで整理する。
+## Steps
+1. Read one matching \`references/template-*.md\` from the table above.
+2. Use the template's \`<style>\` and \`<script>\` as they are, without changing or leaving anything out, and generate a **complete single HTML file** with only \`{{TITLE}}\` and \`<!-- CONTENT_HERE -->\` filled in (and \`lang\` set as above).
+3. Where Gemini's Canvas or Claude's Artifacts are available, output it as a single HTML file that previews as it is.
+
+## Design and quality rules (required)
+- **7-color palette**: set \`blue\` (default) / \`light-blue\` / \`cyan\` / \`green\` / \`orange\` / \`red\` / \`solid-gray\` in \`<html data-palette="...">\`.
+- **No AI slop**: no decorative gradients (\`linear-gradient\`), purple neon color schemes, decorative kickers above headings, or thick one-sided borders on rounded cards.
+- **Readability**: keep headings short and conclusion-first, and organize numbers and comparisons in tables and charts.
 `;
 }
 
@@ -388,48 +395,48 @@ const carbonSkill = path.join(rootDir, 'skills', 'carbon');
 const CARBON_WEB_TYPES = [
   {
     type: 'doc',
-    title: '報告書・提案書・議事録・社内ガイド',
+    title: 'reports, proposals, meeting minutes and internal guides',
     charts: true,
     components: ['Link', 'List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Accordion', 'Data table', 'Progress indicator', 'Structured list'],
     rules: [
-      '`h1` は 1 つ。章は `section.cj-section > h2`、節は `h3`。章が 2 つ以上なら、例のとおり目次（`nav.cj-toc` と、見出しの下の Accordion の目次）を書き、各 `h2` に `id` を付ける。',
-      'リスト、表、目次、グリッドの列のクラスは例のとおりに書く。表は `div.cds--data-table-content` で包み、見出しが 1 行で 3 列以上の表には `data-stack` と各セルの `data-label` を付ける。',
-      '報告書は結論のリード文から、提案書は判断してほしいことから、議事録は決まったことから書く。',
+      'One `h1`. Chapters are `section.cj-section > h2`, sections `h3`. With two or more chapters, write the table of contents as in the example (`nav.cj-toc` and the Accordion contents under the heading) and give each `h2` an `id`.',
+      'Write the classes of lists, tables, the contents and grid columns as in the example. Wrap tables in `div.cds--data-table-content`; a table with one header row and three or more columns gets `data-stack` and `data-label` on each cell.',
+      'Start a report with the conclusion lead, a proposal with the decision you need, and minutes with what was decided.',
     ],
   },
   {
     type: 'dashboard',
-    title: '月次 KPI ダッシュボード',
+    title: 'monthly KPI dashboard',
     charts: true,
     components: ['Link', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Select', 'Date picker', 'Progress bar'],
     rules: [
-      'Tile はすべて `cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-N` にし、1 行の N の合計を 16 にする。',
-      'KPI の増減には矢印のアイコンと符号付きの数字を書き、良い・悪いは Icon indicator で言葉と一緒に示す。',
-      '表は Tile に入れず、`cds--data-table-container` をそのままグリッドの列にする。',
-      'Content switcher の `aria-controls` に切り替える panel の id を空白区切りで書き、2 つ目以降の panel に `hidden` を付ける。',
+      'Every Tile is `cds--css-grid-column cds--sm:col-span-4 cds--md:col-span-8 cds--lg:col-span-N`, and the N in a row add up to 16.',
+      'Write KPI changes with an arrow icon and a signed number, and show good or bad with an Icon indicator together with words.',
+      'Do not put tables in Tiles; make `cds--data-table-container` a grid column of its own.',
+      'In a Content switcher\'s `aria-controls`, list the ids of the panels it switches, separated by spaces, and put `hidden` on the second and later panels.',
     ],
   },
   {
     type: 'slides',
-    title: '会議スライド（16:9）',
+    title: 'meeting slides (16:9)',
     charts: true,
     components: ['List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Progress indicator'],
     rules: [
-      '1 枚を `section.cj-slide` で書く。表紙は `cj-slide--cover cds--g100`。`h1` は表紙だけ、2 枚目からは言いたいことを 1 文で `h2` に書く。',
-      '各スライドの `aria-roledescription`・`aria-label`・下のフッター（題とページ番号）と、最後の `nav.cj-deck__nav` は、例のとおりに書く。全体を `main.cj-deck` で包む。',
-      '列は `cj-cols--2`、`cj-cols--3`、`cj-cols--wide-left`。大きな数字は `cj-stat__value` と `cj-stat__label`。',
+      'Write each slide as `section.cj-slide`. The cover is `cj-slide--cover cds--g100`. `h1` only on the cover; from the second slide on, write the point as one sentence in the `h2`.',
+      'Write each slide\'s `aria-roledescription`, `aria-label` and bottom footer (title and page number), and the final `nav.cj-deck__nav`, as in the example. Wrap everything in `main.cj-deck`.',
+      'Columns are `cj-cols--2`, `cj-cols--3` and `cj-cols--wide-left`. Big numbers use `cj-stat__value` and `cj-stat__label`.',
     ],
   },
   {
     type: 'mockup',
-    title: '業務画面のモック',
+    title: 'business screen mockups',
     charts: false,
     components: ['Button', 'Link', 'List', 'Tag', 'Tile', 'Inline notification', 'Icon indicator', 'Data table', 'Text input', 'Select', 'Text area', 'Checkbox', 'Radio button', 'Date picker', 'Toggle', 'Breadcrumb', 'Progress indicator'],
     rules: [
-      'Carbon の UI shell（Header、Side nav、`main.cds--content`）の中に、`div.cj-page` で画面を組む。',
-      'Side nav の項目ごとに `div.cj-page` の画面を作り、`id` と `data-screen` を付け、最初のほかは `hidden` にする。Side nav、パンくず、Header、画面を移るボタンは、行き先の画面の id への `<a href="#…">` で書く（ボタンの見た目なら `a.cds--btn`）。切り替えはテンプレートの `<script>` が行う。',
-      '`data-screen` には、Side nav のどの項目を選ばれた状態にするかを書く（新規作成の画面なら一覧の画面の id）。Side nav にある項目の画面は、すべて中身を作る。',
-      '動きを足す `<script>` は、`document.createElement` と `textContent` で要素を作り、通信しない。',
+      'Build screens as `div.cj-page` inside Carbon\'s UI shell (Header, Side nav, `main.cds--content`).',
+      'Make one `div.cj-page` screen per Side nav item, with an `id` and `data-screen`, and make all but the first `hidden`. Write the Side nav, breadcrumbs, Header and buttons that move between screens as `<a href="#…">` to the target screen\'s id (`a.cds--btn` when it looks like a button). The template\'s `<script>` does the switching.',
+      'In `data-screen`, write which Side nav item is selected (for a new-item screen, the list screen\'s id). Build out every screen the Side nav lists.',
+      'A `<script>` that adds behavior creates elements with `document.createElement` and `textContent` and makes no network requests.',
     ],
   },
 ];
@@ -479,24 +486,25 @@ function carbonTemplate({ type }, assets) {
 }
 
 function carbonTemplateMarkdown(entry, { finished, shell }) {
-  return `# carbon ${entry.title}（Web / クラウド AI 版）
+  return `# carbon ${entry.title} (web / cloud AI edition)
 
-下の HTML は、ローカル版のバンドラー（\`scripts/bundle.mjs --type ${entry.type} --theme white\`）が作ったもの。\`<style>\` は IBM Carbon Design System の公式 CSS（Apache-2.0）から、この種類の文書で使うクラスの規則だけを取り出してある。
+The HTML below was made by the local edition's bundler (\`scripts/bundle.mjs --type ${entry.type} --theme white\`). Its \`<style>\` holds only the rules this document type uses, taken from the official CSS of IBM's Carbon Design System (Apache-2.0).
 
-## 書き方
+## How to write
 
 ${entry.rules.map((rule) => `- ${rule}`).join('\n')}
-- \`<style>\` と \`<script>\` は省いたり書き換えたりしない。\`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` だけを置き換える。
-- アイコンは \`icons.md\` の完成形を写す。${entry.charts ? 'グラフは `charts.md` の完成形を写す。' : 'このテンプレートにはグラフの CSS が入っていない。グラフが要る画面は dashboard のテンプレートで作る。'}
-- このテンプレートの CSS で使える Carbon の部品（\`components.md\`）：${entry.components.join('、')}。ほかの部品のクラスは CSS がないので使わない。
+- Do not leave out or rewrite the \`<style>\` and \`<script>\`. Replace only \`{{TITLE}}\` and \`<!-- CONTENT_HERE -->\`, and set \`lang\` on \`<html>\` to the document's language (\`ja\` or \`en\`).
+- Write the text in the language of the request. The finished example below is a Japanese document; for an English document, keep its structure and write its text, including screen reader labels and the data table button, in English.
+- Copy icons from the finished shapes in \`icons.md\`. ${entry.charts ? 'Copy charts from the finished charts in `charts.md`.' : 'This template has no chart CSS. Build screens that need charts with the dashboard template.'}
+- Carbon components this template's CSS supports (\`components.md\`): ${entry.components.join(', ')}. Other components' classes have no CSS, so do not use them.
 
-## 本文の完成形の例
+## Finished body example
 
 \`\`\`html
 ${finished}
 \`\`\`
 
-## 完全な HTML テンプレート
+## Complete HTML template
 
 \`\`\`html
 ${shell.trim()}
@@ -509,35 +517,35 @@ function carbonChartsMarkdown(assets) {
     const { html } = expandCharts(chartBlock(example), { type: 'doc', theme: 'white', palettes: assets.palettes });
     return `## ${example.heading}\n\n\`\`\`html\n${expandIcons(html, assets.icons).html}\n\`\`\`\n`;
   });
-  return `# carbon グラフの完成形（Web / クラウド AI 版）
+  return `# carbon finished charts (web / cloud AI edition)
 
-ローカル版のバンドラーが Carbon Charts の CSS とパレットで描いた静的な SVG。グラフを入れるときは、いちばん近い例を写して、題・項目名・値・座標だけを替える。
+Static SVG drawn by the local edition's bundler with the Carbon Charts CSS and palettes. To add a chart, copy the closest example and change only the title, item names, values and coordinates. The examples are in Japanese; in an English document, write the title, labels, data table and button text in English.
 
-## 替え方
+## What to change
 
-- **色はクラスで決まる。** 系列の色は \`fill-N-1-i\`（線は \`stroke-N-1-i\`、凡例は \`background-N-1-i\`）。N は系列の数（6 以上は 14）、i は 1 から数えた系列の番号。色の値を書かない。
-- **縦の位置。** 縦の軸のグラフ（doc の高さ 240）では、値 v の y は \`10 + (1 − v ÷ 上端) × 204\`。上端は最大値の 1.1 倍。目盛りの数字と横のグリッド線も同じ式で置く。棒の \`height\` は \`214 − y\`（0 の線は y = 214）。
-- **横の位置。** n 個の項目の i 番目（0 から）の中心は \`(i + 0.5) ÷ n × 100%\`。棒は中心から \`transform="translate(−幅の半分,0)"\` でずらす。棒の幅は最大 16。
-- **折れ線・面。** 線と面の \`d\` は、横 1000 の座標（\`(i + 0.5) ÷ n × 1000\`）と、上の式の y で書く。
-- **データ表。** 各グラフの最後の \`div.cj-chart__table\` の表も、同じ値に書き替える。「データ表」ボタンで開き、読み上げソフトはこの表を読む。
-- **凡例。** 系列が 1 つなら凡例を書かない。
-- 棒・面は必ず 0 から描く。状態の色（赤・黄・緑）を系列に使わない。
+- **Classes set the colors.** Series colors are \`fill-N-1-i\` (lines \`stroke-N-1-i\`, legend \`background-N-1-i\`). N is the number of series (14 for 6 or more), i is the series number counted from 1. Do not write color values.
+- **Vertical position.** In a chart with a vertical axis (doc height 240), the y of value v is \`10 + (1 − v ÷ top) × 204\`, where top is 1.1 times the maximum. Place tick numbers and horizontal grid lines with the same formula. A bar's \`height\` is \`214 − y\` (the zero line is y = 214).
+- **Horizontal position.** The center of item i (from 0) of n items is \`(i + 0.5) ÷ n × 100%\`. Shift bars from the center with \`transform="translate(−half the width,0)"\`. Bars are at most 16 wide.
+- **Lines and areas.** Write the \`d\` of lines and areas with x on a 1000-wide scale (\`(i + 0.5) ÷ n × 1000\`) and y from the formula above.
+- **Data table.** Rewrite the table in the last \`div.cj-chart__table\` of each chart with the same values. It opens with the data table button, and screen readers read it.
+- **Legend.** With one series, write no legend.
+- Always draw bars and areas from 0. Do not use status colors (red, yellow, green) for series.
 
 ${sections.join('\n')}`;
 }
 
 function carbonIconsMarkdown(assets) {
-  const line = (name, size) => `- \`${name}\`（${size}）: \`${expandIcons(`<svg data-icon="${name}" width="${size}" height="${size}"></svg>`, assets.icons).html}\``;
+  const line = (name, size) => `- \`${name}\` (${size}): \`${expandIcons(`<svg data-icon="${name}" width="${size}" height="${size}"></svg>`, assets.icons).html}\``;
   const names = Object.keys(assets.icons);
-  return `# carbon アイコン（Web / クラウド AI 版）
+  return `# carbon icons (web / cloud AI edition)
 
-@carbon/icons（Apache-2.0）の形。そのまま写す。部品に付けるときは \`class\` を足す（例：\`class="cds--btn__icon"\`）。意味を持つアイコンには \`aria-hidden="true"\` の代わりに \`role="img"\` と \`<title>\` を入れる。
+Shapes from @carbon/icons (Apache-2.0). Copy them as they are. To attach one to a component, add a \`class\` (for example \`class="cds--btn__icon"\`). For an icon that carries meaning, put \`role="img"\` and a \`<title>\` in place of \`aria-hidden="true"\`.
 
 ## 16px
 
 ${names.map((name) => line(name, 16)).join('\n')}
 
-## 20px（Header、Inline notification）
+## 20px (Header, Inline notification)
 
 ${ICONS_AT_20.map((name) => line(name, 20)).join('\n')}
 `;
@@ -550,7 +558,7 @@ function carbonWebEntries() {
     .replace(
       /^# .*\n/,
       (title) =>
-        `${title}\n> Web 版の注意：\`<svg data-icon="…">\` は \`icons.md\` の完成形に置き換えて書く。「バンドラーが」とある処理は、テンプレートの「本文の完成形の例」のとおりに自分で書く。\n`,
+        `${title}\n> Web edition note: replace \`<svg data-icon="…">\` with the finished shapes in \`icons.md\`. Where this guide says "the bundler" does something, write the result yourself as in the template's "Finished body example".\n`,
     );
   return [
     { name: 'SKILL.md', content: fs.readFileSync(path.join(carbonSrc, 'web', 'SKILL.md')) },
@@ -583,48 +591,48 @@ const FLUENT_STATUS = [
 const FLUENT_WEB_TYPES = [
   {
     type: 'doc',
-    title: '報告書・提案書・議事録・社内ガイド',
+    title: 'reports, proposals, meeting minutes and internal guides',
     charts: true,
     components: ['Link', 'Badge', 'Card', 'MessageBar', 'Accordion', 'Table', 'Avatar', 'ProgressBar', 'Divider', 'Tag'],
     rules: [
-      '`h1` は 1 つ。章は `section.fj-section > h2`、節は `h3`。章が 2 つ以上なら、例のとおり目次（`div.fj-doc-layout--toc` の中の `nav.fj-toc` と、見出しの下の Accordion の目次）を書き、各 `h2` に `id` を付ける。',
-      '表は例のとおり `div.fj-table` で包み、`fui-Table` などのクラスを付ける。見出しが 1 行で 3 列以上の表には `data-stack` と各セルの `data-label` を付ける。',
-      '報告書は結論のリード文から、提案書は判断してほしいことから、議事録は決まったことから書く。補足のまとまりは `div.fj-cards` に Card を並べる。',
+      'One `h1`. Chapters are `section.fj-section > h2`, sections `h3`. With two or more chapters, write the table of contents as in the example (`nav.fj-toc` inside `div.fj-doc-layout--toc`, and the Accordion contents under the heading) and give each `h2` an `id`.',
+      'Wrap tables in `div.fj-table` as in the example and give them `fui-Table` and the other classes. A table with one header row and three or more columns gets `data-stack` and `data-label` on each cell.',
+      'Start a report with the conclusion lead, a proposal with the decision you need, and minutes with what was decided. Put asides as Cards in `div.fj-cards`.',
     ],
   },
   {
     type: 'dashboard',
-    title: '月次 KPI ダッシュボード',
+    title: 'monthly KPI dashboard',
     charts: true,
-    components: ['Button', 'Link', 'Badge', 'Card', 'MessageBar', 'Table', 'Avatar', 'TabList', 'フォーム', 'ProgressBar', 'Divider', 'Toolbar', 'Tag'],
+    components: ['Button', 'Link', 'Badge', 'Card', 'MessageBar', 'Table', 'Avatar', 'TabList', 'Forms', 'ProgressBar', 'Divider', 'Toolbar', 'Tag'],
     rules: [
-      'タイルはすべて Card（`fui-Card fui-Card--large`）。KPI は `fj-kpi` を付けて 4 つ並べる（幅 1024px 以上で 4 列）。ほかのタイルは `fj-span-3`〜`fj-span-8`、`fj-span-12` で幅を決め、1 行の合計を 12 にする。',
-      'KPI の増減には矢印のアイコンと符号付きの数字を書き、良い・悪いは Badge（`--tint` と `--success`・`--warning`・`--danger`）に言葉とアイコンを入れて示す。',
-      'グラフの題は `aria-level="2"` にする。表は Card に入れ、`fj-tile__header` に題と件数を書く。',
-      '集計単位の切り替えは TabList（`fui-Tab--subtle fui-Tab--small`）。`aria-controls` に切り替える panel の id を空白区切りで書き、2 つ目以降の panel に `hidden` を付ける。',
+      'Every tile is a Card (`fui-Card fui-Card--large`). KPIs get `fj-kpi`, four in a row (4 columns at 1024px and wider). Set other tiles\' widths with `fj-span-3` to `fj-span-8` or `fj-span-12`, adding up to 12 per row.',
+      'Write KPI changes with an arrow icon and a signed number, and show good or bad with a Badge (`--tint` with `--success`, `--warning` or `--danger`) containing words and an icon.',
+      'Chart titles use `aria-level="2"`. Put tables in a Card, with the title and count in `fj-tile__header`.',
+      'Switch the aggregation unit with a TabList (`fui-Tab--subtle fui-Tab--small`). In `aria-controls`, list the ids of the panels it switches, separated by spaces, and put `hidden` on the second and later panels.',
     ],
   },
   {
     type: 'slides',
-    title: '会議スライド（16:9）',
+    title: 'meeting slides (16:9)',
     charts: true,
     components: ['Badge', 'Card', 'MessageBar', 'Table', 'Avatar', 'ProgressBar', 'Divider', 'Tag'],
     rules: [
-      '1 枚を `section.fj-slide` で書く。表紙は `fj-slide--cover` と `data-fluent-theme="dark"`。`h1` は表紙だけ、2 枚目からは言いたいことを 1 文で `h2` に書く。',
-      '各スライドの `aria-roledescription`・`aria-label`・下のフッター（題とページ番号）と、最後の `nav.fj-deck__nav` は、例のとおりに書く。全体を `main.fj-deck` で包む。',
-      '列は `fj-cols--2`、`fj-cols--3`、`fj-cols--wide-left`。大きな数字は Card の中に `fj-stat__value`（単位は `fj-stat__unit`）と `fj-stat__label`。進め方は `ol.fj-steps`。',
+      'Write each slide as `section.fj-slide`. The cover is `fj-slide--cover` with `data-fluent-theme="dark"`. `h1` only on the cover; from the second slide on, write the point as one sentence in the `h2`.',
+      'Write each slide\'s `aria-roledescription`, `aria-label` and bottom footer (title and page number), and the final `nav.fj-deck__nav`, as in the example. Wrap everything in `main.fj-deck`.',
+      'Columns are `fj-cols--2`, `fj-cols--3` and `fj-cols--wide-left`. Big numbers go in a Card as `fj-stat__value` (unit in `fj-stat__unit`) and `fj-stat__label`. Timelines are `ol.fj-steps`.',
     ],
   },
   {
     type: 'mockup',
-    title: '業務画面のモック',
+    title: 'business screen mockups',
     charts: false,
-    components: ['Button', 'Link', 'Badge', 'Card', 'MessageBar', 'Accordion', 'Table', 'Avatar', 'TabList', 'Breadcrumb', 'フォーム', 'ProgressBar', 'Divider', 'Toolbar', 'Tag'],
+    components: ['Button', 'Link', 'Badge', 'Card', 'MessageBar', 'Accordion', 'Table', 'Avatar', 'TabList', 'Breadcrumb', 'Forms', 'ProgressBar', 'Divider', 'Toolbar', 'Tag'],
     rules: [
-      '例のとおり、`div.fj-shell` の中に、上のヘッダー（`fj-shell__header`）、左の NavDrawer（`fj-shell__nav`）、`main.fj-shell__main` を置き、`div.fj-page` で画面を組む。',
-      'Nav の項目ごとに `div.fj-page` の画面を作り、`id` と `data-screen` を付け、最初のほかは `hidden` にする。Nav、パンくず、ヘッダー、画面を移るボタンは、行き先の画面の id への `<a href="#…">` で書く（ボタンの見た目なら `a.fui-Button`）。切り替えはテンプレートの `<script>` が行う。',
-      '`data-screen` には、Nav のどの項目を選ばれた状態にするかを書く（新規作成の画面なら一覧の画面の id）。Nav にある項目の画面は、すべて中身を作る。',
-      '動きを足す `<script>` は、`document.createElement` と `textContent` で要素を作り、通信しない。',
+      'As in the example, place the header (`fj-shell__header`) at the top, the NavDrawer (`fj-shell__nav`) on the left and `main.fj-shell__main` inside `div.fj-shell`, and build screens as `div.fj-page`.',
+      'Make one `div.fj-page` screen per Nav item, with an `id` and `data-screen`, and make all but the first `hidden`. Write the Nav, breadcrumbs, header and buttons that move between screens as `<a href="#…">` to the target screen\'s id (`a.fui-Button` when it looks like a button). The template\'s `<script>` does the switching.',
+      'In `data-screen`, write which Nav item is selected (for a new-item screen, the list screen\'s id). Build out every screen the Nav lists.',
+      'A `<script>` that adds behavior creates elements with `document.createElement` and `textContent` and makes no network requests.',
     ],
   },
 ];
@@ -661,24 +669,25 @@ function fluentTemplate(entry, assets) {
 }
 
 function fluentTemplateMarkdown(entry, { finished, shell }) {
-  return `# fluent ${entry.title}（Web / クラウド AI 版）
+  return `# fluent ${entry.title} (web / cloud AI edition)
 
-下の HTML は、ローカル版のバンドラー（\`scripts/bundle.mjs --type ${entry.type} --theme light\`）が作ったもの。\`<style>\` は Microsoft Fluent 2 の公式のトークン（\`@fluentui/tokens\`）と、Fluent UI React v9 の部品のスタイル（MIT）を CSS に訳したものから、この種類の文書で使うクラスの規則だけを取り出してある。
+The HTML below was made by the local edition's bundler (\`scripts/bundle.mjs --type ${entry.type} --theme light\`). Its \`<style>\` holds only the rules this document type uses, taken from Microsoft Fluent 2's official tokens (\`@fluentui/tokens\`) and the Fluent UI React v9 component styles (MIT) translated to CSS.
 
-## 書き方
+## How to write
 
 ${entry.rules.map((rule) => `- ${rule}`).join('\n')}
-- \`<style>\` と \`<script>\` は省いたり書き換えたりしない。\`{{TITLE}}\` と \`<!-- CONTENT_HERE -->\` だけを置き換える。
-- アイコンは \`icons.md\` の完成形を写す。${entry.charts ? 'グラフは `charts.md` の完成形を写す。' : 'このテンプレートにはグラフの CSS が入っていない。グラフが要る画面は dashboard のテンプレートで作る。'}
-- このテンプレートの CSS で使える Fluent の部品（\`components.md\`）：${entry.components.join('、')}。ほかの部品のクラスは CSS がないので使わない。Badge の色（\`--success\`、\`--warning\`、\`--danger\`、\`--severe\`、\`--important\`、\`--informative\`、\`--subtle\`）と MessageBar の intent（\`--success\`、\`--warning\`、\`--error\`）はどれでも使える。
+- Do not leave out or rewrite the \`<style>\` and \`<script>\`. Replace only \`{{TITLE}}\` and \`<!-- CONTENT_HERE -->\`, and set \`lang\` on \`<html>\` to the document's language (\`ja\` or \`en\`).
+- Write the text in the language of the request. The finished example below is a Japanese document; for an English document, keep its structure and write its text, including screen reader labels and the data table button, in English.
+- Copy icons from the finished shapes in \`icons.md\`. ${entry.charts ? 'Copy charts from the finished charts in `charts.md`.' : 'This template has no chart CSS. Build screens that need charts with the dashboard template.'}
+- Fluent components this template's CSS supports (\`components.md\`): ${entry.components.join(', ')}. Other components' classes have no CSS, so do not use them. Any Badge color (\`--success\`, \`--warning\`, \`--danger\`, \`--severe\`, \`--important\`, \`--informative\`, \`--subtle\`) and any MessageBar intent (\`--success\`, \`--warning\`, \`--error\`) can be used.
 
-## 本文の完成形の例
+## Finished body example
 
 \`\`\`html
 ${finished}
 \`\`\`
 
-## 完全な HTML テンプレート
+## Complete HTML template
 
 \`\`\`html
 ${shell.trim()}
@@ -692,21 +701,21 @@ function fluentChartsMarkdown(assets) {
     return `## ${example.heading}\n\n\`\`\`html\n${fluentIcons(fluentSlots(html), assets.icons).html}\n\`\`\`\n`;
   });
   const colors = assets.palette.qualitative.slice(0, 12).map((c, i) => `${i + 1}. \`${c}\``).join('\n');
-  return `# fluent グラフの完成形（Web / クラウド AI 版）
+  return `# fluent finished charts (web / cloud AI edition)
 
-ローカル版のバンドラーが、Fluent UI React Charts（\`@fluentui/react-charts\`、MIT）の形と DataVizPalette の色で描いた静的な SVG。グラフを入れるときは、いちばん近い例を写して、題・項目名・値・座標だけを替える。
+Static SVG drawn by the local edition's bundler in the shapes of Fluent UI React Charts (\`@fluentui/react-charts\`, MIT) and the colors of the DataVizPalette. To add a chart, copy the closest example and change only the title, item names, values and coordinates. The examples are in Japanese; in an English document, write the title, labels, data table and button text in English.
 
-## 替え方
+## What to change
 
-- **色は DataVizPalette の順。** 系列の 1 つ目から、下の色をこの順に使う（Fluent UI React Charts が系列に色を割り当てる順）。凡例の四角とデータ表は同じ順にそろえる。ほかの色を作らない。
-- **縦の位置。** 高さ 240 のグラフでは、値 v の y は \`18 + (1 − v ÷ 上端) × 190\`。上端は最大値以上の区切りのよい数（目盛りが 4 つ前後になる 1・2・2.5・5 の 10 倍ごと）。目盛りの数字と横のグリッド線も同じ式で置く。棒の \`height\` は \`208 − y\`（0 の線は y = 208）。
-- **横の位置。** n 個の項目の i 番目（0 から）の中心は \`(i + 0.5) ÷ n × 100%\`。棒の幅は 16、角丸は \`rx="3"\`。系列が k 本の集合棒は、棒の間を 2 空け、j 本目（0 から）を \`transform="translate(−(16k + 2(k − 1)) ÷ 2 + 18j,0)"\` でずらす。
-- **折れ線。** 線の \`d\` は横 1000 の座標（\`(i + 0.5) ÷ n × 1000\`）、点の \`cx\` は % で書く。
-- **データ表。** 各グラフの最後の \`div.fj-chart__table\` の表も、同じ値に書き替える。「データ表」ボタンで開き、読み上げソフトはこの表を読む。
-- **凡例。** 系列が 1 つなら凡例を書かない。
-- 棒・面は必ず 0 から描く。状態の色（赤・黄・緑）を系列に使わない。状態はメーターの例のように、アイコンと言葉で示す。
+- **Colors follow the DataVizPalette order.** From the first series on, use the colors below in this order (the order in which Fluent UI React Charts assigns colors to series). Keep the legend squares and the data table in the same order. Do not make up other colors.
+- **Vertical position.** In a chart 240 tall, the y of value v is \`18 + (1 − v ÷ top) × 190\`, where top is a round number at or above the maximum (1, 2, 2.5 or 5 times a power of 10, giving about 4 ticks). Place tick numbers and horizontal grid lines with the same formula. A bar's \`height\` is \`208 − y\` (the zero line is y = 208).
+- **Horizontal position.** The center of item i (from 0) of n items is \`(i + 0.5) ÷ n × 100%\`. Bars are 16 wide with \`rx="3"\` corners. For grouped bars with k series, leave 2 between bars and shift bar j (from 0) with \`transform="translate(−(16k + 2(k − 1)) ÷ 2 + 18j,0)"\`.
+- **Lines.** Write a line's \`d\` on a 1000-wide scale (\`(i + 0.5) ÷ n × 1000\`) and the points' \`cx\` in %.
+- **Data table.** Rewrite the table in the last \`div.fj-chart__table\` of each chart with the same values. It opens with the data table button, and screen readers read it.
+- **Legend.** With one series, write no legend.
+- Always draw bars and areas from 0. Do not use status colors (red, yellow, green) for series. Show status with an icon and words, as in the meter example.
 
-## DataVizPalette（ライトテーマ、先頭の 12 色）
+## DataVizPalette (light theme, first 12 colors)
 
 ${colors}
 
@@ -717,25 +726,25 @@ function fluentIconsMarkdown(assets) {
   const svg = (name, size) => fluentIcons(`<svg data-icon="${name}" width="${size}"></svg>`, assets.icons).html;
   const names = Object.keys(assets.icons);
   const has = (name, size) => Object.hasOwn(assets.icons[name], size);
-  const line = (name, size) => `- \`${name}\`（${size}）: \`${svg(name, size)}\``;
-  return `# fluent アイコン（Web / クラウド AI 版）
+  const line = (name, size) => `- \`${name}\` (${size}): \`${svg(name, size)}\``;
+  return `# fluent icons (web / cloud AI edition)
 
-Fluent System Icons（\`@fluentui/svg-icons\`、MIT）の形。そのまま写す。\`fill="currentColor"\` なので、置いた所の文字の色になる。
+Shapes from Fluent System Icons (\`@fluentui/svg-icons\`, MIT). Copy them as they are. They use \`fill="currentColor"\`, so they take the text color where they are placed.
 
-- 部品の中では、例のとおり \`span.fui-Button__icon\`、\`span.fui-Tab__icon\`、\`span.fui-NavItem__icon\` などで包む。
-- Badge の中のアイコンと、部品が自分で持つアイコン（MessageBar、Select の矢印、Accordion の矢印、パンくずの区切り）は、20px の形の \`width\` と \`height\` を \`1em\` にする。大きさは部品の CSS が決める。
-- MessageBar のアイコンは intent ごとに \`info_filled\`（info）、\`checkmark_circle_filled\`（success）、\`warning_filled\`（warning）、\`diamond_dismiss_filled\`（error）。
-- 飾りのアイコンは \`aria-hidden="true"\` のまま。意味を持つアイコンだけ \`aria-hidden\` の代わりに \`role="img"\` と \`aria-label\` を入れる。
+- Inside components, wrap them as in the examples, in \`span.fui-Button__icon\`, \`span.fui-Tab__icon\`, \`span.fui-NavItem__icon\` and so on.
+- For icons inside a Badge and icons a component owns (MessageBar, the Select arrow, the Accordion arrow, breadcrumb dividers), set the 20px shape's \`width\` and \`height\` to \`1em\`. The component's CSS sets the size.
+- MessageBar icons by intent: \`info_filled\` (info), \`checkmark_circle_filled\` (success), \`warning_filled\` (warning), \`diamond_dismiss_filled\` (error).
+- Leave decorative icons \`aria-hidden="true"\`. Only for icons that carry meaning, put \`role="img"\` and \`aria-label\` in place of \`aria-hidden\`.
 
-## 20px（Button、Tab、Nav、Input、MessageBar）
+## 20px (Button, Tab, Nav, Input, MessageBar)
 
 ${names.filter((name) => has(name, '20')).map((name) => line(name, 20)).join('\n')}
 
-## 16px（KPI の増減、小さい Button、表の中）
+## 16px (KPI changes, small Buttons, inside tables)
 
 ${names.filter((name) => (FLUENT_ICONS_AT_16.includes(name) || !has(name, '20')) && has(name, '16')).map((name) => line(name, 16)).join('\n')}
 
-## 12px（Field の検証メッセージ、Checkbox）
+## 12px (Field validation messages, Checkbox)
 
 ${names.filter((name) => has(name, '12')).map((name) => line(name, 12)).join('\n')}
 `;
@@ -748,7 +757,7 @@ function fluentWebEntries() {
     .replace(
       /^# .*\n/,
       (title) =>
-        `${title}\n> Web 版の注意：\`<svg data-icon="…">\` は \`icons.md\` の完成形に置き換えて書く。「バンドラーが」とある処理（Select の矢印、Checkbox のチェック、MessageBar のアイコン、Avatar の頭文字と色、Tab の控えの文字、表のクラスなど）は、テンプレートの「本文の完成形の例」のとおりに自分で書く。Avatar の色は \`fui-Avatar--brand\` にするか、例の色を写す。\n`,
+        `${title}\n> Web edition note: replace \`<svg data-icon="…">\` with the finished shapes in \`icons.md\`. Where this guide says "the bundler" does something (the Select arrow, the Checkbox check mark, MessageBar icons, Avatar initials and colors, the Tab reserved-space text, table classes and so on), write the result yourself as in the template's "Finished body example". For Avatar colors, use \`fui-Avatar--brand\` or copy a color from the example.\n`,
     );
   const license = (dir) => fs.readFileSync(path.join(fluentSkill, 'assets', dir, 'LICENSE'));
   return [

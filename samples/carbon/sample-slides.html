@@ -229,8 +229,10 @@ div.cds--cc--legend div.legend-item p{font-size:12px;fill:var(--cds-text-seconda
 body,input[type=number]{font-family:var(--cj-font-sans)}
 code,pre,kbd,samp{font-family:var(--cj-font-mono)}
 [hidden]{display:none !important}
-body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
-h1,h2,h3,h4,h5,h6,.title{font-feature-settings:"liga" 1, "palt" 1;text-wrap:balance}
+body{overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
+h1,h2,h3,h4,h5,h6,.title{text-wrap:balance}
+h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)),.title:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
 .cds--data-table .cj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .cds--data-table th.cj-num .cds--table-header-label{text-align:end}
 .cds--data-table tfoot :is(td, th){border-block-start:1px solid var(--cds-border-strong);background-color:var(--cds-layer);color:var(--cds-text-primary);font-weight:600}
@@ -309,7 +311,7 @@ html,.cj-body--slides{overflow:hidden;height:100%}
 .cj-slide__body.cj-cols:has(> .cds--tile){align-items:stretch}
 .cj-slide .cds--tile{display:flex;flex-direction:column;gap:var(--cds-spacing-04);padding:var(--cds-spacing-06)}
 .cj-slide .cds--tile > .cj-stat__value{padding-block-start:var(--cds-spacing-07);font-size:5.75rem;letter-spacing:-0.64px;line-height:1.11}
-.cj-slide .cj-slide__note{font-size:var(--cds-body-compact-01-font-size);letter-spacing:var(--cds-body-compact-01-letter-spacing);line-height:var(--cds-body-compact-01-line-height)}
+.cj-slide .cj-slide__note{font-size:var(--cds-body-01-font-size);letter-spacing:var(--cds-body-01-letter-spacing);line-height:var(--cds-body-01-line-height)}
 .cj-cols--2{grid-template-columns:repeat(2, minmax(0, 1fr))}
 .cj-cols--3{grid-template-columns:repeat(3, minmax(0, 1fr))}
 .cj-cols--wide-left{grid-template-columns:minmax(0, 2fr) minmax(0, 1fr)}
@@ -537,7 +539,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;

@@ -267,12 +267,14 @@
 :where(.fui-Avatar.fui-Avatar--purple) .fui-Avatar__icon{color:var(--colorPalettePurpleForeground2);background-color:var(--colorPalettePurpleBackground2)}
 :where(.fui-Avatar.fui-Avatar--pink) .fui-Avatar__icon{color:var(--colorPalettePinkForeground2);background-color:var(--colorPalettePinkBackground2)}
 :where(.fui-Avatar.fui-Avatar--plum) .fui-Avatar__icon{color:var(--colorPalettePlumForeground2);background-color:var(--colorPalettePlumBackground2)}
-[data-fluent-theme]{--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
+[data-fluent-theme]:where(:lang(ja)){--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
 html{background-color:var(--colorNeutralBackground1);color-scheme:light}
 html[data-fluent-theme="dark"]{color-scheme:dark}
-body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
+body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
 :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote){margin:0}
-:where(h1, h2, h3, h4, h5, h6){font-feature-settings:"palt" 1;text-wrap:balance}
+:where(h1, h2, h3, h4, h5, h6){text-wrap:balance}
+:where(h1, h2, h3, h4, h5, h6):where(:lang(ja)){font-feature-settings:"palt" 1}
 :where(button, input, select, textarea){font-family:inherit}
 [data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
 [hidden]{display:none !important}
@@ -288,7 +290,8 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table{table-layout:auto}
 .fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
 .fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
-.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;text-wrap:balance}
+.fui-Table caption:not(.fj-visually-hidden):where(:lang(ja)){font-feature-settings:"palt" 1}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
 .fui-TableBody :is(.fui-TableHeaderCell, th){text-align:start}
@@ -312,7 +315,8 @@ html{print-color-adjust:exact}
 }
 .fj-chart{display:flex;min-width:0;flex-direction:column;gap:var(--spacingVerticalM);margin:0;container-type:inline-size;font-size:var(--fontSizeBase300);line-height:var(--lineHeightBase300)}
 .fj-chart__header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacingHorizontalM)}
-.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);font-feature-settings:"palt" 1;text-wrap:balance}
+.fj-chart__title{color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-wrap:balance}
+.fj-chart__title:where(:lang(ja)){font-feature-settings:"palt" 1}
 .fj-chart__toggle{flex:none;margin-block:calc(-1 * var(--spacingVerticalXS))}
 .fj-chart__plot{display:grid;grid-template-columns:auto minmax(0, 1fr)}
 .fj-chart__plot--dual{grid-template-columns:auto minmax(0, 1fr) auto}
@@ -585,7 +589,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;

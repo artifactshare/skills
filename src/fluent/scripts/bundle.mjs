@@ -5,9 +5,12 @@
  * Runs from an installed skill (skills/fluent/scripts/bundle.mjs) and reads ../assets, which
  * `npm run build:skills` writes from vendor/ (official Microsoft Fluent UI assets, MIT) and src/fluent/.
  *
+ * --lang (default ja) is the document's language: it goes to <html lang>, and the words the
+ * bundler writes itself (contents, deck controls, chart tables) are Japanese for ja, English otherwise.
+ *
  * Usage:
  *   node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html
- *     [--title "..."] [--theme light|dark] [--script behavior.js]
+ *     [--title "..."] [--theme light|dark] [--script behavior.js] [--lang ja|en]
  *
  * The body is plain HTML with the class names Fluent UI React renders (fui-Button, fui-Card …).
  * The bundler draws icons and charts, fills the slots Fluent UI fills on its own, turns tables into
@@ -22,6 +25,7 @@ import { expandCharts } from './charts.mjs';
 import { bundleIcons, expandIcons, fillSlots, layoutDoc, processTables } from './markup.mjs';
 import { authorCss, commonSlop, shadowBlurs } from './shared/anti-slop.mjs';
 import { kb, parseArgs, runIfMain } from './shared/cli.mjs';
+import { checkLang, words } from './shared/i18n.mjs';
 import { parseCss, shakeCss, stylesheetClasses } from './shared/css.mjs';
 import { escapeHtml, layoutSlides as layoutSharedSlides, usedClasses } from './shared/html.mjs';
 
@@ -117,8 +121,8 @@ const DS = {
  * color on large surfaces, status shown by color alone, classes that are not Fluent UI or fj, and
  * markup the bundler cannot draw.
  */
-export function antiSlop(body, { type, script = '', known }) {
-  const out = commonSlop(body, { type, script, known, ds: DS });
+export function antiSlop(body, { type, script = '', known, lang = 'ja' }) {
+  const out = commonSlop(body, { type, script, known, ds: DS, lang });
   const { css } = authorCss(body, script);
   for (const m of css.matchAll(/box-shadow\s*:\s*([^;"]+)/gi)) {
     const value = m[1].trim();
@@ -143,19 +147,19 @@ export function antiSlop(body, { type, script = '', known }) {
   return out;
 }
 
-const DECK_NAV = (total) =>
+const DECK_NAV = (t) => (total) =>
   [
-    '<nav class="fj-deck__nav" aria-label="スライドの操作">',
-    `<div class="fui-ProgressBar fui-ProgressBar--square fj-deck__progress" role="progressbar" aria-label="スライドの位置" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="1"><div class="fui-ProgressBar__bar" data-slide-progress></div></div>`,
-    '<button type="button" class="fui-Button fui-Button--subtle fj-deck__button" aria-label="前のスライド" data-slide-prev><span class="fui-Button__icon"><svg data-icon="chevron_left" width="20"></svg></span></button>',
+    `<nav class="fj-deck__nav" aria-label="${escapeHtml(t.deckNav)}">`,
+    `<div class="fui-ProgressBar fui-ProgressBar--square fj-deck__progress" role="progressbar" aria-label="${escapeHtml(t.deckPosition)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="1"><div class="fui-ProgressBar__bar" data-slide-progress></div></div>`,
+    `<button type="button" class="fui-Button fui-Button--subtle fj-deck__button" aria-label="${escapeHtml(t.prevSlide)}" data-slide-prev><span class="fui-Button__icon"><svg data-icon="chevron_left" width="20"></svg></span></button>`,
     `<span class="fj-deck__counter" data-slide-counter aria-live="polite">1 / ${total}</span>`,
-    '<button type="button" class="fui-Button fui-Button--subtle fj-deck__button" aria-label="次のスライド" data-slide-next><span class="fui-Button__icon"><svg data-icon="chevron_right" width="20"></svg></span></button>',
+    `<button type="button" class="fui-Button fui-Button--subtle fj-deck__button" aria-label="${escapeHtml(t.nextSlide)}" data-slide-next><span class="fui-Button__icon"><svg data-icon="chevron_right" width="20"></svg></span></button>`,
     '</nav>',
   ].join('');
 
 /** Number each slide, give it a footer, wrap the slides in a deck and add the deck controls. */
-export function layoutSlides(html, title) {
-  return layoutSharedSlides(html, title, { prefix: 'fj', nav: DECK_NAV });
+export function layoutSlides(html, title, t = words('ja')) {
+  return layoutSharedSlides(html, title, { prefix: 'fj', nav: DECK_NAV(t), slideLabel: t.slide });
 }
 
 function runtimeClasses(classes, script) {
@@ -169,21 +173,24 @@ function runtimeClasses(classes, script) {
 /**
  * Build one HTML document. Returns the HTML, the warnings, and the sizes of the page and its CSS.
  */
-export function bundle({ type = 'doc', theme = 'light', title = '文書', body, script = '' }) {
+export function bundle({ type = 'doc', theme = 'light', title, body, script = '', lang = 'ja' }) {
+  checkLang(lang);
+  const t = words(lang);
+  title ??= t.title;
   if (!TYPES.includes(type)) throw new Error(`--type must be one of ${TYPES.join(', ')}`);
   if (!THEMES.includes(theme)) throw new Error(`--theme must be one of ${THEMES.join(', ')}`);
   const assets = loadAssets();
-  const warnings = antiSlop(body, { type, script, known: assets.known });
+  const warnings = antiSlop(body, { type, script, known: assets.known, lang });
 
   let html = body;
   if (type === 'doc' && !/<main\b[^>]*\bfj-doc\b/.test(html)) html = `<main class="fj-doc">${html}</main>`;
-  const charts = expandCharts(html, { type, theme, palette: themePalette(assets.palette, theme) });
+  const charts = expandCharts(html, { type, theme, palette: themePalette(assets.palette, theme), lang });
   html = charts.html;
   warnings.push(...charts.problems.map((p) => `chart: ${p}`));
-  html = processTables(html);
-  if (type === 'doc') html = layoutDoc(html);
-  if (type === 'slides') html = layoutSlides(html, title);
-  html = fillSlots(html);
+  html = processTables(html, t);
+  if (type === 'doc') html = layoutDoc(html, t);
+  if (type === 'slides') html = layoutSlides(html, title, t);
+  html = fillSlots(html, t);
   html = bundleIcons(html, assets.icons);
   const icons = expandIcons(html, assets.icons);
   html = icons.html;
@@ -197,7 +204,7 @@ export function bundle({ type = 'doc', theme = 'light', title = '文書', body, 
   const css = shakeCss(sheets, { classes, theme, themeAttribute: nested ? '' : 'data-fluent-theme', pageText: html + script }).filter(Boolean).join('\n');
 
   const doc = `<!doctype html>
-<html lang="ja" data-fluent-theme="${theme}">
+<html lang="${escapeHtml(lang)}" data-fluent-theme="${theme}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -221,12 +228,12 @@ ${script ? `<script>\n${script}\n</script>\n` : ''}</body>
   return { html: doc, warnings, bytes: Buffer.byteLength(doc), cssBytes: Buffer.byteLength(css) };
 }
 
-const USAGE = 'Usage: node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html [--title "…"] [--theme light|dark] [--script behavior.js]';
+const USAGE = 'Usage: node bundle.mjs --type doc|dashboard|slides|mockup --input body.html --output out.html [--title "…"] [--theme light|dark] [--script behavior.js] [--lang ja|en]';
 
 function main() {
   let args;
   try {
-    args = parseArgs(process.argv.slice(2), { type: 'doc', theme: 'light', title: '文書', input: '', output: '', script: '' }, ['input', 'output']);
+    args = parseArgs(process.argv.slice(2), { type: 'doc', theme: 'light', title: '', input: '', output: '', script: '', lang: 'ja' }, ['input', 'output']);
   } catch (err) {
     console.error(`${err.message}\n${USAGE}`);
     process.exit(1);
@@ -234,7 +241,8 @@ function main() {
   const result = bundle({
     type: args.type,
     theme: args.theme,
-    title: args.title,
+    title: args.title || undefined,
+    lang: args.lang,
     body: fs.readFileSync(args.input, 'utf8'),
     script: args.script ? fs.readFileSync(args.script, 'utf8') : '',
   });

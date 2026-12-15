@@ -239,9 +239,9 @@
   }
 
   .cj-slide .cj-slide__note {
-    font-size: var(--cds-body-compact-01-font-size);
-    letter-spacing: var(--cds-body-compact-01-letter-spacing);
-    line-height: var(--cds-body-compact-01-line-height);
+    font-size: var(--cds-body-01-font-size);
+    letter-spacing: var(--cds-body-01-letter-spacing);
+    line-height: var(--cds-body-01-line-height);
   }
 
   .cj-cols--2 {

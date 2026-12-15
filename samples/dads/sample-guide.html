@@ -502,6 +502,11 @@ body {
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}
+
+/* Japanese typography (tracking, proportional kana, line breaking) applies to a Japanese page only
+   (<html lang="ja">); :where() keeps the selector's weight as it was. */
+body:where(:lang(ja)) {
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -1939,6 +1944,14 @@ table :is(td, th)[data-num] {
   margin: 0 0 14px;
 }
 
+/* The 840px column holds about 100 Latin characters a line. In a page in any other language than
+   Japanese, running text keeps to about 70 characters (tables, charts and callouts keep the full
+   width) and avoids a lone last word. */
+.dads-doc:not(:lang(ja)) :where(p, li) {
+  max-inline-size: 34em;
+  text-wrap: pretty;
+}
+
 .dads-section ul,
 .dads-section ol {
   margin: 0 0 14px;
@@ -2308,12 +2321,13 @@ pre {
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -2321,7 +2335,7 @@ pre {
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);

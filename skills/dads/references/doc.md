@@ -1,53 +1,54 @@
-# doc — 日本語実務ドキュメントガイド
+# doc — business document guide
 
-## 目的
+## Purpose
 
-DADS トークン・43 コンポーネントと日本語タイポグラフィ（`palt` / `line-break: strict` / `word-break: auto-phrase` / `text-autospace: normal`）を使い、会議やレビューにそのまま出せる単一 HTML ドキュメントを生成する。
+Generate a single HTML document that can go straight to a meeting or review, using the DADS tokens and 43 components. Japanese documents also get Japanese typography (`palt` / `line-break: strict` / `word-break: auto-phrase` / `text-autospace: normal`).
 
-## 情報設計の原則
+## Information design principles
 
-- **結論ファースト**：冒頭（`.dads-doc-header` + `.dads-callout`）で結論・判断してほしいこと・対象読者を 30 秒で伝える。
-- **1 セクション 1 テーマ**：`.dads-section > h2` が 2 つ以上あると、`scripts/bundle.mjs` がデスクトップ固定のスクロール連動目次とモバイル折りたたみ目次を自動生成する。
-- **用途別の推奨構成**：
-  - **技術検討・比較**：結論（`.dads-callout`）→ 比較表（`.dads-doc-table`、推奨列に `.is-recommended`）→ リスクと移行手順（`.dads-steps`）
-  - **PR 内容説明**：30 秒サマリ → 用語・仕様の Before/After 表 → 変更ファイル分類＆レビュー優先度 → 確認手順
-  - **社内ガイド・手順**：対象者・ゴール → 手順（`.dads-steps`）→ 注意点（`.dads-callout--warning`）→ FAQ（`.dads-accordion`）
-  - **議事録・決定事項**：決定事項（`.dads-callout--success`）→ 未決論点 → 担当者・期限付きアクション表
+- **Conclusion first**: the opening (`.dads-doc-header` + `.dads-callout`) tells the conclusion, what you need decided and who the document is for in 30 seconds.
+- **One theme per section**: with two or more `.dads-section > h2`, `scripts/bundle.mjs` generates a scroll-linked table of contents fixed on desktop and a collapsible one on mobile.
+- **Recommended structures by use**:
+  - **Technical evaluation and comparison**: conclusion (`.dads-callout`) → comparison table (`.dads-doc-table`, `.is-recommended` on the recommended column) → risks and migration steps (`.dads-steps`)
+  - **PR explainer**: 30-second summary → Before/After table of terms and behavior → changed files by category and review priority → how to verify
+  - **Internal guide or procedure**: audience and goal → steps (`.dads-steps`) → cautions (`.dads-callout--warning`) → FAQ (`.dads-accordion`)
+  - **Meeting minutes and decisions**: decisions (`.dads-callout--success`) → open issues → action table with owners and due dates
 
-## レイアウト注意点
+## Layout notes
 
-- コールアウトは均一 `3px` 枠線＋白背景（`.dads-callout`）を使う。
-- PR 解説や設計書で図解（処理フロー・Before/After・影響範囲マップ・シーケンス・ミニ Diff）やグラフを入れる場合は [diagrams-and-charts.md](diagrams-and-charts.md) の共通パーツ・宣言的 SVG チャートを使う。
-- ルート要素は `<main class="dads-doc">...</main>` とする。
-- 状態や分類を示すチップ（`.dads-chip-label`）には、必ず `data-style` と `data-color` を付ける。付けないと枠も色もないただの文字になる。書き方は [component-snippets.md](component-snippets.md) の Chip Label を見る。チップを見出しの上に置かない。
+- Callouts use a uniform `3px` border on a white background (`.dads-callout`).
+- For diagrams (process flows, Before/After, impact maps, sequences, mini diffs) or charts in a PR explainer or design document, use the shared parts and declarative SVG charts in [diagrams-and-charts.md](diagrams-and-charts.md).
+- The root element is `<main class="dads-doc">...</main>`.
+- Always give status or category chips (`.dads-chip-label`) both `data-style` and `data-color`. Without them a chip is plain text with no border or color. See Chip Label in [component-snippets.md](component-snippets.md). Do not put chips above headings.
 
-## 表
+## Tables
 
-表は `.dads-table-wrap` で包む。`role="region"`・`aria-label`・`tabindex="0"` を付け、キーボードでもスクロールできるようにする。包み忘れた表は `scripts/bundle.mjs` が包む。
+Wrap tables in `.dads-table-wrap` with `role="region"`, `aria-label` and `tabindex="0"`, so they can also be scrolled with the keyboard. `scripts/bundle.mjs` wraps any table you forget.
 
-3 列以上で、`<thead>` の見出し行が 1 行だけで、`colspan`・`rowspan` を使わない表は、幅 600px 以下で 1 行ずつのカードになる。先頭のセルがカードの見出しになり、残りのセルは左に列見出し、右に値を並べて表示する。列見出しは `scripts/bundle.mjs` が各セルに写す。それ以外の表は、スマホ幅では表の中だけが横にスクロールし、ページ全体ははみ出さない。
+A table with three or more columns, a single header row in `<thead>`, and no `colspan` or `rowspan` turns into one card per row at 600px and narrower. The first cell becomes the card heading, and the other cells show the column header on the left and the value on the right. `scripts/bundle.mjs` copies the column headers to each cell. Other tables scroll sideways inside the table only at phone widths, and the page itself never overflows.
 
 ```html
-<div class="dads-table-wrap" role="region" aria-label="案の比較" tabindex="0">
+<div class="dads-table-wrap" role="region" aria-label="Comparison of options" tabindex="0">
   <table class="dads-doc-table">
     <thead>
-      <tr><th scope="col">観点</th><th scope="col" class="is-recommended">A：既存 API を拡張（推奨）</th><th scope="col">B：新しい API を追加</th></tr>
+      <tr><th scope="col">Criterion</th><th scope="col" class="is-recommended">A: extend the existing API (recommended)</th><th scope="col">B: add a new API</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">移行コスト</th><td class="is-recommended">小</td><td>中</td></tr>
-      <tr><th scope="row">既存利用者への影響</th><td class="is-recommended">なし</td><td>移行の案内が必要</td></tr>
+      <tr><th scope="row">Migration cost</th><td class="is-recommended">Low</td><td>Medium</td></tr>
+      <tr><th scope="row">Impact on existing users</th><td class="is-recommended">None</td><td>Migration guidance needed</td></tr>
     </tbody>
   </table>
 </div>
 ```
 
-## バンドル例
+## Bundle example
 
 ```sh
 node scripts/bundle.mjs \
   --type doc \
   --palette blue \
-  --title "ドキュメントタイトル" \
+  --title "Document title" \
+  --lang en \
   --input body.html \
   --output output.html
 ```

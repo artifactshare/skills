@@ -502,6 +502,11 @@ body {
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}
+
+/* Japanese typography (tracking, proportional kana, line breaking) applies to a Japanese page only
+   (<html lang="ja">); :where() keeps the selector's weight as it was. */
+body:where(:lang(ja)) {
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -3238,6 +3243,14 @@ body {
 
 .dads-section p {
   margin: 0 0 14px;
+}
+
+/* The 840px column holds about 100 Latin characters a line. In a page in any other language than
+   Japanese, running text keeps to about 70 characters (tables, charts and callouts keep the full
+   width) and avoids a lone last word. */
+.dads-doc:not(:lang(ja)) :where(p, li) {
+  max-inline-size: 34em;
+  text-wrap: pretty;
 }
 
 .dads-section ul,

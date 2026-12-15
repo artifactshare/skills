@@ -1,38 +1,38 @@
-# mockup — 業務画面のモック
+# mockup — business-app screen mockups
 
-`--type mockup` は、Microsoft 365 の Web のアプリと同じ形の業務画面を作る。上に 48px のアプリのヘッダー、左に Fluent の Nav（NavDrawer）、右に内容を置く。ヘッダーと Nav は Nav の背景色（`colorNeutralBackground4`）でそろえ、内容は `colorNeutralBackground1` に置く。
+`--type mockup` builds business screens shaped like Microsoft 365 web apps: a 48px app header at the top, Fluent's Nav (NavDrawer) on the left, and the content on the right. The header and Nav share the Nav background color (`colorNeutralBackground4`); the content sits on `colorNeutralBackground1`.
 
-## 骨組み
+## Skeleton
 
 ```html
 <div class="fj-shell">
-  <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">本文へ移動</a>
+  <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">Skip to main content</a>
   <header class="fj-shell__header">
-    <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
-    <p class="fj-shell__title"><a href="#screen-requests" class="fj-shell__home">申請管理</a><span class="fj-shell__org">総務部</span></p>
+    <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="Open menu" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
+    <p class="fj-shell__title"><a href="#screen-requests" class="fj-shell__home">Request management</a><span class="fj-shell__org">General Affairs</span></p>
     <div class="fj-shell__actions">
-      <a href="#screen-approvals" class="fui-Button fui-Button--subtle" aria-label="お知らせ（承認待ちの申請）"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></a>
-      <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="鈴木 一郎"></span>
+      <a href="#screen-approvals" class="fui-Button fui-Button--subtle" aria-label="Notifications (requests awaiting approval)"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></a>
+      <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="Ichiro Suzuki"></span>
     </div>
   </header>
   <div class="fj-shell__body">
-    <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="メインメニュー">
-      <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="メニューを閉じる" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
+    <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="Main menu">
+      <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="Close menu" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
       <div class="fui-NavDrawerBody">
-        <a href="#screen-requests" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>申請一覧</a>
-        <a href="#screen-approvals" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>承認待ち</a>
+        <a href="#screen-requests" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>Requests</a>
+        <a href="#screen-approvals" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>Awaiting approval</a>
         <div class="fui-Divider fui-NavDivider" role="separator"></div>
-        <a href="#screen-settings" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>設定</a>
+        <a href="#screen-settings" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>Settings</a>
       </div>
     </nav>
     <div class="fj-shell__backdrop"></div>
     <main id="main-content" class="fj-shell__main">
       <div class="fj-page" id="screen-requests" data-screen="screen-requests">
         <div class="fj-page__header">
-          <h1>申請一覧</h1>
-          <p class="fj-page__description">この画面でできることを 1〜2 文で書く。</p>
+          <h1>Requests</h1>
+          <p class="fj-page__description">Say what this screen is for in 1–2 sentences.</p>
         </div>
-        … Toolbar、表 …
+        … Toolbar, table …
       </div>
       <div class="fj-page" id="screen-new" data-screen="screen-requests" hidden> … </div>
       <div class="fj-page" id="screen-approvals" data-screen="screen-approvals" hidden> … </div>
@@ -42,108 +42,108 @@
 </div>
 ```
 
-- 幅 1024px（Fluent 2 の x-large）以上では Nav が内容の横に並ぶ（inline drawer）。それより狭い画面では、ヘッダーのメニューボタンで Nav が内容の上に開く（overlay drawer、`shadow64`、背景に `colorBackgroundOverlay`）。閉じるのは Nav の中のボタン、背景、Esc キー。動きは同梱の実行時スクリプトが行う。
-- 最初の `a.fj-shell__skip` は、キーボードで最初に Tab を押したときだけ現れる「本文へ移動」のリンク。ヘッダーと Nav を飛ばして `main` に移る。
-- 選ばれている NavItem には、実行時スクリプトが `aria-current="page"` を付ける（下の「画面を切り替える」）。アイコンは Fluent UI と同じく、選ばれると塗りの形（filled）に替わる。
-- 画面の題は `h1`（`title3`、24px）、まとまりの題は `h2`（`subtitle1`、20px）。
-- ページ全体が 1 つの文書としてスクロールする。ヘッダーは上に、Nav は左に留まる。
+- At 1024px (Fluent 2's x-large) and wider, the Nav sits beside the content (inline drawer). On narrower screens, the header's menu button opens the Nav over the content (overlay drawer, `shadow64`, with `colorBackgroundOverlay` behind it). It closes with the button inside the Nav, the backdrop or the Esc key. The bundled runtime script handles this.
+- The first `a.fj-shell__skip` is a "Skip to main content" link that appears only on the first Tab press from the keyboard. It skips the header and Nav and moves to `main`.
+- The runtime script puts `aria-current="page"` on the selected NavItem (see "Switching screens" below). As in Fluent UI, its icon switches to the filled shape when selected.
+- The screen title is `h1` (`title3`, 24px) and block titles are `h2` (`subtitle1`, 20px).
+- The whole page scrolls as one document. The header stays at the top and the Nav at the left.
 
-## 画面を切り替える
+## Switching screens
 
-Nav の項目ごとに画面を持つ。`main` の中に `div.fj-page` を画面の数だけ並べ、それぞれに `id` と `data-screen` を付け、最初の画面のほかは `hidden` にする。切り替えは同梱の実行時スクリプトが URL の `#` で行う。
+Each Nav item has its own screen. Place one `div.fj-page` per screen inside `main`, give each an `id` and `data-screen`, and make every screen except the first `hidden`. The bundled runtime script switches screens by the URL `#`.
 
 ```html
 <div class="fj-page" id="screen-new" data-screen="screen-requests" hidden>
   <div class="fj-page__header">
-    <nav aria-label="パンくずリスト">
+    <nav aria-label="Breadcrumb">
       <ol class="fui-Breadcrumb__list">
-        <li class="fui-BreadcrumbItem"><a href="#screen-requests" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">申請一覧</a></li>
+        <li class="fui-BreadcrumbItem"><a href="#screen-requests" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">Requests</a></li>
       </ol>
     </nav>
-    <h1>新規申請</h1>
+    <h1>New request</h1>
   </div>
-  <form class="fj-form" novalidate> … <a href="#screen-requests" class="fui-Button fui-Button--subtle">キャンセル</a> … </form>
+  <form class="fj-form" novalidate> … <a href="#screen-requests" class="fui-Button fui-Button--subtle">Cancel</a> … </form>
 </div>
 ```
 
-- Nav、パンくず、ヘッダーのアプリ名（`a.fj-shell__home`）や「お知らせ」、画面を移るボタンは、行き先の画面の `id` への `<a href="#…">` で書く。見た目がボタンでも `a.fui-Button` にする。行き先のない `#` だけのリンクを置かない。
-- パンくずには、いまの画面より上の階層だけを書く。メニューから直接開く画面には付けない。
-- `data-screen` には、その画面で Nav のどの項目を選ばれた状態にするかを書く。新規作成のように一覧から開く画面は、一覧の画面の id を書く。
-- 画面を移ると、NavItem に `aria-current="page"` が付き、重ねて開いた Nav が閉じ、`h1` にフォーカスが移り、ページの先頭に戻る。ブラウザーの戻る・進むでも画面が戻る。
-- スクリプトから画面を移るときは `location.hash = '#screen-requests'` と書く。画面が替わるたびに `document` に `cj-screen` イベントが届くので、前の画面のお知らせを消す、集計を数え直す、といった処理はそこに書く。
-- Nav にある項目の画面は、すべて中身を作る。作らない項目は Nav に置かない。
-- 行ごとの操作（承認、差し戻しなど）は、最後の列に `div.fj-actions` で小さいボタン（`fui-Button--small`）を並べる。
-- TabList は、同じ画面の中で表示を切り替えるときに使う。Nav の行き先の代わりにしない。
+- Write the Nav, breadcrumbs, the header's app name (`a.fj-shell__home`) and notifications, and buttons that move between screens as `<a href="#…">` to the target screen's `id`. Even when it looks like a button, make it `a.fui-Button`. Do not leave bare `#` links with no target.
+- Breadcrumbs list only the levels above the current screen. Screens opened directly from the menu have no breadcrumbs.
+- In `data-screen`, write which Nav item is selected on that screen. For a screen opened from a list, such as a new-item form, write the list screen's id.
+- When the screen changes, the NavItem gets `aria-current="page"`, an overlaid Nav closes, focus moves to the `h1`, and the page scrolls to the top. The browser's back and forward buttons also switch screens.
+- To change screens from a script, write `location.hash = '#screen-requests'`. Each screen change sends a `cj-screen` event to `document`; clear the previous screen's notices or recount totals there.
+- Build out every screen that the Nav lists. Do not list items you do not build.
+- Put row actions (approve, send back and so on) in the last column as small buttons (`fui-Button--small`) inside `div.fj-actions`.
+- Use a TabList to switch views within one screen. Do not use it in place of Nav destinations.
 
-## 一覧
+## Lists
 
 ```html
 <section class="fj-panel" aria-labelledby="list-title">
   <div class="fj-section__header">
-    <h2 id="list-title">今月の申請</h2>
-    <p class="fj-section__count" id="list-count" aria-live="polite">7件を表示しています</p>
+    <h2 id="list-title">This month's requests</h2>
+    <p class="fj-section__count" id="list-count" aria-live="polite">Showing 7 requests</p>
   </div>
-  <div role="toolbar" class="fui-Toolbar" aria-label="一覧の操作">
+  <div role="toolbar" class="fui-Toolbar" aria-label="List actions">
     <div class="fj-toolbar__search">
-      <label for="search" class="fj-visually-hidden">申請を絞り込む</label>
-      <span class="fui-Input"><span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span><input id="search" class="fui-Input__input" type="search" placeholder="件名や申請者で絞り込み" /></span>
+      <label for="search" class="fj-visually-hidden">Filter requests</label>
+      <span class="fui-Input"><span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span><input id="search" class="fui-Input__input" type="search" placeholder="Filter by subject or requester" /></span>
     </div>
-    <a href="#screen-new" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>新規申請</a>
+    <a href="#screen-new" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>New request</a>
   </div>
-  <table> … 状況の列は Badge（tint、rounded） … </table>
+  <table> … status column as a Badge (tint, rounded) … </table>
 </section>
 ```
 
-- 1 つの画面で primary の Button は 1 つにする。
-- 絞り込みで 1 件もなくなったときは、空の表の代わりに MessageBar（info）で探し方を書き、`fui-MessageBarActions` に「絞り込みを解除」の Button を置く。
-- 入力や検索は、全角の数字や英字（`１２８００`、`Ａ－１０２３`）も半角と同じに扱う（`normalize('NFKC')`）。日本語の入力では全角で打たれることが多い。
-- 状況の Badge は、審査中 `fui-Badge--tint fui-Badge--rounded`（brand）、承認済み `--success`、差し戻し `--danger`、下書き `--informative` のように、言葉と色を一緒に使う。
+- One primary Button per screen.
+- When a filter leaves no rows, show a MessageBar (info) that explains how to search instead of an empty table, with a "Clear filters" Button in `fui-MessageBarActions`.
+- Treat full-width digits and letters (`１２８００`, `Ａ－１０２３`) the same as half-width ones in inputs and search (`normalize('NFKC')`). Japanese input methods often type full-width characters, so do this in every mockup that may take Japanese input.
+- Use words and color together for status Badges, for example In review `fui-Badge--tint fui-Badge--rounded` (brand), Approved `--success`, Sent back `--danger`, Draft `--informative`.
 
-## フォーム
+## Forms
 
 ```html
 <form class="fj-form" id="form" novalidate>
-  <h2>新規申請</h2>
+  <h2>New request</h2>
   <div class="fj-form__row fj-form__row--2">
-    <div class="fui-Field"> 種別の Select </div>
-    <div class="fui-Field"> 利用日の Input </div>
+    <div class="fui-Field"> Type Select </div>
+    <div class="fui-Field"> Date-of-use Input </div>
   </div>
   <div class="fui-Field" id="subject-field">
-    <label for="subject" class="fui-Label fui-Field__label">件名<span class="fui-Label__required" aria-hidden="true">*</span></label>
+    <label for="subject" class="fui-Label fui-Field__label">Subject<span class="fui-Label__required" aria-hidden="true">*</span></label>
     <span class="fui-Input"><input id="subject" class="fui-Input__input" type="text" required aria-required="true" aria-describedby="subject-hint" /></span>
-    <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>件名を入力してください</div>
-    <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入れてください</div>
+    <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>Enter a subject</div>
+    <div class="fui-Field__hint" id="subject-hint">Include the destination or item name so approvers can tell requests apart in the list</div>
   </div>
   <div class="fj-form__actions">
-    <button type="submit" class="fui-Button fui-Button--primary">申請する</button>
-    <button type="button" class="fui-Button" id="save-draft">下書き保存</button>
+    <button type="submit" class="fui-Button fui-Button--primary">Submit</button>
+    <button type="button" class="fui-Button" id="save-draft">Save draft</button>
   </div>
 </form>
 ```
 
-- 入力欄は Field で包み、`fui-Field__label` の label を付ける。必須の印は Label の `fui-Label__required`。
-- 入力の誤りは、Field に `fui-Field--error`、入力欄に `aria-invalid="true"` を付け、`fui-Field__validationMessage` を出す。誤りのあいだは補足（`fui-Field__hint`）を隠し、`aria-describedby` を検証メッセージに向ける。
-- Fluent では主ボタンを先（左）に置く。
-- 部品ごとのマークアップは [components.md](components.md) を読む。
+- Wrap each input in a Field with a `fui-Field__label` label. Mark required fields with the Label's `fui-Label__required`.
+- For input errors, put `fui-Field--error` on the Field and `aria-invalid="true"` on the input, and show `fui-Field__validationMessage`. While the error shows, hide the hint (`fui-Field__hint`) and point `aria-describedby` at the validation message.
+- In Fluent, the primary button comes first (on the left).
+- For each component's markup, read [components.md](components.md).
 
-## 動き（`--script`）
+## Behavior (`--script`)
 
-検索での絞り込み、フォームの検証、行の追加などは `--script` の JS で書く。
+Write search filtering, form validation, adding rows and similar behavior in the `--script` JS.
 
-- 要素は `document.createElement` と `textContent` で作る。HTML の文字列を入れない。
-- 通信しない。保存は画面の中の表に行を足すだけにする。
-- Badge などのクラスを JS で付けるときは、クラス名を文字列のまま書く（`'fui-Badge--success'`）。バンドラーはその文字列を見て CSS を残す。
-- 行を足すときは、`tr` に `fui-TableRow`、`td` に `fui-TableCell` と `data-label`（列の見出し）を付ける。数字の列は `fj-num` も付ける。
+- Create elements with `document.createElement` and `textContent`. Do not insert HTML strings.
+- Make no network requests. Saving only adds a row to a table on the page.
+- When JS adds classes such as Badge variants, write the class names as whole strings (`'fui-Badge--success'`). The bundler reads those strings and keeps the CSS.
+- When adding rows, give `tr` the class `fui-TableRow` and `td` the class `fui-TableCell` plus `data-label` (the column header). Numeric cells also get `fj-num`.
 
-## バンドル
+## Bundle
 
 ```sh
-node scripts/bundle.mjs --type mockup --title "経費・稟議の申請（業務画面モック）" --input body.html --script behavior.js --output mockup.html
+node scripts/bundle.mjs --type mockup --title "Expense and approval requests (screen mockup)" --lang en --input body.html --script behavior.js --output mockup.html
 ```
 
-## Fluent に決まりがなく、このスキルで足したこと
+## What this skill adds where Fluent has no rule
 
-- アプリのヘッダー（48px、`colorNeutralBackground4`）。Fluent UI React v9 にはアプリのヘッダーの部品がない。
-- 1 画面の組み方（Nav の横の内容の余白、題、説明、Toolbar の折り返し）。
-- 「本文へ移動」のリンク（`fj-shell__skip`）。Fluent UI React v9 には skip link の部品がないため、primary の Button で作り、フォーカスを受けたときだけ見せる。
-- Toolbar は幅が足りないときに隠さず折り返す。Fluent の Toolbar は項目を「…」のメニューに送る（Overflow）が、静的なページでは見えなくなるだけになる。
+- The app header (48px, `colorNeutralBackground4`). Fluent UI React v9 has no app header component.
+- The layout of one screen (content padding beside the Nav, title, description, Toolbar wrapping).
+- The "Skip to main content" link (`fj-shell__skip`). Fluent UI React v9 has no skip link component, so it is built from a primary Button and shown only when focused.
+- When space runs out, the Toolbar wraps instead of hiding items. Fluent's Toolbar moves items into a "…" menu (Overflow), but on a static page they would simply disappear.

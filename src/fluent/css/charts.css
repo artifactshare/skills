@@ -29,8 +29,11 @@
   font-size: var(--fontSizeBase400);
   font-weight: var(--fontWeightSemibold);
   line-height: var(--lineHeightBase400);
-  font-feature-settings: "palt" 1;
   text-wrap: balance;
+}
+
+.fj-chart__title:where(:lang(ja)) {
+  font-feature-settings: "palt" 1;
 }
 
 .fj-chart__toggle {

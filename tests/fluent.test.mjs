@@ -150,6 +150,9 @@ test('anti-slop warns about decoration Fluent does not use and about status show
   assert.match(warn('<p style="color: var(--colorPaletteRedForeground1)">未達</p>'), /status color/);
   assert.match(warn('<p style="font-family: Arial">x</p>'), /font-family/);
   assert.match(warn('<p>OVERVIEW</p><h2>概要</h2>'), /English kicker/);
+  const warnEn = (body) => antiSlop(body, { type: 'doc', known, lang: 'en' }).join('\n');
+  assert.match(warnEn('<p>Quarterly review</p><h1>Sales report</h1>'), /kicker "Quarterly review" above the page title/);
+  assert.doesNotMatch(warnEn('<h1>Sales report</h1><p>Summary</p><h2>Overview</h2>'), /kicker/);
   assert.match(warn('<p>売上 🚀</p>'), /emoji/);
   assert.match(warn('<p class="fj-kpi__delta">+5%</p>'), /no arrow icon/);
   assert.match(warn('<table><tr><td>1</td></tr></table>'), /without <thead>/);

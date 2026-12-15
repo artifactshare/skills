@@ -7,35 +7,111 @@
 // - each panel is its own viewport: a transformed box that fixed-position parts anchor to, and a
 //   scrolling .sc-html inside it;
 // - each document's scripts run against that panel's document, window, location and history.
+// Each skill gets a Japanese page (index.html, from samples/<skill>/) and, once every English
+// sample is built, an English one (index.en.html, from samples/<skill>/en/), with a switch between them.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sampleDir } from './sample-plan.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const outDir = path.join(rootDir, 'samples', 'showcases');
 
 const DOCS = [
-  { id: 'dashboard', label: 'ダッシュボード' },
-  { id: 'slides', label: 'スライド' },
-  { id: 'report', label: '報告書' },
-  { id: 'proposal', label: '提案書' },
-  { id: 'minutes', label: '議事録' },
-  { id: 'guide', label: '手引き' },
-  { id: 'mockup', label: '業務画面' },
+  { id: 'dashboard', label: { ja: 'ダッシュボード', en: 'Dashboard' } },
+  { id: 'slides', label: { ja: 'スライド', en: 'Slides' } },
+  { id: 'report', label: { ja: '報告書', en: 'Report' } },
+  { id: 'proposal', label: { ja: '提案書', en: 'Proposal' } },
+  { id: 'minutes', label: { ja: '議事録', en: 'Minutes' } },
+  { id: 'guide', label: { ja: '手引き', en: 'Guide' } },
+  { id: 'mockup', label: { ja: '業務画面', en: 'App mockup' } },
 ];
 
 export const SKILLS = [
-  { id: 'carbon', name: 'Carbon', title: 'Carbon Design System', maker: 'IBM', blurb: '数字と表が読みやすい、IBM のデザインシステムの見た目' },
-  { id: 'fluent', name: 'Fluent 2', title: 'Fluent 2 Design System', maker: 'Microsoft', blurb: 'Microsoft 365 になじむ、Microsoft のデザインシステムの見た目' },
-  { id: 'dads', name: 'デジタル庁', title: 'デジタル庁デザインシステム', maker: 'デジタル庁', blurb: '行政の標準に沿った、デジタル庁のデザインシステムの見た目' },
+  {
+    id: 'carbon',
+    ja: { name: 'Carbon', title: 'Carbon Design System', blurb: '数字と表が読みやすい、IBM のデザインシステムの見た目' },
+    en: { name: 'Carbon', title: 'Carbon Design System', blurb: "IBM's design system, with figures and tables that are easy to read" },
+  },
+  {
+    id: 'fluent',
+    ja: { name: 'Fluent 2', title: 'Fluent 2 Design System', blurb: 'Microsoft 365 になじむ、Microsoft のデザインシステムの見た目' },
+    en: { name: 'Fluent 2', title: 'Fluent 2 Design System', blurb: "Microsoft's design system, at home next to Microsoft 365" },
+  },
+  {
+    id: 'dads',
+    ja: { name: 'デジタル庁', title: 'デジタル庁デザインシステム', blurb: '行政の標準に沿った、デジタル庁のデザインシステムの見た目' },
+    en: { name: 'Digital Agency', title: 'Digital Agency Design System (Japan)', blurb: "the design system of Japan's Digital Agency, built on the government's own standards" },
+  },
 ];
 
-// Where each showcase is published, so a page can link to the same tab of the other two.
+export const LANGS = ['ja', 'en'];
+
+// The page's own words. Each language names itself in the language switch.
+const TEXT = {
+  ja: {
+    langName: '日本語',
+    langNav: '言語',
+    eyebrow: 'Artifact Share 公式スキル',
+    note: '同じ 7 つの文書を、スキルごとに AI が作り分けた作例です',
+    skillNav: 'ほかのスキルの作例',
+    use: 'このスキルを使う',
+    tabs: '文書の種類',
+    useTitle: (title) => `${title} を使う`,
+    close: '閉じる',
+    intro: 'このスキルを使うと、AI が作る文書やダッシュボード、スライドが、ここに並んだ作例と同じ見た目になります。',
+    appHeading: 'Artifact Share で使う',
+    appText: (title) => `Artifact Share で ${title} を既定のスキルに選ぶと、Artifact Share に共有する文書を AI がこのスキルで作ります。`,
+    appButton: 'Artifact Share で開く',
+    localHeading: '手元の AI エージェントで使う',
+    localText: 'Claude Code や Codex などに、次のコマンドで入れられます。',
+    copy: 'コピー',
+    copied: 'コピーしました',
+    copyFailed: 'コピーできませんでした',
+    github: 'GitHub でスキルの中身を見る',
+    pageTitle: (title) => `${title} の作例 | Artifact Share 公式スキル`,
+    description: (skill) => `${skill.title} スキルで AI が作った、報告書・提案書・議事録・手引き・ダッシュボード・スライド・業務画面の作例。${skill.blurb}です。`,
+    font: '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif',
+  },
+  en: {
+    langName: 'English',
+    langNav: 'Language',
+    eyebrow: 'Artifact Share official skills',
+    note: 'The same seven documents, made by AI with each skill',
+    skillNav: 'Examples for other skills',
+    use: 'Use this skill',
+    tabs: 'Document types',
+    useTitle: (title) => `Use ${title}`,
+    close: 'Close',
+    intro: 'With this skill, the documents, dashboards and slides your AI makes look like the examples on this page.',
+    appHeading: 'Use it in Artifact Share',
+    appText: (title) => `Choose ${title} as your default skill in Artifact Share, and the AI uses it for the documents you share there.`,
+    appButton: 'Open in Artifact Share',
+    localHeading: 'Use it with your own AI agent',
+    localText: 'Add it to Claude Code, Codex and other agents with this command.',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyFailed: "Couldn't copy",
+    github: "See the skill's files on GitHub",
+    pageTitle: (title) => `${title} examples | Artifact Share official skills`,
+    description: (skill) => `Examples made by AI with the ${skill.title} skill: a report, proposal, minutes, guide, dashboard, slides and an app mockup. It gives documents the look of ${skill.blurb}.`,
+    font: 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Hiragino Sans","Noto Sans JP",sans-serif',
+  },
+};
+
+// Where each showcase is published, so a page can link to the same tab of the other skills and of
+// the other language: "<skill>" is the Japanese page, "<skill>.en" the English one. A page leaves
+// out a link whose URL is not there yet.
 const linksFile = path.join(outDir, 'links.json');
 const LINKS = fs.existsSync(linksFile) ? JSON.parse(fs.readFileSync(linksFile, 'utf8')) : {};
 
-const SETTINGS_URL = 'https://artifactshare.com/settings/skills';
+export const pageKey = (skillId, lang) => (lang === 'ja' ? skillId : `${skillId}.${lang}`);
+export const pageFile = (lang) => (lang === 'ja' ? 'index.html' : `index.${lang}.html`);
+
+// The app's own "use this skill" entry: the skills page for people who have skills, otherwise the
+// early-access page. The viewer's skill chip links there too.
+const USE_URL = 'https://artifactshare.com/skills/use';
 const SITE_URL = 'https://artifactshare.com/';
 
 // ---------- CSS ----------
@@ -160,8 +236,12 @@ function attrsOf(tag) {
   return attrs;
 }
 
-function readSample(skill, doc) {
-  const file = path.join(rootDir, 'samples', skill, `sample-${doc}.html`);
+function samplePath(skill, doc, lang) {
+  return path.join(sampleDir(rootDir, skill, lang), `sample-${doc}.html`);
+}
+
+function readSample(skill, doc, lang) {
+  const file = samplePath(skill, doc, lang);
   const html = fs.readFileSync(file, 'utf8');
   const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
   const links = [...html.matchAll(/<link [^>]*>/g)].map((m) => m[0]);
@@ -200,7 +280,7 @@ function htmlAttrString(attrs, extraClass) {
 const FRAME_CSS = `
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:var(--sc-font);font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
 .sc-shell{display:flex;flex-direction:column;height:100dvh}
 .sc-chrome{flex:none;position:relative;z-index:2;background:#fbfaf8;border-bottom:1px solid rgba(55,53,47,.12)}
 .sc-bar{display:flex;align-items:center;gap:16px;padding:10px 20px 0;min-width:0}
@@ -214,6 +294,12 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
 .sc-switch a,.sc-switch span{display:block;padding:4px 10px;border-radius:6px;font-size:12px;line-height:20px;color:rgba(55,53,47,.86);text-decoration:none;white-space:nowrap}
 .sc-switch a:hover{background:rgba(55,53,47,.08);color:#37352f}
 .sc-switch [aria-current]{background:#fff;color:#37352f;font-weight:650;box-shadow:0 0 0 1px rgba(55,53,47,.12)}
+/* The language switch is quieter than the skill switch beside it: text on the bar, set off by a rule. */
+.sc-lang{flex:none;background:none;padding:0 0 0 8px;border-left:1px solid rgba(55,53,47,.16);border-radius:0}
+.sc-lang a,.sc-lang span{padding:4px 8px}
+.sc-lang [aria-current]{background:none;box-shadow:none}
+.sc-lang a{color:rgba(55,53,47,.72);text-decoration:underline;text-decoration-color:rgba(55,53,47,.3);text-underline-offset:3px}
+.sc-lang a:hover{background:none;text-decoration-color:currentColor}
 .sc-use{appearance:none;border:0;border-radius:6px;padding:6px 12px;background:#1766ad;color:#fff;font:inherit;font-size:13px;font-weight:650;line-height:20px;cursor:pointer;white-space:nowrap}
 .sc-use:hover{background:#125892}
 .sc-tabs{display:flex;gap:4px;padding:6px 14px 0;overflow-x:auto;scrollbar-width:none;width:100%;max-width:100%;min-width:0}
@@ -254,6 +340,14 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
   .sc-bar{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 0}
   .sc-id{flex-basis:100%;flex-direction:column;gap:0}
   .sc-actions{flex:1;justify-content:space-between;min-width:0}
+  /* On a phone the language switch shares the first line with the site link, so it costs no row. */
+  .sc-bar:has(.sc-lang){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:0}
+  .sc-bar:has(.sc-lang) .sc-id{display:contents}
+  .sc-bar:has(.sc-lang) .sc-eyebrow{grid-area:1/1;align-self:center}
+  .sc-bar:has(.sc-lang) .sc-title{grid-column:1/-1}
+  .sc-bar:has(.sc-lang) .sc-actions{grid-column:1/-1;margin-top:8px}
+  .sc-lang{grid-area:1/2;border-left:0;padding:0;margin-block:-4px}
+  .sc-lang a,.sc-lang span{padding:2px 6px;font-size:12px}
   .sc-tabs{padding:4px 8px 0}
   .sc-tab{padding:8px 8px 9px}
 }
@@ -420,7 +514,7 @@ const FRAME_JS = `
 (() => {
   const panels = window.__scPanels;
   const tabs = Array.from(document.querySelectorAll('.sc-tab'));
-  const switches = Array.from(document.querySelectorAll('[data-sc-skill-link]'));
+  const switches = Array.from(document.querySelectorAll('[data-sc-link]'));
   const shell = document.querySelector('.sc-shell');
   const chrome = document.querySelector('.sc-chrome');
 
@@ -452,7 +546,7 @@ const FRAME_JS = `
     window.__scSyncUrl();
     const tail = location.hash;
     switches.forEach((a) => {
-      a.href = a.dataset.scSkillLink + tail;
+      a.href = a.dataset.scLink + tail;
     });
   };
 
@@ -503,12 +597,12 @@ const FRAME_JS = `
       const text = document.getElementById(button.getAttribute('data-sc-copy')).textContent;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'コピーしました';
+        button.textContent = button.dataset.scCopied;
       } catch {
-        button.textContent = 'コピーできませんでした';
+        button.textContent = button.dataset.scCopyFailed;
       }
       setTimeout(() => {
-        button.textContent = 'コピー';
+        button.textContent = button.dataset.scCopyLabel;
       }, 2000);
     });
   });
@@ -517,57 +611,79 @@ const FRAME_JS = `
 })();
 `;
 
-function chromeHtml(skill) {
+// A link to the same tab of another showcase page; FRAME_JS keeps the tab's hash on it.
+function pageLink(url, text, attrs = '') {
+  return `<a href="${escapeHtml(url)}" data-sc-link="${escapeHtml(url)}"${attrs}>${escapeHtml(text)}</a>`;
+}
+
+// JA / EN: the page's language as the current item and a link to the other language's page,
+// each named in its own language. Left out while the other page has no URL.
+function langSwitch(skill, lang) {
+  const items = LANGS.map((l) => {
+    if (l === lang) return `<span aria-current="true">${escapeHtml(TEXT[l].langName)}</span>`;
+    const url = LINKS[pageKey(skill.id, l)];
+    return url ? pageLink(url, TEXT[l].langName, ` lang="${l}" hreflang="${l}"`) : '';
+  });
+  if (!items.some((item) => item.startsWith('<a '))) return '';
+  return `<nav class="sc-switch sc-lang" aria-label="${escapeHtml(TEXT[lang].langNav)}">${items.join('')}</nav>`;
+}
+
+function chromeHtml(skill, lang) {
+  const t = TEXT[lang];
+  const own = skill[lang];
   const others = SKILLS.map((s) => {
-    if (s.id === skill.id) return `<span aria-current="page">${escapeHtml(s.name)}</span>`;
-    const url = LINKS[s.id];
-    return url ? `<a href="${escapeHtml(url)}" data-sc-skill-link="${escapeHtml(url)}">${escapeHtml(s.name)}</a>` : '';
+    if (s.id === skill.id) return `<span aria-current="page">${escapeHtml(s[lang].name)}</span>`;
+    const url = LINKS[pageKey(s.id, lang)];
+    return url ? pageLink(url, s[lang].name) : '';
   }).join('');
   const tabs = DOCS.map(
     (d, i) =>
-      `<button type="button" role="tab" class="sc-tab" id="sc-tab-${d.id}" data-sc-tab="${d.id}" aria-controls="sc-panel-${d.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${d.label}</button>`,
+      `<button type="button" role="tab" class="sc-tab" id="sc-tab-${d.id}" data-sc-tab="${d.id}" aria-controls="sc-panel-${d.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${escapeHtml(d.label[lang])}</button>`,
   ).join('');
   const install = `npx skills add artifactshare/skills@${skill.id}`;
   return `<header class="sc-chrome">
   <div class="sc-bar">
     <div class="sc-id">
-      <a class="sc-eyebrow" href="${SITE_URL}" target="_blank" rel="noopener">Artifact Share 公式スキル</a>
-      <h1 class="sc-title">${escapeHtml(skill.title)}</h1>
-      <p class="sc-note">同じ 7 つの文書を、スキルごとに AI が作り分けた作例です</p>
+      <a class="sc-eyebrow" href="${SITE_URL}" target="_blank" rel="noopener">${escapeHtml(t.eyebrow)}</a>
+      <h1 class="sc-title">${escapeHtml(own.title)}</h1>
+      <p class="sc-note">${escapeHtml(t.note)}</p>
     </div>
     <div class="sc-actions">
-      <nav class="sc-switch" aria-label="ほかのスキルの作例">${others}</nav>
-      <button type="button" class="sc-use" aria-haspopup="dialog">このスキルを使う</button>
+      <nav class="sc-switch" aria-label="${escapeHtml(t.skillNav)}">${others}</nav>
+      <button type="button" class="sc-use" aria-haspopup="dialog">${escapeHtml(t.use)}</button>
     </div>
+    ${langSwitch(skill, lang)}
   </div>
-  <div class="sc-tabs" role="tablist" aria-label="文書の種類">${tabs}</div>
+  <div class="sc-tabs" role="tablist" aria-label="${escapeHtml(t.tabs)}">${tabs}</div>
 </header>
 <dialog class="sc-dialog" aria-labelledby="sc-dialog-title">
   <div class="sc-dialog-head">
-    <h2 id="sc-dialog-title">${escapeHtml(skill.title)} を使う</h2>
-    <button type="button" class="sc-close" aria-label="閉じる">×</button>
+    <h2 id="sc-dialog-title">${escapeHtml(t.useTitle(own.title))}</h2>
+    <button type="button" class="sc-close" aria-label="${escapeHtml(t.close)}">×</button>
   </div>
   <div class="sc-dialog-body">
-    <p>このスキルを使うと、AI が作る文書やダッシュボード、スライドが、ここに並んだ作例と同じ見た目になります。</p>
+    <p>${escapeHtml(t.intro)}</p>
     <section class="sc-way">
-      <h3>Artifact Share で使う</h3>
-      <p>設定の「自分の既定スキル」で ${escapeHtml(skill.title)} を選ぶと、Artifact Share に共有する文書を AI がこのスキルで作ります。</p>
-      <p><a class="sc-link-button" href="${SETTINGS_URL}" target="_blank" rel="noopener">設定を開く</a></p>
+      <h3>${escapeHtml(t.appHeading)}</h3>
+      <p>${escapeHtml(t.appText(own.title))}</p>
+      <p><a class="sc-link-button" href="${USE_URL}" target="_blank" rel="noopener">${escapeHtml(t.appButton)}</a></p>
     </section>
     <section class="sc-way">
-      <h3>手元の AI エージェントで使う</h3>
-      <p>Claude Code や Codex などに、次のコマンドで入れられます。</p>
-      <div class="sc-cmd"><code id="sc-install">${escapeHtml(install)}</code><button type="button" class="sc-copy" data-sc-copy="sc-install">コピー</button></div>
+      <h3>${escapeHtml(t.localHeading)}</h3>
+      <p>${escapeHtml(t.localText)}</p>
+      <div class="sc-cmd"><code id="sc-install">${escapeHtml(install)}</code><button type="button" class="sc-copy" data-sc-copy="sc-install" data-sc-copy-label="${escapeHtml(t.copy)}" data-sc-copied="${escapeHtml(t.copied)}" data-sc-copy-failed="${escapeHtml(t.copyFailed)}">${escapeHtml(t.copy)}</button></div>
     </section>
     <section class="sc-way">
-      <p><a href="https://github.com/artifactshare/skills/tree/main/skills/${skill.id}" target="_blank" rel="noopener">GitHub でスキルの中身を見る</a></p>
+      <p><a href="https://github.com/artifactshare/skills/tree/main/skills/${skill.id}" target="_blank" rel="noopener">${escapeHtml(t.github)}</a></p>
     </section>
   </div>
 </dialog>`;
 }
 
-function buildShowcase(skill) {
-  const samples = DOCS.map((d) => ({ ...d, sample: readSample(skill.id, d.id) }));
+export function buildShowcase(skill, lang = 'ja') {
+  const t = TEXT[lang];
+  const own = skill[lang];
+  const samples = DOCS.map((d) => ({ ...d, sample: readSample(skill.id, d.id, lang) }));
 
   // ids used by more than one document get the document's prefix
   const owners = new Map();
@@ -600,25 +716,26 @@ function buildShowcase(skill) {
     }
   }
 
-  const description = `${skill.title} スキルで AI が作った、報告書・提案書・議事録・手引き・ダッシュボード・スライド・業務画面の作例。${skill.blurb}です。`;
+  const description = t.description(own);
+  const alternates = LANGS.filter((l) => LINKS[pageKey(skill.id, l)]).map((l) => `<link rel="alternate" hreflang="${l}" href="${escapeHtml(LINKS[pageKey(skill.id, l)])}" />`);
   return `<!doctype html>
-<html lang="ja">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light" />
-<title>${escapeHtml(skill.title)} の作例 | Artifact Share 公式スキル</title>
+<title>${escapeHtml(t.pageTitle(own.title))}</title>
 <meta name="description" content="${escapeHtml(description)}" />
-<meta property="og:title" content="${escapeHtml(skill.title)} の作例 | Artifact Share 公式スキル" />
+<meta property="og:title" content="${escapeHtml(t.pageTitle(own.title))}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
-${[...links].join('\n')}
-<style>${FRAME_CSS}</style>
+${[...alternates, ...links].join('\n')}
+<style>:root{--sc-font:${t.font}}${FRAME_CSS}</style>
 <style>${[...hoisted].join('\n')}</style>
 ${styles.map((s) => `<style>${s}</style>`).join('\n')}
 </head>
 <body>
 <div class="sc-shell">
-${chromeHtml(skill)}
+${chromeHtml(skill, lang)}
 <div class="sc-stage">
 ${panels.join('\n')}
 </div>
@@ -631,13 +748,23 @@ ${scripts.join('\n')}
 `;
 }
 
+/** The pages of a skill that can be built now: Japanese always, another language once all its samples exist. */
+export function showcaseLangs(skillId) {
+  return LANGS.filter((lang) => lang === 'ja' || DOCS.every((d) => fs.existsSync(samplePath(skillId, d.id, lang))));
+}
+
 export function buildShowcases() {
   for (const skill of SKILLS) {
     const dir = path.join(outDir, skill.id);
     fs.mkdirSync(dir, { recursive: true });
-    const html = buildShowcase(skill);
-    fs.writeFileSync(path.join(dir, 'index.html'), html, 'utf8');
-    console.log(`Showcase (${skill.id}) -> ${path.relative(rootDir, path.join(dir, 'index.html'))}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
+    const langs = showcaseLangs(skill.id);
+    for (const lang of LANGS.filter((l) => !langs.includes(l))) console.log(`Showcase (${skill.id}, ${lang}) skipped: not every ${lang} sample is built yet`);
+    for (const lang of langs) {
+      const file = path.join(dir, pageFile(lang));
+      const html = buildShowcase(skill, lang);
+      fs.writeFileSync(file, html, 'utf8');
+      console.log(`Showcase (${skill.id}, ${lang}) -> ${path.relative(rootDir, file)}: ${(Buffer.byteLength(html) / 1024).toFixed(1)} KB`);
+    }
   }
 }
 
