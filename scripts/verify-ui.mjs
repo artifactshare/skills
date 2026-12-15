@@ -23,6 +23,10 @@
  *   - #slides/3 opens slide 3, arrow keys move the deck only while the slides tab is shown
  *   - the mockup search, its screens and a table-of-contents link work inside their own tab
  *   - the page's <html lang> is its language, and the JA / EN switch (when links.json has the other page) keeps the tab
+ * And text fit (scripts/fit-probe.mjs), Japanese and English, on the seven samples of each design-system skill and
+ * each showcase, in every state (each slide, mockup screen, quarterly dashboard, showcase tab) at 1280, 900, 768 and 390:
+ *   - no text cut off (ellipsis, line clamp, a box that hides overflow), no badge, tag, chip, button or tab label
+ *     broken onto two lines, no chart labels drawn over each other
  * Google Fonts requests are answered locally with empty CSS so the audit runs offline.
  */
 
@@ -30,6 +34,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fitProbe, LABEL_SELECTOR, forEachSampleState, forEachShowcaseState } from './fit-probe.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -637,6 +642,44 @@ async function auditShowcase(browser, sc) {
   console.log(`OK: [showcase ${sc.name}] audited every tab at 1440 and 390`);
 }
 
+// Text fit: no clipped text, no label broken onto two lines, no overlapping chart text, in every state of every
+// sample and showcase. Four pages run at once to keep the audit short.
+const FIT_WIDTHS = [1280, 900, 768, 390];
+const FIT_DOCS = ['report', 'proposal', 'guide', 'minutes', 'slides', 'dashboard', 'mockup'];
+
+async function auditFit(browser) {
+  const jobs = [];
+  for (const skill of ['carbon', 'fluent', 'dads']) {
+    for (const lang of ['ja', 'en']) {
+      const dir = path.join(rootDir, 'samples', skill, lang === 'en' ? 'en' : '');
+      for (const doc of FIT_DOCS) jobs.push({ name: `${skill} ${lang} ${doc}`, file: path.join(dir, `sample-${doc}.html`), each: forEachSampleState });
+      jobs.push({ name: `showcase ${skill} ${lang}`, file: path.join(rootDir, 'samples', 'showcases', skill, lang === 'en' ? 'index.en.html' : 'index.html'), each: forEachShowcaseState });
+    }
+  }
+  const runs = jobs.filter((job) => fs.existsSync(job.file)).flatMap((job) => FIT_WIDTHS.map((width) => ({ ...job, width })));
+  let states = 0;
+  const before = failures.length;
+  const worker = async () => {
+    for (let run = runs.shift(); run; run = runs.shift()) {
+      const options = run.width === 390 ? { viewport: { width: 390, height: 844 }, isMobile: true } : { viewport: { width: run.width, height: run.width >= 1280 ? 900 : 1024 } };
+      const { page } = await samplePage(browser, run.file, options);
+      const seen = new Set();
+      await run.each(page, async (state) => {
+        states += 1;
+        for (const f of await page.evaluate(fitProbe, { root: 'body', labels: LABEL_SELECTOR })) {
+          const key = `${f.kind}|${f.path}|${f.text}`;
+          if (seen.has(key)) continue;
+          seen.add(key);
+          assertCheck(false, `[fit ${run.width}] ${run.name} ${state}: ${f.kind} (${f.how}) ${f.component} "${f.text.slice(0, 50)}"`);
+        }
+      });
+      await page.close();
+    }
+  };
+  await Promise.all([1, 2, 3, 4].map(worker));
+  if (failures.length === before) console.log(`OK: [fit] audited text fit in ${states} states at ${FIT_WIDTHS.join(', ')}`);
+}
+
 async function main() {
   if (!fs.existsSync(showcaseHtml)) {
     console.error('Missing showcase build. Run `npm run build:samples` first.');
@@ -653,6 +696,7 @@ async function main() {
     await auditSamples(browser);
     for (const ds of DESIGN_SYSTEMS) await auditDesignSystem(browser, ds);
     for (const sc of SHOWCASES) await auditShowcase(browser, sc);
+    await auditFit(browser);
   } finally {
     await browser.close();
   }

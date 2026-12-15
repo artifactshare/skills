@@ -14,7 +14,8 @@
     "build:samples": "node scripts/build-samples.mjs",
     "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/build-skills.mjs --check && node --test tests/*.test.mjs",
-    "verify:ui": "node scripts/verify-ui.mjs"
+    "verify:ui": "node scripts/verify-ui.mjs",
+    "audit:fit": "node scripts/audit-fit.mjs"
   },
   "engines": {
     "node": ">=20"
