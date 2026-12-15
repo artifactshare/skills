@@ -249,7 +249,8 @@
   color: var(--colorNeutralForeground2);
 }
 
-.fj-body--mockup .fui-Badge {
+/* A data grid's column header is a short label: it stays on one line and the table scrolls sideways. */
+.fj-body--mockup .fui-TableHeaderCell__button {
   white-space: nowrap;
 }
 

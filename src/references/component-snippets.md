@@ -120,7 +120,7 @@ Always set both `data-style` and `data-color`. Without them the chip has no bord
 `data-style`: `text` | `outlined` | `filled-1` | `filled-2`
 `data-color`: `gray` | `blue` | `light-blue` | `cyan` | `green` | `lime` | `yellow` | `orange` | `red` | `magenta` | `purple`
 
-Use a chip for a status or category next to the thing it describes, such as in a table cell or after a list item title. Do not put a chip above a heading as an eyebrow label.
+Use a chip for a status or category next to the thing it describes, such as in a table cell or after a list item title. Do not put a chip above a heading as an eyebrow label. Keep its text to one to three words ("In review", "Not started"): a chip stays on one line, so a long one widens its column.
 
 ## Table (`table`)
 

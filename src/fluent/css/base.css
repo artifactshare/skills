@@ -80,6 +80,19 @@ body:where(:lang(ja)) {
   white-space: nowrap;
 }
 
+/* Labels stay on one line: a badge, a button or a tab never breaks inside its text; the row around
+   them wraps whole badges instead. Keep badge and button text to one to three words. */
+.fui-Badge,
+.fui-Button,
+.fui-Tab {
+  white-space: nowrap;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
+}
+
 /* Icons: bundleIcon in @fluentui/react-icons shows the regular glyph and hides the filled one until
    the component (a selected tab or nav item) shows it. */
 .fui-Icon-filled {

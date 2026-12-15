@@ -572,6 +572,12 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+/* A number column is short: its figures and its header ("Amount (¥M)") stay on one line. */
+td[data-num],
+th[data-num] {
+  white-space: nowrap;
+}
+
 .dads-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -684,6 +690,21 @@ table :is(td, th)[data-num] {
   background: var(--dads-error-bg);
   border-color: var(--dads-error-vivid);
   color: var(--dads-error);
+}
+
+/* Labels stay on one line: a chip label or a button never breaks inside its text (the DADS chip
+   label breaks anywhere by default); the row around them wraps whole chips instead.
+   Keep chip and button text to one to three words. */
+.dads-chip-label,
+.dads-button,
+.dads-filter-btn {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2039,13 +2060,15 @@ table :is(td, th)[data-num] {
 body {
   background: var(--color-neutral-solid-gray-900);
   color: var(--dads-text);
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
+/* The deck fills the window; a slide whose content needs more than 16:9 in a small window grows
+   taller (and the page scrolls) instead of cutting its last lines off. */
 .dads-deck {
   position: relative;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2055,7 +2078,7 @@ body {
 .dads-slide {
   display: none;
   width: min(100%, calc((100vh - 88px) * 16 / 9));
-  aspect-ratio: 16 / 9;
+  min-height: min(calc((100vw - 48px) * 9 / 16), calc(100vh - 88px));
   background: var(--dads-bg-surface);
   border-radius: var(--border-radius-12);
   padding: 44px 52px;
@@ -2440,7 +2463,7 @@ body {
         <text x="42" y="149.0" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="84.5" x2="556" y2="84.5" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="88.5" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="114.8" x2="556" y2="114.8" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="56" y="109.8" font-size="11" font-weight="700" fill="#ce0000">下期の目標 25%</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,84.5 151.2,78.4 252.4,90.6 353.6,66.4 454.8,72.4 556.0,60.3" /><circle cx="50.0" cy="84.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="78.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="90.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="66.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="72.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="60.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="51.3" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">34%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,163.2 151.2,157.1 252.4,151.1 353.6,163.2 454.8,145.0 556.0,138.9" /><circle cx="50.0" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="157.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="151.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="145.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="138.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="129.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">21%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,199.4 151.2,193.4 252.4,181.3 353.6,187.3 454.8,175.3 556.0,199.4" /><circle cx="50.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="193.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="181.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="187.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="175.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="190.4" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">11%</text><text x="50.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><text x="151.2" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><text x="252.4" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="353.6" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="454.8" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="556.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
+      <text x="56" y="109.8" font-size="11" font-weight="700" fill="#ce0000">下期の目標 25%</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,84.5 151.2,78.4 252.4,90.6 353.6,66.4 454.8,72.4 556.0,60.3" /><circle cx="50.0" cy="84.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="78.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="90.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="66.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="72.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="60.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="51.3" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">34%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,163.2 151.2,157.1 252.4,151.1 353.6,163.2 454.8,145.0 556.0,138.9" /><circle cx="50.0" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="157.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="151.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="145.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="138.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="129.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">21%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,199.4 151.2,193.4 252.4,181.3 353.6,187.3 454.8,175.3 556.0,199.4" /><circle cx="50.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="193.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="181.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="187.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="175.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="190.4" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">11%</text><text x="50.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><text x="151.2" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><text x="252.4" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="353.6" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="454.8" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="556.0" y="290" text-anchor="end" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
         <div class="dads-slide-card">
           <h3>理由</h3>
           <ul style="margin: 0; padding-left: 1.2em">

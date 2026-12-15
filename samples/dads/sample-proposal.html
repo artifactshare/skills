@@ -572,6 +572,12 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+/* A number column is short: its figures and its header ("Amount (¥M)") stay on one line. */
+td[data-num],
+th[data-num] {
+  white-space: nowrap;
+}
+
 .dads-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -684,6 +690,21 @@ table :is(td, th)[data-num] {
   background: var(--dads-error-bg);
   border-color: var(--dads-error-vivid);
   color: var(--dads-error);
+}
+
+/* Labels stay on one line: a chip label or a button never breaks inside its text (the DADS chip
+   label breaks anywhere by default); the row around them wraps whole chips instead.
+   Keep chip and button text to one to three words. */
+.dads-chip-label,
+.dads-button,
+.dads-filter-btn {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2087,7 +2108,7 @@ pre {
         <text x="42" y="137.2" text-anchor="end" font-size="11" fill="#626266">2,000</text><line x1="50" y1="96.8" x2="556" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="100.8" text-anchor="end" font-size="11" fill="#626266">3,000</text><line x1="50" y1="60.4" x2="556" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="64.4" text-anchor="end" font-size="11" fill="#626266">4,000</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">5,000</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,166.0 176.5,150.7 303.0,135.4 429.5,120.1 556.0,104.8" /><circle cx="50.0" cy="166.0" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="176.5" cy="150.7" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="303.0" cy="135.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="429.5" cy="120.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="104.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="95.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">2,780万円</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,179.1 176.5,143.0 303.0,107.0 429.5,71.0 556.0,34.9" /><circle cx="50.0" cy="179.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="176.5" cy="143.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="303.0" cy="107.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="429.5" cy="71.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="34.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="25.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">4,700万円</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">1年目</text><text x="176.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">2年目</text><text x="303.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">3年目</text><text x="429.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4年目</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5年目</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>累計の費用</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>累計の効果</span></span></div><p class="dads-chart-note">1年目の効果は、切り替え後の 9か月分で計算</p></div>
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">5,000</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,166.0 176.5,150.7 303.0,135.4 429.5,120.1 556.0,104.8" /><circle cx="50.0" cy="166.0" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="176.5" cy="150.7" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="303.0" cy="135.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="429.5" cy="120.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="104.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="95.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">2,780万円</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,179.1 176.5,143.0 303.0,107.0 429.5,71.0 556.0,34.9" /><circle cx="50.0" cy="179.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="176.5" cy="143.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="303.0" cy="107.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="429.5" cy="71.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="34.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="25.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">4,700万円</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">1年目</text><text x="176.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">2年目</text><text x="303.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">3年目</text><text x="429.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4年目</text><text x="556.0" y="230" text-anchor="end" font-size="11.5" fill="#4a4a4f">5年目</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>累計の費用</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>累計の効果</span></span></div><p class="dads-chart-note">1年目の効果は、切り替え後の 9か月分で計算</p></div>
   </section>
 
   <section class="dads-section">

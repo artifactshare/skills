@@ -621,7 +621,8 @@ function renderLineChart(spec) {
   const xLabels = labels
     .map(
       (lbl, i) =>
-        `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="11.5" fill="#4a4a4f">${escapeHtml(lbl)}</text>`,
+        // The last point sits on the plot's right edge, so its label ends there instead of running past the chart.
+        `<text x="${xPos(i).toFixed(1)}" y="${H - 10}" text-anchor="${i === labels.length - 1 && labels.length > 1 ? 'end' : 'middle'}" font-size="11.5" fill="#4a4a4f">${escapeHtml(lbl)}</text>`,
     )
     .join('');
   let targetLine = '';
@@ -641,7 +642,7 @@ function renderLineChart(spec) {
           const cy = yPos(v);
           const showLbl = series.length === 1 || i === vals.length - 1;
           const lbl = showLbl
-            ? `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="${i === vals.length - 1 && vals.length > 1 ? 'end' : 'middle'}" font-size="11" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(v) + unit)}</text>`
+            ? `<text x="${cx.toFixed(1)}" y="${(cy - 9).toFixed(1)}" text-anchor="${vals.length < 2 ? 'middle' : i === vals.length - 1 ? 'end' : i === 0 ? 'start' : 'middle'}" font-size="11" font-weight="700" fill="#1a1a1c">${escapeHtml(fmtNum(v) + unit)}</text>`
             : '';
           return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="#ffffff" stroke="${color}" stroke-width="2.5" />${lbl}`;
         })

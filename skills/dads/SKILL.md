@@ -41,6 +41,7 @@ For more DADS components, see [references/components-catalog.md](references/comp
   - Avoid eyebrow or kicker labels above headings (`01 / OVERVIEW` and the like: in English, no label above the `h1`; in Japanese, no English label above any heading) and heavy use of emoji icons, in either language.
   - Do not add a thick one-sided line (`border-left: 4px+` / `border-top: 4px+`) to rounded cards.
   - Do not fill every section with the same 3-column cards.
+- **Text that fits**: keep chip label and button text to one to three words; they stay on one line and never wrap. Do not cut document content (headings, card titles, KPI labels, table cells) with `text-overflow: ellipsis` or a line clamp; let it wrap, or shorten the words. Write a date in a table cell as `<time datetime="…">`: it stays on one line.
 - **Accessibility**: do not rely on color alone; add a symbol or text. Tables have `<thead>` / `<th>`, forms have `<label>`.
 - **Japanese documents**: the bundler sets Japanese typography (`palt`, `line-break: strict`, `word-break: auto-phrase`, `text-autospace`). Keep headings short and conclusion-first, and use half-width digits for numbers.
 

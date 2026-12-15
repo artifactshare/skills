@@ -60,6 +60,24 @@ h6:where(:lang(ja)),
   font-feature-settings: "liga" 1, "palt" 1;
 }
 
+/* Labels stay on one line: a tag, a button or a switcher option never breaks inside its text; the
+   row around them wraps whole tags instead. A tag is capped by its container, not Carbon's 13rem,
+   so a short status is never cut to an ellipsis. Keep tag and button text to one to three words. */
+.cds--tag,
+.cds--btn,
+.cds--content-switcher-btn {
+  white-space: nowrap;
+}
+
+.cds--tag {
+  max-inline-size: 100%;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
+}
+
 /* Carbon data table: numbers right-aligned in tabular figures; phone layout stacks rows. */
 .cds--data-table .cj-num {
   font-variant-numeric: tabular-nums;

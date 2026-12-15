@@ -205,6 +205,9 @@ body{overflow-wrap:break-word}
 body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
+.cds--tag{white-space:nowrap}
+.cds--tag{max-inline-size:100%}
+td time{white-space:nowrap}
 .cj-body--doc .cds--data-table td{line-height:var(--cds-body-01-line-height)}
 .cds--data-table tfoot :is(td, th){border-block-start:1px solid var(--cds-border-strong);background-color:var(--cds-layer);color:var(--cds-text-primary);font-weight:600}
 .cds--data-table caption:not(.cds--visually-hidden){padding:var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-06);background-color:var(--cds-layer);caption-side:top;color:var(--cds-text-primary);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height);text-align:start}
@@ -305,10 +308,10 @@ html{print-color-adjust:exact}
       <caption>Owners and due dates for 4 items</caption>
       <thead><tr><th scope="col"><div class="cds--table-header-label">Item</div></th><th scope="col"><div class="cds--table-header-label">Owner</div></th><th scope="col"><div class="cds--table-header-label">Due</div></th><th scope="col"><div class="cds--table-header-label">Status</div></th></tr></thead>
       <tbody>
-        <tr><td data-label="Item">Ask the vendor to change the room booking system settings</td><td data-label="Owner">Sato</td><td data-label="Due">Dec 11</td><td data-label="Status"><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In progress</span></div></td></tr>
-        <tr><td data-label="Item">Announce the new booking rules company-wide</td><td data-label="Owner">Ito</td><td data-label="Due">Dec 18</td><td data-label="Status"><div class="cds--tag cds--tag--gray"><span class="cds--tag__label">Not started</span></div></td></tr>
-        <tr><td data-label="Item">Finish the Executive Committee materials</td><td data-label="Owner">Takahashi</td><td data-label="Due">Dec 2</td><td data-label="Status"><div class="cds--tag cds--tag--green"><span class="cds--tag__label">Done</span></div></td></tr>
-        <tr><td data-label="Item">Confirm the budget for the internet allowance</td><td data-label="Owner">Tanaka</td><td data-label="Due">Dec 11</td><td data-label="Status"><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In progress</span></div></td></tr>
+        <tr><td data-label="Item">Ask the vendor to change the room booking system settings</td><td data-label="Owner">Sato</td><td data-label="Due"><time datetime="2026-12-11">Dec 11</time></td><td data-label="Status"><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In progress</span></div></td></tr>
+        <tr><td data-label="Item">Announce the new booking rules company-wide</td><td data-label="Owner">Ito</td><td data-label="Due"><time datetime="2026-12-18">Dec 18</time></td><td data-label="Status"><div class="cds--tag cds--tag--gray"><span class="cds--tag__label">Not started</span></div></td></tr>
+        <tr><td data-label="Item">Finish the Executive Committee materials</td><td data-label="Owner">Takahashi</td><td data-label="Due"><time datetime="2026-12-02">Dec 2</time></td><td data-label="Status"><div class="cds--tag cds--tag--green"><span class="cds--tag__label">Done</span></div></td></tr>
+        <tr><td data-label="Item">Confirm the budget for the internet allowance</td><td data-label="Owner">Tanaka</td><td data-label="Due"><time datetime="2026-12-11">Dec 11</time></td><td data-label="Status"><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In progress</span></div></td></tr>
       </tbody>
     </table></div>
   </section>

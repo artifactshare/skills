@@ -85,6 +85,7 @@ The bundler reports most of these as `[anti-slop]` when it bundles.
 - No hard-coded colors (`#0f6cbd`, `rgb()` and so on). UI colors come only from the `--color*` tokens, chart colors only from the DataVizPalette.
 - Do not show a status (met, caution, missed) by color alone. Show it with a Badge, a MessageBar or a Field validation message, together with an icon and words. Put an arrow icon on KPI changes.
 - Do not set `font-family`.
+- Keep Badge and button text to one to three words: they stay on one line and never wrap. Do not cut document content (headings, card titles, KPI labels, table cells) with `text-overflow: ellipsis` or a line clamp; let it wrap, or shorten the words. Write a date in a table cell as `<time datetime="…">`: it stays on one line.
 - Every table has a `<thead>`. Use one `h1` (except in slides).
 
 ## 6. Final check
