@@ -397,6 +397,17 @@ function niceMax(val) {
   return nice * base;
 }
 
+function niceAxis(val) {
+  const max = Number.isFinite(val) && val > 0 ? val : 10;
+  const rough = max / 5;
+  const base = Math.pow(10, Math.floor(Math.log10(rough)));
+  const step = [1, 2, 2.5, 5, 10].map((f) => f * base).find((s) => s >= rough);
+  const top = Math.ceil(max / step) * step;
+  const ticks = [];
+  for (let i = 0; i * step <= top + step / 1e6; i += 1) ticks.push(Math.round(i * step * 1e6) / 1e6);
+  return { yMax: top, ticks: ticks.map((v) => v / top) };
+}
+
 function chartHead(spec) {
   if (!spec.title && !spec.subtitle) return '';
   return `<div class="dads-chart-head">${spec.title ? `<h3 class="dads-chart-title">${escapeHtml(spec.title)}</h3>` : ''}${spec.subtitle ? `<span class="dads-chart-sub">${escapeHtml(spec.subtitle)}</span>` : ''}</div>`;
@@ -444,17 +455,16 @@ function renderBarChart(spec) {
   const series = spec.series || [];
   const unit = spec.unit || '';
   const allVals = series.flatMap((s) => s.values || []).map((v) => Number(v) || 0);
-  const yMax = niceMax(Math.max(1, ...allVals));
+  const { yMax, ticks } = niceAxis(Math.max(1, ...allVals));
   const W = 580;
   const H = 240;
   const pad = { top: 24, right: 16, bottom: 34, left: 48 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
   const grid = ticks
     .map((t) => {
       const y = pad.top + plotH * (1 - t);
-      const v = Math.round(yMax * t);
+      const v = Math.round(yMax * t * 1e6) / 1e6;
       return `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e0e0e6" stroke-width="1" />
         <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#626266">${escapeHtml(fmtNum(v))}</text>`;
     })
@@ -520,17 +530,16 @@ function renderLineChart(spec) {
   if (spec.target && Number.isFinite(Number(spec.target.value))) {
     allVals.push(Number(spec.target.value));
   }
-  const yMax = niceMax(Math.max(1, ...allVals));
+  const { yMax, ticks } = niceAxis(Math.max(1, ...allVals));
   const W = 580;
   const H = 240;
   const pad = { top: 24, right: 24, bottom: 34, left: 50 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
-  const ticks = [0, 0.25, 0.5, 0.75, 1];
   const grid = ticks
     .map((t) => {
       const y = pad.top + plotH * (1 - t);
-      const v = Math.round(yMax * t);
+      const v = Math.round(yMax * t * 1e6) / 1e6;
       return `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e0e0e6" stroke-width="1" />
         <text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#626266">${escapeHtml(fmtNum(v))}</text>`;
     })

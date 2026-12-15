@@ -32,6 +32,7 @@ This is enforced automatically by `npm run validate`.
 
 - **No nested `<iframe>`**: Artifact Share sandbox hosts block nested frames via `frame-src`. Multi-demo showcases must render all panels in a single DOM.
 - **No double scrollbars**: On desktop (`> 768px`), lock the shell to `100dvh; overflow: hidden` with a single scrollable stage container. On mobile (`<= 768px`), switch to normal single-document scrolling (`height: auto; overflow: visible`).
+- **Tabbed showcases** (`samples/showcases/<skill>/index.html`, built by `scripts/build-showcases.mjs`): each tab is its own viewport (a transformed panel with one scrolling `.sc-html`), so the shell stays at `100dvh` at every width and the panel is the only scroller. Each document's CSS is wrapped in `@scope` and its scripts run against the panel's own `document`, `window`, `location` and `history`; do not add page-wide selectors or listeners to sample scripts.
 - **Clear install UX**: Provide one obvious install action (modal or copyable command + Web `.zip` download link) rather than raw unlabeled commands.
 
 ## 4. Mobile & Responsive Bar (390px Mandatory)
