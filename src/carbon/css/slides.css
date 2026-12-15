@@ -327,13 +327,32 @@
   }
 }
 
-/* On a slide the data table takes the chart's place instead of pushing past the slide's bottom
-   edge: the toggle swaps the plot and legend for the table, in the same height. */
-.cj-slide .cj-chart:has(.cj-chart__toggle[aria-expanded="true"]) .cds--cc--chart-wrapper > :not(.cj-chart__header, .cj-chart__table) {
-  display: none;
+/* On a slide the data table opens as a popover hanging from the chart's own "データ表" button, so
+   the plot stays in view to compare against and nothing pushes past the slide's bottom edge. On a
+   phone the slides stack and the table opens in the flow, as in a document. */
+@media (min-width: 48.0625rem) {
+  .cj-slide .cds--cc--chart-wrapper {
+    position: relative;
+  }
+
+  .cj-slide .cj-chart__table:not(.cds--visually-hidden) {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(var(--cj-chart-header-h, 2.5rem) + var(--cds-spacing-02));
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: min(28rem, 100%);
+    background-color: var(--cds-layer);
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+  }
+
+  .cj-slide .cj-chart__table .cds--data-table-content {
+    max-height: 18rem;
+  }
 }
 
-.cj-slide .cj-chart__table {
-  max-height: 22rem;
-  overflow: auto;
+@media print {
+  .cj-slide .cj-chart__table {
+    display: none;
+  }
 }

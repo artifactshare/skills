@@ -466,18 +466,32 @@ html:has(.fj-body--slides),
   }
 }
 
-/* On a slide the data table takes the chart's place instead of pushing past the slide's bottom
-   edge: the toggle swaps the plot, axis titles and legend for the table, in the same height. */
-.fj-slide .fj-chart:has(.fj-chart__toggle[aria-expanded="true"]) > :not(.fj-chart__header, .fj-chart__table, .fj-chart__note) {
-  display: none;
+/* On a slide the data table opens as a popover hanging from the chart's own "データ表" button, so
+   the plot stays in view to compare against and nothing pushes past the slide's bottom edge. On a
+   phone the slides stack and the table opens in the flow, as in a document. */
+@media (min-width: 48.0625rem) {
+  .fj-slide .fj-chart {
+    position: relative;
+  }
+
+  .fj-slide .fj-chart__table:not(.fj-visually-hidden) {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(var(--fj-chart-header-h, 2rem) + var(--spacingVerticalXS));
+    inset-inline-end: 0;
+    inline-size: max-content;
+    max-inline-size: min(28rem, 100%);
+    max-height: 18rem;
+    padding: var(--spacingVerticalXS) var(--spacingHorizontalM);
+    border: var(--strokeWidthThin) solid var(--colorTransparentStroke);
+    border-radius: var(--borderRadiusMedium);
+    background-color: var(--colorNeutralBackground1);
+    box-shadow: var(--shadow16);
+  }
 }
 
-.fj-slide .fj-chart__table {
-  max-height: 22rem;
-}
-
-@media (max-width: 48rem) {
+@media print {
   .fj-slide .fj-chart__table {
-    max-height: none;
+    display: none;
   }
 }
