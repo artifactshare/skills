@@ -520,7 +520,8 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
-.fui-TableBody .fui-TableHeaderCell{text-align:start}
+.fui-TableBody :is(.fui-TableHeaderCell, th){text-align:start}
+.fui-TableBody th{font-weight:inherit}
 @media (max-width: 37.5rem){
 .fui-Table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
 .fui-Table[data-stack],.fui-Table[data-stack] caption,.fui-Table[data-stack] :is(tbody, tfoot),.fui-Table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
@@ -616,7 +617,7 @@ html{print-color-adjust:exact}
             </ol>
           </nav>
           <h1>経費・稟議の申請</h1>
-          <p class="fj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直してから出し直してください。</p>
+          <p class="fj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
         </div>
 
         <div role="tablist" class="fui-TabList" aria-label="表示の切り替え">
@@ -697,7 +698,7 @@ html{print-color-adjust:exact}
                 <input id="subject" class="fui-Input__input" type="text" required aria-required="true" placeholder="例：名古屋出張の交通費" aria-describedby="subject-hint" />
               </span>
               <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg fill="currentColor" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M4.59 1.09a2 2 0 0 1 2.82 0l3.5 3.5a2 2 0 0 1 0 2.82l-3.5 3.5a2 2 0 0 1-2.82 0l-3.5-3.5a2 2 0 0 1 0-2.83zm3.26 3.06a.5.5 0 0 0-.7 0L6 5.29 4.85 4.15a.5.5 0 0 0-.7.7L5.29 6 4.15 7.15a.5.5 0 0 0 .7.7L6 6.71l1.15 1.14a.5.5 0 1 0 .7-.7L6.71 6l1.14-1.15a.5.5 0 0 0 0-.7"/></svg></span>件名を入力してください</div>
-              <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入れてください</div>
+              <div class="fui-Field__hint" id="subject-hint">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
             </div>
             <div class="fui-Field" id="amount-field">
               <label for="amount" class="fui-Label fui-Field__label">金額（円）<span class="fui-Label__required" aria-hidden="true">*</span></label>
@@ -718,7 +719,7 @@ html{print-color-adjust:exact}
               <label for="memo" class="fui-Label fui-Field__label">備考</label>
               <span class="fui-Textarea"><textarea id="memo" class="fui-Textarea__textarea" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
             </div>
-            <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"><svg fill="currentColor" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04"/></svg></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付した</label></span>
+            <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"><svg fill="currentColor" aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg"><path d="M9.76 3.2c.3.29.32.76.04 1.06l-4.25 4.5a.75.75 0 0 1-1.08.02L2.22 6.53a.75.75 0 0 1 1.06-1.06l1.7 1.7L8.7 3.24a.75.75 0 0 1 1.06-.04"/></svg></span><label for="receipt" class="fui-Label fui-Checkbox__label">領収書の画像を添付しました</label></span>
             <div class="fj-form__actions">
               <button type="submit" class="fui-Button fui-Button--primary">申請する</button>
               <button type="button" class="fui-Button" id="save-draft">下書き保存</button>

@@ -12,7 +12,7 @@
  * 12px from a phone to a wide dashboard.
  */
 
-import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, ticks } from './shared/chart-data.mjs';
+import { expandCharts as expandSharedCharts, formatNumber, formatTick, pct, num, seriesOf, segments, textWidth, ticks, valueTitle } from './shared/chart-data.mjs';
 import { escapeHtml as esc } from './shared/html.mjs';
 
 export { formatNumber };
@@ -66,11 +66,11 @@ function dataTable(id, caption, head, rows) {
   const body = rows
     .map(([label, ...cells]) => `<tr><th scope="row">${esc(label)}</th>${cells.map((c) => `<td class="cj-num">${esc(c)}</td>`).join('')}</tr>`)
     .join('');
-  return `<div class="cj-chart__table cds--visually-hidden" id="${id}-table"><div class="cds--data-table-content" role="region" aria-label="${esc(caption)}のデータ" tabindex="0"><table class="cds--data-table cds--data-table--sm"><caption class="cds--visually-hidden">${esc(caption)}</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div></div>`;
+  return `<div class="cj-chart__table cds--visually-hidden" id="${id}-table"><div class="cds--data-table-content" role="region" aria-label="「${esc(caption)}」のデータ" tabindex="0"><table class="cds--data-table cds--data-table--sm"><caption class="cds--visually-hidden">${esc(caption)}</caption><thead><tr>${th}</tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 function seriesTable(id, spec, labels, series, unit) {
-  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || '値')];
+  const head = [spec.categoryTitle ?? '', ...series.map((s) => s.name || spec.title || valueTitle(spec))];
   const rows = labels.map((label, i) => [label, ...series.map((s) => formatNumber(s.values[i], { unit, decimals: spec.decimals }))]);
   return dataTable(id, spec.title ?? 'グラフ', head, rows);
 }
@@ -349,7 +349,7 @@ function renderDonut(id, spec, ctx) {
   const legendHtml = legend(items.map((d) => d.label), colors, 'side');
   const body = `<div class="cj-chart__donut-layout">${svg}${legendHtml}</div>`;
   const rows = items.map((d) => [d.label, formatNumber(d.value, { unit, decimals: spec.decimals }), `${formatNumber((d.value / total) * 100, { decimals: 1 })}%`]);
-  return frame({ id, spec: { ...spec, legend: 'none' }, ctx, kind: 'donut', body, table: dataTable(id, spec.title ?? 'グラフ', [spec.categoryTitle ?? '', '値', '構成比'], rows) });
+  return frame({ id, spec: { ...spec, legend: 'none' }, ctx, kind: 'donut', body, table: dataTable(id, spec.title ?? 'グラフ', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows) });
 }
 
 // Status marks of the Carbon Charts meter title (MeterTitle.getStatusIconPathString).
@@ -410,7 +410,7 @@ function renderMeter(id, spec, ctx) {
       kind: 'meter',
       body: `${title}${bar}`,
       legendHtml: legend(items.map((d) => d.label), colors, 'bottom'),
-      table: dataTable(id, spec.title ?? spec.label ?? 'メーター', [spec.categoryTitle ?? '', '値', '構成比'], rows),
+      table: dataTable(id, spec.title ?? spec.label ?? 'メーター', [spec.categoryTitle ?? '', valueTitle(spec), '構成比'], rows),
     });
   }
   const value = Number(spec.value) || 0;

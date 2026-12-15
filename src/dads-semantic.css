@@ -343,6 +343,12 @@ table :is(td, th)[data-num] {
     background: none;
   }
 
+  /* The caption stays a full-width heading above the cards. */
+  table[data-stack] > caption {
+    display: block;
+    width: 100%;
+  }
+
   table[data-stack] > thead {
     position: absolute;
     width: 1px;
@@ -384,8 +390,9 @@ table :is(td, th)[data-num] {
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }

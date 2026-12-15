@@ -55,6 +55,18 @@ export const pct = (f) => `${(f * 100).toFixed(3).replace(/\.?0+$/, '')}%`;
 export const num = (n) => Number(n.toFixed(2));
 
 /** `series: [{ name, values }]`, values as numbers (null and text become NaN, a gap). */
+// The data table's value column, when the chart does not name it: from the unit (件 → 件数,
+// 円 → 金額, % → 割合), not a bare 値.
+export function valueTitle(spec, unit = spec.unit ?? '') {
+  if (spec.valueTitle) return spec.valueTitle;
+  if (/^件$|件数/.test(unit)) return '件数';
+  if (/円$/.test(unit)) return '金額';
+  if (unit === '%') return '割合';
+  if (unit === '人') return '人数';
+  if (/時間|分|日/.test(unit)) return unit === '分' || unit === '日' ? `${unit}数` : '時間';
+  return '数値';
+}
+
 export function seriesOf(spec) {
   const list = (spec.series ?? []).map((s) => ({ name: String(s.name ?? ''), values: (s.values ?? []).map((v) => (v === null ? Number.NaN : Number(v))) }));
   if (!list.length) throw new Error('needs "series": [{ "name": …, "values": […] }]');

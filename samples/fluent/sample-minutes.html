@@ -101,7 +101,8 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
 .fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
 .fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
-.fui-TableBody .fui-TableHeaderCell{text-align:start}
+.fui-TableBody :is(.fui-TableHeaderCell, th){text-align:start}
+.fui-TableBody th{font-weight:inherit}
 @media (max-width: 37.5rem){
 .fui-Table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
 .fui-Table[data-stack],.fui-Table[data-stack] caption,.fui-Table[data-stack] :is(tbody, tfoot),.fui-Table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
@@ -196,7 +197,7 @@ html{print-color-adjust:exact}
         <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td class="fui-TableCell" data-label="担当">佐藤</td><td class="fui-TableCell" data-label="期限">12月11日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
         <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">予約ルールの変更を全社に案内する</td><td class="fui-TableCell" data-label="担当">伊藤</td><td class="fui-TableCell" data-label="期限">12月18日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">未着手</span></td></tr>
         <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">経営会議の資料を仕上げる</td><td class="fui-TableCell" data-label="担当">高橋</td><td class="fui-TableCell" data-label="期限">12月2日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">完了</span></td></tr>
-        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">通信費の補助額の予算を確認する</td><td class="fui-TableCell" data-label="担当">田中</td><td class="fui-TableCell" data-label="期限">12月11日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">通信費補助の予算を確認する</td><td class="fui-TableCell" data-label="担当">田中</td><td class="fui-TableCell" data-label="期限">12月11日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
       </tbody>
     </table></div>
   </section>

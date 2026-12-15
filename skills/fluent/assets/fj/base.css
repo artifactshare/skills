@@ -183,9 +183,13 @@ pre {
 }
 
 /* Body rows that are row headers (<th scope="row">) read like the first cell, not like a column header. */
-.fui-TableBody .fui-TableHeaderCell,
-.fj-table__foot .fui-TableHeaderCell {
+.fui-TableBody :is(.fui-TableHeaderCell, th),
+.fj-table__foot :is(.fui-TableHeaderCell, th) {
   text-align: start;
+}
+
+.fui-TableBody th {
+  font-weight: inherit;
 }
 
 /* A total row: Fluent has no table footer, so it reads as the table's last row in semibold. */

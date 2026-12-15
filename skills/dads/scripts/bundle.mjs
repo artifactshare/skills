@@ -328,6 +328,11 @@ const SLIDE_RUNTIME_JS = `
   document.querySelector('[data-slide-prev]')?.addEventListener('click', () => update(index - 1));
   document.querySelector('[data-slide-next]')?.addEventListener('click', () => update(index + 1));
 
+  window.addEventListener('hashchange', () => {
+    const n = Number.parseInt(location.hash.replace('#', ''), 10);
+    if (Number.isFinite(n) && n >= 1) update(n - 1);
+  });
+
   const initial = Number.parseInt(location.hash.replace('#', ''), 10);
   update(Number.isFinite(initial) && initial >= 1 ? initial - 1 : 0);
 })();
@@ -398,7 +403,8 @@ function niceMax(val) {
 }
 
 function niceAxis(val) {
-  const max = Number.isFinite(val) && val > 0 ? val : 10;
+  // 4% headroom, so the tallest bar's value label does not sit on the top grid line.
+  const max = Number.isFinite(val) && val > 0 ? val * 1.04 : 10;
   const rough = max / 5;
   const base = Math.pow(10, Math.floor(Math.log10(rough)));
   const step = [1, 2, 2.5, 5, 10].map((f) => f * base).find((s) => s >= rough);
@@ -450,6 +456,9 @@ function renderHbarChart(spec) {
   return `<div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(spec.title || '横棒グラフ')}">${rows}</svg></div>`;
 }
 
+// Bar and line charts are taller on a slide, where the chart fills a column of the 16:9 frame.
+let plotHeight = 240;
+
 function renderBarChart(spec) {
   const labels = spec.labels || [];
   const series = spec.series || [];
@@ -457,7 +466,7 @@ function renderBarChart(spec) {
   const allVals = series.flatMap((s) => s.values || []).map((v) => Number(v) || 0);
   const { yMax, ticks } = niceAxis(Math.max(1, ...allVals));
   const W = 580;
-  const H = 240;
+  const H = plotHeight;
   const pad = { top: 24, right: 16, bottom: 34, left: 48 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
@@ -532,7 +541,7 @@ function renderLineChart(spec) {
   }
   const { yMax, ticks } = niceAxis(Math.max(1, ...allVals));
   const W = 580;
-  const H = 240;
+  const H = plotHeight;
   const pad = { top: 24, right: 24, bottom: 34, left: 50 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
@@ -787,6 +796,7 @@ function main() {
   const typeCss = readAsset(`type-${args.type}.css`);
   const themeCss = args.theme ? fs.readFileSync(args.theme, 'utf8') : '';
   const rawBodyHtml = fs.readFileSync(args.input, 'utf8');
+  plotHeight = args.type === 'slides' ? 300 : 240;
   const bodyHtml = wrapBareTables(expandDeclarativeCharts(rawBodyHtml));
   const extraJs = args.script ? fs.readFileSync(args.script, 'utf8') : '';
 

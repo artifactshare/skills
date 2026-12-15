@@ -587,6 +587,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -618,8 +621,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -1078,7 +1082,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -2109,6 +2113,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -2140,8 +2147,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -2600,7 +2608,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -3145,9 +3153,10 @@ table :is(td, th)[data-num]{
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  font-size: clamp(var(--font-size-14), 1.55vw, var(--font-size-20));
+  justify-content: flex-start;
+  padding-top: 8px;
+  gap: 20px;
+  font-size: clamp(var(--font-size-14), 1.7vw, var(--font-size-22));
   line-height: var(--line-height-160);
 }.dads-slide-cols{
   display: grid;
@@ -3166,11 +3175,11 @@ table :is(td, th)[data-num]{
   border-color: var(--color-key-200);
 }.dads-slide-card h3{
   margin: 0 0 8px;
-  font-size: clamp(var(--font-size-16), 1.6vw, var(--font-size-20));
+  font-size: clamp(var(--font-size-16), 1.8vw, var(--font-size-24));
   color: var(--dads-text-strong);
 }.dads-slide-card p{
   margin: 0;
-  font-size: clamp(var(--font-size-14), 1.35vw, var(--font-size-17));
+  font-size: clamp(var(--font-size-14), 1.5vw, var(--font-size-20));
 }.dads-slide-stat{
   font-size: clamp(var(--font-size-28), 4vw, var(--font-size-48));
   font-weight: var(--font-weight-700);
@@ -3812,6 +3821,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -3843,8 +3855,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -4303,7 +4316,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -5101,6 +5114,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -5132,8 +5148,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -5592,7 +5609,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -6582,6 +6599,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -6613,8 +6633,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -7073,7 +7094,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -7970,6 +7991,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -8001,8 +8025,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -8461,7 +8486,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -9549,6 +9574,9 @@ table :is(td, th)[data-num]{
 }@media (max-width: 600px){table[data-stack]{
     display: block;
     background: none;
+  }table[data-stack] > caption{
+    display: block;
+    width: 100%;
   }table[data-stack] > thead{
     position: absolute;
     width: 1px;
@@ -9580,8 +9608,9 @@ table :is(td, th)[data-num]{
     content: attr(data-label);
     content: attr(data-label) / '';
     display: table-cell;
-    width: 7em;
+    width: 42%;
     padding-right: 8px;
+    word-break: keep-all;
     font-weight: var(--font-weight-700);
     color: var(--dads-text-muted);
   }table[data-stack] > tbody > tr > [data-label]:first-child{
@@ -10040,7 +10069,7 @@ table :is(td, th)[data-num]{
 }.dads-slide .dads-chart{
   padding: 12px 14px;
 }.dads-slide .dads-chart-svg{
-  max-height: 270px;
+  max-height: 400px;
 }@media (max-width: 768px){.dads-chart-svg-wrap > .dads-chart-svg{
     min-width: 480px;
   }.dads-compare,
@@ -11847,7 +11876,7 @@ table :is(td, th)[data-num]{
   <section class="dads-panel-grid" aria-label="グラフ">
     <div id="trend-month" class="dads-panel-grid" style="grid-column: 1 / -1; margin: 0" role="region" aria-label="月次">
     <article class="dads-panel dads-panel--6">
-      <div class="dads-panel-head"><h2>売上高は11月に半期で最高、粗利率も上向き</h2></div>
+      <div class="dads-panel-head"><h2>売上高は11月に直近6か月で最高、粗利率も上向き</h2></div>
       <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
         <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
         <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
@@ -11874,7 +11903,7 @@ table :is(td, th)[data-num]{
     </div>
     <div id="trend-quarter" class="dads-panel-grid" style="grid-column: 1 / -1; margin: 0" role="region" aria-label="四半期" hidden>
     <article class="dads-panel dads-panel--6">
-      <div class="dads-panel-head"><h2>26年度 2Q の売上高は前の期から 11% 増</h2></div>
+      <div class="dads-panel-head"><h2>26年度 2Q の売上高は前の四半期から 11% 増</h2></div>
       <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
         <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="160.5" x2="564" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
         <text x="40" y="164.5" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="115.0" x2="564" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
@@ -11942,18 +11971,16 @@ table :is(td, th)[data-num]{
     </article>
     <article class="dads-panel dads-panel--5">
       <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">新規受注は3部門とも計画を下回った</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="新規受注は3部門とも計画を下回った"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">1</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="137.2" text-anchor="end" font-size="11" fill="#626266">2</text><line x1="48" y1="96.8" x2="564" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="100.8" text-anchor="end" font-size="11" fill="#626266">3</text><line x1="48" y1="60.4" x2="564" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="64.4" text-anchor="end" font-size="11" fill="#626266">4</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">5</text><rect x="91.0" y="24.0" width="42.0" height="182.0" rx="3" fill="var(--dads-chart-1)" />
-            <text x="112.0" y="19.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">5</text><rect x="135.0" y="60.4" width="42.0" height="145.6" rx="3" fill="var(--dads-chart-2)" />
-            <text x="156.0" y="55.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">4</text><text x="134.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">東日本</text><rect x="263.0" y="96.8" width="42.0" height="109.2" rx="3" fill="var(--dads-chart-1)" />
-            <text x="284.0" y="91.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="307.0" y="133.2" width="42.0" height="72.8" rx="3" fill="var(--dads-chart-2)" />
-            <text x="328.0" y="128.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="306.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">西日本</text><rect x="435.0" y="96.8" width="42.0" height="109.2" rx="3" fill="var(--dads-chart-1)" />
-            <text x="456.0" y="91.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="479.0" y="133.2" width="42.0" height="72.8" rx="3" fill="var(--dads-chart-2)" />
-            <text x="500.0" y="128.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="478.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">法人</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>計画</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>実績</span></span></div></div>
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="145.3" x2="564" y2="145.3" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="149.3" text-anchor="end" font-size="11" fill="#626266">2</text><line x1="48" y1="84.7" x2="564" y2="84.7" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="88.7" text-anchor="end" font-size="11" fill="#626266">4</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">6</text><rect x="91.0" y="54.3" width="42.0" height="151.7" rx="3" fill="var(--dads-chart-1)" />
+            <text x="112.0" y="49.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">5</text><rect x="135.0" y="84.7" width="42.0" height="121.3" rx="3" fill="var(--dads-chart-2)" />
+            <text x="156.0" y="79.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">4</text><text x="134.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">東日本</text><rect x="263.0" y="115.0" width="42.0" height="91.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="284.0" y="110.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="307.0" y="145.3" width="42.0" height="60.7" rx="3" fill="var(--dads-chart-2)" />
+            <text x="328.0" y="140.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="306.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">西日本</text><rect x="435.0" y="115.0" width="42.0" height="91.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="456.0" y="110.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="479.0" y="145.3" width="42.0" height="60.7" rx="3" fill="var(--dads-chart-2)" />
+            <text x="500.0" y="140.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="478.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">法人</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>計画</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>実績</span></span></div></div>
     </article>
     <article class="dads-panel dads-panel--6">
       <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">商談化率は紹介経由が最も高い（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="商談化率は紹介経由が最も高い（%）"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
@@ -11964,7 +11991,7 @@ table :is(td, th)[data-num]{
         <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">40</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,64.9 151.2,74.1 252.4,55.8 353.6,60.4 454.8,51.3 556.0,46.8" /><circle cx="50.0" cy="64.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="74.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="55.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="60.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="51.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="46.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="37.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">35%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,124.1 151.2,119.5 252.4,128.7 353.6,115.0 454.8,110.5 556.0,105.9" /><circle cx="50.0" cy="124.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="119.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="128.7" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="115.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="110.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="105.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="96.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">22%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,151.4 151.2,142.3 252.4,146.8 353.6,137.8 454.8,155.9 556.0,133.2" /><circle cx="50.0" cy="151.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="142.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="146.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="137.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="155.9" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="133.2" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="124.2" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">16%</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
     </article>
     <article class="dads-panel dads-panel--6">
-      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">問い合わせは5か月続けて増加</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="問い合わせは5か月続けて増加"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">問い合わせは3か月続けて増加</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="問い合わせは3か月続けて増加"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="160.5" x2="556" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="164.5" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="50" y1="115.0" x2="556" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
         <text x="42" y="119.0" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="50" y1="69.5" x2="556" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
@@ -12108,7 +12135,7 @@ table :is(td, th)[data-num]{
         <div class="dads-slide-card">
           <h3>売上高</h3>
           <div class="dads-slide-stat">12.4<span style="font-size: 0.45em; margin-left: 4px">億円</span></div>
-          <p>計画 11.9億円を 4.2% 上回った</p>
+          <p>計画 11.9億円を 4.3% 上回った</p>
         </div>
         <div class="dads-slide-card">
           <h3>新規受注</h3>
@@ -12134,24 +12161,25 @@ table :is(td, th)[data-num]{
     </div>
     <div class="dads-slide-body">
       <div class="dads-slide-cols">
-        <div class="dads-chart" data-chart="bar" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">月別の売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="月別の売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="160.5" x2="564" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="164.5" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="115.0" x2="564" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="119.0" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="69.5" x2="564" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="73.5" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">200</text><rect x="61.0" y="54.9" width="29.0" height="151.1" rx="3" fill="var(--dads-chart-1)" />
-            <text x="75.5" y="49.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">166</text><rect x="92.0" y="184.2" width="29.0" height="21.8" rx="3" fill="var(--dads-chart-2)" />
-            <text x="106.5" y="179.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">24</text><text x="91.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><rect x="147.0" y="51.3" width="29.0" height="154.7" rx="3" fill="var(--dads-chart-1)" />
-            <text x="161.5" y="46.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">170</text><rect x="178.0" y="182.3" width="29.0" height="23.7" rx="3" fill="var(--dads-chart-2)" />
-            <text x="192.5" y="177.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">26</text><text x="177.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><rect x="233.0" y="47.7" width="29.0" height="158.3" rx="3" fill="var(--dads-chart-1)" />
-            <text x="247.5" y="42.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">174</text><rect x="264.0" y="180.5" width="29.0" height="25.5" rx="3" fill="var(--dads-chart-2)" />
-            <text x="278.5" y="175.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="263.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="319.0" y="42.2" width="29.0" height="163.8" rx="3" fill="var(--dads-chart-1)" />
-            <text x="333.5" y="37.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">180</text><rect x="350.0" y="180.5" width="29.0" height="25.5" rx="3" fill="var(--dads-chart-2)" />
-            <text x="364.5" y="175.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="349.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="405.0" y="38.6" width="29.0" height="167.4" rx="3" fill="var(--dads-chart-1)" />
-            <text x="419.5" y="33.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">184</text><rect x="436.0" y="178.7" width="29.0" height="27.3" rx="3" fill="var(--dads-chart-2)" />
-            <text x="450.5" y="173.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">30</text><text x="435.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="491.0" y="24.0" width="29.0" height="182.0" rx="3" fill="var(--dads-chart-1)" />
-            <text x="505.5" y="19.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">200</text><rect x="522.0" y="177.8" width="29.0" height="28.2" rx="3" fill="var(--dads-chart-2)" />
-            <text x="536.5" y="172.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">31</text><text x="521.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>既存顧客</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>新規顧客</span></span></div></div>
+        <div class="dads-chart" data-chart="bar" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">月別の売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 300" role="img" aria-label="月別の売上高（百万円）"><line x1="48" y1="266.0" x2="564" y2="266.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="270.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="217.6" x2="564" y2="217.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="221.6" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="169.2" x2="564" y2="169.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.2" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="120.8" x2="564" y2="120.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="124.8" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="48" y1="72.4" x2="564" y2="72.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="76.4" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">250</text><rect x="61.0" y="105.3" width="29.0" height="160.7" rx="3" fill="var(--dads-chart-1)" />
+            <text x="75.5" y="100.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">166</text><rect x="92.0" y="242.8" width="29.0" height="23.2" rx="3" fill="var(--dads-chart-2)" />
+            <text x="106.5" y="237.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">24</text><text x="91.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><rect x="147.0" y="101.4" width="29.0" height="164.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="161.5" y="96.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">170</text><rect x="178.0" y="240.8" width="29.0" height="25.2" rx="3" fill="var(--dads-chart-2)" />
+            <text x="192.5" y="235.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">26</text><text x="177.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><rect x="233.0" y="97.6" width="29.0" height="168.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="247.5" y="92.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">174</text><rect x="264.0" y="238.9" width="29.0" height="27.1" rx="3" fill="var(--dads-chart-2)" />
+            <text x="278.5" y="233.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="263.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="319.0" y="91.8" width="29.0" height="174.2" rx="3" fill="var(--dads-chart-1)" />
+            <text x="333.5" y="86.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">180</text><rect x="350.0" y="238.9" width="29.0" height="27.1" rx="3" fill="var(--dads-chart-2)" />
+            <text x="364.5" y="233.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="349.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="405.0" y="87.9" width="29.0" height="178.1" rx="3" fill="var(--dads-chart-1)" />
+            <text x="419.5" y="82.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">184</text><rect x="436.0" y="237.0" width="29.0" height="29.0" rx="3" fill="var(--dads-chart-2)" />
+            <text x="450.5" y="232.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">30</text><text x="435.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="491.0" y="72.4" width="29.0" height="193.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="505.5" y="67.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">200</text><rect x="522.0" y="236.0" width="29.0" height="30.0" rx="3" fill="var(--dads-chart-2)" />
+            <text x="536.5" y="231.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">31</text><text x="521.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>既存顧客</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>新規顧客</span></span></div></div>
         <div class="dads-slide-card">
           <h3>読み取れること</h3>
           <ul style="margin: 0; padding-left: 1.2em">
@@ -12173,19 +12201,19 @@ table :is(td, th)[data-num]{
     </div>
     <div class="dads-slide-body">
       <div class="dads-slide-cols">
-        <div class="dads-chart" data-chart="line" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">経路別の商談化率（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="経路別の商談化率（%）"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="160.5" x2="556" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="164.5" text-anchor="end" font-size="11" fill="#626266">10</text><line x1="50" y1="115.0" x2="556" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="119.0" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="69.5" x2="556" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="73.5" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="92.3" x2="556" y2="92.3" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
-      <text x="56" y="87.3" font-size="11" font-weight="700" fill="#ce0000">下期の目標 25%</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,69.5 151.2,64.9 252.4,74.1 353.6,55.8 454.8,60.4 556.0,51.3" /><circle cx="50.0" cy="69.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="64.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="74.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="55.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="60.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="51.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="42.3" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">34%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,128.7 151.2,124.1 252.4,119.5 353.6,128.7 454.8,115.0 556.0,110.5" /><circle cx="50.0" cy="128.7" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="124.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="119.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="128.7" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="115.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="110.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="101.5" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">21%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,155.9 151.2,151.4 252.4,142.3 353.6,146.8 454.8,137.8 556.0,155.9" /><circle cx="50.0" cy="155.9" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="151.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="142.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="146.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="137.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="155.9" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="146.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">11%</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
+        <div class="dads-chart" data-chart="line" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">経路別の商談化率（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 300" role="img" aria-label="経路別の商談化率（%）"><line x1="50" y1="266.0" x2="556" y2="266.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="270.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="205.5" x2="556" y2="205.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="209.5" text-anchor="end" font-size="11" fill="#626266">10</text><line x1="50" y1="145.0" x2="556" y2="145.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="149.0" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="84.5" x2="556" y2="84.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="88.5" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="114.8" x2="556" y2="114.8" stroke="#ce0000" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="56" y="109.8" font-size="11" font-weight="700" fill="#ce0000">下期の目標 25%</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,84.5 151.2,78.4 252.4,90.6 353.6,66.4 454.8,72.4 556.0,60.3" /><circle cx="50.0" cy="84.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="78.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="90.6" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="66.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="72.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="60.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="51.3" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">34%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,163.2 151.2,157.1 252.4,151.1 353.6,163.2 454.8,145.0 556.0,138.9" /><circle cx="50.0" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="157.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="151.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="163.2" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="145.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="138.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="129.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">21%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,199.4 151.2,193.4 252.4,181.3 353.6,187.3 454.8,175.3 556.0,199.4" /><circle cx="50.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="193.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="181.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="187.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="175.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="199.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="190.4" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">11%</text><text x="50.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><text x="151.2" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><text x="252.4" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="353.6" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="454.8" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="556.0" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
         <div class="dads-slide-card">
           <h3>理由</h3>
           <ul style="margin: 0; padding-left: 1.2em">
             <li>紹介は導入事例を見たうえで相談に来るため、話が早い</li>
             <li>Web 問い合わせは返信まで平均 2.3日かかり、他社に流れている</li>
-            <li>展示会は名刺の数は多いが、追いかける担当がいない</li>
+            <li>展示会は名刺の数が多いが、フォローする担当がいない</li>
           </ul>
         </div>
       </div>
@@ -12214,8 +12242,8 @@ table :is(td, th)[data-num]{
           <p>半期で増える新規商談の見込み</p>
         </div>
         <div class="dads-slide-card">
-          <h3>展示会の後追いを外部に任せる</h3>
-          <p>名刺の情報を 3日以内に電話で確かめ、見込みのある先だけを営業に渡す。</p>
+          <h3>展示会後のフォローを外部に任せる</h3>
+          <p>名刺の相手に 3日以内に電話で連絡し、見込みのある先だけを営業に渡す。</p>
           <div class="dads-slide-stat" style="margin-top: 12px">+8<span style="font-size: 0.45em; margin-left: 4px">件</span></div>
           <p>半期で増える新規商談の見込み</p>
         </div>
@@ -12240,26 +12268,27 @@ table :is(td, th)[data-num]{
             <tbody>
               <tr><td>紹介の謝礼</td><td data-num>900</td></tr>
               <tr><td>Web 問い合わせの専任 2名</td><td data-num>800</td></tr>
-              <tr><td>展示会の後追いの委託</td><td data-num>500</td></tr>
+              <tr><td>展示会後のフォローの委託</td><td data-num>500</td></tr>
               <tr><td>導入事例の制作</td><td data-num>200</td></tr>
               <tr><th scope="row">合計</th><td data-num><strong>2,400</strong></td></tr>
             </tbody>
           </table></div>
         </div>
-        <div class="dads-chart" data-chart="bar" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">来期の売上見込み（億円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="来期の売上見込み（億円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="160.5" x2="564" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="164.5" text-anchor="end" font-size="11" fill="#626266">2</text><line x1="48" y1="115.0" x2="564" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="119.0" text-anchor="end" font-size="11" fill="#626266">4</text><line x1="48" y1="69.5" x2="564" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="73.5" text-anchor="end" font-size="11" fill="#626266">6</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">8</text><rect x="69.5" y="49.0" width="42.0" height="157.0" rx="3" fill="var(--dads-chart-1)" />
-            <text x="90.5" y="44.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">6.9</text><rect x="113.5" y="44.5" width="42.0" height="161.5" rx="3" fill="var(--dads-chart-2)" />
-            <text x="134.5" y="39.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.1</text><text x="112.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">1Q</text><rect x="198.5" y="46.8" width="42.0" height="159.3" rx="3" fill="var(--dads-chart-1)" />
-            <text x="219.5" y="41.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7</text><rect x="242.5" y="35.4" width="42.0" height="170.6" rx="3" fill="var(--dads-chart-2)" />
-            <text x="263.5" y="30.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.5</text><text x="241.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">2Q</text><rect x="327.5" y="44.5" width="42.0" height="161.5" rx="3" fill="var(--dads-chart-1)" />
-            <text x="348.5" y="39.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.1</text><rect x="371.5" y="30.8" width="42.0" height="175.2" rx="3" fill="var(--dads-chart-2)" />
-            <text x="392.5" y="25.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.7</text><text x="370.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">3Q</text><rect x="456.5" y="46.8" width="42.0" height="159.3" rx="3" fill="var(--dads-chart-1)" />
-            <text x="477.5" y="41.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7</text><rect x="500.5" y="28.6" width="42.0" height="177.4" rx="3" fill="var(--dads-chart-2)" />
-            <text x="521.5" y="23.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.8</text><text x="499.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4Q</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>施策なし</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>施策あり</span></span></div></div>
+        <div class="dads-chart" data-chart="bar" style="margin: 0"><div class="dads-chart-head"><h3 class="dads-chart-title">来期の売上見込み（億円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 300" role="img" aria-label="来期の売上見込み（億円）"><line x1="48" y1="266.0" x2="564" y2="266.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="270.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="217.6" x2="564" y2="217.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="221.6" text-anchor="end" font-size="11" fill="#626266">2</text><line x1="48" y1="169.2" x2="564" y2="169.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.2" text-anchor="end" font-size="11" fill="#626266">4</text><line x1="48" y1="120.8" x2="564" y2="120.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="124.8" text-anchor="end" font-size="11" fill="#626266">6</text><line x1="48" y1="72.4" x2="564" y2="72.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="76.4" text-anchor="end" font-size="11" fill="#626266">8</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">10</text><rect x="69.5" y="99.0" width="42.0" height="167.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="90.5" y="94.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">6.9</text><rect x="113.5" y="94.2" width="42.0" height="171.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="134.5" y="89.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.1</text><text x="112.5" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">1Q</text><rect x="198.5" y="96.6" width="42.0" height="169.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="219.5" y="91.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7</text><rect x="242.5" y="84.5" width="42.0" height="181.5" rx="3" fill="var(--dads-chart-2)" />
+            <text x="263.5" y="79.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.5</text><text x="241.5" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">2Q</text><rect x="327.5" y="94.2" width="42.0" height="171.8" rx="3" fill="var(--dads-chart-1)" />
+            <text x="348.5" y="89.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.1</text><rect x="371.5" y="79.7" width="42.0" height="186.3" rx="3" fill="var(--dads-chart-2)" />
+            <text x="392.5" y="74.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.7</text><text x="370.5" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">3Q</text><rect x="456.5" y="96.6" width="42.0" height="169.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="477.5" y="91.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7</text><rect x="500.5" y="77.2" width="42.0" height="188.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="521.5" y="72.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">7.8</text><text x="499.5" y="290" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4Q</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>施策なし</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>施策あり</span></span></div></div>
       </div>
     </div>
     <footer class="dads-slide-foot">
@@ -12297,7 +12326,7 @@ table :is(td, th)[data-num]{
           <h3>本日ご判断いただきたいこと</h3>
           <ol style="margin: 0 0 12px; padding-left: 1.4em">
             <li>下期の追加予算 2,400万円を承認するか</li>
-            <li>Web 問い合わせの専任 2名を、営業本部の増員で置くか</li>
+            <li>Web 問い合わせの専任 2名を、営業本部の増員として配置するか</li>
           </ol>
           <p>3月の中間報告で、商談化率が 22% に届いていなければ、4月以降の謝礼の額を見直します。</p>
         </div>
@@ -12336,9 +12365,9 @@ table :is(td, th)[data-num]{
     <h2>要約</h2>
     <p>上期の売上高は 12億4,100万円で、計画の 11億9,000万円を 4.3% 上回りました。粗利率は 41.8% で、前年同期から 1.2ポイント改善しています。</p>
     <ul>
-      <li>既存顧客の売上は前年同期比 18% 増えました。追加の利用枠と上位プランへの切り替えが主な理由です。</li>
+      <li>既存顧客の売上は前年同期から 18% 増えました。利用枠の追加と上位プランへの切り替えが主な理由です。</li>
       <li>新規受注は 42件で、計画の 50件に届きませんでした。受注単価は計画どおりで、足りないのは件数です。</li>
-      <li>下期は紹介経由の商談を増やし、Web 問い合わせへの返信を当日中にします。</li>
+      <li>下期は紹介経由の商談を増やし、Web 問い合わせには当日中に返信します。</li>
     </ul>
   </section>
 
@@ -12346,23 +12375,24 @@ table :is(td, th)[data-num]{
     <h2>売上の実績</h2>
     <p>月別の売上は 4月の 1億9,000万円から 9月の 2億3,100万円まで伸びました。伸びの 8割は既存顧客です。</p>
     <div class="dads-chart" data-chart="bar"><div class="dads-chart-head"><h3 class="dads-chart-title">月別の売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="月別の売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="160.5" x2="564" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="164.5" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="115.0" x2="564" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="119.0" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="69.5" x2="564" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="73.5" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
-        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">200</text><rect x="61.0" y="54.9" width="29.0" height="151.1" rx="3" fill="var(--dads-chart-1)" />
-            <text x="75.5" y="49.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">166</text><rect x="92.0" y="184.2" width="29.0" height="21.8" rx="3" fill="var(--dads-chart-2)" />
-            <text x="106.5" y="179.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">24</text><text x="91.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><rect x="147.0" y="51.3" width="29.0" height="154.7" rx="3" fill="var(--dads-chart-1)" />
-            <text x="161.5" y="46.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">170</text><rect x="178.0" y="182.3" width="29.0" height="23.7" rx="3" fill="var(--dads-chart-2)" />
-            <text x="192.5" y="177.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">26</text><text x="177.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><rect x="233.0" y="47.7" width="29.0" height="158.3" rx="3" fill="var(--dads-chart-1)" />
-            <text x="247.5" y="42.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">174</text><rect x="264.0" y="180.5" width="29.0" height="25.5" rx="3" fill="var(--dads-chart-2)" />
-            <text x="278.5" y="175.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="263.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="319.0" y="42.2" width="29.0" height="163.8" rx="3" fill="var(--dads-chart-1)" />
-            <text x="333.5" y="37.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">180</text><rect x="350.0" y="180.5" width="29.0" height="25.5" rx="3" fill="var(--dads-chart-2)" />
-            <text x="364.5" y="175.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="349.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="405.0" y="38.6" width="29.0" height="167.4" rx="3" fill="var(--dads-chart-1)" />
-            <text x="419.5" y="33.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">184</text><rect x="436.0" y="178.7" width="29.0" height="27.3" rx="3" fill="var(--dads-chart-2)" />
-            <text x="450.5" y="173.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">30</text><text x="435.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="491.0" y="24.0" width="29.0" height="182.0" rx="3" fill="var(--dads-chart-1)" />
-            <text x="505.5" y="19.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">200</text><rect x="522.0" y="177.8" width="29.0" height="28.2" rx="3" fill="var(--dads-chart-2)" />
-            <text x="536.5" y="172.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">31</text><text x="521.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>既存顧客</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>新規顧客</span></span></div><p class="dads-chart-note">出典：販売管理システム（2026年10月1日時点）</p></div>
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="137.2" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="96.8" x2="564" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="100.8" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="48" y1="60.4" x2="564" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="64.4" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">250</text><rect x="61.0" y="85.2" width="29.0" height="120.8" rx="3" fill="var(--dads-chart-1)" />
+            <text x="75.5" y="80.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">166</text><rect x="92.0" y="188.5" width="29.0" height="17.5" rx="3" fill="var(--dads-chart-2)" />
+            <text x="106.5" y="183.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">24</text><text x="91.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">4月</text><rect x="147.0" y="82.2" width="29.0" height="123.8" rx="3" fill="var(--dads-chart-1)" />
+            <text x="161.5" y="77.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">170</text><rect x="178.0" y="187.1" width="29.0" height="18.9" rx="3" fill="var(--dads-chart-2)" />
+            <text x="192.5" y="182.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">26</text><text x="177.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">5月</text><rect x="233.0" y="79.3" width="29.0" height="126.7" rx="3" fill="var(--dads-chart-1)" />
+            <text x="247.5" y="74.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">174</text><rect x="264.0" y="185.6" width="29.0" height="20.4" rx="3" fill="var(--dads-chart-2)" />
+            <text x="278.5" y="180.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="263.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="319.0" y="75.0" width="29.0" height="131.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="333.5" y="70.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">180</text><rect x="350.0" y="185.6" width="29.0" height="20.4" rx="3" fill="var(--dads-chart-2)" />
+            <text x="364.5" y="180.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">28</text><text x="349.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="405.0" y="72.0" width="29.0" height="134.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="419.5" y="67.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">184</text><rect x="436.0" y="184.2" width="29.0" height="21.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="450.5" y="179.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">30</text><text x="435.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="491.0" y="60.4" width="29.0" height="145.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="505.5" y="55.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">200</text><rect x="522.0" y="183.4" width="29.0" height="22.6" rx="3" fill="var(--dads-chart-2)" />
+            <text x="536.5" y="178.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">31</text><text x="521.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>既存顧客</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>新規顧客</span></span></div><p class="dads-chart-note">出典：販売管理システム（2026年10月1日時点）</p></div>
     <p>部門別では、3部門とも計画を上回りました。法人ソリューション部は前年同期から 12% 伸びています。</p>
     <div class="dads-table-wrap" role="region" aria-label="部門別の売上高" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
@@ -12415,7 +12445,7 @@ table :is(td, th)[data-num]{
     <ol class="dads-steps">
       <li>紹介で受注した場合の謝礼を全商品に広げ、既存顧客 1,200社に案内します。</li>
       <li>Web 問い合わせの専任を 2名置き、当日中に返信します。</li>
-      <li>展示会の名刺は 3日以内に電話で確かめ、見込みのある先だけを営業に渡します。</li>
+      <li>展示会で集めた名刺の相手には 3日以内に電話で連絡し、見込みのある先だけを営業に渡します。</li>
     </ol>
     <p>3つの取り組みで、下期末の商談化率を 25% に上げることを目指します。進み具合は月次の営業会議で報告します。</p>
   </section>
@@ -12478,7 +12508,7 @@ table :is(td, th)[data-num]{
 
   <section class="dads-section">
     <h2>提案の内容</h2>
-    <p>スマートフォンで撮った領収書から金額と日付を読み取り、会計システムへ自動で連携するクラウド精算サービスを導入します。候補 3社を比べ、会計システムとの連携実績と費用から B社を推します。</p>
+    <p>スマートフォンで撮った領収書から金額と日付を読み取り、会計システムへ自動で連携するクラウド精算サービスを導入します。候補 3社を比べ、会計システムとの連携実績と費用から B社を推奨します。</p>
     <h3>導入でなくなる作業</h3>
     <ul>
       <li>紙の領収書の回収と保管（電子保存に切り替え）</li>
@@ -12501,7 +12531,7 @@ table :is(td, th)[data-num]{
 
   <section class="dads-section">
     <h2>費用</h2>
-    <p>初年度は初期費用と年額の合計 1,100万円です。2年目からは年額 420万円だけになります。</p>
+    <p>初年度は初期費用と年額の合計 1,100万円です。2年目からは年額 420万円のみになります。</p>
     <div class="dads-table-wrap" role="region" aria-label="導入にかかる費用" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">導入にかかる費用（税抜）</caption>
@@ -12534,12 +12564,12 @@ table :is(td, th)[data-num]{
     <div class="dads-table-wrap" role="region" aria-label="切り替えまでの予定" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">2027年4月の切り替えまでの予定</caption>
-        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">時期</th><th scope="col" role="columnheader">やること</th><th scope="col" role="columnheader">担当</th></tr></thead>
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">時期</th><th scope="col" role="columnheader">内容</th><th scope="col" role="columnheader">担当</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2027年1月</th><td role="cell" data-label="やること">契約、勘定科目と承認経路の設計</td><td role="cell" data-label="担当">経理部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2月</th><td role="cell" data-label="やること">会計システムとの連携の設定と試験</td><td role="cell" data-label="担当">情報システム部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">3月</th><td role="cell" data-label="やること">営業部で先行して利用、説明会</td><td role="cell" data-label="担当">経理部・営業部</td></tr>
-          <tr role="row"><th scope="row" role="rowheader" data-label="時期">4月</th><td role="cell" data-label="やること">全社で切り替え、紙の申請を終了</td><td role="cell" data-label="担当">経理部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2027年1月</th><td role="cell" data-label="内容">契約、勘定科目と承認経路の設計</td><td role="cell" data-label="担当">経理部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">2月</th><td role="cell" data-label="内容">会計システムとの連携の設定と試験</td><td role="cell" data-label="担当">情報システム部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">3月</th><td role="cell" data-label="内容">営業部で先行して利用、説明会</td><td role="cell" data-label="担当">経理部・営業部</td></tr>
+          <tr role="row"><th scope="row" role="rowheader" data-label="時期">4月</th><td role="cell" data-label="内容">全社で切り替え、紙の申請を終了</td><td role="cell" data-label="担当">経理部</td></tr>
         </tbody>
       </table>
     </div>
@@ -12594,7 +12624,7 @@ table :is(td, th)[data-num]{
           <tr role="row"><td role="cell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td role="cell" data-label="担当">佐藤</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
           <tr role="row"><td role="cell" data-label="内容">予約ルールの変更を全社に案内する</td><td role="cell" data-label="担当">伊藤</td><td role="cell" data-label="期限">12月18日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">未着手</span></td></tr>
           <tr role="row"><td role="cell" data-label="内容">経営会議の資料を仕上げる</td><td role="cell" data-label="担当">高橋</td><td role="cell" data-label="期限">12月2日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">完了</span></td></tr>
-          <tr role="row"><td role="cell" data-label="内容">通信費の補助額の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">通信費補助の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -12622,7 +12652,7 @@ table :is(td, th)[data-num]{
 
   <section class="dads-section">
     <h2>始める前に</h2>
-    <p>在宅勤務は、入社 3か月を過ぎた人が週 3日まで選べます。初めての人は、次の順に手続きをしてください。</p>
+    <p>在宅勤務は、入社 3か月を過ぎた社員が週 3日まで利用できます。初めての人は、次の順に手続きをしてください。</p>
     <ol class="dads-steps">
       <li>上長と、在宅勤務にする曜日と仕事の内容を話し合う。</li>
       <li>人事システムの「在宅勤務の申請」から申請する。</li>
@@ -12664,15 +12694,15 @@ table :is(td, th)[data-num]{
       </div>
     </div>
     <ul style="margin-top: 20px">
-      <li>カフェや電車など、人の目がある場所では顧客の情報を画面に出さないでください。</li>
-      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、終わったら会社で廃棄してください。</li>
+      <li>カフェや電車など、人目のある場所では、顧客の情報を画面に表示しないでください。</li>
+      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、使い終わったら会社で廃棄してください。</li>
       <li>オンライン会議では、背景に書類やホワイトボードが映らないようにしてください。</li>
     </ul>
   </section>
 
   <section class="dads-section">
     <h2>費用の補助</h2>
-    <p>在宅勤務の日がある月は、次の補助を給与と一緒に支払います。申請は不要です。</p>
+    <p>在宅勤務の日がある月は、通信費と光熱費の補助を給与と一緒に支払います。申請は不要です。机や椅子の購入の補助は、領収書を添えて経費精算で申請してください。</p>
     <div class="dads-table-wrap" role="region" aria-label="在宅勤務の補助" tabindex="0">
       <table class="dads-doc-table" data-stack role="table">
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">在宅勤務の補助</caption>
@@ -12696,7 +12726,7 @@ table :is(td, th)[data-num]{
         実家や旅行先で働いてもよいですか
       </summary>
       <div class="dads-accordion__content">
-        <p>国内で、情報の扱いのルールを守れる場所なら認めます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p>
+        <p>国内で、情報の扱いのルールを守れる場所であれば利用できます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p>
       </div>
     </details>
     <details class="dads-accordion">
@@ -12737,10 +12767,10 @@ table :is(td, th)[data-num]{
         <span class="dads-accordion__icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
         </span>
-        机や椅子の補助は、もう持っている物にも出ますか
+        机や椅子の補助は、すでに持っている物にも出ますか
       </summary>
       <div class="dads-accordion__content">
-        <p>出ません。2027年1月1日以降に買った物が対象です。</p>
+        <p>出ません。2027年1月1日以降に購入した物が対象です。</p>
       </div>
     </details>
   </section>
@@ -12796,7 +12826,7 @@ table :is(td, th)[data-num]{
       </ol>
     </nav>
     <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">経費・稟議の申請</h1>
-    <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直してから出し直してください。</p>
+    <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
 
     <div class="dads-tab">
       <ul class="dads-tab__list" role="tablist" aria-label="表示の切り替え">
@@ -12867,7 +12897,7 @@ table :is(td, th)[data-num]{
           </div>
           <div class="dads-form-control-label dads-mock-form-full" data-size="md">
             <label class="dads-form-control-label__label" for="subject">件名 <span class="dads-form-control-label__requirement" data-required="true">※必須</span></label>
-            <p class="dads-form-control-label__support-text" id="subject-support">承認者が一覧で見分けられるように、行き先や品名を入れてください</p>
+            <p class="dads-form-control-label__support-text" id="subject-support">承認者が一覧で見分けられるように、行き先や品名を入力してください</p>
             <div class="dads-form-control-label__field">
               <span class="dads-input-text"><input class="dads-input-text__input" id="subject" type="text" data-size="md" placeholder="例：名古屋出張の交通費" aria-describedby="subject-support" /></span>
               <p class="dads-form-control-label__error-text" id="subject-error" hidden>＊件名を入力してください</p>
@@ -12902,7 +12932,7 @@ table :is(td, th)[data-num]{
               <div class="dads-mock-form-full">
                 <label class="dads-checkbox" data-size="md">
                   <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="receipt" /></span>
-                  <span class="dads-checkbox__label">領収書の画像を添付した</span>
+                  <span class="dads-checkbox__label">領収書の画像を添付しました</span>
                 </label>
               </div>
             </div>
@@ -13110,6 +13140,11 @@ table :is(td, th)[data-num]{
 
   document.querySelector('[data-slide-prev]')?.addEventListener('click', () => update(index - 1));
   document.querySelector('[data-slide-next]')?.addEventListener('click', () => update(index + 1));
+
+  window.addEventListener('hashchange', () => {
+    const n = Number.parseInt(location.hash.replace('#', ''), 10);
+    if (Number.isFinite(n) && n >= 1) update(n - 1);
+  });
 
   const initial = Number.parseInt(location.hash.replace('#', ''), 10);
   update(Number.isFinite(initial) && initial >= 1 ? initial - 1 : 0);
@@ -13855,9 +13890,11 @@ table :is(td, th)[data-num]{
     const [id, ...rest] = location.hash.slice(1).split('/');
     const p = panels.get(id);
     if (!p) return;
-    p.sub = rest.join('/');
+    // Show the tab first: showing it refits a deck, which writes the deck's current slide back.
     select(id, false);
+    p.sub = rest.join('/');
     p.hashchange.forEach((fn) => fn.call(window, new Event('hashchange')));
+    window.__scSyncUrl();
   });
 
   const dialog = document.querySelector('.sc-dialog');

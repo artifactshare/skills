@@ -698,6 +698,7 @@ h1,h2,h3,h4,h5,h6{font-feature-settings:"liga" 1, "palt" 1;text-wrap:balance}
 html{print-color-adjust:exact}
 .cds--data-table tr{break-inside:avoid}
 }
+.cds--data-table tbody th{background-color:inherit;font-weight:inherit}
 .cj-body--mockup .cds--side-nav ~ .cds--content,.cj-body--mockup .cds--side-nav.cds--side-nav--expanded ~ .cds--content{min-width:0;margin-inline-start:0;padding:var(--cds-spacing-06) var(--cds-spacing-05) var(--cds-spacing-10)}
 .cj-page{display:grid;max-width:82rem;gap:var(--cds-spacing-07)}
 .cj-page > *{min-width:0}
@@ -752,7 +753,7 @@ html{print-color-adjust:exact}
         </ol>
       </nav>
       <h1>経費・稟議の申請</h1>
-      <p class="cj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直してから出し直してください。</p>
+      <p class="cj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
     </div>
 
     <div class="cds--tabs">
@@ -842,7 +843,7 @@ html{print-color-adjust:exact}
               <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--text-input__invalid-icon" hidden xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z"/><path d="M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z" data-icon-path="inner-path" opacity="0"/></svg>
             </div>
             <div class="cds--form-requirement" id="subject-error" hidden>件名を入力してください</div>
-            <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入れてください</div>
+            <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
           </div>
         </div>
         <div class="cds--form-item cds--text-input-wrapper">
@@ -868,7 +869,7 @@ html{print-color-adjust:exact}
         </div>
         <div class="cds--form-item cds--checkbox-wrapper">
           <input type="checkbox" class="cds--checkbox" id="receipt" />
-          <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付した</div></label>
+          <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付しました</div></label>
         </div>
         <div class="cds--btn-set">
           <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">下書き保存</button>

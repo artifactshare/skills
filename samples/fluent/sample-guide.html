@@ -103,7 +103,8 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
-.fui-TableBody .fui-TableHeaderCell{text-align:start}
+.fui-TableBody :is(.fui-TableHeaderCell, th){text-align:start}
+.fui-TableBody th{font-weight:inherit}
 @media (max-width: 37.5rem){
 .fui-Table[data-stack] thead{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
 .fui-Table[data-stack],.fui-Table[data-stack] caption,.fui-Table[data-stack] :is(tbody, tfoot),.fui-Table[data-stack] :is(tbody, tfoot) tr{display:block;width:100%}
@@ -168,7 +169,7 @@ html{print-color-adjust:exact}
 
   <section class="fj-section">
     <h2 id="section-1">始める前に</h2>
-    <p>在宅勤務は、入社 3か月を過ぎた人が週 3日まで選べます。初めての人は、次の順に手続きをしてください。</p>
+    <p>在宅勤務は、入社 3か月を過ぎた社員が週 3日まで利用できます。初めての人は、次の順に手続きをしてください。</p>
     <ol>
       <li>上長と、在宅勤務にする曜日と仕事の内容を話し合う。</li>
       <li>人事システムの「在宅勤務の申請」から申請する。</li>
@@ -200,15 +201,15 @@ html{print-color-adjust:exact}
       <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">私物の端末で社内の情報を扱わないでください</span>私物のパソコンやスマートフォンへの保存、転送、印刷はすべて禁止です。</div>
     </div>
     <ul>
-      <li>カフェや電車など、人の目がある場所では顧客の情報を画面に出さないでください。</li>
-      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、終わったら会社で廃棄してください。</li>
+      <li>カフェや電車など、人目のある場所では、顧客の情報を画面に表示しないでください。</li>
+      <li>紙の資料を自宅に持ち帰るときは、上長の許可を得て、使い終わったら会社で廃棄してください。</li>
       <li>オンライン会議では、背景に書類やホワイトボードが映らないようにしてください。</li>
     </ul>
   </section>
 
   <section class="fj-section">
     <h2 id="section-4">費用の補助</h2>
-    <p>在宅勤務の日がある月は、次の補助を給与と一緒に支払います。申請は不要です。</p>
+    <p>在宅勤務の日がある月は、通信費と光熱費の補助を給与と一緒に支払います。申請は不要です。机や椅子の購入の補助は、領収書を添えて経費精算で申請してください。</p>
     <div class="fj-table" role="region" aria-label="在宅勤務の補助" tabindex="0"><table class="fui-Table" data-stack>
       <caption>在宅勤務の補助</caption>
       <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">補助</div></th><th class="fui-TableHeaderCell fj-num" scope="col"><div class="fui-TableHeaderCell__button">金額</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">条件</div></th></tr></thead>
@@ -225,7 +226,7 @@ html{print-color-adjust:exact}
     <div class="fui-Accordion">
       <div class="fui-AccordionItem">
         <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-1"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>実家や旅行先で働いてもよいですか</button></h3>
-        <div class="fui-AccordionPanel" id="faq-1" role="region" hidden><p>国内で、情報の扱いのルールを守れる場所なら認めます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p></div>
+        <div class="fui-AccordionPanel" id="faq-1" role="region" hidden><p>国内で、情報の扱いのルールを守れる場所であれば利用できます。自宅以外で働く日は、前日までに人事システムで場所を届け出てください。</p></div>
       </div>
       <div class="fui-AccordionItem">
         <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-2"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>在宅勤務の曜日を途中で変えられますか</button></h3>
@@ -240,8 +241,8 @@ html{print-color-adjust:exact}
         <div class="fui-AccordionPanel" id="faq-4" role="region" hidden><p>できます。1時間以上抜けるときは事前に上長へ連絡し、勤怠システムで中抜けの時間を入力してください。</p></div>
       </div>
       <div class="fui-AccordionItem">
-        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-5"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>机や椅子の補助は、もう持っている物にも出ますか</button></h3>
-        <div class="fui-AccordionPanel" id="faq-5" role="region" hidden><p>出ません。2027年1月1日以降に買った物が対象です。</p></div>
+        <h3 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="faq-5"><span class="fui-AccordionHeader__expandIcon"><svg fill="currentColor" aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.65 4.15c.2-.2.5-.2.7 0l5.49 5.46c.21.22.21.57 0 .78l-5.49 5.47a.5.5 0 0 1-.7-.71L12.8 10 7.65 4.85a.5.5 0 0 1 0-.7"/></svg></span>机や椅子の補助は、すでに持っている物にも出ますか</button></h3>
+        <div class="fui-AccordionPanel" id="faq-5" role="region" hidden><p>出ません。2027年1月1日以降に購入した物が対象です。</p></div>
       </div>
     </div>
   </section>

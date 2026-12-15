@@ -465,3 +465,19 @@ html:has(.fj-body--slides),
     display: none;
   }
 }
+
+/* On a slide the data table takes the chart's place instead of pushing past the slide's bottom
+   edge: the toggle swaps the plot, axis titles and legend for the table, in the same height. */
+.fj-slide .fj-chart:has(.fj-chart__toggle[aria-expanded="true"]) > :not(.fj-chart__header, .fj-chart__table, .fj-chart__note) {
+  display: none;
+}
+
+.fj-slide .fj-chart__table {
+  max-height: 22rem;
+}
+
+@media (max-width: 48rem) {
+  .fj-slide .fj-chart__table {
+    max-height: none;
+  }
+}
