@@ -482,6 +482,22 @@ async function auditShowcase(browser, sc) {
     }));
     assertCheck(screen.hash === '#mockup/screen-new' && screen.heading === '新規申請', `${tag}: the mockup's 新規申請 link does not open its screen (${JSON.stringify(screen)})`);
     await page.locator('[data-sc-panel="mockup"] [data-screen]:not([hidden]) a[href="#screen-requests"]').first().click();
+    // A drawer opened as a modal dialog stays inside the mockup's tab, not over the showcase's header.
+    const opener = page.locator('[data-sc-panel="mockup"] [aria-haspopup="dialog"]:visible');
+    if (await opener.count()) {
+      await opener.first().click();
+      const inside = await page.evaluate(() => {
+        const d = document.querySelector('[data-sc-panel="mockup"] dialog[open]');
+        if (!d) return 'did not open';
+        const panel = d.closest('[data-sc-panel]').getBoundingClientRect();
+        const box = d.getBoundingClientRect();
+        return box.top >= panel.top - 1 && box.bottom <= panel.bottom + 1 && box.left >= panel.left - 1 ? '' : `at ${Math.round(box.top)}-${Math.round(box.bottom)}, panel ${Math.round(panel.top)}-${Math.round(panel.bottom)}`;
+      });
+      assertCheck(!inside, `${tag}: the mockup's drawer opens outside its tab (${inside})`);
+      await page.keyboard.press('Escape');
+      const closed = await page.evaluate(() => !document.querySelector('[data-sc-panel="mockup"] dialog[open]'));
+      assertCheck(closed, `${tag}: Escape does not close the mockup's drawer`);
+    }
 
     await page.click('[data-sc-tab="report"]');
     const link = page.locator('[data-sc-panel="report"] a[href^="#"]:visible').nth(2);

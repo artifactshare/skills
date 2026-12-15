@@ -41,6 +41,8 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
 [data-sc-panel]{position:absolute;inset:0;overflow:hidden;transform:translateZ(0);background:#fff;--sc-vh:calc(var(--sc-stage-h, 100dvh) / 100)}
 [data-sc-panel][hidden]{display:none!important}
 [data-sc-panel]>.sc-html{height:100%!important;overflow:auto!important;overscroll-behavior:contain}
+[data-sc-panel] dialog[data-sc-modal]{position:fixed;inset:0 auto 0 0;z-index:100;height:auto;max-height:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.32)}
+[data-sc-panel] dialog[data-sc-modal][data-placement=right]{inset:0 0 0 auto}
 .sc-dialog{width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid rgba(55,53,47,.12);border-radius:12px;background:#fff;color:#37352f;box-shadow:0 12px 40px rgba(15,15,15,.18)}
 .sc-dialog::backdrop{background:rgba(15,15,15,.32)}
 .sc-dialog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 20px 4px}
@@ -1114,6 +1116,35 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
     });
     return [doc, win, loc, hist];
   };
+
+  // A document's modal dialog (the DADS drawer) opens inside its own tab. The browser's top layer
+  // would put it over the showcase's header and tabs, sized to the whole frame. Inside a panel it
+  // opens as a non-modal dialog that the transformed panel contains, and keeps a modal's manners: a
+  // backdrop (CSS), focus moves in, and Escape or a click outside closes it without reaching the page.
+  const showModal = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () {
+    if (!this.closest('[data-sc-panel]')) return showModal.call(this);
+    this.setAttribute('data-sc-modal', '');
+    this.show();
+    (this.querySelector('[autofocus]') || this.querySelector('a[href], button, input, select, textarea'))?.focus();
+  };
+  const openModals = () => [...document.querySelectorAll('[data-sc-panel] dialog[data-sc-modal][open]')];
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !openModals().length) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openModals().forEach((d) => d.close());
+  }, true);
+  document.addEventListener('click', (e) => {
+    openModals().forEach((d) => {
+      if (!(e.target instanceof Node) || d.contains(e.target)) return;
+      d.close();
+      if (d.closest('[data-sc-panel]').contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    });
+  }, true);
 
   window.__scPanels = panels;
   window.__scSyncUrl = syncUrl;
