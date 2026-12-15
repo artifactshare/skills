@@ -10092,7 +10092,105 @@ table :is(td, th)[data-num]{
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-  }}.dads-breadcrumb{
+  }}.dads-accordion{
+  --_icon-size: calc(20 / 16 * 1rem);
+  border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+}@media (min-width: 48rem){.dads-accordion{
+    --_icon-size: calc(32 / 16 * 1rem);
+  }}.dads-accordion__summary{
+  position: relative;
+  display: block;
+  padding: calc(8 / 16 * 1rem) calc(8 / 16 * 1rem) calc(8 / 16 * 1rem)
+    calc(var(--_icon-size) + 0.75rem);
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+  cursor: default;
+}.dads-accordion__summary::marker{
+  content: "";
+}.dads-accordion__summary::-webkit-details-marker{
+  display: none;
+}@media (min-width: 48rem){.dads-accordion__summary{
+    padding: calc(16 / 16 * 1rem) calc(16 / 16 * 1rem) calc(16 / 16 * 1rem)
+      calc(var(--_icon-size) + calc(20 / 16 * 1rem));
+    font-size: calc(18 / 16 * 1rem);
+    line-height: 1.6;
+  }}@media (hover: hover){.dads-accordion__summary:hover:not(:focus-visible){
+    background-color: var(--color-neutral-solid-gray-50);
+  }}.dads-accordion__summary:focus-visible{
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  border-radius: calc(4 / 16 * 1rem);
+  background-color: var(--color-primitive-yellow-300);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}.dads-accordion__icon{
+  position: absolute;
+  top: calc(8 / 16 * 1rem);
+  left: calc(2 / 16 * 1rem);
+  margin-top: calc((1lh - var(--_icon-size)) / 2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_icon-size);
+  height: var(--_icon-size);
+  border-radius: 50%;
+  border: 1px solid currentcolor;
+  background-color: var(--color-neutral-white);
+  color: var(--color-key-1000);
+}@media (min-width: 48rem){.dads-accordion__icon{
+    top: calc(14 / 16 * 1rem);
+    left: calc(6 / 16 * 1rem);
+  }}.dads-accordion[open] .dads-accordion__icon{
+  transform: rotate(180deg);
+}@media (hover: hover){.dads-accordion__summary:hover .dads-accordion__icon{
+    outline: calc(2 / 16 * 1rem) solid currentcolor;
+  }}.dads-accordion__icon-svg{
+  margin-top: calc(2 / 16 * 1rem);
+  width: calc(16 / 16 * 1rem);
+  height: calc(16 / 16 * 1rem);
+  pointer-events: none;
+}@media (min-width: 48rem){.dads-accordion__icon-svg{
+    width: auto;
+    height: auto;
+  }}.dads-accordion__summary :is(h1, h2, h3, h4, h5, h6){
+  margin: 0;
+  font: inherit;
+}.dads-accordion__content{
+  padding: calc(16 / 16 * 1rem) calc(8 / 16 * 1rem) calc(16 / 16 * 1rem)
+    calc(var(--_icon-size) + 0.75rem);
+}@media (min-width: 48rem){.dads-accordion__content{
+    padding: calc(24 / 16 * 1rem) calc(16 / 16 * 1rem) calc(24 / 16 * 1rem)
+      calc(var(--_icon-size) + 1.25rem);
+  }}.dads-accordion__back-link:any-link{
+  display: flex;
+  align-items: flex-start;
+  gap: calc(6 / 16 * 1rem);
+  width: fit-content;
+  color: var(--color-primitive-blue-1000);
+  text-decoration: underline;
+  text-decoration-thickness: calc(1 / 16 * 1rem);
+  text-underline-offset: calc(3 / 16 * 1rem);
+  text-spacing-trim: trim-start;
+}@media (hover: hover){.dads-accordion__back-link:hover{
+    color: var(--color-primitive-blue-900);
+    text-decoration-thickness: calc(3 / 16 * 1rem);
+  }}.dads-accordion__back-link:active{
+  color: var(--color-primitive-orange-800);
+  text-decoration-thickness: calc(1 / 16 * 1rem);
+}.dads-accordion__back-link:focus-visible{
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  border-radius: calc(4 / 16 * 1rem);
+  background-color: var(--color-primitive-yellow-300);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}.dads-accordion__back-link-icon{
+  margin-top: calc((1lh - 24 / 16 * 1rem) / 2);
+  flex-shrink: 0;
+}.dads-breadcrumb{
   display: flex;
   column-gap: calc(4 / 16 * 1rem);
   color: var(--color-neutral-solid-gray-800);
@@ -11208,213 +11306,7 @@ table :is(td, th)[data-num]{
   margin: calc(8 / 16 * 1rem) 0 0 0;
   display: block;
   color: var(--color-semantic-error-1);
-}.dads-tab{
-  position: relative;
-  z-index: 0;
-  display: flex;
-  flex-direction: column;
-  color: var(--color-neutral-solid-gray-800);
-  font-weight: normal;
-  font-size: calc(16 / 16 * 1rem);
-  line-height: 1.7;
-  font-family: var(--font-family-sans);
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-}.dads-tab__list{
-  position: relative;
-  z-index: 0;
-  margin: calc(-6 / 16 * 1rem);
-  overflow: hidden;
-  display: flex;
-  flex-wrap: wrap;
-  padding-top: calc((6 + 1) / 16 * 1rem);
-  padding-right: calc(6 / 16 * 1rem);
-  padding-bottom: calc(6 / 16 * 1rem);
-  padding-left: calc((6 + 1) / 16 * 1rem);
-  list-style: none;
-}.dads-tab__list > li{
-  margin: 0;
-  display: contents;
-}.dads-tab__list::after{
-  position: relative;
-  flex-grow: 1;
-  border: 0 solid var(--color-neutral-solid-gray-420);
-  content: "";
-}.dads-tab__tab,
-.dads-tab__tab:any-link{
-  isolation: isolate;
-  appearance: none;
-  margin: -1px 0 0 -1px;
-  display: flex;
-  border: 1px solid var(--color-neutral-solid-gray-420);
-  background: var(--color-neutral-white);
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  text-decoration: none;
-}.dads-tab__tab[role="tab"]{
-  cursor: default;
-}.dads-tab__tab:focus-visible{
-  overflow: hidden;
-  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
-  outline-offset: calc(2 / 16 * 1rem);
-  border-radius: calc(4 / 16 * 1rem);
-  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
-  z-index: 1;
-}.dads-tab__tab > span{
-  position: relative;
-  display: flex;
-  flex-grow: 1;
-  align-items: center;
-  border: 0 solid var(--color-neutral-solid-gray-50);
-  padding: calc(16 / 16 * 1rem);
-  font-weight: normal;
-  font-size: calc(16 / 16 * 1rem);
-  line-height: 1.2;
-  letter-spacing: 0;
-}.dads-tab__tab > span::before{
-  content: "";
-  position: absolute;
-}.dads-tab__tab:is([aria-selected="true"], [aria-current]) > span{
-  font-weight: bold;
-}.dads-tab__tab:is([aria-selected="true"], [aria-current]):not(
-  :focus-visible
-)::before{
-  position: absolute;
-  border: 0 solid var(--color-neutral-white);
-  content: "";
-}.dads-tab__tab:is([aria-selected="true"], [aria-current]) > span::before{
-  background-color: var(--color-key-900);
-}.dads-tab__panels{
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}.dads-tab__panel{
-  border: solid var(--color-neutral-solid-gray-420);
-  background: var(--color-neutral-white);
-  padding: calc(16 / 16 * 1rem);
-}.dads-tab__panel:focus-visible{
-  z-index: 1;
-  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
-  outline-offset: calc(2 / 16 * 1rem);
-  border-radius: calc(4 / 16 * 1rem);
-  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
-}.dads-tab:is(:not([data-position]), [data-position="top"])
-.dads-tab__list::after{
-  margin-left: -1px;
-  width: 1px;
-  border-bottom-width: 1px;
-}.dads-tab:is(:not([data-position]), [data-position="top"])
-  .dads-tab__tab::before{
-  bottom: calc(6 / 16 * 1rem);
-  width: 100%;
-  border-bottom-width: 1px;
-}.dads-tab:is(:not([data-position]), [data-position="top"])
-  .dads-tab__tab
-  > span{
-  border-top-width: 5px;
-}.dads-tab:is(:not([data-position]), [data-position="top"])
-  .dads-tab__tab
-  > span::before{
-  top: -6px;
-  right: 0;
-  left: 0;
-  height: calc(6 / 16 * 1rem);
-}.dads-tab:is(:not([data-position]), [data-position="top"]) .dads-tab__panel{
-  border-width: 0 1px 1px 1px;
-}.dads-tab[data-position="bottom"] .dads-tab__list{
-  flex-wrap: wrap-reverse;
-}.dads-tab[data-position="bottom"] .dads-tab__list::after{
-  margin-top: -1px;
-  margin-left: -1px;
-  width: 1px;
-  border-top-width: 1px;
-}.dads-tab[data-position="bottom"] .dads-tab__tab::before{
-  top: calc(6 / 16 * 1rem);
-  width: 100%;
-  border-bottom-width: 1px;
-}.dads-tab[data-position="bottom"] .dads-tab__tab > span{
-  border-bottom-width: 5px;
-}.dads-tab[data-position="bottom"] .dads-tab__tab > span::before{
-  right: 0;
-  bottom: -6px;
-  left: 0;
-  height: calc(6 / 16 * 1rem);
-}.dads-tab[data-position="bottom"] .dads-tab__panel{
-  border-width: 1px 1px 0 1px;
-}.dads-tab[data-position="left"]{
-  flex-direction: row;
-}.dads-tab[data-position="left"] .dads-tab__list{
-  flex-direction: column;
-  flex-shrink: 0;
-}.dads-tab[data-position="left"] .dads-tab__list::after{
-  margin-top: -1px;
-  height: 1px;
-  border-right-width: 1px;
-}.dads-tab[data-position="left"] .dads-tab__tab::before{
-  right: calc(6 / 16 * 1rem);
-  border-right-width: 1px;
-  height: 100%;
-}.dads-tab[data-position="left"] .dads-tab__tab > span{
-  border-left-width: 5px;
-}.dads-tab[data-position="left"] .dads-tab__tab > span::before{
-  top: 0;
-  bottom: 0;
-  left: -6px;
-  width: calc(6 / 16 * 1rem);
-}.dads-tab[data-position="left"] .dads-tab__panels{
-  min-width: 0;
-}.dads-tab[data-position="left"] .dads-tab__panel{
-  flex-grow: 1;
-  border-width: 1px 1px 1px 0;
-}.dads-tab[data-position="right"]{
-  flex-direction: row-reverse;
-}.dads-tab[data-position="right"] .dads-tab__list{
-  flex-direction: column;
-  flex-shrink: 0;
-}.dads-tab[data-position="right"] .dads-tab__list::after{
-  margin-top: -1px;
-  margin-left: -1px;
-  height: 1px;
-  border-left-width: 1px;
-}.dads-tab[data-position="right"] .dads-tab__tab::before{
-  left: calc(6 / 16 * 1rem);
-  border-left-width: 1px;
-  height: 100%;
-}.dads-tab[data-position="right"] .dads-tab__tab > span{
-  border-right-width: 5px;
-}.dads-tab[data-position="right"] .dads-tab__tab > span::before{
-  top: 0;
-  right: -6px;
-  bottom: 0;
-  width: calc(6 / 16 * 1rem);
-}.dads-tab[data-position="right"] .dads-tab__panels{
-  min-width: 0;
-}.dads-tab[data-position="right"] .dads-tab__panel{
-  flex-grow: 1;
-  border-width: 1px 0 1px 1px;
-}@media (hover: hover){.dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover{
-    background-color: var(--color-neutral-solid-gray-50);
-  }.dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover > span{
-    text-decoration: underline;
-    text-underline-offset: calc(3 / 16 * 1rem);
-    text-decoration-thickness: calc(1 / 16 * 1rem);
-  }.dads-tab__tab:not([aria-selected="true"]):not([aria-current]):hover
-    > span::before{
-    background-color: var(--color-neutral-solid-gray-420);
-  }}@media (forced-colors: active){.dads-tab__tab:is([aria-selected="true"], [aria-current]):not(
-    :focus-visible
-  )::before{
-    border-color: Canvas;
-  }.dads-tab__tab > span{
-    border-color: Canvas;
-  }.dads-tab__tab:is([aria-selected="true"], [aria-current]) > span::before,
-  .dads-tab__tab:is([aria-selected="true"], [aria-current]):hover
-    > span::before{
-    background-color: ButtonText;
-  }}.dads-table{
+}.dads-table{
   --_border-color: var(--color-neutral-solid-gray-420);
   --_padding: calc(20 / 16 * 1rem) calc(16 / 16 * 1rem);
   margin: 0;
@@ -11717,6 +11609,16 @@ table :is(td, th)[data-num]{
   font-size: clamp(var(--font-size-22), 2.5vw, var(--font-size-28));
   line-height: var(--line-height-140);
   color: var(--color-neutral-solid-gray-900);
+}.dads-mock-home{
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}.dads-mock-home:hover{
+  text-decoration: underline;
+}.dads-mock-row-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }.dads-mock-panel{
   background: var(--color-neutral-white);
   border: 1px solid var(--color-neutral-solid-gray-200);
@@ -11775,7 +11677,10 @@ table :is(td, th)[data-num]{
     padding: 12px 16px;
   }.dads-mock-main{
     padding: 20px 16px 48px;
-  }}}</style>
+  }}[data-screen] h1[tabindex="-1"]:focus{
+  outline: none;
+  box-shadow: none;
+}}</style>
 </head>
 <body>
 <div class="sc-shell">
@@ -12788,11 +12693,11 @@ table :is(td, th)[data-num]{
         <svg class="dads-hamburger-menu-button__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentcolor" /></svg>
         メニュー
       </button>
-      <span><span style="font-weight: 400; color: var(--color-neutral-solid-gray-600)">総務部</span> 申請管理</span>
+      <a href="#screen-requests" class="dads-mock-home"><span style="font-weight: 400; color: var(--color-neutral-solid-gray-600)">総務部</span> 申請管理</a>
     </div>
     <div style="display: flex; gap: 4px; flex-wrap: wrap">
-      <button type="button" class="dads-button" data-size="sm" data-type="text">お知らせ</button>
-      <button type="button" class="dads-button" data-size="sm" data-type="text">利用者の設定</button>
+      <a href="#screen-approvals" class="dads-button" data-size="sm" data-type="text">お知らせ</a>
+      <a href="#screen-settings" class="dads-button" data-size="sm" data-type="text">利用者の設定</a>
     </div>
   </header>
 
@@ -12807,142 +12712,277 @@ table :is(td, th)[data-num]{
       <nav aria-labelledby="side-nav-title" style="padding: 0 16px 24px">
         <h2 id="side-nav-title" style="margin: 0 0 8px; padding: 0 16px; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">メインメニュー</h2>
         <ul class="dads-menu-list">
-          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#" aria-current="page" data-current>申請一覧</a></li>
-          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#">承認待ち</a></li>
-          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#">集計レポート</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-requests">申請一覧</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-approvals">承認待ち</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-reports">集計レポート</a></li>
           <li role="separator" style="margin: 8px 16px; border-top: 1px solid var(--color-neutral-solid-gray-420)"></li>
-          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#">設定</a></li>
-          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#">使い方</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-settings">設定</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-help">使い方</a></li>
         </ul>
       </nav>
     </div>
   </dialog>
 
   <main id="main-content" class="dads-mock-main" tabindex="-1">
-    <nav class="dads-breadcrumb" aria-label="パンくずリスト">
-      <ol class="dads-breadcrumb__list">
-        <li class="dads-breadcrumb__item"><a class="dads-breadcrumb__link" href="#">ホーム</a><span class="dads-breadcrumb__separator"><svg class="dads-breadcrumb__separator-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.1 1 3 2.1 6.9 6 3 9.9 4.1 11l5-5z" fill="currentcolor" /></svg></span></li>
-        <li class="dads-breadcrumb__item"><a class="dads-breadcrumb__link" href="#">総務部の窓口</a></li>
-      </ol>
-    </nav>
-    <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">経費・稟議の申請</h1>
-    <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
+    <div id="screen-requests" data-screen="screen-requests">
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">申請一覧</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
+    <div class="dads-notification-banner" data-style="standard" data-type="success" id="notice" role="status" hidden style="margin-bottom: 24px">
+      <h2 class="dads-notification-banner__heading">
+        <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentcolor" />
+          <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+        </svg>
+        <span class="dads-notification-banner__heading-text" id="notice-title">申請しました</span>
+      </h2>
+      <div class="dads-notification-banner__body"><p id="notice-text"></p></div>
+    </div>
 
-    <div class="dads-tab">
-      <ul class="dads-tab__list" role="tablist" aria-label="表示の切り替え">
-        <li role="presentation"><button type="button" class="dads-tab__tab" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true"><span>申請一覧</span></button></li>
-        <li role="presentation"><button type="button" class="dads-tab__tab" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false"><span>新規申請</span></button></li>
-      </ul>
-      <div class="dads-tab__panels">
-        <div id="panel-list" class="dads-tab__panel" role="tabpanel" aria-labelledby="tab-list">
-          <div class="dads-notification-banner" data-style="standard" data-type="success" id="notice" role="status" hidden style="margin-bottom: 24px">
-            <h2 class="dads-notification-banner__heading">
-              <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" fill="currentcolor" />
-                <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
-              </svg>
-              <span class="dads-notification-banner__heading-text" id="notice-title">申請しました</span>
-            </h2>
-            <div class="dads-notification-banner__body"><p id="notice-text"></p></div>
-          </div>
-
-          <section aria-labelledby="list-title">
-            <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px">
-              <div>
-                <h2 id="list-title" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">今月の申請</h2>
-                <p id="list-count" style="margin: 4px 0 0; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">7件を表示しています</p>
-              </div>
-              <div role="search" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
-                <div class="dads-form-control-label" data-size="sm">
-                  <label class="dads-form-control-label__label" for="search">申請を絞り込む</label>
-                  <span class="dads-input-text"><input class="dads-input-text__input" id="search" type="search" data-size="sm" autocomplete="off" placeholder="件名や申請者で絞り込み" /></span>
-                </div>
-                <button type="button" class="dads-button" data-size="sm" data-type="solid-fill" id="to-new">新規申請</button>
-              </div>
-            </div>
-            <div class="dads-table" data-size="dense" data-row-hover-highlight>
-              <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" data-width="full" data-cell-border="bottom" data-stack role="table">
-                <thead role="rowgroup">
-                  <tr role="row"><th class="dads-table__col-header" scope="col" role="columnheader">申請番号</th><th class="dads-table__col-header" scope="col" role="columnheader">件名</th><th class="dads-table__col-header" scope="col" role="columnheader">種別</th><th class="dads-table__col-header" scope="col" role="columnheader">申請者</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">金額</th><th class="dads-table__col-header" scope="col" role="columnheader">申請日</th><th class="dads-table__col-header" scope="col" role="columnheader">状況</th></tr>
-                </thead>
-                <tbody id="rows" role="rowgroup">
-              <tr role="row"><td role="cell" data-label="申請番号">A-1023</td><td role="cell" data-label="件名">大阪出張の交通費</td><td role="cell" data-label="種別">出張</td><td role="cell" data-label="申請者">佐藤 健</td><td data-num role="cell" data-label="金額">38,420円</td><td role="cell" data-label="申請日">12月9日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">審査中</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1022</td><td role="cell" data-label="件名">会議用モニターの購入</td><td role="cell" data-label="種別">備品購入</td><td role="cell" data-label="申請者">高橋 美咲</td><td data-num role="cell" data-label="金額">54,780円</td><td role="cell" data-label="申請日">12月8日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1021</td><td role="cell" data-label="件名">顧客との会食費</td><td role="cell" data-label="種別">経費精算</td><td role="cell" data-label="申請者">田中 翔</td><td data-num role="cell" data-label="金額">18,600円</td><td role="cell" data-label="申請日">12月5日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="red">差し戻し</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1020</td><td role="cell" data-label="件名">業務委託契約の締結</td><td role="cell" data-label="種別">稟議</td><td role="cell" data-label="申請者">伊藤 直子</td><td data-num role="cell" data-label="金額">1,200,000円</td><td role="cell" data-label="申請日">12月4日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">審査中</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1019</td><td role="cell" data-label="件名">展示会の出展料</td><td role="cell" data-label="種別">稟議</td><td role="cell" data-label="申請者">渡辺 大輔</td><td data-num role="cell" data-label="金額">330,000円</td><td role="cell" data-label="申請日">12月2日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1018</td><td role="cell" data-label="件名">書籍の購入</td><td role="cell" data-label="種別">経費精算</td><td role="cell" data-label="申請者">山本 彩</td><td data-num role="cell" data-label="金額">6,270円</td><td role="cell" data-label="申請日">12月1日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
-              <tr role="row"><td role="cell" data-label="申請番号">A-1017</td><td role="cell" data-label="件名">福岡出張の宿泊費</td><td role="cell" data-label="種別">出張</td><td role="cell" data-label="申請者">中村 拓也</td><td data-num role="cell" data-label="金額">24,000円</td><td role="cell" data-label="申請日">11月28日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">下書き</span></td></tr>
-                </tbody>
-              </table></div>
-            </div>
-          </section>
+    <section aria-labelledby="list-title">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px">
+        <div>
+          <h2 id="list-title" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">今月の申請</h2>
+          <p id="list-count" style="margin: 4px 0 0; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">7件を表示しています</p>
         </div>
-
-        <div id="panel-new" class="dads-tab__panel" role="tabpanel" aria-labelledby="tab-new" hidden>
-          <form id="form" novalidate>
-            <h2 style="margin: 0 0 20px; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">新規申請</h2>
-            <div class="dads-mock-form-grid">
-          <div class="dads-form-control-label" data-size="md">
-            <label class="dads-form-control-label__label" for="kind">種別</label>
-            <div class="dads-form-control-label__field">
-              <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" id="kind" data-size="md"><option value="経費精算">経費精算</option><option value="出張">出張</option><option value="備品購入">備品購入</option><option value="稟議">稟議</option></select><svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg></span></span>
-            </div>
+        <div role="search" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+          <div class="dads-form-control-label" data-size="sm">
+            <label class="dads-form-control-label__label" for="search">申請を絞り込む</label>
+            <span class="dads-input-text"><input class="dads-input-text__input" id="search" type="search" data-size="sm" autocomplete="off" placeholder="件名や申請者で絞り込み" /></span>
           </div>
-          <div class="dads-form-control-label" data-size="md">
-            <label class="dads-form-control-label__label" for="date">利用日</label>
-            <div class="dads-form-control-label__field">
-              <span class="dads-input-text"><input class="dads-input-text__input" id="date" type="date" data-size="md" /></span>
-            </div>
-          </div>
-          <div class="dads-form-control-label dads-mock-form-full" data-size="md">
-            <label class="dads-form-control-label__label" for="subject">件名 <span class="dads-form-control-label__requirement" data-required="true">※必須</span></label>
-            <p class="dads-form-control-label__support-text" id="subject-support">承認者が一覧で見分けられるように、行き先や品名を入力してください</p>
-            <div class="dads-form-control-label__field">
-              <span class="dads-input-text"><input class="dads-input-text__input" id="subject" type="text" data-size="md" placeholder="例：名古屋出張の交通費" aria-describedby="subject-support" /></span>
-              <p class="dads-form-control-label__error-text" id="subject-error" hidden>＊件名を入力してください</p>
-            </div>
-          </div>
-          <div class="dads-form-control-label" data-size="md">
-            <label class="dads-form-control-label__label" for="amount">金額（円） <span class="dads-form-control-label__requirement" data-required="true">※必須</span></label>
-            <div class="dads-form-control-label__field">
-              <span class="dads-input-text"><input class="dads-input-text__input" id="amount" type="text" inputmode="numeric" data-size="md" placeholder="例：12800" /></span>
-              <p class="dads-form-control-label__error-text" id="amount-error" hidden>＊金額を半角数字で入力してください</p>
-            </div>
-          </div>
-              <fieldset class="dads-form-control-label" data-size="md">
-                <legend class="dads-form-control-label__legend"><span class="dads-form-control-label__label">支払い方法</span></legend>
-                <div class="dads-form-control-label__field" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
-              <label class="dads-radio" data-size="md">
-                <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-self" name="pay" value="立替" checked /></span>
-                <span class="dads-radio__label">立替</span>
-              </label>
-              <label class="dads-radio" data-size="md">
-                <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-card" name="pay" value="法人カード" /></span>
-                <span class="dads-radio__label">法人カード</span>
-              </label>
-                </div>
-              </fieldset>
-          <div class="dads-form-control-label dads-mock-form-full" data-size="md">
-            <label class="dads-form-control-label__label" for="memo">備考</label>
-            <div class="dads-form-control-label__field">
-              <span class="dads-textarea"><textarea class="dads-textarea__textarea" id="memo" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
-            </div>
-          </div>
-              <div class="dads-mock-form-full">
-                <label class="dads-checkbox" data-size="md">
-                  <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="receipt" /></span>
-                  <span class="dads-checkbox__label">領収書の画像を添付しました</span>
-                </label>
-              </div>
-            </div>
-            <div class="dads-mock-actions">
-              <button type="button" class="dads-button" data-size="md" data-type="outline" id="save-draft">下書き保存</button>
-              <button type="submit" class="dads-button" data-size="md" data-type="solid-fill">申請する</button>
-            </div>
-          </form>
+          <a href="#screen-new" class="dads-button" data-size="sm" data-type="solid-fill">新規申請</a>
         </div>
       </div>
+      <div class="dads-table" data-size="dense" data-row-hover-highlight>
+        <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" data-width="full" data-cell-border="bottom" data-stack role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th class="dads-table__col-header" scope="col" role="columnheader">申請番号</th><th class="dads-table__col-header" scope="col" role="columnheader">件名</th><th class="dads-table__col-header" scope="col" role="columnheader">種別</th><th class="dads-table__col-header" scope="col" role="columnheader">申請者</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">金額</th><th class="dads-table__col-header" scope="col" role="columnheader">申請日</th><th class="dads-table__col-header" scope="col" role="columnheader">状況</th></tr>
+          </thead>
+          <tbody id="rows" role="rowgroup">
+        <tr role="row"><td role="cell" data-label="申請番号">A-1023</td><td role="cell" data-label="件名">大阪出張の交通費</td><td role="cell" data-label="種別">出張</td><td role="cell" data-label="申請者">佐藤 健</td><td data-num role="cell" data-label="金額">38,420円</td><td role="cell" data-label="申請日">12月9日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">審査中</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1022</td><td role="cell" data-label="件名">会議用モニターの購入</td><td role="cell" data-label="種別">備品購入</td><td role="cell" data-label="申請者">高橋 美咲</td><td data-num role="cell" data-label="金額">54,780円</td><td role="cell" data-label="申請日">12月8日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1021</td><td role="cell" data-label="件名">顧客との会食費</td><td role="cell" data-label="種別">経費精算</td><td role="cell" data-label="申請者">田中 翔</td><td data-num role="cell" data-label="金額">18,600円</td><td role="cell" data-label="申請日">12月5日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="red">差し戻し</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1020</td><td role="cell" data-label="件名">業務委託契約の締結</td><td role="cell" data-label="種別">稟議</td><td role="cell" data-label="申請者">伊藤 直子</td><td data-num role="cell" data-label="金額">1,200,000円</td><td role="cell" data-label="申請日">12月4日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">審査中</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1019</td><td role="cell" data-label="件名">展示会の出展料</td><td role="cell" data-label="種別">稟議</td><td role="cell" data-label="申請者">渡辺 大輔</td><td data-num role="cell" data-label="金額">330,000円</td><td role="cell" data-label="申請日">12月2日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1018</td><td role="cell" data-label="件名">書籍の購入</td><td role="cell" data-label="種別">経費精算</td><td role="cell" data-label="申請者">山本 彩</td><td data-num role="cell" data-label="金額">6,270円</td><td role="cell" data-label="申請日">12月1日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">承認済み</span></td></tr>
+        <tr role="row"><td role="cell" data-label="申請番号">A-1017</td><td role="cell" data-label="件名">福岡出張の宿泊費</td><td role="cell" data-label="種別">出張</td><td role="cell" data-label="申請者">中村 拓也</td><td data-num role="cell" data-label="金額">24,000円</td><td role="cell" data-label="申請日">11月28日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">下書き</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+    </div>
+
+    <div id="screen-new" data-screen="screen-requests" hidden>
+      <nav class="dads-breadcrumb" aria-label="パンくずリスト">
+        <ol class="dads-breadcrumb__list">
+          <li class="dads-breadcrumb__item"><a class="dads-breadcrumb__link" href="#screen-requests">申請一覧</a></li>
+        </ol>
+      </nav>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">新規申請</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">申請すると、承認者に届きます。あとで続きを書くときは、下書きとして保存してください。</p>
+    <form id="form" novalidate>
+      <div class="dads-mock-form-grid">
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="kind">種別</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" id="kind" data-size="md"><option value="経費精算">経費精算</option><option value="出張">出張</option><option value="備品購入">備品購入</option><option value="稟議">稟議</option></select><svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg></span></span>
+      </div>
+    </div>
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="date">利用日</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="date" type="date" data-size="md" /></span>
+      </div>
+    </div>
+    <div class="dads-form-control-label dads-mock-form-full" data-size="md">
+      <label class="dads-form-control-label__label" for="subject">件名 <span class="dads-form-control-label__requirement" data-required="true">※必須</span></label>
+      <p class="dads-form-control-label__support-text" id="subject-support">承認者が一覧で見分けられるように、行き先や品名を入力してください</p>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="subject" type="text" data-size="md" placeholder="例：名古屋出張の交通費" aria-describedby="subject-support" /></span>
+        <p class="dads-form-control-label__error-text" id="subject-error" hidden>＊件名を入力してください</p>
+      </div>
+    </div>
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="amount">金額（円） <span class="dads-form-control-label__requirement" data-required="true">※必須</span></label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="amount" type="text" inputmode="numeric" data-size="md" placeholder="例：12800" /></span>
+        <p class="dads-form-control-label__error-text" id="amount-error" hidden>＊金額を半角数字で入力してください</p>
+      </div>
+    </div>
+        <fieldset class="dads-form-control-label" data-size="md">
+          <legend class="dads-form-control-label__legend"><span class="dads-form-control-label__label">支払い方法</span></legend>
+          <div class="dads-form-control-label__field" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <label class="dads-radio" data-size="md">
+          <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-self" name="pay" value="立替" checked /></span>
+          <span class="dads-radio__label">立替</span>
+        </label>
+        <label class="dads-radio" data-size="md">
+          <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-card" name="pay" value="法人カード" /></span>
+          <span class="dads-radio__label">法人カード</span>
+        </label>
+          </div>
+        </fieldset>
+    <div class="dads-form-control-label dads-mock-form-full" data-size="md">
+      <label class="dads-form-control-label__label" for="memo">備考</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-textarea"><textarea class="dads-textarea__textarea" id="memo" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></span>
+      </div>
+    </div>
+        <div class="dads-mock-form-full">
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="receipt" /></span>
+            <span class="dads-checkbox__label">領収書の画像を添付しました</span>
+          </label>
+        </div>
+      </div>
+      <div class="dads-mock-actions">
+        <a href="#screen-requests" class="dads-button" data-size="md" data-type="text">キャンセル</a>
+        <button type="button" class="dads-button" data-size="md" data-type="outline" id="save-draft">下書き保存</button>
+        <button type="submit" class="dads-button" data-size="md" data-type="solid-fill">申請する</button>
+      </div>
+    </form>
+    </div>
+
+    <div id="screen-approvals" data-screen="screen-approvals" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">承認待ち</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">承認待ちの申請です。内容を確かめて、承認か差し戻しを選んでください。</p>
+      <div class="dads-notification-banner" data-style="standard" data-type="success" id="approve-notice" role="status" hidden style="margin-bottom: 24px">
+        <h2 class="dads-notification-banner__heading">
+          <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="currentcolor" />
+            <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+          </svg>
+          <span class="dads-notification-banner__heading-text" id="approve-notice-title">承認しました</span>
+        </h2>
+        <div class="dads-notification-banner__body"><p id="approve-notice-text"></p></div>
+      </div>
+      <section aria-labelledby="approve-title">
+        <div style="margin-bottom: 16px">
+          <h2 id="approve-title" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">承認待ちの申請</h2>
+          <p id="approve-count" style="margin: 4px 0 0; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">3件</p>
+        </div>
+        <div class="dads-table" data-size="dense" data-row-hover-highlight>
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" data-width="full" data-cell-border="bottom" data-stack role="table">
+            <thead role="rowgroup"><tr role="row"><th class="dads-table__col-header" scope="col" role="columnheader">申請番号</th><th class="dads-table__col-header" scope="col" role="columnheader">件名</th><th class="dads-table__col-header" scope="col" role="columnheader">申請者</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">金額</th><th class="dads-table__col-header" scope="col" role="columnheader">申請日</th><th class="dads-table__col-header" scope="col" role="columnheader">操作</th></tr></thead>
+            <tbody id="approve-rows" role="rowgroup">
+            <tr data-id="A-1023" role="row"><td role="cell" data-label="申請番号">A-1023</td><td role="cell" data-label="件名">大阪出張の交通費</td><td role="cell" data-label="申請者">佐藤 健</td><td data-num role="cell" data-label="金額">38,420円</td><td role="cell" data-label="申請日">12月9日</td><td role="cell" data-label="操作"><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>承認</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1020" role="row"><td role="cell" data-label="申請番号">A-1020</td><td role="cell" data-label="件名">業務委託契約の締結</td><td role="cell" data-label="申請者">伊藤 直子</td><td data-num role="cell" data-label="金額">1,200,000円</td><td role="cell" data-label="申請日">12月4日</td><td role="cell" data-label="操作"><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>承認</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1016" role="row"><td role="cell" data-label="申請番号">A-1016</td><td role="cell" data-label="件名">新入社員用ノートPCの購入</td><td role="cell" data-label="申請者">小林 優</td><td data-num role="cell" data-label="金額">264,000円</td><td role="cell" data-label="申請日">11月27日</td><td role="cell" data-label="操作"><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>承認</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>差し戻し</button></div></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <p id="approve-empty" hidden style="margin: 0; padding: 24px; border-radius: 8px; background: var(--color-neutral-solid-gray-50); color: var(--color-neutral-solid-gray-700)">承認を待っている申請はありません。</p>
+      </section>
+    </div>
+
+    <div id="screen-reports" data-screen="screen-reports" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">集計レポート</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">今月の申請を、種別ごと・状況ごとに集計しています。下書きは含みません。</p>
+      <section aria-labelledby="report-kind" style="max-width: 40rem; margin-bottom: 32px">
+        <h2 id="report-kind" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900); margin-bottom: 16px">種別ごと</h2>
+        <div class="dads-table" data-size="dense">
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" data-width="full" data-cell-border="bottom" data-stack role="table">
+            <thead role="rowgroup"><tr role="row"><th class="dads-table__col-header" scope="col" role="columnheader">種別</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">件数</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">金額</th></tr></thead>
+            <tbody id="report-kind-rows" role="rowgroup">
+            <tr role="row"><td role="cell" data-label="種別">経費精算</td><td data-num role="cell" data-label="件数">2件</td><td data-num role="cell" data-label="金額">24,870円</td></tr>
+            <tr role="row"><td role="cell" data-label="種別">出張</td><td data-num role="cell" data-label="件数">1件</td><td data-num role="cell" data-label="金額">38,420円</td></tr>
+            <tr role="row"><td role="cell" data-label="種別">備品購入</td><td data-num role="cell" data-label="件数">1件</td><td data-num role="cell" data-label="金額">54,780円</td></tr>
+            <tr role="row"><td role="cell" data-label="種別">稟議</td><td data-num role="cell" data-label="件数">2件</td><td data-num role="cell" data-label="金額">1,530,000円</td></tr>
+            <tr role="row"><td role="cell" data-label="種別">合計</td><td data-num role="cell" data-label="件数">6件</td><td data-num role="cell" data-label="金額">1,648,070円</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+      <section aria-labelledby="report-state" style="max-width: 40rem; margin-bottom: 32px">
+        <h2 id="report-state" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900); margin-bottom: 16px">状況ごと</h2>
+        <div class="dads-table" data-size="dense">
+          <div class="dads-table-wrap" role="region" aria-label="表" tabindex="0"><table class="dads-table__table" data-width="full" data-cell-border="bottom" data-stack role="table">
+            <thead role="rowgroup"><tr role="row"><th class="dads-table__col-header" scope="col" role="columnheader">状況</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">件数</th><th class="dads-table__col-header" scope="col" data-num role="columnheader">金額</th></tr></thead>
+            <tbody id="report-state-rows" role="rowgroup">
+            <tr role="row"><td role="cell" data-label="状況">審査中</td><td data-num role="cell" data-label="件数">2件</td><td data-num role="cell" data-label="金額">1,238,420円</td></tr>
+            <tr role="row"><td role="cell" data-label="状況">承認済み</td><td data-num role="cell" data-label="件数">3件</td><td data-num role="cell" data-label="金額">391,050円</td></tr>
+            <tr role="row"><td role="cell" data-label="状況">差し戻し</td><td data-num role="cell" data-label="件数">1件</td><td data-num role="cell" data-label="金額">18,600円</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="screen-settings" data-screen="screen-settings" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">設定</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">お知らせの受け取り方と、申請するときの承認者を設定します。</p>
+      <div class="dads-notification-banner" data-style="standard" data-type="success" id="settings-notice" role="status" hidden style="margin-bottom: 24px">
+        <h2 class="dads-notification-banner__heading">
+          <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="currentcolor" />
+            <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+          </svg>
+          <span class="dads-notification-banner__heading-text" id="settings-notice-title">設定を保存しました</span>
+        </h2>
+        <div class="dads-notification-banner__body"><p id="settings-notice-text"></p></div>
+      </div>
+      <form id="settings-form" novalidate style="display: grid; gap: 24px; max-width: 40rem">
+        <fieldset class="dads-form-control-label" data-size="md">
+          <legend class="dads-form-control-label__legend"><span class="dads-form-control-label__label">お知らせ</span></legend>
+          <div class="dads-form-control-label__field" style="display: grid; gap: 8px">
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="mail-result" checked /></span>
+            <span class="dads-checkbox__label">申請の結果をメールで受け取る</span>
+          </label>
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="mail-daily" /></span>
+            <span class="dads-checkbox__label">承認待ちの申請の一覧を、毎朝 9時にメールで受け取る</span>
+          </label>
+          </div>
+        </fieldset>
+        <div class="dads-form-control-label" data-size="md">
+          <label class="dads-form-control-label__label" for="approver">いつもの承認者</label>
+          <p class="dads-form-control-label__support-text" id="approver-support">新しい申請は、この承認者に届きます。</p>
+          <div class="dads-form-control-label__field">
+            <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" id="approver" data-size="md" aria-describedby="approver-support"><option value="木村 誠">木村 誠（営業部長）</option><option value="松本 恵">松本 恵（営業課長）</option></select><svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg></span></span>
+          </div>
+        </div>
+        <div class="dads-mock-actions">
+          <button type="submit" class="dads-button" data-size="md" data-type="solid-fill">保存する</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="screen-help" data-screen="screen-help" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">使い方</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">よくある質問です。ほかに分からないことは、総務部（内線 2100）に問い合わせてください。</p>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          申請を取り下げたいときは
+        </summary>
+        <div class="dads-accordion__content">
+          <p>審査中の申請は取り下げられません。承認者に連絡して、差し戻してもらってください。</p>
+        </div>
+      </details>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          領収書をなくしたときは
+        </summary>
+        <div class="dads-accordion__content">
+          <p>カードの利用明細など、支払ったことが分かるものを添付してください。そうしたものがないときは、備考に事情を書いて申請してください。</p>
+        </div>
+      </details>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          承認されるまで何日かかりますか
+        </summary>
+        <div class="dads-accordion__content">
+          <p>経費精算と出張は 3営業日、備品購入と稟議は 5営業日が目安です。</p>
+        </div>
+      </details>
     </div>
   </main>
 </div></div></div></section>
@@ -12961,7 +13001,11 @@ table :is(td, th)[data-num]{
   const hash = location.hash.slice(1);
   const [first, ...rest] = hash.split('/');
 
-  window.__scEnv = (id) => {
+  // One environment per panel, shared by all of that document's scripts: a second script must add
+  // its listeners to the same panel state, not replace it.
+  const envs = new Map();
+  window.__scEnv = (id) => envs.get(id) || envs.set(id, makeEnv(id)).get(id);
+  const makeEnv = (id) => {
     const section = document.querySelector('[data-sc-panel="' + id + '"]');
     const html = section.querySelector(':scope > .sc-html');
     const body = html.querySelector(':scope > .sc-body');
@@ -12985,6 +13029,9 @@ table :is(td, th)[data-num]{
       createTextNode: (t) => document.createTextNode(t),
       createDocumentFragment: () => document.createDocumentFragment(),
       addEventListener: (t, fn, o) => document.addEventListener(t, gate(fn, /^key/.test(t)), o),
+      dispatchEvent: (e) => document.dispatchEvent(e),
+      // A document's own title (a mockup names its screen there) stays with its panel.
+      title: '',
       removeEventListener: () => {},
       get activeElement() {
         return document.activeElement;
@@ -12999,6 +13046,10 @@ table :is(td, th)[data-num]{
     const loc = {
       get hash() {
         return p.sub ? '#' + p.sub : '';
+      },
+      set hash(v) {
+        setHash('#' + String(v).replace(/^#/, ''));
+        p.hashchange.forEach((fn) => fn.call(window, new Event('hashchange')));
       },
       get search() {
         return location.search;
@@ -13038,6 +13089,8 @@ table :is(td, th)[data-num]{
             return html.scrollTop;
           case 'innerHeight':
             return html.clientHeight;
+          case 'scrollTo':
+            return (x, y) => html.scrollTo(typeof x === 'object' ? x : { left: x, top: y });
           case 'addEventListener':
             return addListener;
           case 'removeEventListener':
@@ -13686,6 +13739,38 @@ table :is(td, th)[data-num]{
   });
 })();
 
+(() => {
+  const screens = Array.from(document.querySelectorAll('[data-screen]'));
+  if (!screens.length) return;
+  const menu = Array.from(document.querySelectorAll('.dads-menu-list__item[href^="#"]'));
+  const show = (moved) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const screen = screens.find((s) => s.id === id) || screens[0];
+    screens.forEach((s) => {
+      s.hidden = s !== screen;
+    });
+    const section = '#' + (screen.dataset.screen || screen.id);
+    menu.forEach((link) => {
+      const on = link.getAttribute('href') === section;
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      link.toggleAttribute('data-current', on);
+    });
+    const heading = screen.querySelector('h1');
+    if (heading) document.title = heading.textContent.trim() + ' | ' + document.title.split(' | ').pop();
+    document.querySelectorAll('dialog.dads-drawer[open]').forEach((drawer) => drawer.close());
+    document.dispatchEvent(new CustomEvent('cj-screen', { detail: { screen } }));
+    if (!moved) return;
+    window.scrollTo(0, 0);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
+})();
+
 // 申請管理の画面の動き。通信はせず、画面の中だけでメニューの開閉、一覧の絞り込み、申請の追加を行う。
 (() => {
   const rows = document.getElementById('rows');
@@ -13730,8 +13815,6 @@ table :is(td, th)[data-num]{
     showCount();
   });
 
-  document.getElementById('to-new').addEventListener('click', () => document.getElementById('tab-new').click());
-
   // DADS の入力エラー表示: 入力欄に aria-invalid、欄の下にエラー文（＊から始まる文）を出す。
   // 補足の文（support text）はエラーのあいだも残し、エラー文と一緒に読み上げる。
   const setInvalid = (id, invalid) => {
@@ -13754,6 +13837,11 @@ table :is(td, th)[data-num]{
     box.textContent = label;
     return box;
   };
+
+  const CHIPS = { 審査中: ['filled-1', 'blue'], 承認済み: ['filled-1', 'green'], 差し戻し: ['filled-1', 'red'], 下書き: ['outlined', 'gray'] };
+  const statusTag = (label) => chip(label, ...CHIPS[label]);
+  // 集計の表に足す行とセル。bundle.mjs がスマホ幅のカード表示のために付ける role と data-num をそろえる。
+  const cells = { roles: true, numAttribute: 'data-num' };
 
   // 追加する行は、bundle.mjs がスマホ幅のカード表示のために既存の行へ付けた role と data-label をそろえる。
   const addRow = (status, style, color) => {
@@ -13795,27 +13883,117 @@ table :is(td, th)[data-num]{
       return;
     }
     const id = draft ? addRow('下書き', 'outlined', 'gray') : addRow('審査中', 'filled-1', 'blue');
-    document.getElementById('notice-title').textContent = draft ? '下書きを保存しました' : '申請しました';
-    document.getElementById('notice-text').textContent = draft
-      ? `${id} は下書きです。申請するまで承認者には届きません。`
-      : `${id} を承認者に送りました。結果はこの一覧の「状況」に出ます。`;
-    notice.hidden = false;
+    announce(
+      notice,
+      draft ? '下書きを保存しました' : '申請しました',
+      draft ? `${id} は下書きです。申請するまで承認者には届きません。` : `${id} を承認者に送りました。結果はこの一覧の「状況」に出ます。`,
+    );
     form.reset();
     search.value = '';
     Array.from(rows.rows).forEach((row) => {
       row.hidden = false;
     });
     showCount();
-    document.getElementById('tab-list').click();
-    notice.focus();
+    location.hash = '#screen-requests';
   };
 
-  notice.tabIndex = -1;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     submit(false);
   });
   document.getElementById('save-draft').addEventListener('click', () => submit(true));
+
+  // 画面の切り替え（メニュー、パンくず、リンクのボタン）は、同梱の実行時スクリプトが URL の # で行う。
+  // 画面を移ったら、前の画面のお知らせは消す。移る直前に出したお知らせだけ残す。
+  const notices = ['notice', 'approve-notice', 'settings-notice'].map((id) => document.getElementById(id));
+  let keep = null;
+  const announce = (box, title, text) => {
+    document.getElementById(`${box.id}-title`).textContent = title;
+    document.getElementById(`${box.id}-text`).textContent = text;
+    box.hidden = false;
+    box.tabIndex = -1;
+    keep = box;
+  };
+
+  // 一覧の「状況」を書き換える。
+  const setStatus = (row, label) => {
+    const cell = row.cells[row.cells.length - 1];
+    cell.replaceChildren(statusTag(label));
+  };
+
+  // 承認待ち: 承認か差し戻しを選ぶと、その行を消し、申請一覧の状況にも反映する。
+  const approveRows = document.getElementById('approve-rows');
+  const approveTable = approveRows.closest('.dads-table, .fj-table') ?? approveRows.closest('table');
+  approveRows.addEventListener('click', (event) => {
+    const button = event.target instanceof Element && event.target.closest('[data-approve], [data-reject]');
+    if (!button) return;
+    const row = button.closest('tr');
+    const id = row.dataset.id;
+    const approved = button.hasAttribute('data-approve');
+    row.remove();
+    const left = approveRows.rows.length;
+    document.getElementById('approve-count').textContent = `${left}件`;
+    approveTable.hidden = left === 0;
+    document.getElementById('approve-empty').hidden = left !== 0;
+    const listed = Array.from(rows.rows).find((r) => r.cells[0].textContent.trim() === id);
+    if (listed) setStatus(listed, approved ? '承認済み' : '差し戻し');
+    const box = document.getElementById('approve-notice');
+    announce(box, approved ? '承認しました' : '差し戻しました', `${id} の結果を申請者に知らせました。`);
+    box.focus();
+  });
+
+  // 集計レポート: 申請一覧の表から、下書きを除いて種別ごと・状況ごとに数え直す。
+  const yen = (n) => `${n.toLocaleString('ja-JP')}円`;
+  const fillReport = (tbody, groups) => {
+    const labels = Array.from(tbody.closest('table').tHead.rows[0].cells).map((cell) => cell.textContent.trim());
+    tbody.replaceChildren(
+      ...groups.map((values) => {
+        const row = document.createElement('tr');
+        if (cells.row) row.className = cells.row;
+        if (cells.roles) row.setAttribute('role', 'row');
+        values.forEach((value, i) => {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          cell.setAttribute('data-label', labels[i]);
+          const names = [cells.cell, i > 0 && cells.num].filter(Boolean).join(' ');
+          if (names) cell.className = names;
+          if (cells.roles) cell.setAttribute('role', 'cell');
+          if (i > 0 && cells.numAttribute) cell.setAttribute(cells.numAttribute, '');
+          row.append(cell);
+        });
+        return row;
+      }),
+    );
+  };
+  const updateReports = () => {
+    const items = Array.from(rows.rows)
+      .map((r) => ({ kind: r.cells[2].textContent.trim(), amount: Number(r.cells[4].textContent.replace(/[^\d]/g, '')), state: r.cells[6].textContent.trim() }))
+      .filter((item) => item.state !== '下書き');
+    const group = (keys, pick) =>
+      keys.map((key) => {
+        const hit = items.filter((item) => pick(item) === key);
+        return [key, `${hit.length}件`, yen(hit.reduce((sum, item) => sum + item.amount, 0))];
+      });
+    const total = ['合計', `${items.length}件`, yen(items.reduce((sum, item) => sum + item.amount, 0))];
+    fillReport(document.getElementById('report-kind-rows'), [...group(['経費精算', '出張', '備品購入', '稟議'], (item) => item.kind), total]);
+    fillReport(document.getElementById('report-state-rows'), group(['審査中', '承認済み', '差し戻し'], (item) => item.state));
+  };
+
+  document.addEventListener('cj-screen', () => {
+    notices.forEach((box) => {
+      if (box !== keep) box.hidden = true;
+    });
+    keep = null;
+    updateReports();
+  });
+
+  // 設定: 保存すると、その場でお知らせを出す。
+  document.getElementById('settings-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const box = document.getElementById('settings-notice');
+    announce(box, '設定を保存しました', `新しい申請は、${document.getElementById('approver').value}さんに届きます。`);
+    box.focus();
+  });
 })();
 
     

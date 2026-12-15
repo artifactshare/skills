@@ -41,8 +41,52 @@ p{font-size:var(--cds-body-02-font-size, 1rem);font-weight:var(--cds-body-02-fon
 a{color:var(--cds-link-primary, #0062fe)}
 em{font-style:italic}
 :root{--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-field:var(--cds-field-01, #f4f4f4);--cds-field-hover:var(--cds-field-hover-01, #e8e8e8);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d)}
-:root{--cds-layout-size-height-xs:1.5rem;--cds-layout-size-height-sm:2rem;--cds-layout-size-height-md:2.5rem;--cds-layout-size-height-lg:3rem;--cds-layout-size-height-xl:4rem;--cds-layout-size-height-2xl:5rem;--cds-layout-size-height-min:0px;--cds-layout-size-height-max:999999999px;--cds-layout-density-padding-inline-normal:1rem;--cds-layout-density-padding-inline-min:0px;--cds-layout-density-padding-inline-max:999999999px}
-.cds--white{background-color:var(--cds-background);color:var(--cds-text-primary);--cds-background:#ffffff;--cds-background-active:rgba(141, 141, 141, 0.5);--cds-background-hover:rgba(141, 141, 141, 0.12);--cds-background-inverse:#393939;--cds-background-selected:rgba(141, 141, 141, 0.2);--cds-border-interactive:#0f62fe;--cds-border-strong-01:#8d8d8d;--cds-border-subtle-00:#e0e0e0;--cds-border-subtle-01:#c6c6c6;--cds-color-scheme:light;color-scheme:var(--cds-color-scheme, light);--cds-field-01:#f4f4f4;--cds-field-02:#ffffff;--cds-field-hover-01:#e8e8e8;--cds-focus:#0f62fe;--cds-icon-disabled:rgba(22, 22, 22, 0.25);--cds-icon-inverse:#ffffff;--cds-icon-on-color-disabled:#8d8d8d;--cds-icon-primary:#161616;--cds-icon-secondary:#525252;--cds-layer-01:#f4f4f4;--cds-layer-accent-01:#e0e0e0;--cds-layer-hover-01:#e8e8e8;--cds-link-inverse:#78a9ff;--cds-link-primary:#0f62fe;--cds-link-primary-hover:#0043ce;--cds-link-secondary:#0043ce;--cds-overlay:rgba(0, 0, 0, 0.6);--cds-support-error:#da1e28;--cds-support-success:#24a148;--cds-support-success-inverse:#42be65;--cds-text-disabled:rgba(22, 22, 22, 0.25);--cds-text-error:#da1e28;--cds-text-helper:#6f6f6f;--cds-text-inverse:#ffffff;--cds-text-on-color:#ffffff;--cds-text-on-color-disabled:#8d8d8d;--cds-text-placeholder:rgba(22, 22, 22, 0.4);--cds-text-primary:#161616;--cds-text-secondary:#525252;--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-field:var(--cds-field-01, #f4f4f4);--cds-field-hover:var(--cds-field-hover-01, #e8e8e8);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d);--cds-button-separator:#e0e0e0;--cds-button-primary:#0f62fe;--cds-button-secondary:#393939;--cds-button-primary-active:#002d9c;--cds-button-secondary-active:#6f6f6f;--cds-button-primary-hover:#0050e6;--cds-button-secondary-hover:#474747;--cds-button-disabled:#c6c6c6;--cds-notification-background-success:#defbe6;--cds-tag-background-red:#ffd7d9;--cds-tag-color-red:#a2191f;--cds-tag-background-blue:#d0e2ff;--cds-tag-color-blue:#0043ce;--cds-tag-background-green:#a7f0ba;--cds-tag-color-green:#0e6027;--cds-tag-background-gray:#e0e0e0;--cds-tag-color-gray:#161616}
+:root{--cds-layout-size-height-xs:1.5rem;--cds-layout-size-height-sm:2rem;--cds-layout-size-height-md:2.5rem;--cds-layout-size-height-lg:3rem;--cds-layout-size-height-2xl:5rem;--cds-layout-size-height-min:0px;--cds-layout-size-height-max:999999999px;--cds-layout-density-padding-inline-normal:1rem;--cds-layout-density-padding-inline-min:0px;--cds-layout-density-padding-inline-max:999999999px}
+.cds--white{background-color:var(--cds-background);color:var(--cds-text-primary);--cds-background:#ffffff;--cds-background-active:rgba(141, 141, 141, 0.5);--cds-background-hover:rgba(141, 141, 141, 0.12);--cds-background-inverse:#393939;--cds-background-selected:rgba(141, 141, 141, 0.2);--cds-border-interactive:#0f62fe;--cds-border-strong-01:#8d8d8d;--cds-border-subtle-00:#e0e0e0;--cds-border-subtle-01:#c6c6c6;--cds-color-scheme:light;color-scheme:var(--cds-color-scheme, light);--cds-field-01:#f4f4f4;--cds-field-02:#ffffff;--cds-field-hover-01:#e8e8e8;--cds-focus:#0f62fe;--cds-icon-disabled:rgba(22, 22, 22, 0.25);--cds-icon-inverse:#ffffff;--cds-icon-on-color-disabled:#8d8d8d;--cds-icon-primary:#161616;--cds-icon-secondary:#525252;--cds-layer-01:#f4f4f4;--cds-layer-accent-01:#e0e0e0;--cds-layer-hover-01:#e8e8e8;--cds-link-inverse:#78a9ff;--cds-link-primary:#0f62fe;--cds-link-primary-hover:#0043ce;--cds-link-secondary:#0043ce;--cds-overlay:rgba(0, 0, 0, 0.6);--cds-support-error:#da1e28;--cds-support-success:#24a148;--cds-support-success-inverse:#42be65;--cds-text-disabled:rgba(22, 22, 22, 0.25);--cds-text-error:#da1e28;--cds-text-helper:#6f6f6f;--cds-text-inverse:#ffffff;--cds-text-on-color:#ffffff;--cds-text-on-color-disabled:#8d8d8d;--cds-text-placeholder:rgba(22, 22, 22, 0.4);--cds-text-primary:#161616;--cds-text-secondary:#525252;--cds-layer:var(--cds-layer-01, #f4f4f4);--cds-layer-hover:var(--cds-layer-hover-01, #e8e8e8);--cds-layer-accent:var(--cds-layer-accent-01, #e0e0e0);--cds-field:var(--cds-field-01, #f4f4f4);--cds-field-hover:var(--cds-field-hover-01, #e8e8e8);--cds-border-subtle:var(--cds-border-subtle-00, #e0e0e0);--cds-border-strong:var(--cds-border-strong-01, #8d8d8d);--cds-button-separator:#e0e0e0;--cds-button-primary:#0f62fe;--cds-button-secondary:#393939;--cds-button-tertiary:#0f62fe;--cds-button-primary-active:#002d9c;--cds-button-secondary-active:#6f6f6f;--cds-button-tertiary-active:#002d9c;--cds-button-primary-hover:#0050e6;--cds-button-secondary-hover:#474747;--cds-button-tertiary-hover:#0050e6;--cds-button-disabled:#c6c6c6;--cds-notification-background-success:#defbe6;--cds-tag-background-red:#ffd7d9;--cds-tag-color-red:#a2191f;--cds-tag-background-blue:#d0e2ff;--cds-tag-color-blue:#0043ce;--cds-tag-background-green:#a7f0ba;--cds-tag-color-green:#0e6027;--cds-tag-background-gray:#e0e0e0;--cds-tag-color-gray:#161616}
+.cds--accordion{--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-sm)), var(--cds-layout-size-height, var(--cds-layout-size-height-md)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-lg)));--cds-layout-density-padding-inline-local:clamp(var(--cds-layout-density-padding-inline-min), var(--cds-layout-density-padding-inline, var(--cds-layout-density-padding-inline-normal)), var(--cds-layout-density-padding-inline-max));box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--accordion *,.cds--accordion *::before,.cds--accordion *::after{box-sizing:inherit}
+.cds--accordion{inline-size:100%;list-style:none}
+.cds--accordion__item{display:list-item;overflow:visible;border-block-start:1px solid var(--cds-border-subtle);transition:border-color cubic-bezier(0.2, 0, 0.38, 0.9) 110ms}
+.cds--accordion__item:last-child{border-block-end:1px solid var(--cds-border-subtle)}
+@media (any-hover: hover){
+.cds--accordion__item:not(.cds--accordion__item--active):hover,.cds--accordion__item:not(.cds--accordion__item--active):hover + .cds--accordion__item{border-block-start-color:var(--cds-layer-hover)}
+.cds--accordion__item:not(.cds--accordion__item--active):last-child:hover{border-block-end-color:var(--cds-layer-hover)}
+}
+.cds--accordion__heading{transition:background-color cubic-bezier(0.2, 0, 0.38, 0.9) 110ms;display:inline-block;padding:0;border:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:none;cursor:pointer;text-align:start;inline-size:100%;box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--accordion__heading *,.cds--accordion__heading *::before,.cds--accordion__heading *::after{box-sizing:inherit}
+.cds--accordion__heading::-moz-focus-inner{border:0}
+.cds--accordion__heading{position:relative;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;margin:0;color:var(--cds-text-primary, #161616);cursor:pointer;inline-size:100%;min-block-size:var(--cds-layout-size-height-local);padding-inline-end:var(--cds-layout-density-padding-inline-local)}
+@media (any-hover: hover){
+.cds--accordion__heading:hover{background-color:var(--cds-layer-hover);outline:none}
+}
+.cds--accordion__heading:focus{position:relative;z-index:2;box-shadow:0 -1px 0 0 var(--cds-focus, #0f62fe), inset 0 1px 0 0 var(--cds-focus, #0f62fe), inset 2px 0 0 0 var(--cds-focus, #0f62fe), 0 1px 0 0 var(--cds-focus, #0f62fe), inset 0 -1px 0 0 var(--cds-focus, #0f62fe), inset -2px 0 0 0 var(--cds-focus, #0f62fe);outline:none}
+@media screen and (-ms-high-contrast: active), (forced-colors: active){
+.cds--accordion__heading:focus{outline:2px solid Highlight}
+}
+.cds--accordion__heading[disabled]{background-color:transparent;color:var(--cds-text-disabled, rgba(22, 22, 22, 0.25));cursor:not-allowed}
+.cds--accordion__heading[disabled] .cds--accordion__arrow{fill:var(--cds-icon-disabled, rgba(22, 22, 22, 0.25))}
+@media (any-hover: hover){
+.cds--accordion__heading[disabled]:hover::before{background-color:transparent}
+}
+.cds--accordion__arrow{outline:2px solid transparent;outline-offset:-2px;transition:all 110ms cubic-bezier(0.2, 0, 0.38, 0.9)}
+.cds--accordion__arrow{flex:0 0 1rem;block-size:1rem;fill:var(--cds-icon-primary, #161616);inline-size:1rem;transform:rotate(-270deg)}
+.cds--accordion__title{font-size:var(--cds-body-01-font-size, 0.875rem);font-weight:var(--cds-body-01-font-weight, 400);line-height:var(--cds-body-01-line-height, 1.42857);letter-spacing:var(--cds-body-01-letter-spacing, 0.16px)}
+.cds--accordion__title{z-index:1;inline-size:100%;padding-inline-start:1rem;text-align:start}
+.cds--accordion__wrapper{display:none;overflow:hidden;padding:0;max-block-size:0;opacity:0;transition:all 110ms cubic-bezier(0, 0, 0.38, 0.9) allow-discrete;writing-mode:horizontal-tb}
+.cds--accordion__content{padding-inline:var(--cds-layout-density-padding-inline-local)}
+@media (min-width: 480px){
+.cds--accordion__content{padding-inline-end:3rem}
+}
+@media (min-width: 640px){
+.cds--accordion__content{padding-inline-end:25%}
+}
+.cds--accordion__content > p{font-size:var(--cds-body-01-font-size, 0.875rem);font-weight:var(--cds-body-01-font-weight, 400);line-height:var(--cds-body-01-line-height, 1.42857);letter-spacing:var(--cds-body-01-letter-spacing, 0.16px)}
+.cds--accordion__item--active{overflow:visible}
+.cds--accordion__item--active > .cds--accordion__wrapper{display:block;overflow:visible;max-block-size:-moz-fit-content;max-block-size:fit-content;opacity:1;padding-block:0.5rem;padding-block-end:1.5rem}
+.cds--accordion__item--active > .cds--accordion__heading > .cds--accordion__arrow{fill:var(--cds-icon-primary, #161616);transform:rotate(-90deg)}
+@starting-style{
+.cds--accordion__item--active > .cds--accordion__wrapper{padding:0;max-block-size:0;opacity:0}
+}
 .cds--btn{--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-xs)), var(--cds-layout-size-height, var(--cds-layout-size-height-lg)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-2xl)));--cds-layout-density-padding-inline-local:clamp(var(--cds-layout-density-padding-inline-min), var(--cds-layout-density-padding-inline, var(--cds-layout-density-padding-inline-normal)), var(--cds-layout-density-padding-inline-max));--temp-1lh:( var(--cds-body-compact-01-line-height, 1.28572) * 1em );--temp-padding-block-max:calc( (var(--cds-layout-size-height-lg) - var(--temp-1lh)) / 2 - 0.0625rem );box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
 .cds--btn *,.cds--btn *::before,.cds--btn *::after{box-sizing:inherit}
 .cds--btn{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);border-end-end-radius:var(--cds-button-radius-ee, var(--cds-button-radius, 0));border-end-start-radius:var(--cds-button-radius-es, var(--cds-button-radius, 0));border-start-end-radius:var(--cds-button-radius-se, var(--cds-button-radius, 0));border-start-start-radius:var(--cds-button-radius-ss, var(--cds-button-radius, 0));position:relative;display:inline-flex;flex-shrink:0;justify-content:space-between;margin:0;cursor:pointer;inline-size:-moz-max-content;inline-size:max-content;max-inline-size:20rem;min-block-size:var(--cds-layout-size-height-local);outline:none;padding-block:min((var(--cds-layout-size-height-local) - var(--temp-1lh)) / 2 - 0.0625rem, var(--temp-padding-block-max));padding-inline:calc(var(--cds-layout-density-padding-inline-local) - 0.0625rem) calc(var(--cds-layout-density-padding-inline-local) * 3 + 1rem - 0.0625rem);text-align:start;text-decoration:none;transition:background 70ms cubic-bezier(0, 0, 0.38, 0.9), box-shadow 70ms cubic-bezier(0, 0, 0.38, 0.9), border-color 70ms cubic-bezier(0, 0, 0.38, 0.9), outline 70ms cubic-bezier(0, 0, 0.38, 0.9);vertical-align:top}
@@ -65,6 +109,19 @@ em{font-style:italic}
 .cds--btn--secondary:active{background-color:var(--cds-button-secondary-active, #6f6f6f)}
 .cds--btn--secondary .cds--btn__icon,.cds--btn--secondary .cds--btn__icon path:not([data-icon-path]):not([fill=none]){fill:currentColor}
 .cds--btn--secondary:hover,.cds--btn--secondary:focus{color:var(--cds-text-on-color, #ffffff)}
+.cds--btn--tertiary{border-width:1px;border-style:solid;border-color:var(--cds-button-tertiary, #0f62fe);background-color:transparent;color:var(--cds-button-tertiary, #0f62fe)}
+@media (any-hover: hover){
+.cds--btn--tertiary:hover{background-color:var(--cds-button-tertiary-hover, #0050e6)}
+}
+.cds--btn--tertiary:focus{border-color:var(--cds-button-focus-color, var(--cds-focus, #0f62fe));box-shadow:inset 0 0 0 1px var(--cds-button-focus-color, var(--cds-focus, #0f62fe)), inset 0 0 0 2px var(--cds-background, #ffffff)}
+.cds--btn--tertiary:active{background-color:var(--cds-button-tertiary-active, #002d9c)}
+.cds--btn--tertiary .cds--btn__icon,.cds--btn--tertiary .cds--btn__icon path:not([data-icon-path]):not([fill=none]){fill:currentColor}
+@media (any-hover: hover){
+.cds--btn--tertiary:hover{color:var(--cds-text-inverse, #ffffff)}
+}
+.cds--btn--tertiary:focus{background-color:var(--cds-button-tertiary, #0f62fe);color:var(--cds-text-inverse, #ffffff)}
+.cds--btn--tertiary:active{border-color:transparent;background-color:var(--cds-button-tertiary-active, #002d9c);color:var(--cds-text-inverse, #ffffff)}
+.cds--btn--tertiary:disabled,.cds--btn--tertiary:hover:disabled,.cds--btn--tertiary:focus:disabled{background:transparent;color:var(--cds-text-disabled, rgba(22, 22, 22, 0.25));outline:none}
 .cds--btn--ghost{border-width:1px;border-style:solid;border-color:transparent;background-color:transparent;color:var(--cds-link-primary, #0f62fe)}
 @media (any-hover: hover){
 .cds--btn--ghost:hover{background-color:var(--cds-background-hover, rgba(141, 141, 141, 0.12))}
@@ -85,6 +142,7 @@ em{font-style:italic}
 .cds--btn--icon-only .cds--btn__icon{position:static}
 .cds--btn--icon-only.cds--btn--ghost:focus{box-shadow:inset 0 0 0 1px var(--cds-button-focus-color, var(--cds-focus, #0f62fe))}
 .cds--btn--icon-only.cds--btn--ghost .cds--btn__icon{margin:0}
+.cds--btn--sm:not(.cds--btn--icon-only) .cds--btn__icon{margin-block-start:0}
 .cds--btn path[data-icon-path=inner-path]{fill:none}
 .cds--btn--ghost.cds--btn--icon-only .cds--btn__icon path:not([data-icon-path]):not([fill=none]),.cds--btn--ghost.cds--btn--icon-only .cds--btn__icon{fill:var(--cds-icon-primary, #161616)}
 .cds--btn--ghost.cds--btn--icon-only[disabled] .cds--btn__icon path:not([data-icon-path]):not([fill=none]),.cds--btn--ghost.cds--btn--icon-only[disabled] .cds--btn__icon,.cds--btn.cds--btn--icon-only.cds--btn--ghost[disabled]:hover .cds--btn__icon{fill:var(--cds-icon-on-color-disabled, #8d8d8d)}
@@ -110,6 +168,7 @@ em{font-style:italic}
 .cds--breadcrumb-item .cds--link:visited:hover{color:var(--cds-link-primary-hover, #0043ce)}
 .cds--breadcrumb-item .cds--link:active,.cds--breadcrumb-item .cds--link:visited:active:hover{color:var(--cds-text-primary, #161616)}
 .cds--breadcrumb-item::after{color:var(--cds-text-primary, #161616);content:"/";margin-inline-start:0.5rem}
+.cds--breadcrumb--no-trailing-slash .cds--breadcrumb-item:last-child::after{content:""}
 .cds--breadcrumb-item:last-child,.cds--breadcrumb-item:last-child::after{margin-inline-end:0}
 .cds--breadcrumb .cds--link{white-space:nowrap}
 .cds--breadcrumb-item [aria-current=page]{color:var(--cds-text-primary, #161616);cursor:auto}
@@ -135,6 +194,8 @@ em{font-style:italic}
 .cds--link:visited:hover{color:var(--cds-link-hover-text-color, var(--cds-link-primary-hover, #0043ce))}
 .cds--link:active:not(.cds--link--disabled):visited:hover{color:var(--cds-link-text-color, var(--cds-link-primary, #0f62fe))}
 }
+.cds--fieldset{box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
+.cds--fieldset *,.cds--fieldset *::before,.cds--fieldset *::after{box-sizing:inherit}
 .cds--form-item{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);display:flex;flex:1 1 auto;flex-direction:column;align-items:flex-start}
 .cds--label html{font-size:100%}
 .cds--label body{font-weight:400;font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -319,7 +380,6 @@ fieldset[disabled] .cds--label,fieldset[disabled] .cds--form__helper-text{color:
 .cds--search-magnifier-icon *,.cds--search-magnifier-icon *::before,.cds--search-magnifier-icon *::after{box-sizing:inherit}
 .cds--search-magnifier-icon{position:absolute;z-index:2;block-size:1rem;fill:var(--cds-icon-secondary, #525252);inline-size:1rem;inset-block-start:50%;inset-inline-start:calc((var(--cds-layout-size-height-local) - 1rem) / 2);pointer-events:none;transform:translateY(-50%)}
 .cds--table-toolbar{--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-xs)), var(--cds-layout-size-height, var(--cds-layout-size-height-lg)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-lg)));--cds-layout-size-height-md:3rem}
-.cds--table-toolbar{--cds-layout-size-height-xl:3rem}
 .cds--table-toolbar{position:relative;z-index:1;display:flex;background-color:var(--cds-layer);block-size:var(--cds-layout-size-height-local);inline-size:100%;min-block-size:var(--cds-layout-size-height-local)}
 .cds--toolbar-content{display:flex;justify-content:flex-end;block-size:var(--cds-layout-size-height-local);inline-size:100%;transform:translate3d(0, 0, 0);transition:transform 110ms cubic-bezier(0.2, 0, 0.38, 0.9), clip-path 110ms cubic-bezier(0.2, 0, 0.38, 0.9)}
 .cds--toolbar-search-container-persistent{position:relative;inline-size:100%;opacity:1}
@@ -441,42 +501,6 @@ fieldset[disabled] .cds--label,fieldset[disabled] .cds--form__helper-text{color:
 @media screen and (-ms-high-contrast: active), (forced-colors: active){
 .cds--inline-notification{outline:1px solid transparent}
 }
-.cds--tabs,.cds--tab-content{--cds-layout-density-padding-inline-local:clamp(var(--cds-layout-density-padding-inline-min), var(--cds-layout-density-padding-inline, var(--cds-layout-density-padding-inline-normal)), var(--cds-layout-density-padding-inline-max))}
-.cds--tabs html{font-size:100%}
-.cds--tabs body{font-weight:400;font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.cds--tabs code{font-family:'IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace}
-.cds--tabs strong{font-weight:600}
-.cds--tabs{font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);--cds-layout-size-height-local:clamp(max(var(--cds-layout-size-height-min), var(--cds-layout-size-height-sm)), var(--cds-layout-size-height, var(--cds-layout-size-height-md)), min(var(--cds-layout-size-height-max), var(--cds-layout-size-height-lg)));position:relative;display:flex;block-size:auto;color:var(--cds-text-primary, #161616);inline-size:100%;max-block-size:var(--cds-layout-size-height-xl);min-block-size:var(--cds-layout-size-height-local);overflow-x:hidden}
-.cds--tabs .cds--tab--list{display:flex;inline-size:auto;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;will-change:scroll-position}
-.cds--tabs .cds--tab--list::-webkit-scrollbar{display:none}
-.cds--tabs .cds--tabs__nav-item-label-wrapper{display:flex}
-.cds--tabs:not(.cds--tabs--contained) .cds--tabs__nav-item-label-wrapper{position:relative;inset-block-start:0.0625rem}
-.cds--tabs .cds--tabs__nav-item html{font-size:100%}
-.cds--tabs .cds--tabs__nav-item body{font-weight:400;font-family:'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif;-moz-osx-font-smoothing:grayscale;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.cds--tabs .cds--tabs__nav-item code{font-family:'IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace}
-.cds--tabs .cds--tabs__nav-item strong{font-weight:600}
-.cds--tabs .cds--tabs__nav-item{position:relative;display:flex;flex:1 0 auto;padding:0;cursor:pointer;transition:background-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9)}
-.cds--tabs .cds--tabs__nav-item + .cds--tabs__nav-item{margin-inline-start:0.0625rem}
-.cds--tabs .cds--tabs__nav-item .cds--tabs__nav-link{transition:color 70ms cubic-bezier(0.2, 0, 0.38, 0.9), border-bottom-color 70ms cubic-bezier(0.2, 0, 0.38, 0.9), outline 70ms cubic-bezier(0.2, 0, 0.38, 0.9)}
-.cds--tabs .cds--tabs__nav-link{display:inline-block;padding:0;border:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:none;cursor:pointer;text-align:start;box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
-.cds--tabs .cds--tabs__nav-link *,.cds--tabs .cds--tabs__nav-link *::before,.cds--tabs .cds--tabs__nav-link *::after{box-sizing:inherit}
-.cds--tabs .cds--tabs__nav-link::-moz-focus-inner{border:0}
-.cds--tabs .cds--tabs__nav-link{outline:2px solid transparent;outline-offset:-2px;font-size:var(--cds-body-compact-01-font-size, 0.875rem);font-weight:var(--cds-body-compact-01-font-weight, 400);line-height:var(--cds-body-compact-01-line-height, 1.28572);letter-spacing:var(--cds-body-compact-01-letter-spacing, 0.16px);overflow:hidden;border-block-end:2px solid var(--cds-border-subtle);color:var(--cds-text-secondary, #525252);padding-inline:var(--cds-layout-density-padding-inline-local);text-align:start;text-decoration:none;text-overflow:ellipsis;transition:border 70ms cubic-bezier(0.2, 0, 0.38, 0.9), outline 70ms cubic-bezier(0.2, 0, 0.38, 0.9);white-space:nowrap}
-.cds--tabs .cds--tabs__nav-link:focus,.cds--tabs .cds--tabs__nav-link:active{outline:2px solid var(--cds-focus, #0f62fe);outline-offset:-2px}
-@media screen and (prefers-contrast){
-.cds--tabs .cds--tabs__nav-link:focus,.cds--tabs .cds--tabs__nav-link:active{outline-style:dotted}
-}
-.cds--tabs:not(.cds--tabs--contained) .cds--tabs__nav-item:not(.cds--tabs__nav-item--selected):not(.cds--tabs__nav-item--disabled):hover{border-block-end:2px solid var(--cds-border-strong);color:var(--cds-text-primary, #161616)}
-.cds--tabs .cds--tabs__nav-item--selected{border-block-end:2px solid var(--cds-border-interactive, #0f62fe);transition:color 70ms cubic-bezier(0.2, 0, 0.38, 0.9)}
-.cds--tabs .cds--tabs__nav-item--selected,.cds--tabs .cds--tabs__nav-item--selected:focus .cds--tabs__nav-link:focus,.cds--tabs .cds--tabs__nav-item--selected:active .cds--tabs__nav-link:active{font-size:var(--cds-heading-compact-01-font-size, 0.875rem);font-weight:var(--cds-heading-compact-01-font-weight, 600);line-height:var(--cds-heading-compact-01-line-height, 1.28572);letter-spacing:var(--cds-heading-compact-01-letter-spacing, 0.16px);color:var(--cds-text-primary, #161616)}
-.cds--tab-content{padding:var(--cds-layout-density-padding-inline-local)}
-.cds--tab-content:focus{outline:2px solid var(--cds-focus, #0f62fe);outline-offset:-2px}
-@media screen and (prefers-contrast){
-.cds--tab-content:focus{outline-style:dotted}
-}
-@media screen and (-ms-high-contrast: active), (forced-colors: active){
-.cds--tabs__nav-item--selected .cds--tabs__nav-link,.cds--tabs__nav-item--selected.cds--tabs__nav-link{background-color:SelectedItem}
-}
 .cds--content{padding:2rem;color:var(--cds-text-primary, #161616);will-change:margin-left}
 .cds--header ~ .cds--content,div:has(.cds--header) ~ .cds--content{margin-block-start:3rem}
 .cds--side-nav ~ .cds--content{margin-inline-start:3rem}
@@ -557,8 +581,6 @@ a.cds--header__name:focus{border-color:Highlight}
 }
 .cds--side-nav__divider{margin:0.5rem 1rem;background-color:var(--cds-border-subtle);block-size:1px;list-style-type:none}
 .cds--side-nav__divider hr{border:none}
-.cds--side-nav__link--current{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2))}
-.cds--side-nav__link--current > span{color:var(--cds-text-primary, #161616);font-weight:600}
 .cds--side-nav__link{display:inline-block;padding:0;border:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:none;cursor:pointer;text-align:start;inline-size:100%;box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
 .cds--side-nav__link *,.cds--side-nav__link *::before,.cds--side-nav__link *::after{box-sizing:inherit}
 .cds--side-nav__link::-moz-focus-inner{border:0}
@@ -568,9 +590,9 @@ a.cds--header__name:focus{border-color:Highlight}
 @media screen and (prefers-contrast){
 .cds--side-nav__link:focus{outline-style:dotted}
 }
-.cds--side-nav__link[aria-current=page],.cds--side-nav__link--current{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2));font-weight:600}
-.cds--side-nav__link[aria-current=page] .cds--side-nav__link-text,.cds--side-nav__link--current .cds--side-nav__link-text{color:var(--cds-text-primary, #161616)}
-.cds--side-nav__link[aria-current=page]::before,.cds--side-nav__link--current::before{position:absolute;background-color:var(--cds-border-interactive, #0f62fe);content:"";inline-size:3px;inset-block:0;inset-inline-start:0}
+.cds--side-nav__link[aria-current=page]{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2));font-weight:600}
+.cds--side-nav__link[aria-current=page] .cds--side-nav__link-text{color:var(--cds-text-primary, #161616)}
+.cds--side-nav__link[aria-current=page]::before{position:absolute;background-color:var(--cds-border-interactive, #0f62fe);content:"";inline-size:3px;inset-block:0;inset-inline-start:0}
 .cds--side-nav__icon{display:flex;flex:0 0 1rem;align-items:center;justify-content:center}
 .cds--side-nav__icon:not(.cds--side-nav__submenu-chevron){margin-inline-end:1.5rem}
 .cds--side-nav__icon > svg{block-size:1rem;fill:var(--cds-icon-secondary, #525252);inline-size:1rem}
@@ -654,8 +676,6 @@ a.cds--header__name:focus{border-color:Highlight}
 }
 .cds--side-nav__divider{margin:0.5rem 1rem;background-color:var(--cds-border-subtle);block-size:1px;list-style-type:none}
 .cds--side-nav__divider hr{border:none}
-.cds--side-nav__link--current{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2))}
-.cds--side-nav__link--current > span{color:var(--cds-text-primary, #161616);font-weight:600}
 .cds--side-nav__link{display:inline-block;padding:0;border:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;background:none;cursor:pointer;text-align:start;inline-size:100%;box-sizing:border-box;padding:0;border:0;margin:0;font-family:inherit;font-size:100%;vertical-align:baseline}
 .cds--side-nav__link *,.cds--side-nav__link *::before,.cds--side-nav__link *::after{box-sizing:inherit}
 .cds--side-nav__link::-moz-focus-inner{border:0}
@@ -665,9 +685,9 @@ a.cds--header__name:focus{border-color:Highlight}
 @media screen and (prefers-contrast){
 .cds--side-nav__link:focus{outline-style:dotted}
 }
-.cds--side-nav__link[aria-current=page],.cds--side-nav__link--current{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2));font-weight:600}
-.cds--side-nav__link[aria-current=page] .cds--side-nav__link-text,.cds--side-nav__link--current .cds--side-nav__link-text{color:var(--cds-text-primary, #161616)}
-.cds--side-nav__link[aria-current=page]::before,.cds--side-nav__link--current::before{position:absolute;background-color:var(--cds-border-interactive, #0f62fe);content:"";inline-size:3px;inset-block:0;inset-inline-start:0}
+.cds--side-nav__link[aria-current=page]{background-color:var(--cds-background-selected, rgba(141, 141, 141, 0.2));font-weight:600}
+.cds--side-nav__link[aria-current=page] .cds--side-nav__link-text{color:var(--cds-text-primary, #161616)}
+.cds--side-nav__link[aria-current=page]::before{position:absolute;background-color:var(--cds-border-interactive, #0f62fe);content:"";inline-size:3px;inset-block:0;inset-inline-start:0}
 .cds--side-nav__icon{display:flex;flex:0 0 1rem;align-items:center;justify-content:center}
 .cds--side-nav__icon:not(.cds--side-nav__submenu-chevron){margin-inline-end:1.5rem}
 .cds--side-nav__icon > svg{block-size:1rem;fill:var(--cds-icon-secondary, #525252);inline-size:1rem}
@@ -696,13 +716,14 @@ h1,h2,h3,h4,h5,h6{font-feature-settings:"liga" 1, "palt" 1;text-wrap:balance}
 }
 @media print{
 html{print-color-adjust:exact}
+.cds--accordion__wrapper{display:block;max-block-size:none;opacity:1;visibility:visible}
 .cds--data-table tr{break-inside:avoid}
 }
 .cds--data-table tbody th{background-color:inherit;font-weight:inherit}
 .cj-body--mockup .cds--side-nav ~ .cds--content,.cj-body--mockup .cds--side-nav.cds--side-nav--expanded ~ .cds--content{min-width:0;margin-inline-start:0;padding:var(--cds-spacing-06) var(--cds-spacing-05) var(--cds-spacing-10)}
 .cj-page{display:grid;max-width:82rem;gap:var(--cds-spacing-07)}
 .cj-page > *{min-width:0}
-.cj-page > .cds--tab-content{padding-inline:0}
+.cj-page[hidden]{display:none}
 .cj-page__header{display:grid;gap:var(--cds-spacing-04)}
 .cj-page__header h1{font-size:var(--cds-heading-04-font-size);font-weight:var(--cds-heading-04-font-weight);line-height:var(--cds-heading-04-line-height)}
 .cj-page__description{max-width:40rem;color:var(--cds-text-secondary);font-size:var(--cds-body-01-font-size);letter-spacing:var(--cds-body-01-letter-spacing);line-height:var(--cds-body-01-line-height)}
@@ -713,6 +734,9 @@ html{print-color-adjust:exact}
 .cj-detail{display:grid;gap:var(--cds-spacing-05)}
 .cj-body--mockup .cds--toolbar-content{min-width:0}
 .cj-body--mockup .cds--toolbar-content .cds--search{min-width:0}
+.cj-detail--narrow{max-width:40rem}
+.cj-actions{display:flex;flex-wrap:wrap;gap:var(--cds-spacing-03)}
+.cj-empty{padding:var(--cds-spacing-07) var(--cds-spacing-05);background-color:var(--cds-layer);color:var(--cds-text-secondary)}
 .cj-body--mockup .cds--tag{white-space:nowrap}
 @media (min-width: 48.0625rem){
 .cj-form__row--2{grid-template-columns:repeat(2, minmax(0, 1fr))}
@@ -720,50 +744,37 @@ html{print-color-adjust:exact}
 @media (min-width: 66rem){
 .cj-body--mockup .cds--side-nav ~ .cds--content,.cj-body--mockup .cds--side-nav.cds--side-nav--expanded ~ .cds--content{margin-inline-start:16rem;padding:var(--cds-spacing-07) var(--cds-spacing-07) var(--cds-spacing-10)}
 }
+[data-screen] h1[tabindex="-1"]:focus{outline:none}
 </style>
 </head>
 <body class="cj-body cj-body--mockup">
 <header class="cds--header" aria-label="申請管理">
   <a href="#main-content" class="cds--skip-to-content">本文へ移動</a>
   <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M2 14.8H18V16H2z"/><path d="M2 11.2H18V12.399999999999999H2z"/><path d="M2 7.6H18V8.799999999999999H2z"/><path d="M2 4H18V5.2H2z"/></svg></button>
-  <a href="#" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
+  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
   <div class="cds--header__global">
-    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M28.7071,19.293,26,16.5859V13a10.0136,10.0136,0,0,0-9-9.9492V1H15V3.0508A10.0136,10.0136,0,0,0,6,13v3.5859L3.2929,19.293A1,1,0,0,0,3,20v3a1,1,0,0,0,1,1h7v.7768a5.152,5.152,0,0,0,4.5,5.1987A5.0057,5.0057,0,0,0,21,25V24h7a1,1,0,0,0,1-1V20A1,1,0,0,0,28.7071,19.293ZM19,25a3,3,0,0,1-6,0V24h6Zm8-3H5V20.4141L7.707,17.707A1,1,0,0,0,8,17V13a8,8,0,0,1,16,0v4a1,1,0,0,0,.293.707L27,20.4141Z"/></svg></button>
-    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="利用者の設定"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16,8a5,5,0,1,0,5,5A5,5,0,0,0,16,8Zm0,8a3,3,0,1,1,3-3A3.0034,3.0034,0,0,1,16,16Z"/><path d="M16,2A14,14,0,1,0,30,16,14.0158,14.0158,0,0,0,16,2ZM10,26.3765V25a3.0033,3.0033,0,0,1,3-3h6a3.0033,3.0033,0,0,1,3,3v1.3765a11.8989,11.8989,0,0,1-12,0Zm13.9925-1.4507A5.0016,5.0016,0,0,0,19,20H13a5.0016,5.0016,0,0,0-4.9925,4.9258,12,12,0,1,1,15.985,0Z"/></svg></button>
+    <a href="#screen-approvals" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ（承認待ちの申請）"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M28.7071,19.293,26,16.5859V13a10.0136,10.0136,0,0,0-9-9.9492V1H15V3.0508A10.0136,10.0136,0,0,0,6,13v3.5859L3.2929,19.293A1,1,0,0,0,3,20v3a1,1,0,0,0,1,1h7v.7768a5.152,5.152,0,0,0,4.5,5.1987A5.0057,5.0057,0,0,0,21,25V24h7a1,1,0,0,0,1-1V20A1,1,0,0,0,28.7071,19.293ZM19,25a3,3,0,0,1-6,0V24h6Zm8-3H5V20.4141L7.707,17.707A1,1,0,0,0,8,17V13a8,8,0,0,1,16,0v4a1,1,0,0,0,.293.707L27,20.4141Z"/></svg></a>
+    <a href="#screen-settings" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="利用者の設定"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16,8a5,5,0,1,0,5,5A5,5,0,0,0,16,8Zm0,8a3,3,0,1,1,3-3A3.0034,3.0034,0,0,1,16,16Z"/><path d="M16,2A14,14,0,1,0,30,16,14.0158,14.0158,0,0,0,16,2ZM10,26.3765V25a3.0033,3.0033,0,0,1,3-3h6a3.0033,3.0033,0,0,1,3,3v1.3765a11.8989,11.8989,0,0,1-12,0Zm13.9925-1.4507A5.0016,5.0016,0,0,0,19,20H13a5.0016,5.0016,0,0,0-4.9925,4.9258,12,12,0,1,1,15.985,0Z"/></svg></a>
   </div>
 </header>
 <div class="cds--side-nav__overlay"></div>
 <nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="メインメニュー">
   <ul class="cds--side-nav__items">
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link cds--side-nav__link--current" aria-current="page"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3 z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 20.18 10.41 16.59 9 18 14 23 23 14 21.59 12.58 14 20.18z"/><path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z"/></svg></div><span class="cds--side-nav__link-text">承認待ち</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M10 18H18V20H10z"/><path d="M10 13H22V15H10z"/><path d="M10 23H15V25H10z"/><path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z"/></svg></div><span class="cds--side-nav__link-text">集計レポート</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3 z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M14 20.18 10.41 16.59 9 18 14 23 23 14 21.59 12.58 14 20.18z"/><path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z"/></svg></div><span class="cds--side-nav__link-text">承認待ち</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-reports" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M10 18H18V20H10z"/><path d="M10 13H22V15H10z"/><path d="M10 23H15V25H10z"/><path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z"/></svg></div><span class="cds--side-nav__link-text">集計レポート</span></a></li>
     <li class="cds--side-nav__divider"><hr /></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M13.5,8.4c0-0.1,0-0.3,0-0.4c0-0.1,0-0.3,0-0.4l1-0.8c0.4-0.3,0.4-0.9,0.2-1.3l-1.2-2C13.3,3.2,13,3,12.6,3 c-0.1,0-0.2,0-0.3,0.1l-1.2,0.4c-0.2-0.1-0.4-0.3-0.7-0.4l-0.3-1.3C10.1,1.3,9.7,1,9.2,1H6.8c-0.5,0-0.9,0.3-1,0.8L5.6,3.1 C5.3,3.2,5.1,3.3,4.9,3.4L3.7,3C3.6,3,3.5,3,3.4,3C3,3,2.7,3.2,2.5,3.5l-1.2,2C1.1,5.9,1.2,6.4,1.6,6.8l0.9,0.9c0,0.1,0,0.3,0,0.4 c0,0.1,0,0.3,0,0.4L1.6,9.2c-0.4,0.3-0.5,0.9-0.2,1.3l1.2,2C2.7,12.8,3,13,3.4,13c0.1,0,0.2,0,0.3-0.1l1.2-0.4 c0.2,0.1,0.4,0.3,0.7,0.4l0.3,1.3c0.1,0.5,0.5,0.8,1,0.8h2.4c0.5,0,0.9-0.3,1-0.8l0.3-1.3c0.2-0.1,0.4-0.2,0.7-0.4l1.2,0.4 c0.1,0,0.2,0.1,0.3,0.1c0.4,0,0.7-0.2,0.9-0.5l1.1-2c0.2-0.4,0.2-0.9-0.2-1.3L13.5,8.4z M12.6,12l-1.7-0.6c-0.4,0.3-0.9,0.6-1.4,0.8 L9.2,14H6.8l-0.4-1.8c-0.5-0.2-0.9-0.5-1.4-0.8L3.4,12l-1.2-2l1.4-1.2c-0.1-0.5-0.1-1.1,0-1.6L2.2,6l1.2-2l1.7,0.6 C5.5,4.2,6,4,6.5,3.8L6.8,2h2.4l0.4,1.8c0.5,0.2,0.9,0.5,1.4,0.8L12.6,4l1.2,2l-1.4,1.2c0.1,0.5,0.1,1.1,0,1.6l1.4,1.2L12.6,12z"/><path d="M8,11c-1.7,0-3-1.3-3-3s1.3-3,3-3s3,1.3,3,3C11,9.6,9.7,11,8,11C8,11,8,11,8,11z M8,6C6.9,6,6,6.8,6,7.9C6,7.9,6,8,6,8 c0,1.1,0.8,2,1.9,2c0,0,0.1,0,0.1,0c1.1,0,2-0.8,2-1.9c0,0,0-0.1,0-0.1C10,6.9,9.2,6,8,6C8.1,6,8,6,8,6z"/></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M8,14c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S11.3,14,8,14z"/><circle cx="8" cy="11.8" r=".8"/><path d="M8.5,4H7.8C6.5,4,5.5,5,5.5,6.2c0,0,0,0,0,0v0.2h1V6.2C6.5,5.6,7.1,5,7.8,5h0.8c0.7,0,1.2,0.6,1.2,1.2S9.2,7.5,8.5,7.5h-1 v2.2h1V8.5c1.2,0,2.2-1,2.2-2.2S9.7,4,8.5,4z"/></svg></div><span class="cds--side-nav__link-text">使い方</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-settings" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M13.5,8.4c0-0.1,0-0.3,0-0.4c0-0.1,0-0.3,0-0.4l1-0.8c0.4-0.3,0.4-0.9,0.2-1.3l-1.2-2C13.3,3.2,13,3,12.6,3 c-0.1,0-0.2,0-0.3,0.1l-1.2,0.4c-0.2-0.1-0.4-0.3-0.7-0.4l-0.3-1.3C10.1,1.3,9.7,1,9.2,1H6.8c-0.5,0-0.9,0.3-1,0.8L5.6,3.1 C5.3,3.2,5.1,3.3,4.9,3.4L3.7,3C3.6,3,3.5,3,3.4,3C3,3,2.7,3.2,2.5,3.5l-1.2,2C1.1,5.9,1.2,6.4,1.6,6.8l0.9,0.9c0,0.1,0,0.3,0,0.4 c0,0.1,0,0.3,0,0.4L1.6,9.2c-0.4,0.3-0.5,0.9-0.2,1.3l1.2,2C2.7,12.8,3,13,3.4,13c0.1,0,0.2,0,0.3-0.1l1.2-0.4 c0.2,0.1,0.4,0.3,0.7,0.4l0.3,1.3c0.1,0.5,0.5,0.8,1,0.8h2.4c0.5,0,0.9-0.3,1-0.8l0.3-1.3c0.2-0.1,0.4-0.2,0.7-0.4l1.2,0.4 c0.1,0,0.2,0.1,0.3,0.1c0.4,0,0.7-0.2,0.9-0.5l1.1-2c0.2-0.4,0.2-0.9-0.2-1.3L13.5,8.4z M12.6,12l-1.7-0.6c-0.4,0.3-0.9,0.6-1.4,0.8 L9.2,14H6.8l-0.4-1.8c-0.5-0.2-0.9-0.5-1.4-0.8L3.4,12l-1.2-2l1.4-1.2c-0.1-0.5-0.1-1.1,0-1.6L2.2,6l1.2-2l1.7,0.6 C5.5,4.2,6,4,6.5,3.8L6.8,2h2.4l0.4,1.8c0.5,0.2,0.9,0.5,1.4,0.8L12.6,4l1.2,2l-1.4,1.2c0.1,0.5,0.1,1.1,0,1.6l1.4,1.2L12.6,12z"/><path d="M8,11c-1.7,0-3-1.3-3-3s1.3-3,3-3s3,1.3,3,3C11,9.6,9.7,11,8,11C8,11,8,11,8,11z M8,6C6.9,6,6,6.8,6,7.9C6,7.9,6,8,6,8 c0,1.1,0.8,2,1.9,2c0,0,0.1,0,0.1,0c1.1,0,2-0.8,2-1.9c0,0,0-0.1,0-0.1C10,6.9,9.2,6,8,6C8.1,6,8,6,8,6z"/></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-help" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.1,1,1,4.1,1,8s3.1,7,7,7s7-3.1,7-7S11.9,1,8,1z M8,14c-3.3,0-6-2.7-6-6s2.7-6,6-6s6,2.7,6,6S11.3,14,8,14z"/><circle cx="8" cy="11.8" r=".8"/><path d="M8.5,4H7.8C6.5,4,5.5,5,5.5,6.2c0,0,0,0,0,0v0.2h1V6.2C6.5,5.6,7.1,5,7.8,5h0.8c0.7,0,1.2,0.6,1.2,1.2S9.2,7.5,8.5,7.5h-1 v2.2h1V8.5c1.2,0,2.2-1,2.2-2.2S9.7,4,8.5,4z"/></svg></div><span class="cds--side-nav__link-text">使い方</span></a></li>
   </ul>
 </nav>
 <main id="main-content" class="cds--content">
-  <div class="cj-page">
+  <div class="cj-page" id="screen-requests" data-screen="screen-requests">
     <div class="cj-page__header">
-      <nav aria-label="パンくずリスト">
-        <ol class="cds--breadcrumb">
-          <li class="cds--breadcrumb-item"><a class="cds--link" href="#">ホーム</a></li>
-          <li class="cds--breadcrumb-item"><a class="cds--link" href="#">総務部の窓口</a></li>
-        </ol>
-      </nav>
-      <h1>経費・稟議の申請</h1>
+      <h1>申請一覧</h1>
       <p class="cj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
     </div>
-
-    <div class="cds--tabs">
-      <div role="tablist" class="cds--tab--list" aria-label="表示の切り替え">
-        <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true" tabindex="0" class="cds--tabs__nav-item cds--tabs__nav-link cds--tabs__nav-item--selected"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">申請一覧</span></div></button>
-        <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" tabindex="-1" class="cds--tabs__nav-item cds--tabs__nav-link"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">新規申請</span></div></button>
-      </div>
-    </div>
-
-    <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="cds--tab-content cj-detail">
+    <div class="cj-detail">
       <div id="notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
         <div class="cds--inline-notification__details">
           <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="cds--inline-notification__icon" xmlns="http://www.w3.org/2000/svg"><path d="M10,1c-4.9,0-9,4.1-9,9s4.1,9,9,9s9-4,9-9S15,1,10,1z M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z"/><path fill="none" d="M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z" data-icon-path="inner-path" opacity="0"/></svg>
@@ -788,7 +799,7 @@ html{print-color-adjust:exact}
               <label for="search" class="cds--label">申請を絞り込む</label>
               <input autocomplete="off" class="cds--search-input" id="search" placeholder="件名や申請者で絞り込み" type="search" />
             </div>
-            <button type="button" class="cds--btn cds--btn--primary" id="to-new">新規申請<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M17 15 17 8 15 8 15 15 8 15 8 17 15 17 15 24 17 24 17 17 24 17 24 15z"/></svg></button>
+            <a href="#screen-new" class="cds--btn cds--btn--primary">新規申請<svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 32 32" aria-hidden="true" class="cds--btn__icon" xmlns="http://www.w3.org/2000/svg"><path d="M17 15 17 8 15 8 15 15 8 15 8 17 15 17 15 24 17 24 17 17 24 17 24 15z"/></svg></a>
           </div>
         </section>
         <div class="cds--data-table-content" role="region" aria-label="今月の申請" tabindex="0"><table class="cds--data-table--lg cds--data-table" data-stack>
@@ -807,76 +818,229 @@ html{print-color-adjust:exact}
         </table></div>
       </section>
     </div>
+  </div>
 
-    <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="cds--tab-content" hidden>
-      <form class="cj-form" id="form" novalidate>
-        <h2>新規申請</h2>
-        <div class="cj-form__row cj-form__row--2">
-          <div class="cds--form-item">
-            <div class="cds--select">
-              <label for="kind" class="cds--label">種別</label>
-              <div class="cds--select-input__wrapper">
-                <select id="kind" class="cds--select-input">
-                  <option class="cds--select-option" value="経費精算">経費精算</option>
-                  <option class="cds--select-option" value="出張">出張</option>
-                  <option class="cds--select-option" value="備品購入">備品購入</option>
-                  <option class="cds--select-option" value="稟議">稟議</option>
-                </select>
-                <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--select__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M8 11 3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z"/></svg>
-              </div>
+  <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden>
+    <div class="cj-page__header">
+      <nav aria-label="パンくずリスト">
+        <ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash">
+          <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">申請一覧</a></li>
+        </ol>
+      </nav>
+      <h1>新規申請</h1>
+      <p class="cj-page__description">申請すると、承認者に届きます。あとで続きを書くときは、下書きとして保存してください。</p>
+    </div>
+    <form class="cj-form" id="form" novalidate>
+      <div class="cj-form__row cj-form__row--2">
+        <div class="cds--form-item">
+          <div class="cds--select">
+            <label for="kind" class="cds--label">種別</label>
+            <div class="cds--select-input__wrapper">
+              <select id="kind" class="cds--select-input">
+                <option class="cds--select-option" value="経費精算">経費精算</option>
+                <option class="cds--select-option" value="出張">出張</option>
+                <option class="cds--select-option" value="備品購入">備品購入</option>
+                <option class="cds--select-option" value="稟議">稟議</option>
+              </select>
+              <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--select__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M8 11 3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z"/></svg>
             </div>
-          </div>
-          <div class="cds--form-item">
-            <div class="cds--date-picker cds--date-picker--simple">
-              <div class="cds--date-picker-container">
-                <label for="date" class="cds--label">利用日</label>
-                <div class="cds--date-picker-input__wrapper"><span><input id="date" placeholder="yyyy/mm/dd" type="text" class="cds--date-picker__input cds--date-picker__input--md" /></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cds--form-item cds--text-input-wrapper">
-          <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
-          <div class="cds--text-input__field-outer-wrapper">
-            <div class="cds--text-input__field-wrapper" id="subject-wrapper">
-              <input id="subject" type="text" class="cds--text-input" placeholder="例：名古屋出張の交通費" aria-describedby="subject-helper" />
-              <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--text-input__invalid-icon" hidden xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z"/><path d="M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z" data-icon-path="inner-path" opacity="0"/></svg>
-            </div>
-            <div class="cds--form-requirement" id="subject-error" hidden>件名を入力してください</div>
-            <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
-          </div>
-        </div>
-        <div class="cds--form-item cds--text-input-wrapper">
-          <div class="cds--text-input__label-wrapper"><label for="amount" class="cds--label">金額（円・必須）</label></div>
-          <div class="cds--text-input__field-outer-wrapper">
-            <div class="cds--text-input__field-wrapper" id="amount-wrapper">
-              <input id="amount" type="text" inputmode="numeric" class="cds--text-input" placeholder="例：12800" />
-              <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--text-input__invalid-icon" hidden xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z"/><path d="M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z" data-icon-path="inner-path" opacity="0"/></svg>
-            </div>
-            <div class="cds--form-requirement" id="amount-error" hidden>金額を半角数字で入力してください</div>
           </div>
         </div>
         <div class="cds--form-item">
-          <fieldset class="cds--radio-button-group cds--radio-button-group--label-right">
-            <legend class="cds--label">支払い方法</legend>
-            <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-self" name="pay" value="立替" checked /><label for="pay-self" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">立替</span></label></div>
-            <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-card" name="pay" value="法人カード" /><label for="pay-card" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">法人カード</span></label></div>
-          </fieldset>
+          <div class="cds--date-picker cds--date-picker--simple">
+            <div class="cds--date-picker-container">
+              <label for="date" class="cds--label">利用日</label>
+              <div class="cds--date-picker-input__wrapper"><span><input id="date" placeholder="yyyy/mm/dd" type="text" class="cds--date-picker__input cds--date-picker__input--md" /></span></div>
+            </div>
+          </div>
         </div>
-        <div class="cds--form-item">
-          <div class="cds--text-area__label-wrapper"><label for="memo" class="cds--label">備考</label></div>
-          <div class="cds--text-area__wrapper"><textarea id="memo" class="cds--text-area" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="subject-wrapper">
+            <input id="subject" type="text" class="cds--text-input" placeholder="例：名古屋出張の交通費" aria-describedby="subject-helper" />
+            <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--text-input__invalid-icon" hidden xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z"/><path d="M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z" data-icon-path="inner-path" opacity="0"/></svg>
+          </div>
+          <div class="cds--form-requirement" id="subject-error" hidden>件名を入力してください</div>
+          <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
+        </div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="amount" class="cds--label">金額（円・必須）</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="amount-wrapper">
+            <input id="amount" type="text" inputmode="numeric" class="cds--text-input" placeholder="例：12800" />
+            <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--text-input__invalid-icon" hidden xmlns="http://www.w3.org/2000/svg"><path d="M8,1C4.2,1,1,4.2,1,8s3.2,7,7,7s7-3.1,7-7S11.9,1,8,1z M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2 c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z"/><path d="M7.5,4h1v5h-1C7.5,9,7.5,4,7.5,4z M8,12.2c-0.4,0-0.8-0.4-0.8-0.8s0.3-0.8,0.8-0.8 c0.4,0,0.8,0.4,0.8,0.8S8.4,12.2,8,12.2z" data-icon-path="inner-path" opacity="0"/></svg>
+          </div>
+          <div class="cds--form-requirement" id="amount-error" hidden>金額を半角数字で入力してください</div>
+        </div>
+      </div>
+      <div class="cds--form-item">
+        <fieldset class="cds--radio-button-group cds--radio-button-group--label-right">
+          <legend class="cds--label">支払い方法</legend>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-self" name="pay" value="立替" checked /><label for="pay-self" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">立替</span></label></div>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-card" name="pay" value="法人カード" /><label for="pay-card" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">法人カード</span></label></div>
+        </fieldset>
+      </div>
+      <div class="cds--form-item">
+        <div class="cds--text-area__label-wrapper"><label for="memo" class="cds--label">備考</label></div>
+        <div class="cds--text-area__wrapper"><textarea id="memo" class="cds--text-area" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></div>
+      </div>
+      <div class="cds--form-item cds--checkbox-wrapper">
+        <input type="checkbox" class="cds--checkbox" id="receipt" />
+        <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付しました</div></label>
+      </div>
+      <div class="cds--btn-set">
+        <a href="#screen-requests" class="cds--btn cds--btn--ghost">キャンセル</a>
+        <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">下書き保存</button>
+        <button type="submit" class="cds--btn cds--btn--primary">申請する</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-approvals" data-screen="screen-approvals" hidden>
+    <div class="cj-page__header">
+      <h1>承認待ち</h1>
+      <p class="cj-page__description">承認待ちの申請です。内容を確かめて、承認か差し戻しを選んでください。</p>
+    </div>
+    <div class="cj-detail">
+      <div id="approve-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+        <div class="cds--inline-notification__details">
+          <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="cds--inline-notification__icon" xmlns="http://www.w3.org/2000/svg"><path d="M10,1c-4.9,0-9,4.1-9,9s4.1,9,9,9s9-4,9-9S15,1,10,1z M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z"/><path fill="none" d="M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z" data-icon-path="inner-path" opacity="0"/></svg>
+          <div class="cds--inline-notification__text-wrapper">
+            <div class="cds--inline-notification__title" id="approve-notice-title">承認しました</div>
+            <div class="cds--inline-notification__subtitle" id="approve-notice-text"></div>
+          </div>
+        </div>
+      </div>
+      <section class="cds--data-table-container" aria-labelledby="approve-title">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="approve-title">承認待ちの申請</h2>
+            <p class="cds--data-table-header__description" id="approve-count">3件</p>
+          </div>
+        </div>
+        <div class="cds--data-table-content" role="region" aria-label="承認待ちの申請" tabindex="0"><table class="cds--data-table--lg cds--data-table" data-stack>
+          <thead>
+            <tr><th scope="col"><div class="cds--table-header-label">申請番号</div></th><th scope="col"><div class="cds--table-header-label">件名</div></th><th scope="col"><div class="cds--table-header-label">申請者</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">金額</div></th><th scope="col"><div class="cds--table-header-label">申請日</div></th><th scope="col"><div class="cds--table-header-label">操作</div></th></tr>
+          </thead>
+          <tbody id="approve-rows">
+            <tr data-id="A-1023"><td data-label="申請番号">A-1023</td><td data-label="件名">大阪出張の交通費</td><td data-label="申請者">佐藤 健</td><td class="cj-num" data-label="金額">38,420円</td><td data-label="申請日">12月9日</td><td data-label="操作"><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1020"><td data-label="申請番号">A-1020</td><td data-label="件名">業務委託契約の締結</td><td data-label="申請者">伊藤 直子</td><td class="cj-num" data-label="金額">1,200,000円</td><td data-label="申請日">12月4日</td><td data-label="操作"><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1016"><td data-label="申請番号">A-1016</td><td data-label="件名">新入社員用ノートPCの購入</td><td data-label="申請者">小林 優</td><td class="cj-num" data-label="金額">264,000円</td><td data-label="申請日">11月27日</td><td data-label="操作"><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+          </tbody>
+        </table></div>
+        <p class="cj-empty" id="approve-empty" hidden>承認を待っている申請はありません。</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-reports" data-screen="screen-reports" hidden>
+    <div class="cj-page__header">
+      <h1>集計レポート</h1>
+      <p class="cj-page__description">今月の申請を、種別ごと・状況ごとに集計しています。下書きは含みません。</p>
+    </div>
+    <div class="cj-detail cj-detail--narrow">
+      <section class="cds--data-table-container" aria-labelledby="report-kind">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-kind">種別ごと</h2>
+          </div>
+        </div>
+        <div class="cds--data-table-content" role="region" aria-label="種別ごと" tabindex="0"><table class="cds--data-table--lg cds--data-table" data-stack>
+          <thead><tr><th scope="col"><div class="cds--table-header-label">種別</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">件数</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">金額</div></th></tr></thead>
+          <tbody id="report-kind-rows">
+            <tr><td data-label="種別">経費精算</td><td class="cj-num" data-label="件数">2件</td><td class="cj-num" data-label="金額">24,870円</td></tr>
+            <tr><td data-label="種別">出張</td><td class="cj-num" data-label="件数">1件</td><td class="cj-num" data-label="金額">38,420円</td></tr>
+            <tr><td data-label="種別">備品購入</td><td class="cj-num" data-label="件数">1件</td><td class="cj-num" data-label="金額">54,780円</td></tr>
+            <tr><td data-label="種別">稟議</td><td class="cj-num" data-label="件数">2件</td><td class="cj-num" data-label="金額">1,530,000円</td></tr>
+            <tr><td data-label="種別">合計</td><td class="cj-num" data-label="件数">6件</td><td class="cj-num" data-label="金額">1,648,070円</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section class="cds--data-table-container" aria-labelledby="report-state">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-state">状況ごと</h2>
+          </div>
+        </div>
+        <div class="cds--data-table-content" role="region" aria-label="状況ごと" tabindex="0"><table class="cds--data-table--lg cds--data-table" data-stack>
+          <thead><tr><th scope="col"><div class="cds--table-header-label">状況</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">件数</div></th><th class="cj-num" scope="col"><div class="cds--table-header-label">金額</div></th></tr></thead>
+          <tbody id="report-state-rows">
+            <tr><td data-label="状況">審査中</td><td class="cj-num" data-label="件数">2件</td><td class="cj-num" data-label="金額">1,238,420円</td></tr>
+            <tr><td data-label="状況">承認済み</td><td class="cj-num" data-label="件数">3件</td><td class="cj-num" data-label="金額">391,050円</td></tr>
+            <tr><td data-label="状況">差し戻し</td><td class="cj-num" data-label="件数">1件</td><td class="cj-num" data-label="金額">18,600円</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-settings" data-screen="screen-settings" hidden>
+    <div class="cj-page__header">
+      <h1>設定</h1>
+      <p class="cj-page__description">お知らせの受け取り方と、申請するときの承認者を設定します。</p>
+    </div>
+    <div id="settings-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+      <div class="cds--inline-notification__details">
+        <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" class="cds--inline-notification__icon" xmlns="http://www.w3.org/2000/svg"><path d="M10,1c-4.9,0-9,4.1-9,9s4.1,9,9,9s9-4,9-9S15,1,10,1z M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z"/><path fill="none" d="M8.7,13.5l-3.2-3.2l1-1l2.2,2.2l4.8-4.8l1,1L8.7,13.5z" data-icon-path="inner-path" opacity="0"/></svg>
+        <div class="cds--inline-notification__text-wrapper">
+          <div class="cds--inline-notification__title" id="settings-notice-title">設定を保存しました</div>
+          <div class="cds--inline-notification__subtitle" id="settings-notice-text"></div>
+        </div>
+      </div>
+    </div>
+    <form class="cj-form" id="settings-form" novalidate>
+      <fieldset class="cds--fieldset">
+        <legend class="cds--label">お知らせ</legend>
+        <div class="cds--form-item cds--checkbox-wrapper">
+          <input type="checkbox" class="cds--checkbox" id="mail-result" checked />
+          <label for="mail-result" class="cds--checkbox-label"><div class="cds--checkbox-label-text">申請の結果をメールで受け取る</div></label>
         </div>
         <div class="cds--form-item cds--checkbox-wrapper">
-          <input type="checkbox" class="cds--checkbox" id="receipt" />
-          <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付しました</div></label>
+          <input type="checkbox" class="cds--checkbox" id="mail-daily" />
+          <label for="mail-daily" class="cds--checkbox-label"><div class="cds--checkbox-label-text">承認待ちの申請の一覧を、毎朝 9時にメールで受け取る</div></label>
         </div>
-        <div class="cds--btn-set">
-          <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">下書き保存</button>
-          <button type="submit" class="cds--btn cds--btn--primary">申請する</button>
+      </fieldset>
+      <div class="cds--form-item">
+        <div class="cds--select">
+          <label for="approver" class="cds--label">いつもの承認者</label>
+          <div class="cds--select-input__wrapper">
+            <select id="approver" class="cds--select-input" aria-describedby="approver-helper">
+              <option class="cds--select-option" value="木村 誠">木村 誠（営業部長）</option>
+              <option class="cds--select-option" value="松本 恵">松本 恵（営業課長）</option>
+            </select>
+            <svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--select__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M8 11 3 6 3.7 5.3 8 9.6 12.3 5.3 13 6z"/></svg>
+          </div>
+          <div class="cds--form__helper-text" id="approver-helper">新しい申請は、この承認者に届きます。</div>
         </div>
-      </form>
+      </div>
+      <div class="cds--btn-set">
+        <button type="submit" class="cds--btn cds--btn--primary">保存する</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-help" data-screen="screen-help" hidden>
+    <div class="cj-page__header">
+      <h1>使い方</h1>
+      <p class="cj-page__description">よくある質問です。ほかに分からないことは、総務部（内線 2100）に問い合わせてください。</p>
     </div>
+    <ul class="cds--accordion cds--accordion--end">
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-1"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--accordion__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M11 8 6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"/></svg><div class="cds--accordion__title">申請を取り下げたいときは</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-1" class="cds--accordion__content"><p>審査中の申請は取り下げられません。承認者に連絡して、差し戻してもらってください。</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-2"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--accordion__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M11 8 6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"/></svg><div class="cds--accordion__title">領収書をなくしたときは</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-2" class="cds--accordion__content"><p>カードの利用明細など、支払ったことが分かるものを添付してください。そうしたものがないときは、備考に事情を書いて申請してください。</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-3"><svg focusable="false" preserveAspectRatio="xMidYMid meet" fill="currentColor" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" class="cds--accordion__arrow" xmlns="http://www.w3.org/2000/svg"><path d="M11 8 6 13 5.3 12.3 9.6 8 5.3 3.7 6 3z"/></svg><div class="cds--accordion__title">承認されるまで何日かかりますか</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-3" class="cds--accordion__content"><p>経費精算と出張は 3営業日、備品購入と稟議は 5営業日が目安です。</p></div></div>
+      </li>
+    </ul>
   </div>
 </main>
 
@@ -975,6 +1139,44 @@ function cjDisclosure(c) {
   });
 }
 
+/* Screens of a mockup: each `[data-screen]` element is one screen, and the URL hash names the one
+   shown (`#screen-new`). Any link to a screen's id moves there, so the side menu, breadcrumbs and
+   buttons written as links all work, and so do the browser's back and forward buttons. The menu
+   link whose href names the screen's `data-screen` value is marked current. No network, no HTML
+   strings. */
+function cjScreens(c) {
+  const screens = Array.from(document.querySelectorAll('[data-screen]'));
+  if (!screens.length) return;
+  const menu = Array.from(document.querySelectorAll(c.menuLink));
+  const show = (moved) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const screen = screens.find((s) => s.id === id) || screens[0];
+    screens.forEach((s) => {
+      s.hidden = s !== screen;
+    });
+    const section = `#${screen.dataset.screen || screen.id}`;
+    menu.forEach((link) => {
+      const on = link.getAttribute('href') === section;
+      if (on) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      if (c.currentClass) link.classList.toggle(c.currentClass, on);
+      if (c.currentAttribute) link.toggleAttribute(c.currentAttribute, on);
+    });
+    const heading = screen.querySelector('h1');
+    if (heading) document.title = `${heading.textContent.trim()} | ${c.appName || document.title.split(' | ').pop()}`;
+    document.dispatchEvent(new CustomEvent('cj-screen', { detail: { screen } }));
+    if (!moved) return;
+    window.scrollTo(0, 0);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+  };
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
+}
+
+cjScreens({ menuLink: '.cds--side-nav__link', currentClass: 'cds--side-nav__link--current' });
 /* Carbon's part of the page behavior: which Carbon classes the shared accordion, tab and
    data-table runtime toggles, and the UI shell menu button. No network, no HTML strings. */
 cjDisclosure({
@@ -997,6 +1199,10 @@ document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
   };
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
   overlay?.addEventListener('click', () => setOpen(false));
+  // Choosing a screen in the menu closes the overlaid menu, as a page load would.
+  document.addEventListener('cj-screen', () => {
+    if (button.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
@@ -1030,8 +1236,6 @@ document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
     showCount();
   });
 
-  document.getElementById('to-new').addEventListener('click', () => document.getElementById('tab-new').click());
-
   // Carbon の入力エラー表示: 枠に data-invalid、入力欄に cds--text-input--invalid、エラー文と警告アイコンを出す。
   // エラーのあいだは、Carbon と同じく補足の文（helper text）をエラー文に置き換える。
   const setInvalid = (id, invalid) => {
@@ -1061,6 +1265,11 @@ document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
     box.append(text);
     return box;
   };
+
+  const COLORS = { 審査中: 'blue', 承認済み: 'green', 差し戻し: 'red', 下書き: 'gray' };
+  const statusTag = (label) => tag(label, COLORS[label]);
+  // 集計の表に足す行とセルのクラス。
+  const cells = { num: 'cj-num' };
 
   const addRow = (status, color) => {
     const subject = document.getElementById('subject').value.trim();
@@ -1096,27 +1305,119 @@ document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
       return;
     }
     const id = draft ? addRow('下書き', 'gray') : addRow('審査中', 'blue');
-    document.getElementById('notice-title').textContent = draft ? '下書きを保存しました' : '申請しました';
-    document.getElementById('notice-text').textContent = draft
-      ? `${id} は下書きです。申請するまで承認者には届きません。`
-      : `${id} を承認者に送りました。結果はこの一覧の「状況」に出ます。`;
-    notice.hidden = false;
+    announce(
+      notice,
+      draft ? '下書きを保存しました' : '申請しました',
+      draft ? `${id} は下書きです。申請するまで承認者には届きません。` : `${id} を承認者に送りました。結果はこの一覧の「状況」に出ます。`,
+    );
     form.reset();
     search.value = '';
     Array.from(rows.rows).forEach((row) => {
       row.hidden = false;
     });
     showCount();
-    document.getElementById('tab-list').click();
-    notice.focus();
+    location.hash = '#screen-requests';
   };
 
-  notice.tabIndex = -1;
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     submit(false);
   });
   document.getElementById('save-draft').addEventListener('click', () => submit(true));
+
+
+
+  // 画面の切り替え（メニュー、パンくず、リンクのボタン）は、同梱の実行時スクリプトが URL の # で行う。
+  // 画面を移ったら、前の画面のお知らせは消す。移る直前に出したお知らせだけ残す。
+  const notices = ['notice', 'approve-notice', 'settings-notice'].map((id) => document.getElementById(id));
+  let keep = null;
+  const announce = (box, title, text) => {
+    document.getElementById(`${box.id}-title`).textContent = title;
+    document.getElementById(`${box.id}-text`).textContent = text;
+    box.hidden = false;
+    box.tabIndex = -1;
+    keep = box;
+  };
+
+  // 一覧の「状況」を書き換える。
+  const setStatus = (row, label) => {
+    const cell = row.cells[row.cells.length - 1];
+    cell.replaceChildren(statusTag(label));
+  };
+
+  // 承認待ち: 承認か差し戻しを選ぶと、その行を消し、申請一覧の状況にも反映する。
+  const approveRows = document.getElementById('approve-rows');
+  const approveTable = approveRows.closest('.dads-table, .fj-table') ?? approveRows.closest('table');
+  approveRows.addEventListener('click', (event) => {
+    const button = event.target instanceof Element && event.target.closest('[data-approve], [data-reject]');
+    if (!button) return;
+    const row = button.closest('tr');
+    const id = row.dataset.id;
+    const approved = button.hasAttribute('data-approve');
+    row.remove();
+    const left = approveRows.rows.length;
+    document.getElementById('approve-count').textContent = `${left}件`;
+    approveTable.hidden = left === 0;
+    document.getElementById('approve-empty').hidden = left !== 0;
+    const listed = Array.from(rows.rows).find((r) => r.cells[0].textContent.trim() === id);
+    if (listed) setStatus(listed, approved ? '承認済み' : '差し戻し');
+    const box = document.getElementById('approve-notice');
+    announce(box, approved ? '承認しました' : '差し戻しました', `${id} の結果を申請者に知らせました。`);
+    box.focus();
+  });
+
+  // 集計レポート: 申請一覧の表から、下書きを除いて種別ごと・状況ごとに数え直す。
+  const yen = (n) => `${n.toLocaleString('ja-JP')}円`;
+  const fillReport = (tbody, groups) => {
+    const labels = Array.from(tbody.closest('table').tHead.rows[0].cells).map((cell) => cell.textContent.trim());
+    tbody.replaceChildren(
+      ...groups.map((values) => {
+        const row = document.createElement('tr');
+        if (cells.row) row.className = cells.row;
+        if (cells.roles) row.setAttribute('role', 'row');
+        values.forEach((value, i) => {
+          const cell = document.createElement('td');
+          cell.textContent = value;
+          cell.setAttribute('data-label', labels[i]);
+          const names = [cells.cell, i > 0 && cells.num].filter(Boolean).join(' ');
+          if (names) cell.className = names;
+          if (cells.roles) cell.setAttribute('role', 'cell');
+          if (i > 0 && cells.numAttribute) cell.setAttribute(cells.numAttribute, '');
+          row.append(cell);
+        });
+        return row;
+      }),
+    );
+  };
+  const updateReports = () => {
+    const items = Array.from(rows.rows)
+      .map((r) => ({ kind: r.cells[2].textContent.trim(), amount: Number(r.cells[4].textContent.replace(/[^\d]/g, '')), state: r.cells[6].textContent.trim() }))
+      .filter((item) => item.state !== '下書き');
+    const group = (keys, pick) =>
+      keys.map((key) => {
+        const hit = items.filter((item) => pick(item) === key);
+        return [key, `${hit.length}件`, yen(hit.reduce((sum, item) => sum + item.amount, 0))];
+      });
+    const total = ['合計', `${items.length}件`, yen(items.reduce((sum, item) => sum + item.amount, 0))];
+    fillReport(document.getElementById('report-kind-rows'), [...group(['経費精算', '出張', '備品購入', '稟議'], (item) => item.kind), total]);
+    fillReport(document.getElementById('report-state-rows'), group(['審査中', '承認済み', '差し戻し'], (item) => item.state));
+  };
+
+  document.addEventListener('cj-screen', () => {
+    notices.forEach((box) => {
+      if (box !== keep) box.hidden = true;
+    });
+    keep = null;
+    updateReports();
+  });
+
+  // 設定: 保存すると、その場でお知らせを出す。
+  document.getElementById('settings-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const box = document.getElementById('settings-notice');
+    announce(box, '設定を保存しました', `新しい申請は、${document.getElementById('approver').value}さんに届きます。`);
+    box.focus();
+  });
 })();
 
 </script>

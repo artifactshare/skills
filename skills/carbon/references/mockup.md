@@ -8,7 +8,7 @@
 <header class="cds--header" aria-label="申請管理">
   <a href="#main-content" class="cds--skip-to-content">本文へ移動</a>
   <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
-  <a href="#" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
+  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
   <div class="cds--header__global">
     <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ"><svg data-icon="notification" width="20" height="20"></svg></button>
   </div>
@@ -16,39 +16,51 @@
 <div class="cds--side-nav__overlay"></div>
 <nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="メインメニュー">
   <ul class="cds--side-nav__items">
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link cds--side-nav__link--current" aria-current="page"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
   </ul>
 </nav>
 <main id="main-content" class="cds--content">
-  <div class="cj-page">
+  <div class="cj-page" id="screen-requests" data-screen="screen-requests">
     <div class="cj-page__header">
-      <nav aria-label="パンくずリスト"><ol class="cds--breadcrumb"> … </ol></nav>
-      <h1>経費・稟議の申請</h1>
+      <h1>申請一覧</h1>
       <p class="cj-page__description">この画面でできることを 1〜2 文で書く。</p>
     </div>
-    <!-- Tabs、Table container、フォーム -->
+    <!-- Table container など -->
   </div>
+  <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden> … </div>
 </main>
 ```
 
 - Side nav は幅 66rem 以上で常に開き、それより狭い画面では Header のメニューボタンで重ねて開く。開閉、背景（overlay）を押して閉じる、Esc で閉じる動きは同梱の実行時スクリプトが行う。
-- パンくずリストには、いまの画面より上の階層だけを書く。いまの画面の名前は `h1` に書く。
+- パンくずリストには、いまの画面より上の階層だけを書き、`cds--breadcrumb--no-trailing-slash` を付ける。いまの画面の名前は `h1` に書く。メニューから直接開く画面には付けない。
 - Header の名前は、接頭語（`cds--header__name--prefix`）の後に `&nbsp;` を入れる（@carbon/react と同じ）。
 
-## 一覧と入力を Tabs で切り替える
+## 画面を切り替える
 
-Tabs のボタンの `aria-controls` に panel の id を書き、2 つ目以降の panel に `hidden` を付ける。切り替えは実行時スクリプトが行う。
+メニューの項目ごとに画面を持つ。`main` の中に `div.cj-page` を画面の数だけ並べ、それぞれに `id` と `data-screen` を付け、最初の画面のほかは `hidden` にする。切り替えは同梱の実行時スクリプトが URL の `#` で行う。
 
 ```html
-<div class="cds--tabs">
-  <div role="tablist" class="cds--tab--list" aria-label="表示の切り替え">
-    <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true" tabindex="0" class="cds--tabs__nav-item cds--tabs__nav-link cds--tabs__nav-item--selected"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">申請一覧</span></div></button>
-    <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" tabindex="-1" class="cds--tabs__nav-item cds--tabs__nav-link"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">新規申請</span></div></button>
+<li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"> … 承認待ち</a></li>
+
+<div class="cj-page" id="screen-new" data-screen="screen-requests" hidden>
+  <div class="cj-page__header">
+    <nav aria-label="パンくずリスト">
+      <ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash">
+        <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">申請一覧</a></li>
+      </ol>
+    </nav>
+    <h1>新規申請</h1>
   </div>
+  <form class="cj-form" novalidate> … <a href="#screen-requests" class="cds--btn cds--btn--ghost">キャンセル</a> … </form>
 </div>
-<div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="cds--tab-content cj-detail"> … </div>
-<div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="cds--tab-content" hidden> … </div>
 ```
+
+- Side nav、パンくず、Header の名前やアクション、画面を移るボタンは、行き先の画面の `id` への `<a href="#…">` で書く。見た目がボタンでも `a.cds--btn` にする（@carbon/react の Button に `href` を渡したときと同じ）。行き先のない `#` だけのリンクを置かない。
+- `data-screen` には、その画面で Side nav のどの項目を選ばれた状態にするかを書く。新規作成のように一覧から開く画面は、一覧の画面の id を書く。
+- 画面を移ると、Side nav の項目に `cds--side-nav__link--current` と `aria-current="page"` が付き、重ねて開いた Side nav が閉じ、`h1` にフォーカスが移り、ページの先頭に戻る。ブラウザーの戻る・進むでも画面が戻る。
+- スクリプトから画面を移るときは `location.hash = '#screen-requests'` と書く。画面が替わるたびに `document` に `cj-screen` イベントが届くので、前の画面のお知らせを消す、集計を数え直す、といった処理はそこに書く。
+- Side nav にある項目の画面は、すべて中身を作る。作らない項目は Side nav に置かない。
+- Tabs は、同じ画面の中で表示を切り替えるときに使う。Side nav の行き先の代わりにしない。
 
 ## フォーム
 
@@ -88,6 +100,7 @@ SVG 要素には `hidden` プロパティがないので、アイコンは `togg
 - 表に行を足すときは、各セルに見出しの `data-label` を付ける（スマートフォンでカードに組み替えるため）。
 - スクリプトの中で `'cds--…'` の文字列として書いたクラスは、CSS を残す対象になる。
 - 申請の完了などは、Inline notification（`--success`、`role="status"`）を `hidden` で置いておき、出す。
+- 行ごとの操作（承認、差し戻しなど）は、最後の列に `div.cj-actions` で小さいボタン（`cds--btn--sm`）を並べる。
 
 ## バンドル
 

@@ -58,6 +58,24 @@ body {
   color: var(--color-neutral-solid-gray-900);
 }
 
+/* The app name goes back to the first screen, like a home link. */
+.dads-mock-home {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.dads-mock-home:hover {
+  text-decoration: underline;
+}
+
+/* A row's own actions (承認, 差し戻し) side by side in the last cell. */
+.dads-mock-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .dads-mock-panel {
   background: var(--color-neutral-white);
   border: 1px solid var(--color-neutral-solid-gray-200);
@@ -141,4 +159,11 @@ body {
   .dads-mock-main {
     padding: 20px 16px 48px;
   }
+}
+
+/* Moving to a screen puts focus on its heading, so a screen reader starts there; the heading is not
+   a control, so it shows no focus ring. */
+[data-screen] h1[tabindex="-1"]:focus {
+  outline: none;
+  box-shadow: none;
 }

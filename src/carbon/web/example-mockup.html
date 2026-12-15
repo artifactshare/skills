@@ -1,7 +1,7 @@
 <header class="cds--header" aria-label="システム名">
   <a href="#main-content" class="cds--skip-to-content">本文へ移動</a>
   <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
-  <a href="#" class="cds--header__name"><span class="cds--header__name--prefix">部署名</span>&nbsp;<span>システム名</span></a>
+  <a href="#screen-list" class="cds--header__name"><span class="cds--header__name--prefix">部署名</span>&nbsp;<span>システム名</span></a>
   <div class="cds--header__global">
     <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ"><svg data-icon="notification" width="20" height="20"></svg></button>
   </div>
@@ -9,26 +9,20 @@
 <div class="cds--side-nav__overlay"></div>
 <nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="メインメニュー">
   <ul class="cds--side-nav__items">
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link cds--side-nav__link--current" aria-current="page"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">一覧</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="settings" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-list" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">一覧</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-settings" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="settings" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
   </ul>
 </nav>
 <main id="main-content" class="cds--content">
-  <div class="cj-page">
+  <div class="cj-page" id="screen-list" data-screen="screen-list">
     <div class="cj-page__header">
-      <nav aria-label="パンくずリスト"><ol class="cds--breadcrumb"><li class="cds--breadcrumb-item"><a class="cds--link" href="#">ホーム</a></li></ol></nav>
-      <h1>画面の題</h1>
+      <h1>一覧</h1>
       <p class="cj-page__description">この画面でできることを 1〜2 文で書きます。</p>
     </div>
-    <div class="cds--tabs">
-      <div role="tablist" class="cds--tab--list" aria-label="表示の切り替え">
-        <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true" tabindex="0" class="cds--tabs__nav-item cds--tabs__nav-link cds--tabs__nav-item--selected"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">一覧</span></div></button>
-        <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" tabindex="-1" class="cds--tabs__nav-item cds--tabs__nav-link"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">新規</span></div></button>
-      </div>
-    </div>
-    <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="cds--tab-content cj-detail">
+    <div class="cj-detail">
       <section class="cds--data-table-container" aria-labelledby="list-title">
         <div class="cds--data-table-header"><div class="cds--data-table-header__content"><h2 class="cds--data-table-header__title" id="list-title">一覧の題</h2></div></div>
+        <section role="group" aria-label="表の操作" class="cds--table-toolbar"><div class="cds--toolbar-content"><a href="#screen-new" class="cds--btn cds--btn--primary">新規</a></div></section>
         <table>
           <thead><tr><th>番号</th><th>件名</th><th>金額</th><th>状況</th></tr></thead>
           <tbody>
@@ -37,18 +31,38 @@
         </table>
       </section>
     </div>
-    <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="cds--tab-content" hidden>
-      <form class="cj-form" novalidate>
-        <h2>新規の入力</h2>
-        <div class="cds--form-item cds--text-input-wrapper">
-          <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
-          <div class="cds--text-input__field-outer-wrapper"><div class="cds--text-input__field-wrapper"><input id="subject" type="text" class="cds--text-input" /></div></div>
-        </div>
-        <div class="cds--btn-set">
-          <button type="button" class="cds--btn cds--btn--secondary">下書き保存</button>
-          <button type="submit" class="cds--btn cds--btn--primary">送信する</button>
-        </div>
-      </form>
+  </div>
+  <div class="cj-page" id="screen-new" data-screen="screen-list" hidden>
+    <div class="cj-page__header">
+      <nav aria-label="パンくずリスト"><ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash"><li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-list">一覧</a></li></ol></nav>
+      <h1>新規</h1>
+      <p class="cj-page__description">入力する内容を 1〜2 文で書きます。</p>
     </div>
+    <form class="cj-form" novalidate>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
+        <div class="cds--text-input__field-outer-wrapper"><div class="cds--text-input__field-wrapper"><input id="subject" type="text" class="cds--text-input" /></div></div>
+      </div>
+      <div class="cds--btn-set">
+        <a href="#screen-list" class="cds--btn cds--btn--ghost">キャンセル</a>
+        <button type="button" class="cds--btn cds--btn--secondary">下書き保存</button>
+        <button type="submit" class="cds--btn cds--btn--primary">送信する</button>
+      </div>
+    </form>
+  </div>
+  <div class="cj-page" id="screen-settings" data-screen="screen-settings" hidden>
+    <div class="cj-page__header">
+      <h1>設定</h1>
+      <p class="cj-page__description">メニューにある項目は、どれも中身のある画面にします。</p>
+    </div>
+    <form class="cj-form" novalidate>
+      <div class="cds--form-item cds--checkbox-wrapper">
+        <input type="checkbox" class="cds--checkbox" id="mail" checked />
+        <label for="mail" class="cds--checkbox-label"><div class="cds--checkbox-label-text">結果をメールで受け取る</div></label>
+      </div>
+      <div class="cds--btn-set">
+        <button type="submit" class="cds--btn cds--btn--primary">保存する</button>
+      </div>
+    </form>
   </div>
 </main>

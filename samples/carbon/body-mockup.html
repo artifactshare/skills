@@ -1,44 +1,30 @@
 <header class="cds--header" aria-label="申請管理">
   <a href="#main-content" class="cds--skip-to-content">本文へ移動</a>
   <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
-  <a href="#" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
+  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
   <div class="cds--header__global">
-    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ"><svg data-icon="notification" width="20" height="20"></svg></button>
-    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="利用者の設定"><svg data-icon="user--avatar" width="20" height="20"></svg></button>
+    <a href="#screen-approvals" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ（承認待ちの申請）"><svg data-icon="notification" width="20" height="20"></svg></a>
+    <a href="#screen-settings" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="利用者の設定"><svg data-icon="user--avatar" width="20" height="20"></svg></a>
   </div>
 </header>
 <div class="cds--side-nav__overlay"></div>
 <nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="メインメニュー">
   <ul class="cds--side-nav__items">
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link cds--side-nav__link--current" aria-current="page"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="task" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">承認待ち</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="report" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">集計レポート</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="task" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">承認待ち</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-reports" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="report" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">集計レポート</span></a></li>
     <li class="cds--side-nav__divider"><hr /></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="settings" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
-    <li class="cds--side-nav__item"><a href="#" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="help" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">使い方</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-settings" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="settings" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">設定</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-help" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="help" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">使い方</span></a></li>
   </ul>
 </nav>
 <main id="main-content" class="cds--content">
-  <div class="cj-page">
+  <div class="cj-page" id="screen-requests" data-screen="screen-requests">
     <div class="cj-page__header">
-      <nav aria-label="パンくずリスト">
-        <ol class="cds--breadcrumb">
-          <li class="cds--breadcrumb-item"><a class="cds--link" href="#">ホーム</a></li>
-          <li class="cds--breadcrumb-item"><a class="cds--link" href="#">総務部の窓口</a></li>
-        </ol>
-      </nav>
-      <h1>経費・稟議の申請</h1>
+      <h1>申請一覧</h1>
       <p class="cj-page__description">経費精算、出張、備品購入、稟議の申請をまとめて扱います。差し戻しになった申請は、内容を直して、もう一度申請してください。</p>
     </div>
-
-    <div class="cds--tabs">
-      <div role="tablist" class="cds--tab--list" aria-label="表示の切り替え">
-        <button type="button" role="tab" id="tab-list" aria-controls="panel-list" aria-selected="true" tabindex="0" class="cds--tabs__nav-item cds--tabs__nav-link cds--tabs__nav-item--selected"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">申請一覧</span></div></button>
-        <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false" tabindex="-1" class="cds--tabs__nav-item cds--tabs__nav-link"><div class="cds--tabs__nav-item-label-wrapper"><span class="cds--tabs__nav-item-label">新規申請</span></div></button>
-      </div>
-    </div>
-
-    <div id="panel-list" role="tabpanel" aria-labelledby="tab-list" class="cds--tab-content cj-detail">
+    <div class="cj-detail">
       <div id="notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
         <div class="cds--inline-notification__details">
           <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
@@ -63,7 +49,7 @@
               <label for="search" class="cds--label">申請を絞り込む</label>
               <input autocomplete="off" class="cds--search-input" id="search" placeholder="件名や申請者で絞り込み" type="search" />
             </div>
-            <button type="button" class="cds--btn cds--btn--primary" id="to-new">新規申請<svg data-icon="add" width="16" height="16" class="cds--btn__icon"></svg></button>
+            <a href="#screen-new" class="cds--btn cds--btn--primary">新規申請<svg data-icon="add" width="16" height="16" class="cds--btn__icon"></svg></a>
           </div>
         </section>
         <table class="cds--data-table--lg">
@@ -82,75 +68,228 @@
         </table>
       </section>
     </div>
+  </div>
 
-    <div id="panel-new" role="tabpanel" aria-labelledby="tab-new" class="cds--tab-content" hidden>
-      <form class="cj-form" id="form" novalidate>
-        <h2>新規申請</h2>
-        <div class="cj-form__row cj-form__row--2">
-          <div class="cds--form-item">
-            <div class="cds--select">
-              <label for="kind" class="cds--label">種別</label>
-              <div class="cds--select-input__wrapper">
-                <select id="kind" class="cds--select-input">
-                  <option class="cds--select-option" value="経費精算">経費精算</option>
-                  <option class="cds--select-option" value="出張">出張</option>
-                  <option class="cds--select-option" value="備品購入">備品購入</option>
-                  <option class="cds--select-option" value="稟議">稟議</option>
-                </select>
-                <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
-              </div>
+  <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden>
+    <div class="cj-page__header">
+      <nav aria-label="パンくずリスト">
+        <ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash">
+          <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">申請一覧</a></li>
+        </ol>
+      </nav>
+      <h1>新規申請</h1>
+      <p class="cj-page__description">申請すると、承認者に届きます。あとで続きを書くときは、下書きとして保存してください。</p>
+    </div>
+    <form class="cj-form" id="form" novalidate>
+      <div class="cj-form__row cj-form__row--2">
+        <div class="cds--form-item">
+          <div class="cds--select">
+            <label for="kind" class="cds--label">種別</label>
+            <div class="cds--select-input__wrapper">
+              <select id="kind" class="cds--select-input">
+                <option class="cds--select-option" value="経費精算">経費精算</option>
+                <option class="cds--select-option" value="出張">出張</option>
+                <option class="cds--select-option" value="備品購入">備品購入</option>
+                <option class="cds--select-option" value="稟議">稟議</option>
+              </select>
+              <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
             </div>
-          </div>
-          <div class="cds--form-item">
-            <div class="cds--date-picker cds--date-picker--simple">
-              <div class="cds--date-picker-container">
-                <label for="date" class="cds--label">利用日</label>
-                <div class="cds--date-picker-input__wrapper"><span><input id="date" placeholder="yyyy/mm/dd" type="text" class="cds--date-picker__input cds--date-picker__input--md" /></span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="cds--form-item cds--text-input-wrapper">
-          <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
-          <div class="cds--text-input__field-outer-wrapper">
-            <div class="cds--text-input__field-wrapper" id="subject-wrapper">
-              <input id="subject" type="text" class="cds--text-input" placeholder="例：名古屋出張の交通費" aria-describedby="subject-helper" />
-              <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
-            </div>
-            <div class="cds--form-requirement" id="subject-error" hidden>件名を入力してください</div>
-            <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
-          </div>
-        </div>
-        <div class="cds--form-item cds--text-input-wrapper">
-          <div class="cds--text-input__label-wrapper"><label for="amount" class="cds--label">金額（円・必須）</label></div>
-          <div class="cds--text-input__field-outer-wrapper">
-            <div class="cds--text-input__field-wrapper" id="amount-wrapper">
-              <input id="amount" type="text" inputmode="numeric" class="cds--text-input" placeholder="例：12800" />
-              <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
-            </div>
-            <div class="cds--form-requirement" id="amount-error" hidden>金額を半角数字で入力してください</div>
           </div>
         </div>
         <div class="cds--form-item">
-          <fieldset class="cds--radio-button-group cds--radio-button-group--label-right">
-            <legend class="cds--label">支払い方法</legend>
-            <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-self" name="pay" value="立替" checked /><label for="pay-self" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">立替</span></label></div>
-            <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-card" name="pay" value="法人カード" /><label for="pay-card" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">法人カード</span></label></div>
-          </fieldset>
+          <div class="cds--date-picker cds--date-picker--simple">
+            <div class="cds--date-picker-container">
+              <label for="date" class="cds--label">利用日</label>
+              <div class="cds--date-picker-input__wrapper"><span><input id="date" placeholder="yyyy/mm/dd" type="text" class="cds--date-picker__input cds--date-picker__input--md" /></span></div>
+            </div>
+          </div>
         </div>
-        <div class="cds--form-item">
-          <div class="cds--text-area__label-wrapper"><label for="memo" class="cds--label">備考</label></div>
-          <div class="cds--text-area__wrapper"><textarea id="memo" class="cds--text-area" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">件名（必須）</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="subject-wrapper">
+            <input id="subject" type="text" class="cds--text-input" placeholder="例：名古屋出張の交通費" aria-describedby="subject-helper" />
+            <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
+          </div>
+          <div class="cds--form-requirement" id="subject-error" hidden>件名を入力してください</div>
+          <div id="subject-helper" class="cds--form__helper-text">承認者が一覧で見分けられるように、行き先や品名を入力してください</div>
+        </div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="amount" class="cds--label">金額（円・必須）</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="amount-wrapper">
+            <input id="amount" type="text" inputmode="numeric" class="cds--text-input" placeholder="例：12800" />
+            <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
+          </div>
+          <div class="cds--form-requirement" id="amount-error" hidden>金額を半角数字で入力してください</div>
+        </div>
+      </div>
+      <div class="cds--form-item">
+        <fieldset class="cds--radio-button-group cds--radio-button-group--label-right">
+          <legend class="cds--label">支払い方法</legend>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-self" name="pay" value="立替" checked /><label for="pay-self" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">立替</span></label></div>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-card" name="pay" value="法人カード" /><label for="pay-card" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">法人カード</span></label></div>
+        </fieldset>
+      </div>
+      <div class="cds--form-item">
+        <div class="cds--text-area__label-wrapper"><label for="memo" class="cds--label">備考</label></div>
+        <div class="cds--text-area__wrapper"><textarea id="memo" class="cds--text-area" rows="3" placeholder="承認者に伝えたいことがあれば書いてください"></textarea></div>
+      </div>
+      <div class="cds--form-item cds--checkbox-wrapper">
+        <input type="checkbox" class="cds--checkbox" id="receipt" />
+        <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付しました</div></label>
+      </div>
+      <div class="cds--btn-set">
+        <a href="#screen-requests" class="cds--btn cds--btn--ghost">キャンセル</a>
+        <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">下書き保存</button>
+        <button type="submit" class="cds--btn cds--btn--primary">申請する</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-approvals" data-screen="screen-approvals" hidden>
+    <div class="cj-page__header">
+      <h1>承認待ち</h1>
+      <p class="cj-page__description">承認待ちの申請です。内容を確かめて、承認か差し戻しを選んでください。</p>
+    </div>
+    <div class="cj-detail">
+      <div id="approve-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+        <div class="cds--inline-notification__details">
+          <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
+          <div class="cds--inline-notification__text-wrapper">
+            <div class="cds--inline-notification__title" id="approve-notice-title">承認しました</div>
+            <div class="cds--inline-notification__subtitle" id="approve-notice-text"></div>
+          </div>
+        </div>
+      </div>
+      <section class="cds--data-table-container" aria-labelledby="approve-title">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="approve-title">承認待ちの申請</h2>
+            <p class="cds--data-table-header__description" id="approve-count">3件</p>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead>
+            <tr><th>申請番号</th><th>件名</th><th>申請者</th><th>金額</th><th>申請日</th><th>操作</th></tr>
+          </thead>
+          <tbody id="approve-rows">
+            <tr data-id="A-1023"><td>A-1023</td><td>大阪出張の交通費</td><td>佐藤 健</td><td>38,420円</td><td>12月9日</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1020"><td>A-1020</td><td>業務委託契約の締結</td><td>伊藤 直子</td><td>1,200,000円</td><td>12月4日</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+            <tr data-id="A-1016"><td>A-1016</td><td>新入社員用ノートPCの購入</td><td>小林 優</td><td>264,000円</td><td>11月27日</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>承認</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>差し戻し</button></div></td></tr>
+          </tbody>
+        </table>
+        <p class="cj-empty" id="approve-empty" hidden>承認を待っている申請はありません。</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-reports" data-screen="screen-reports" hidden>
+    <div class="cj-page__header">
+      <h1>集計レポート</h1>
+      <p class="cj-page__description">今月の申請を、種別ごと・状況ごとに集計しています。下書きは含みません。</p>
+    </div>
+    <div class="cj-detail cj-detail--narrow">
+      <section class="cds--data-table-container" aria-labelledby="report-kind">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-kind">種別ごと</h2>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead><tr><th>種別</th><th>件数</th><th>金額</th></tr></thead>
+          <tbody id="report-kind-rows">
+            <tr><td>経費精算</td><td>2件</td><td>24,870円</td></tr>
+            <tr><td>出張</td><td>1件</td><td>38,420円</td></tr>
+            <tr><td>備品購入</td><td>1件</td><td>54,780円</td></tr>
+            <tr><td>稟議</td><td>2件</td><td>1,530,000円</td></tr>
+            <tr><td>合計</td><td>6件</td><td>1,648,070円</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="cds--data-table-container" aria-labelledby="report-state">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-state">状況ごと</h2>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead><tr><th>状況</th><th>件数</th><th>金額</th></tr></thead>
+          <tbody id="report-state-rows">
+            <tr><td>審査中</td><td>2件</td><td>1,238,420円</td></tr>
+            <tr><td>承認済み</td><td>3件</td><td>391,050円</td></tr>
+            <tr><td>差し戻し</td><td>1件</td><td>18,600円</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-settings" data-screen="screen-settings" hidden>
+    <div class="cj-page__header">
+      <h1>設定</h1>
+      <p class="cj-page__description">お知らせの受け取り方と、申請するときの承認者を設定します。</p>
+    </div>
+    <div id="settings-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+      <div class="cds--inline-notification__details">
+        <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
+        <div class="cds--inline-notification__text-wrapper">
+          <div class="cds--inline-notification__title" id="settings-notice-title">設定を保存しました</div>
+          <div class="cds--inline-notification__subtitle" id="settings-notice-text"></div>
+        </div>
+      </div>
+    </div>
+    <form class="cj-form" id="settings-form" novalidate>
+      <fieldset class="cds--fieldset">
+        <legend class="cds--label">お知らせ</legend>
+        <div class="cds--form-item cds--checkbox-wrapper">
+          <input type="checkbox" class="cds--checkbox" id="mail-result" checked />
+          <label for="mail-result" class="cds--checkbox-label"><div class="cds--checkbox-label-text">申請の結果をメールで受け取る</div></label>
         </div>
         <div class="cds--form-item cds--checkbox-wrapper">
-          <input type="checkbox" class="cds--checkbox" id="receipt" />
-          <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">領収書の画像を添付しました</div></label>
+          <input type="checkbox" class="cds--checkbox" id="mail-daily" />
+          <label for="mail-daily" class="cds--checkbox-label"><div class="cds--checkbox-label-text">承認待ちの申請の一覧を、毎朝 9時にメールで受け取る</div></label>
         </div>
-        <div class="cds--btn-set">
-          <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">下書き保存</button>
-          <button type="submit" class="cds--btn cds--btn--primary">申請する</button>
+      </fieldset>
+      <div class="cds--form-item">
+        <div class="cds--select">
+          <label for="approver" class="cds--label">いつもの承認者</label>
+          <div class="cds--select-input__wrapper">
+            <select id="approver" class="cds--select-input" aria-describedby="approver-helper">
+              <option class="cds--select-option" value="木村 誠">木村 誠（営業部長）</option>
+              <option class="cds--select-option" value="松本 恵">松本 恵（営業課長）</option>
+            </select>
+            <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
+          </div>
+          <div class="cds--form__helper-text" id="approver-helper">新しい申請は、この承認者に届きます。</div>
         </div>
-      </form>
+      </div>
+      <div class="cds--btn-set">
+        <button type="submit" class="cds--btn cds--btn--primary">保存する</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-help" data-screen="screen-help" hidden>
+    <div class="cj-page__header">
+      <h1>使い方</h1>
+      <p class="cj-page__description">よくある質問です。ほかに分からないことは、総務部（内線 2100）に問い合わせてください。</p>
     </div>
+    <ul class="cds--accordion cds--accordion--end">
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-1"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">申請を取り下げたいときは</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-1" class="cds--accordion__content"><p>審査中の申請は取り下げられません。承認者に連絡して、差し戻してもらってください。</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-2"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">領収書をなくしたときは</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-2" class="cds--accordion__content"><p>カードの利用明細など、支払ったことが分かるものを添付してください。そうしたものがないときは、備考に事情を書いて申請してください。</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-3"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">承認されるまで何日かかりますか</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-3" class="cds--accordion__content"><p>経費精算と出張は 3営業日、備品購入と稟議は 5営業日が目安です。</p></div></div>
+      </li>
+    </ul>
   </div>
 </main>

@@ -85,7 +85,7 @@ function loadAssets() {
     known,
     palette,
     icons: JSON.parse(readAsset('fluent-icons', 'icons.json')).icons,
-    runtime: { disclosure: readAsset('runtime', 'disclosure.js'), deck: readAsset('runtime', 'deck.js'), fluent: readAsset('runtime', 'core.js') },
+    runtime: { disclosure: readAsset('runtime', 'disclosure.js'), deck: readAsset('runtime', 'deck.js'), screens: readAsset('runtime', 'screens.js'), fluent: readAsset('runtime', 'core.js') },
   };
   return cachedAssets;
 }
@@ -190,7 +190,7 @@ export function bundle({ type = 'doc', theme = 'light', title = '文書', body, 
   warnings.push(...icons.problems.map((p) => `icon: ${p}`));
 
   const classes = runtimeClasses(new Set([...usedClasses(html), 'fj-body', `fj-body--${type}`]), script);
-  const runtime = [assets.runtime.disclosure, ...(type === 'slides' ? [assets.runtime.deck, "cjDeck('fj');"] : []), assets.runtime.fluent];
+  const runtime = [assets.runtime.disclosure, ...(type === 'slides' ? [assets.runtime.deck, "cjDeck('fj');"] : []), ...(type === 'mockup' ? [assets.runtime.screens, "cjScreens({ menuLink: '.fui-NavItem' });"] : []), assets.runtime.fluent];
   // A nested data-fluent-theme (a dark cover on a light deck) needs both themes' tokens.
   const nested = [...html.matchAll(/\sdata-fluent-theme="(light|dark)"/g)].some((m) => m[1] !== theme);
   const sheets = [assets.tokens, assets.components, assets.base, assets.charts, assets.types[type]];

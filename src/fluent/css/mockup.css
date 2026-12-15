@@ -54,9 +54,21 @@
   white-space: nowrap;
 }
 
-.fj-shell__title span {
+.fj-shell__title span,
+.fj-shell__home {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* The app name goes back to the first screen, like a home link, without looking like a link. */
+.fj-shell__home {
+  border-radius: var(--borderRadiusMedium);
+  color: inherit;
+  text-decoration: none;
+}
+
+.fj-shell__home:focus-visible {
+  outline: var(--strokeWidthThick) solid var(--colorStrokeFocus2);
 }
 
 .fj-shell__org {
@@ -117,6 +129,11 @@
 
 .fj-page > * {
   min-width: 0;
+}
+
+/* One screen at a time: the screens runtime hides the others. */
+.fj-page[hidden] {
+  display: none;
 }
 
 .fj-page__header {
@@ -207,6 +224,31 @@
   padding-block-start: var(--spacingVerticalS);
 }
 
+/* Summary tables with a few short columns stay readable instead of spreading across the page. */
+.fj-panel--narrow {
+  max-width: 40rem;
+}
+
+.fj-stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacingVerticalXS);
+}
+
+/* A row's own actions (承認, 差し戻し) side by side in the last cell. */
+.fj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacingHorizontalS);
+}
+
+.fj-empty {
+  padding: var(--spacingVerticalXL) var(--spacingHorizontalL);
+  border-radius: var(--borderRadiusMedium);
+  background-color: var(--colorNeutralBackground2);
+  color: var(--colorNeutralForeground2);
+}
+
 .fj-body--mockup .fui-Badge {
   white-space: nowrap;
 }
@@ -247,4 +289,10 @@
   .fj-shell--nav-open .fj-shell__backdrop {
     display: none;
   }
+}
+
+/* Moving to a screen puts focus on its heading, so a screen reader starts there; the heading is not
+   a control, so it shows no focus ring. */
+[data-screen] h1[tabindex="-1"]:focus {
+  outline: none;
 }

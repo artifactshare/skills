@@ -20,6 +20,10 @@ document.querySelectorAll('.cds--header__menu-toggle').forEach((button) => {
   };
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
   overlay?.addEventListener('click', () => setOpen(false));
+  // Choosing a screen in the menu closes the overlaid menu, as a page load would.
+  document.addEventListener('cj-screen', () => {
+    if (button.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
       setOpen(false);
