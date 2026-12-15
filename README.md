@@ -20,6 +20,12 @@
 
 ## ライブデモ
 
+同じ 7 つの文書（ダッシュボード / スライド / 報告書 / 提案書 / 議事録 / 手引き / 業務画面）を、スキルごとに作り分けた作例です。上のスイッチで別のスキルの同じ文書に移れるので、見た目の違いを比べられます。
+
+- **Carbon Design System**：https://yigcljr4gc.artifactshare.link/
+- **Fluent 2 Design System**：https://27rkyva7v2.artifactshare.link/
+- **デジタル庁デザインシステム**：https://gf9ldfzkjq.artifactshare.link/
+
 - **DADS スキル ショーケース**：https://c3t9kij22u.artifactshare.link/
   - ビジネス向け 4 本（KPI ダッシュボード / 議事録・決定事項 / 社内ルール・制度ガイド / 社内 MTG スライド）と開発向け 3 本（PR レビューガイド / 動く業務 UI モック / 技術発表スライド）を 1 画面で切り替えて見られます。7 色パレットも切り替えられます。
 

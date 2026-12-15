@@ -1271,6 +1271,11 @@ table :is(td, th)[data-num] {
 
 /* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
 @media (max-width: 768px) {
+  /* Charts keep a readable text size on a phone and scroll sideways instead of shrinking. */
+  .dads-chart-svg-wrap > .dads-chart-svg {
+    min-width: 480px;
+  }
+
   .dads-compare,
   .dads-diff-grid,
   .dads-walkthrough,

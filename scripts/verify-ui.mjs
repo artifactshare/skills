@@ -15,6 +15,10 @@
  *   - multi-column grids (dashboard tiles, slide columns, form rows) in 1 column at 768px and below
  *   - every slide (1 through N) fits its 1280x720 frame on desktop and the phone width on mobile
  *   - the dashboard switcher and filter, chart data tables, and the mockup search, form and menu work
+ * And the tabbed showcase of each design-system skill (samples/showcases/<skill>/index.html) at 1440 and 390:
+ *   - 0 console.error / pageerror, 0 iframes, the page never scrolls, no tab overflows sideways
+ *   - #slides/3 opens slide 3, arrow keys move the deck only while the slides tab is shown
+ *   - the mockup search and a table-of-contents link work inside their own tab
  * Google Fonts requests are answered locally with empty CSS so the audit runs offline.
  */
 
@@ -370,6 +374,86 @@ async function sampleBehavior(page, ds, name, tag) {
   }
 }
 
+const SHOWCASES = ['carbon', 'fluent', 'dads'].map((name) => ({ name, file: path.join(rootDir, 'samples', 'showcases', name, 'index.html') }));
+
+async function auditShowcase(browser, sc) {
+  const viewports = [
+    ['desktop-1440', { viewport: { width: 1440, height: 900 } }],
+    ['mobile-390', { viewport: { width: 390, height: 844 }, isMobile: true }],
+  ];
+  for (const [label, options] of viewports) {
+    const tag = `[showcase ${sc.name} ${label}]`;
+    const page = await browser.newPage({ deviceScaleFactor: 1, ...options });
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(`console.error: ${m.text()}`);
+    });
+    await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    await page.goto(`${pathToFileURL(sc.file).href}#slides/3`, { waitUntil: 'load' });
+    const counter = () => page.evaluate(() => document.querySelector('[data-sc-panel="slides"] [data-slide-counter]')?.textContent.trim());
+    assertCheck((await counter())?.startsWith('3 /'), `${tag}: #slides/3 shows ${await counter()}`);
+    assertCheck((await page.locator('iframe').count()) === 0, `${tag}: has iframes`);
+
+    const tabs = await page.$$eval('.sc-tab', (list) => list.map((t) => t.dataset.scTab));
+    for (const tab of tabs) {
+      await page.click(`[data-sc-tab="${tab}"]`);
+      const state = await page.evaluate((id) => {
+        const html = document.querySelector(`[data-sc-panel="${id}"]:not([hidden]) > .sc-html`);
+        return {
+          hash: location.hash,
+          shown: Boolean(html),
+          inner: html ? html.scrollWidth - html.clientWidth : 0,
+          docW: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          docH: document.documentElement.scrollHeight - document.documentElement.clientHeight,
+        };
+      }, tab);
+      assertCheck(state.shown && state.hash.startsWith(`#${tab}`), `${tag} ${tab}: tab not shown (${state.hash})`);
+      assertCheck(state.inner <= 0 && state.docW <= 0, `${tag} ${tab}: horizontal overflow (${state.inner}, ${state.docW})`);
+      assertCheck(state.docH <= 0, `${tag} ${tab}: the page itself scrolls (double scroll)`);
+    }
+
+    if (!options.isMobile) {
+      await page.click('[data-sc-tab="slides"]');
+      const total = Number((await counter()).split('/')[1]);
+      // Arrow keys on the tab bar switch tabs, so put the focus in the deck first.
+      await page.click('[data-sc-panel="slides"]', { position: { x: 700, y: 300 } });
+      await page.keyboard.press('Home');
+      for (let i = 2; i <= total; i += 1) {
+        await page.keyboard.press('ArrowRight');
+        assertCheck((await counter())?.startsWith(`${i} /`), `${tag}: ArrowRight showed ${await counter()}, expected slide ${i}`);
+      }
+      await page.click('[data-sc-tab="dashboard"]');
+      await page.click('[data-sc-panel="dashboard"] h1');
+      await page.keyboard.press('Home');
+      assertCheck((await counter())?.startsWith(`${total} /`), `${tag}: keys move the deck while another tab is shown`);
+    }
+
+    await page.click('[data-sc-tab="mockup"]');
+    await page.locator('[data-sc-panel="mockup"] input[id$="search"]').fill('出張');
+    const found = await page.evaluate(() => [...document.querySelectorAll('[data-sc-panel="mockup"] [id$="rows"] tr')].filter((row) => !row.hidden).length);
+    assertCheck(found === 2, `${tag}: mockup search for 出張 shows ${found} rows, expected 2`);
+
+    await page.click('[data-sc-tab="report"]');
+    const link = page.locator('[data-sc-panel="report"] a[href^="#"]:visible').nth(2);
+    if (await link.count()) {
+      await link.click();
+      await page.waitForTimeout(100);
+      const scrolled = await page.evaluate(() => document.querySelector('[data-sc-panel="report"] > .sc-html').scrollTop);
+      assertCheck(scrolled > 0, `${tag}: the table of contents does not scroll the report`);
+    }
+
+    await page.click('.sc-use');
+    assertCheck(await page.locator('.sc-dialog').isVisible(), `${tag}: このスキルを使う does not open the dialog`);
+    await page.click('.sc-close');
+    assertCheck(!(await page.locator('.sc-dialog').isVisible()), `${tag}: the dialog does not close`);
+
+    assertCheck(errors.length === 0, `${tag}: console/page errors: ${errors.join('; ')}`);
+    await page.close();
+  }
+  console.log(`OK: [showcase ${sc.name}] audited every tab at 1440 and 390`);
+}
+
 async function main() {
   if (!fs.existsSync(showcaseHtml)) {
     console.error('Missing showcase build. Run `npm run build:samples` first.');
@@ -385,6 +469,7 @@ async function main() {
     });
     await auditSamples(browser);
     for (const ds of DESIGN_SYSTEMS) await auditDesignSystem(browser, ds);
+    for (const sc of SHOWCASES) await auditShowcase(browser, sc);
   } finally {
     await browser.close();
   }

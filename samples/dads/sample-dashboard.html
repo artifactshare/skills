@@ -1,0 +1,2385 @@
+<!doctype html>
+<html lang="ja" data-palette="blue">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>営業本部 月次KPI（2026年11月）</title>
+    <style>
+/* @digital-go-jp/design-tokens@2.1.0 (MIT) */
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-primitive-blue-50: #e8f1fe;
+  --color-primitive-blue-100: #d9e6ff;
+  --color-primitive-blue-200: #c5d7fb;
+  --color-primitive-blue-300: #9db7f9;
+  --color-primitive-blue-400: #7096f8;
+  --color-primitive-blue-500: #4979f5;
+  --color-primitive-blue-600: #3460fb;
+  --color-primitive-blue-700: #264af4;
+  --color-primitive-blue-800: #0031d8;
+  --color-primitive-blue-900: #0017c1;
+  --color-primitive-blue-1000: #00118f;
+  --color-primitive-blue-1100: #000071;
+  --color-primitive-blue-1200: #000060;
+  --color-primitive-light-blue-50: #f0f9ff;
+  --color-primitive-light-blue-100: #dcf0ff;
+  --color-primitive-light-blue-200: #c0e4ff;
+  --color-primitive-light-blue-300: #97d3ff;
+  --color-primitive-light-blue-400: #57b8ff;
+  --color-primitive-light-blue-500: #39abff;
+  --color-primitive-light-blue-600: #008bf2;
+  --color-primitive-light-blue-700: #0877d7;
+  --color-primitive-light-blue-800: #0066be;
+  --color-primitive-light-blue-900: #0055ad;
+  --color-primitive-light-blue-1000: #00428c;
+  --color-primitive-light-blue-1100: #00316a;
+  --color-primitive-light-blue-1200: #00234b;
+  --color-primitive-cyan-50: #e9f7f9;
+  --color-primitive-cyan-100: #c8f8ff;
+  --color-primitive-cyan-200: #99f2ff;
+  --color-primitive-cyan-300: #79e2f2;
+  --color-primitive-cyan-400: #2bc8e4;
+  --color-primitive-cyan-500: #01b7d6;
+  --color-primitive-cyan-600: #00a3bf;
+  --color-primitive-cyan-700: #008da6;
+  --color-primitive-cyan-800: #008299;
+  --color-primitive-cyan-900: #006f83;
+  --color-primitive-cyan-1000: #006173;
+  --color-primitive-cyan-1100: #004c59;
+  --color-primitive-cyan-1200: #003741;
+  --color-primitive-green-50: #e6f5ec;
+  --color-primitive-green-100: #c2e5d1;
+  --color-primitive-green-200: #9bd4b5;
+  --color-primitive-green-300: #71c598;
+  --color-primitive-green-400: #51b883;
+  --color-primitive-green-500: #2cac6e;
+  --color-primitive-green-600: #259d63;
+  --color-primitive-green-700: #1d8b56;
+  --color-primitive-green-800: #197a4b;
+  --color-primitive-green-900: #115a36;
+  --color-primitive-green-1000: #0c472a;
+  --color-primitive-green-1100: #08351f;
+  --color-primitive-green-1200: #032213;
+  --color-primitive-lime-50: #ebfad9;
+  --color-primitive-lime-100: #d0f5a2;
+  --color-primitive-lime-200: #c0f354;
+  --color-primitive-lime-300: #ade830;
+  --color-primitive-lime-400: #9ddd15;
+  --color-primitive-lime-500: #8cc80c;
+  --color-primitive-lime-600: #7eb40d;
+  --color-primitive-lime-700: #6fa104;
+  --color-primitive-lime-800: #618e00;
+  --color-primitive-lime-900: #507500;
+  --color-primitive-lime-1000: #3e5a00;
+  --color-primitive-lime-1100: #2c4100;
+  --color-primitive-lime-1200: #1e2d00;
+  --color-primitive-yellow-50: #fbf5e0;
+  --color-primitive-yellow-100: #fff0b3;
+  --color-primitive-yellow-200: #ffe380;
+  --color-primitive-yellow-300: #ffd43d;
+  --color-primitive-yellow-400: #ffc700;
+  --color-primitive-yellow-500: #ebb700;
+  --color-primitive-yellow-600: #d2a400;
+  --color-primitive-yellow-700: #b78f00;
+  --color-primitive-yellow-800: #a58000;
+  --color-primitive-yellow-900: #927200;
+  --color-primitive-yellow-1000: #806300;
+  --color-primitive-yellow-1100: #6e5600;
+  --color-primitive-yellow-1200: #604b00;
+  --color-primitive-orange-50: #ffeee2;
+  --color-primitive-orange-100: #ffdfca;
+  --color-primitive-orange-200: #ffc199;
+  --color-primitive-orange-300: #ffa66d;
+  --color-primitive-orange-400: #ff8d44;
+  --color-primitive-orange-500: #ff7628;
+  --color-primitive-orange-600: #fb5b01;
+  --color-primitive-orange-700: #e25100;
+  --color-primitive-orange-800: #c74700;
+  --color-primitive-orange-900: #ac3e00;
+  --color-primitive-orange-1000: #8b3200;
+  --color-primitive-orange-1100: #6d2700;
+  --color-primitive-orange-1200: #541e00;
+  --color-primitive-red-50: #fdeeee;
+  --color-primitive-red-100: #ffdada;
+  --color-primitive-red-200: #ffbbbb;
+  --color-primitive-red-300: #ff9696;
+  --color-primitive-red-400: #ff7171;
+  --color-primitive-red-500: #ff5454;
+  --color-primitive-red-600: #fe3939;
+  --color-primitive-red-700: #fa0000;
+  --color-primitive-red-800: #ec0000;
+  --color-primitive-red-900: #ce0000;
+  --color-primitive-red-1000: #a90000;
+  --color-primitive-red-1100: #850000;
+  --color-primitive-red-1200: #620000;
+  --color-primitive-magenta-50: #f3e5f4;
+  --color-primitive-magenta-100: #ffd0ff;
+  --color-primitive-magenta-200: #ffaeff;
+  --color-primitive-magenta-300: #ff8eff;
+  --color-primitive-magenta-400: #f661f6;
+  --color-primitive-magenta-500: #f137f1;
+  --color-primitive-magenta-600: #db00db;
+  --color-primitive-magenta-700: #c000c0;
+  --color-primitive-magenta-800: #aa00aa;
+  --color-primitive-magenta-900: #8b008b;
+  --color-primitive-magenta-1000: #6c006c;
+  --color-primitive-magenta-1100: #500050;
+  --color-primitive-magenta-1200: #3b003b;
+  --color-primitive-purple-50: #f1eafa;
+  --color-primitive-purple-100: #ecddff;
+  --color-primitive-purple-200: #ddc2ff;
+  --color-primitive-purple-300: #cda6ff;
+  --color-primitive-purple-400: #bb87ff;
+  --color-primitive-purple-500: #a565f8;
+  --color-primitive-purple-600: #8843e1;
+  --color-primitive-purple-700: #6f23d0;
+  --color-primitive-purple-800: #5c10be;
+  --color-primitive-purple-900: #5109ad;
+  --color-primitive-purple-1000: #41048e;
+  --color-primitive-purple-1100: #30016c;
+  --color-primitive-purple-1200: #21004b;
+  --color-neutral-white: #ffffff;
+  --color-neutral-black: #000000;
+  --color-neutral-solid-gray-50: #f2f2f2;
+  --color-neutral-solid-gray-100: #e6e6e6;
+  --color-neutral-solid-gray-200: #cccccc;
+  --color-neutral-solid-gray-300: #b3b3b3;
+  --color-neutral-solid-gray-400: #999999;
+  --color-neutral-solid-gray-420: #949494;
+  --color-neutral-solid-gray-500: #7f7f7f;
+  --color-neutral-solid-gray-536: #767676;
+  --color-neutral-solid-gray-600: #666666;
+  --color-neutral-solid-gray-700: #4d4d4d;
+  --color-neutral-solid-gray-800: #333333;
+  --color-neutral-solid-gray-900: #1a1a1a;
+  --color-neutral-opacity-gray-50: rgba(0, 0, 0, 0.05);
+  --color-neutral-opacity-gray-100: rgba(0, 0, 0, 0.1);
+  --color-neutral-opacity-gray-200: rgba(0, 0, 0, 0.2);
+  --color-neutral-opacity-gray-300: rgba(0, 0, 0, 0.3);
+  --color-neutral-opacity-gray-400: rgba(0, 0, 0, 0.4);
+  --color-neutral-opacity-gray-420: rgba(0, 0, 0, 0.42);
+  --color-neutral-opacity-gray-500: rgba(0, 0, 0, 0.5);
+  --color-neutral-opacity-gray-536: rgba(0, 0, 0, 0.536);
+  --color-neutral-opacity-gray-600: rgba(0, 0, 0, 0.6);
+  --color-neutral-opacity-gray-700: rgba(0, 0, 0, 0.7);
+  --color-neutral-opacity-gray-800: rgba(0, 0, 0, 0.8);
+  --color-neutral-opacity-gray-900: rgba(0, 0, 0, 0.9);
+  --font-weight-400: 400;
+  --font-weight-700: 700;
+  --font-family-sans: 'Noto Sans JP', sans-serif;
+  --font-family-mono: 'Noto Sans Mono', monospace;
+  --font-size-14: 0.875rem;
+  --font-size-16: 1rem;
+  --font-size-17: 1.0625rem;
+  --font-size-18: 1.125rem;
+  --font-size-20: 1.25rem;
+  --font-size-22: 1.375rem;
+  --font-size-24: 1.5rem;
+  --font-size-26: 1.625rem;
+  --font-size-28: 1.75rem;
+  --font-size-32: 2rem;
+  --font-size-36: 2.25rem;
+  --font-size-45: 2.8125rem;
+  --font-size-48: 3rem;
+  --font-size-57: 3.5625rem;
+  --font-size-64: 4rem;
+  --line-height-100: 1;
+  --line-height-120: 1.2;
+  --line-height-130: 1.3;
+  --line-height-140: 1.4;
+  --line-height-150: 1.5;
+  --line-height-160: 1.6;
+  --line-height-170: 1.7;
+  --line-height-175: 1.75;
+  --border-radius-4: 0.25rem;
+  --border-radius-6: 0.375rem;
+  --border-radius-8: 0.5rem;
+  --border-radius-12: 0.75rem;
+  --border-radius-16: 1rem;
+  --border-radius-24: 1.5rem;
+  --border-radius-32: 2rem;
+  --border-radius-full: 624.9375rem;
+  --elevation-1: 0 2px 8px 1px rgba(0,0,0,0.1), 0 1px 5px 0 rgba(0,0,0,0.3);
+  --elevation-2: 0 2px 12px 2px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);
+  --elevation-3: 0 4px 16px 3px rgba(0,0,0,0.1), 0 1px 6px 0 rgba(0,0,0,0.3);
+  --elevation-4: 0 6px 20px 4px rgba(0,0,0,0.1), 0 2px 6px 0 rgba(0,0,0,0.3);
+  --elevation-5: 0 8px 24px 5px rgba(0,0,0,0.1), 0 2px 10px 0 rgba(0,0,0,0.3);
+  --elevation-6: 0 10px 30px 6px rgba(0,0,0,0.1), 0 3px 12px 0 rgba(0,0,0,0.3);
+  --elevation-7: 0 12px 36px 7px rgba(0,0,0,0.1), 0 3px 14px 0 rgba(0,0,0,0.3);
+  --elevation-8: 0 14px 40px 7px rgba(0,0,0,0.1), 0 3px 16px 0 rgba(0,0,0,0.3);
+  --color-semantic-success-1: var(--color-primitive-green-600);
+  --color-semantic-success-2: var(--color-primitive-green-800);
+  --color-semantic-error-1: var(--color-primitive-red-800);
+  --color-semantic-error-2: var(--color-primitive-red-900);
+  --color-semantic-warning-yellow-1: var(--color-primitive-yellow-700);
+  --color-semantic-warning-yellow-2: var(--color-primitive-yellow-900);
+  --color-semantic-warning-orange-1: var(--color-primitive-orange-600);
+  --color-semantic-warning-orange-2: var(--color-primitive-orange-800);
+  --color-key-50: var(--color-primitive-blue-50);
+  --color-key-100: var(--color-primitive-blue-100);
+  --color-key-200: var(--color-primitive-blue-200);
+  --color-key-300: var(--color-primitive-blue-300);
+  --color-key-400: var(--color-primitive-blue-400);
+  --color-key-500: var(--color-primitive-blue-500);
+  --color-key-600: var(--color-primitive-blue-600);
+  --color-key-700: var(--color-primitive-blue-700);
+  --color-key-800: var(--color-primitive-blue-800);
+  --color-key-900: var(--color-primitive-blue-900);
+  --color-key-1000: var(--color-primitive-blue-1000);
+  --color-key-1100: var(--color-primitive-blue-1100);
+  --color-key-1200: var(--color-primitive-blue-1200);
+}
+
+/* ==========================================================================
+   DADS Semantic Layer, 7-Color Dashboard Palettes (2026),
+   Japanese Typography, and Dual Focus Ring
+   Requires: tokens.css (@digital-go-jp/design-tokens@2.1.0)
+   ========================================================================== */
+
+:root {
+  --dads-font-sans:
+    var(--font-family-sans), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'BIZ UDPGothic',
+    'Yu Gothic', Meiryo, system-ui, -apple-system, sans-serif;
+  --dads-font-mono:
+    var(--font-family-mono), ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  --dads-text: var(--color-neutral-solid-gray-800);
+  --dads-text-strong: var(--color-neutral-solid-gray-900);
+  --dads-text-muted: var(--color-neutral-solid-gray-600);
+  --dads-text-inverse: var(--color-neutral-white);
+
+  --dads-link: var(--color-primitive-blue-1000);
+  --dads-link-hover: var(--color-primitive-blue-900);
+  --dads-link-visited: var(--color-primitive-magenta-900);
+  --dads-link-active: var(--color-primitive-orange-800);
+
+  --dads-kpi-good: var(--color-primitive-blue-900);
+  --dads-kpi-bad: var(--color-primitive-red-900);
+  --dads-kpi-neutral: var(--color-neutral-black);
+
+  --dads-bg-page: #f8f8fb;
+  --dads-bg-surface: var(--color-neutral-white);
+  --dads-bg-control: var(--color-neutral-solid-gray-50);
+  --dads-bg-subtle: #f4f5f8;
+  --dads-border: var(--color-neutral-solid-gray-200);
+  --dads-border-strong: var(--color-neutral-solid-gray-420);
+
+  --dads-success: var(--color-semantic-success-2);
+  --dads-success-vivid: var(--color-semantic-success-1);
+  --dads-success-bg: var(--color-primitive-green-50);
+  --dads-success-border: var(--color-primitive-green-200);
+
+  --dads-warning: var(--color-primitive-yellow-1100);
+  --dads-warning-vivid: var(--color-semantic-warning-yellow-1);
+  --dads-warning-bg: var(--color-primitive-yellow-50);
+  --dads-warning-border: var(--color-primitive-yellow-300);
+
+  --dads-error: var(--color-semantic-error-2);
+  --dads-error-vivid: var(--color-semantic-error-1);
+  --dads-error-bg: var(--color-primitive-red-50);
+  --dads-error-border: var(--color-primitive-red-200);
+
+  --dads-chart-1: #0017c1;
+  --dads-chart-2: #3460fb;
+  --dads-chart-3: #7096f8;
+  --dads-chart-4: #c5d7fb;
+  --dads-chart-5: #e8f1fe;
+  --dads-chart-6: #fe3939;
+  --dads-chart-7: #ffbbbb;
+  --dads-chart-8: #f8f8fb;
+
+  --dads-chart-primary: var(--dads-chart-1);
+  --dads-chart-secondary: var(--dads-chart-3);
+  --dads-chart-tertiary: var(--dads-chart-4);
+  --dads-chart-neutral: var(--color-neutral-solid-gray-500);
+  --dads-chart-highlight: var(--dads-chart-6);
+}
+
+/* 7 Dashboard Palettes (digital-go-jp/policy-dashboard-assets 2026) */
+:root[data-palette='blue'] {
+  --color-key-50: var(--color-primitive-blue-50);
+  --color-key-100: var(--color-primitive-blue-100);
+  --color-key-200: var(--color-primitive-blue-200);
+  --color-key-300: var(--color-primitive-blue-300);
+  --color-key-400: var(--color-primitive-blue-400);
+  --color-key-500: var(--color-primitive-blue-500);
+  --color-key-600: var(--color-primitive-blue-600);
+  --color-key-700: var(--color-primitive-blue-700);
+  --color-key-800: var(--color-primitive-blue-800);
+  --color-key-900: var(--color-primitive-blue-900);
+  --color-key-1000: var(--color-primitive-blue-1000);
+  --color-key-1100: var(--color-primitive-blue-1100);
+  --color-key-1200: var(--color-primitive-blue-1200);
+  --dads-chart-1: #0017c1;
+  --dads-chart-2: #3460fb;
+  --dads-chart-3: #7096f8;
+  --dads-chart-4: #c5d7fb;
+  --dads-chart-5: #e8f1fe;
+  --dads-chart-6: #fe3939;
+  --dads-chart-7: #ffbbbb;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #0017c1;
+  --dads-kpi-bad: #ce0000;
+}
+
+:root[data-palette='light-blue'] {
+  --color-key-50: var(--color-primitive-light-blue-50);
+  --color-key-100: var(--color-primitive-light-blue-100);
+  --color-key-200: var(--color-primitive-light-blue-200);
+  --color-key-300: var(--color-primitive-light-blue-300);
+  --color-key-400: var(--color-primitive-light-blue-400);
+  --color-key-500: var(--color-primitive-light-blue-500);
+  --color-key-600: var(--color-primitive-light-blue-600);
+  --color-key-700: var(--color-primitive-light-blue-700);
+  --color-key-800: var(--color-primitive-light-blue-800);
+  --color-key-900: var(--color-primitive-light-blue-900);
+  --color-key-1000: var(--color-primitive-light-blue-1000);
+  --color-key-1100: var(--color-primitive-light-blue-1100);
+  --color-key-1200: var(--color-primitive-light-blue-1200);
+  --dads-chart-1: #0055ad;
+  --dads-chart-2: #008bf2;
+  --dads-chart-3: #57b8ff;
+  --dads-chart-4: #c0e4ff;
+  --dads-chart-5: #f0f9ff;
+  --dads-chart-6: #fe3939;
+  --dads-chart-7: #ffbbbb;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #0055ad;
+  --dads-kpi-bad: #ce0000;
+}
+
+:root[data-palette='cyan'] {
+  --color-key-50: var(--color-primitive-cyan-50);
+  --color-key-100: var(--color-primitive-cyan-100);
+  --color-key-200: var(--color-primitive-cyan-200);
+  --color-key-300: var(--color-primitive-cyan-300);
+  --color-key-400: var(--color-primitive-cyan-400);
+  --color-key-500: var(--color-primitive-cyan-500);
+  --color-key-600: var(--color-primitive-cyan-600);
+  --color-key-700: var(--color-primitive-cyan-700);
+  --color-key-800: var(--color-primitive-cyan-800);
+  --color-key-900: var(--color-primitive-cyan-900);
+  --color-key-1000: var(--color-primitive-cyan-1000);
+  --color-key-1100: var(--color-primitive-cyan-1100);
+  --color-key-1200: var(--color-primitive-cyan-1200);
+  --dads-chart-1: #006f83;
+  --dads-chart-2: #00a3bf;
+  --dads-chart-3: #2bc8e4;
+  --dads-chart-4: #99f2ff;
+  --dads-chart-5: #e9f7f9;
+  --dads-chart-6: #666666;
+  --dads-chart-7: #cccccc;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #006f83;
+  --dads-kpi-bad: #ce0000;
+}
+
+:root[data-palette='green'] {
+  --color-key-50: var(--color-primitive-green-50);
+  --color-key-100: var(--color-primitive-green-100);
+  --color-key-200: var(--color-primitive-green-200);
+  --color-key-300: var(--color-primitive-green-300);
+  --color-key-400: var(--color-primitive-green-400);
+  --color-key-500: var(--color-primitive-green-500);
+  --color-key-600: var(--color-primitive-green-600);
+  --color-key-700: var(--color-primitive-green-700);
+  --color-key-800: var(--color-primitive-green-800);
+  --color-key-900: var(--color-primitive-green-900);
+  --color-key-1000: var(--color-primitive-green-1000);
+  --color-key-1100: var(--color-primitive-green-1100);
+  --color-key-1200: var(--color-primitive-green-1200);
+  --dads-chart-1: #115a36;
+  --dads-chart-2: #259d63;
+  --dads-chart-3: #51b883;
+  --dads-chart-4: #9bd4b5;
+  --dads-chart-5: #e6f5ec;
+  --dads-chart-6: #666666;
+  --dads-chart-7: #cccccc;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #115a36;
+  --dads-kpi-bad: #ce0000;
+}
+
+:root[data-palette='orange'] {
+  --color-key-50: var(--color-primitive-orange-50);
+  --color-key-100: var(--color-primitive-orange-100);
+  --color-key-200: var(--color-primitive-orange-200);
+  --color-key-300: var(--color-primitive-orange-300);
+  --color-key-400: var(--color-primitive-orange-400);
+  --color-key-500: var(--color-primitive-orange-500);
+  --color-key-600: var(--color-primitive-orange-600);
+  --color-key-700: var(--color-primitive-orange-700);
+  --color-key-800: var(--color-primitive-orange-800);
+  --color-key-900: var(--color-primitive-orange-900);
+  --color-key-1000: var(--color-primitive-orange-1000);
+  --color-key-1100: var(--color-primitive-orange-1100);
+  --color-key-1200: var(--color-primitive-orange-1200);
+  --dads-chart-1: #ac3e00;
+  --dads-chart-2: #fb5b01;
+  --dads-chart-3: #ff8d44;
+  --dads-chart-4: #ffc199;
+  --dads-chart-5: #ffeee2;
+  --dads-chart-6: #666666;
+  --dads-chart-7: #cccccc;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #ac3e00;
+  --dads-kpi-bad: #850000;
+}
+
+:root[data-palette='red'] {
+  --color-key-50: var(--color-primitive-red-50);
+  --color-key-100: var(--color-primitive-red-100);
+  --color-key-200: var(--color-primitive-red-200);
+  --color-key-300: var(--color-primitive-red-300);
+  --color-key-400: var(--color-primitive-red-400);
+  --color-key-500: var(--color-primitive-red-500);
+  --color-key-600: var(--color-primitive-red-600);
+  --color-key-700: var(--color-primitive-red-700);
+  --color-key-800: var(--color-primitive-red-800);
+  --color-key-900: var(--color-primitive-red-900);
+  --color-key-1000: var(--color-primitive-red-1000);
+  --color-key-1100: var(--color-primitive-red-1100);
+  --color-key-1200: var(--color-primitive-red-1200);
+  --dads-chart-1: #ce0000;
+  --dads-chart-2: #fe3939;
+  --dads-chart-3: #ff7171;
+  --dads-chart-4: #ffbbbb;
+  --dads-chart-5: #fdeeee;
+  --dads-chart-6: #666666;
+  --dads-chart-7: #cccccc;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #ce0000;
+  --dads-kpi-bad: #850000;
+}
+
+:root[data-palette='solid-gray'] {
+  --color-key-50: var(--color-neutral-solid-gray-50);
+  --color-key-100: var(--color-neutral-solid-gray-100);
+  --color-key-200: var(--color-neutral-solid-gray-200);
+  --color-key-300: var(--color-neutral-solid-gray-300);
+  --color-key-400: var(--color-neutral-solid-gray-400);
+  --color-key-500: var(--color-neutral-solid-gray-500);
+  --color-key-600: var(--color-neutral-solid-gray-600);
+  --color-key-700: var(--color-neutral-solid-gray-700);
+  --color-key-800: var(--color-neutral-solid-gray-800);
+  --color-key-900: var(--color-neutral-solid-gray-900);
+  --color-key-1000: var(--color-neutral-solid-gray-900);
+  --color-key-1100: var(--color-neutral-black);
+  --color-key-1200: var(--color-neutral-black);
+  --dads-chart-1: #4d4d4d;
+  --dads-chart-2: #767676;
+  --dads-chart-3: #999999;
+  --dads-chart-4: #cccccc;
+  --dads-chart-5: #f2f2f2;
+  --dads-chart-6: #3460fb;
+  --dads-chart-7: #fe3939;
+  --dads-chart-8: #f8f8fb;
+  --dads-kpi-good: #4d4d4d;
+  --dads-kpi-bad: #ce0000;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--dads-font-sans);
+  color: var(--dads-text);
+  background: var(--dads-bg-page);
+  font-size: var(--font-size-16);
+  line-height: var(--line-height-170);
+  letter-spacing: 0.02em;
+  font-feature-settings: 'palt' 1;
+  line-break: strict;
+  word-break: auto-phrase;
+  text-autospace: normal;
+}
+
+a {
+  color: var(--dads-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:visited {
+  color: var(--dads-link-visited);
+}
+
+a:hover {
+  color: var(--dads-link-hover);
+  text-decoration-thickness: 3px;
+}
+
+a:active {
+  color: var(--dads-link-active);
+  text-decoration-thickness: 1px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 4px solid var(--color-neutral-black);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-4);
+  box-shadow: 0 0 0 2px var(--color-primitive-yellow-300);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  background-color: var(--color-primitive-yellow-300);
+  color: var(--color-neutral-black);
+}
+
+code,
+pre {
+  font-family: var(--dads-font-mono);
+  font-feature-settings: normal;
+  letter-spacing: 0;
+  word-break: normal;
+  text-autospace: no-autospace;
+}
+
+.num,
+td[data-num],
+th[data-num],
+table :is(td, th)[data-num] {
+  font-feature-settings: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  word-break: normal;
+}
+
+.dads-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 600px) {
+  table[data-stack] {
+    display: block;
+    background: none;
+  }
+
+  table[data-stack] > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  table[data-stack] > tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  table[data-stack] > tbody > tr:not([hidden]) {
+    display: block;
+    padding: 12px 16px;
+    border: 1px solid var(--color-neutral-solid-gray-420);
+    border-radius: var(--border-radius-8);
+    background: var(--dads-bg-surface);
+  }
+
+  table[data-stack] > tbody > tr > [data-label] {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  table[data-stack] > tbody > tr > [data-label] + [data-label] {
+    margin-top: 4px;
+  }
+
+  table[data-stack] > tbody > tr > [data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: table-cell;
+    width: 7em;
+    padding-right: 8px;
+    font-weight: var(--font-weight-700);
+    color: var(--dads-text-muted);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child {
+    font-weight: var(--font-weight-700);
+  }
+
+  table[data-stack] > tbody > tr > [data-label]:first-child::before {
+    content: none;
+  }
+}
+
+/* Shorthand DADS Chip Badge (8px radius) */
+.dads-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--border-radius-8);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  line-height: var(--line-height-130);
+  border: 1px solid var(--color-neutral-solid-gray-700);
+  background: var(--color-neutral-solid-gray-50);
+  color: var(--dads-text-strong);
+  white-space: nowrap;
+}
+
+.dads-badge--primary {
+  background: var(--color-key-50);
+  border-color: var(--color-key-700);
+  color: var(--color-key-900);
+}
+
+.dads-badge--success {
+  background: var(--dads-success-bg);
+  border-color: var(--dads-success);
+  color: var(--dads-success);
+}
+
+.dads-badge--warning {
+  background: var(--dads-warning-bg);
+  border-color: var(--dads-warning);
+  color: var(--dads-warning);
+}
+
+.dads-badge--error {
+  background: var(--dads-error-bg);
+  border-color: var(--dads-error-vivid);
+  color: var(--dads-error);
+}
+
+/* ==========================================================================
+   dads-viz.css: Shared Diagram, PR Review & Chart Components
+   Zero-dependency CSS + SVG visual grammar built on DADS tokens & 7 palettes.
+   ========================================================================== */
+
+/* ---------- 1. Review Decision Summary (.dads-review-meta) ---------- */
+.dads-review-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.dads-review-card {
+  background: #f8f8fb;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-12);
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.dads-review-card[data-tone='key'] {
+  background: var(--color-key-50);
+  border-color: var(--color-key-200);
+}
+
+.dads-review-card[data-tone='warning'] {
+  background: var(--color-primitive-yellow-50, #fff8e1);
+  border-color: var(--color-primitive-yellow-400, #f5b400);
+}
+
+.dads-review-card[data-tone='danger'] {
+  background: var(--color-primitive-red-50, #fff1f1);
+  border-color: var(--color-primitive-red-300, #ff8f8f);
+}
+
+.dads-review-card-label {
+  display: block;
+  font-size: var(--font-size-12, 12px);
+  font-weight: 700;
+  color: var(--color-neutral-solid-gray-600);
+  margin-bottom: 6px;
+}
+
+.dads-review-card-value {
+  font-size: var(--font-size-16);
+  font-weight: 700;
+  color: var(--color-neutral-black);
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.dads-review-card-note {
+  font-size: var(--font-size-14);
+  color: var(--color-neutral-solid-gray-700);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------- 2. Process Flow Diagram (.dads-flow) ---------- */
+.dads-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  background: #f8f8fb;
+  border-radius: var(--border-radius-12);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+}
+
+.dads-flow-step {
+  flex: 1 1 150px;
+  min-width: 0;
+  background: var(--color-neutral-white);
+  border: 1.5px solid var(--color-neutral-solid-gray-300);
+  border-radius: var(--border-radius-8);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dads-flow-step[data-status='added'] {
+  border-color: var(--dads-chart-1);
+  background: var(--color-key-50);
+}
+
+.dads-flow-step[data-status='changed'] {
+  border-color: var(--color-primitive-orange-700, #c75b00);
+  background: var(--color-primitive-orange-50, #fff6eb);
+}
+
+.dads-flow-step[data-status='removed'] {
+  border-color: var(--color-primitive-red-600, #ce0000);
+  background: var(--color-primitive-red-50, #fff1f1);
+  border-style: dashed;
+}
+
+.dads-flow-step.is-active,
+.dads-arch-node.is-active {
+  border-color: var(--dads-chart-1);
+  box-shadow: 0 0 0 3px var(--color-key-200);
+}
+
+.dads-flow-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dads-flow-step-title {
+  font-size: var(--font-size-14);
+  font-weight: 700;
+  color: var(--color-neutral-black);
+  margin: 0;
+}
+
+.dads-flow-step-desc {
+  font-size: 13px;
+  color: var(--color-neutral-solid-gray-700);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.dads-flow-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-neutral-solid-gray-500);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+.dads-flow-branch {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-neutral-solid-gray-300);
+}
+
+/* ---------- 3. Before / After Structural Compare (.dads-compare) ---------- */
+.dads-compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.dads-compare-pane {
+  background: var(--color-neutral-white);
+  border: 1.5px solid var(--color-neutral-solid-gray-300);
+  border-radius: var(--border-radius-12);
+  padding: 16px;
+  min-width: 0;
+}
+
+.dads-compare-pane[data-kind='before'] {
+  background: #f8f8fb;
+}
+
+.dads-compare-pane[data-kind='after'] {
+  border-color: var(--dads-chart-1);
+  background: var(--color-key-50);
+}
+
+.dads-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-neutral-solid-gray-200);
+}
+
+.dads-compare-title {
+  font-size: var(--font-size-16);
+  font-weight: 700;
+  color: var(--color-neutral-black);
+  margin: 0;
+}
+
+.dads-compare-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dads-compare-list li {
+  font-size: var(--font-size-14);
+  line-height: 1.55;
+  padding: 8px 10px;
+  border-radius: var(--border-radius-8);
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+}
+
+.dads-compare-list li.is-highlight {
+  border-color: var(--dads-chart-1);
+  font-weight: 600;
+}
+
+/* ---------- 4. Architecture & Impact Layer Map (.dads-arch) ---------- */
+.dads-arch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  background: #f8f8fb;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-12);
+}
+
+.dads-arch-layer {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-8);
+  padding: 12px 14px;
+}
+
+.dads-arch-layer-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-neutral-solid-gray-700);
+}
+
+.dads-arch-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dads-arch-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--border-radius-8);
+  border: 1px solid var(--color-neutral-solid-gray-300);
+  background: #f8f8fb;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-neutral-solid-gray-800);
+}
+
+.dads-arch-node[data-impact='touched'] {
+  border-color: var(--dads-chart-1);
+  background: var(--color-key-50);
+  color: var(--color-key-1000, var(--color-neutral-black));
+}
+
+.dads-arch-node[data-impact='new'] {
+  border-color: var(--dads-chart-1);
+  background: var(--dads-chart-1);
+  color: var(--color-neutral-white);
+}
+
+.dads-arch-node[data-impact='unchanged'] {
+  opacity: 0.72;
+}
+
+/* ---------- 5. Lightweight Sequence Diagram (.dads-seq) ---------- */
+.dads-seq {
+  margin: 16px 0;
+  padding: 16px;
+  background: #f8f8fb;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-12);
+  overflow-x: auto;
+}
+
+.dads-seq-actors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.dads-seq-actor {
+  text-align: center;
+  padding: 8px 10px;
+  background: var(--color-neutral-white);
+  border: 1.5px solid var(--color-neutral-solid-gray-400);
+  border-radius: var(--border-radius-8);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-neutral-black);
+}
+
+.dads-seq-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dads-seq-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--color-neutral-white);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-8);
+  font-size: 13px;
+}
+
+.dads-seq-row[data-tone='key'] {
+  border-color: var(--dads-chart-1);
+  background: var(--color-key-50);
+}
+
+.dads-seq-path {
+  font-weight: 700;
+  color: var(--dads-chart-1);
+  white-space: nowrap;
+}
+
+.dads-seq-msg {
+  flex: 1 1 auto;
+  color: var(--color-neutral-solid-gray-900);
+  min-width: 0;
+}
+
+/* ---------- 6. Mini Code Diff Block (.dads-diff) ---------- */
+.dads-diff {
+  margin: 16px 0;
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  border-radius: var(--border-radius-12);
+  overflow: hidden;
+  background: var(--color-neutral-white);
+}
+
+.dads-diff-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #f1f1f4;
+  border-bottom: 1px solid var(--color-neutral-solid-gray-200);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dads-diff-stats {
+  display: inline-flex;
+  gap: 6px;
+  font-family: var(--font-family-mono);
+  font-size: 12px;
+}
+
+.dads-diff-stat-add {
+  color: #115a36;
+  background: #e6f5ec;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.dads-diff-stat-del {
+  color: #b40000;
+  background: #ffecec;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.dads-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dads-diff-pane {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 12px 14px;
+  font-family: var(--font-family-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 0;
+  background: var(--color-neutral-white);
+}
+
+.dads-diff-pane + .dads-diff-pane {
+  border-left: 1px solid var(--color-neutral-solid-gray-200);
+}
+
+.dads-diff-pane-label {
+  font-family: var(--font-family-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--color-neutral-solid-gray-600);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.dads-diff-line {
+  display: block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: pre;
+}
+
+.dads-diff-line--del {
+  background: #ffecec;
+  color: #850000;
+}
+
+.dads-diff-line--add {
+  background: #e6f5ec;
+  color: #0e4a2c;
+}
+
+/* ---------- 7. Interactive Walkthrough (.dads-walkthrough) ---------- */
+.dads-walkthrough {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+  align-items: start;
+}
+
+.dads-wt-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dads-wt-step {
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  padding: 10px 12px;
+  border-radius: var(--border-radius-8);
+  border: 1.5px solid var(--color-neutral-solid-gray-200);
+  background: var(--color-neutral-white);
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-neutral-solid-gray-900);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dads-wt-step:hover {
+  border-color: var(--color-neutral-solid-gray-400);
+}
+
+.dads-wt-step.is-active {
+  border-color: var(--dads-chart-1);
+  background: var(--color-key-50);
+  font-weight: 600;
+}
+
+/* ---------- 8. Declarative SVG Charts (.dads-chart) ---------- */
+.dads-chart {
+  margin: 16px 0;
+  padding: 16px 18px;
+  background: #f8f8fb;
+  border-radius: var(--border-radius-12);
+  border: 1px solid var(--color-neutral-solid-gray-200);
+  min-width: 0;
+}
+
+.dads-chart--inline {
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.dads-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.dads-chart-title {
+  font-size: var(--font-size-16);
+  font-weight: 700;
+  color: var(--color-neutral-black);
+  margin: 0;
+}
+
+.dads-chart-sub {
+  font-size: 12.5px;
+  color: var(--color-neutral-solid-gray-600);
+}
+
+.dads-chart-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.dads-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--font-family-sans);
+}
+
+.dads-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--color-neutral-solid-gray-800);
+}
+
+.dads-chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dads-chart-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dads-chart-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--color-neutral-solid-gray-600);
+}
+
+.dads-chart-donut-layout {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+}
+
+.dads-chart-donut-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dads-chart-donut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-neutral-solid-gray-200);
+}
+
+.dads-chart-donut-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dads-chart-donut-val {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Slide compactness ---------- */
+.dads-slide .dads-chart {
+  padding: 12px 14px;
+}
+.dads-slide .dads-chart-svg {
+  max-height: 270px;
+}
+
+/* ---------- Responsive (<= 768px / Mobile 390px) ---------- */
+@media (max-width: 768px) {
+  /* Charts keep a readable text size on a phone and scroll sideways instead of shrinking. */
+  .dads-chart-svg-wrap > .dads-chart-svg {
+    min-width: 480px;
+  }
+
+  .dads-compare,
+  .dads-diff-grid,
+  .dads-walkthrough,
+  .dads-chart-donut-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dads-diff-pane + .dads-diff-pane {
+    border-left: 0;
+    border-top: 1px solid var(--color-neutral-solid-gray-200);
+  }
+
+  .dads-arch-layer {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .dads-flow {
+    flex-direction: column;
+  }
+
+  .dads-flow-arrow {
+    transform: rotate(90deg);
+    padding: 2px 0;
+  }
+
+  .dads-seq-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* DADS component: chip-label/chip-label.css */
+.dads-chip-label {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  align-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: calc(32 / 16 * 1rem);
+  border-radius: calc(8 / 16 * 1rem);
+  padding: calc(3 / 16 * 1rem) calc(7 / 16 * 1rem);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.dads-chip-label[data-style="text"] {
+  padding: calc(4 / 16 * 1rem) calc(8 / 16 * 1rem);
+  color: var(--_text, #000);
+}
+
+.dads-chip-label[data-style="outlined"] {
+  border: 1px solid var(--_non-text, #000);
+  background-color: var(--color-neutral-white);
+  color: var(--_text, #000);
+}
+
+.dads-chip-label[data-style="filled-1"] {
+  border: 1px solid var(--_non-text, #000);
+  background-color: var(--_bg, #eee);
+  color: var(--_text-dark, #000);
+}
+
+.dads-chip-label[data-style="filled-2"] {
+  border: 1px solid transparent;
+  background-color: var(--_non-text, #000);
+  color: var(--color-neutral-white, #fff);
+}
+
+.dads-chip-label[data-color="gray"] {
+  --_non-text: var(--color-neutral-solid-gray-700);
+  --_bg: var(--color-neutral-solid-gray-50);
+  --_text: var(--color-neutral-solid-gray-800);
+  --_text-dark: var(--color-neutral-solid-gray-800);
+}
+
+.dads-chip-label[data-color="blue"] {
+  --_non-text: var(--color-primitive-blue-700);
+  --_bg: var(--color-primitive-blue-50);
+  --_text: var(--color-primitive-blue-700);
+  --_text-dark: var(--color-primitive-blue-800);
+}
+
+.dads-chip-label[data-color="light-blue"] {
+  --_non-text: var(--color-primitive-light-blue-800);
+  --_bg: var(--color-primitive-light-blue-50);
+  --_text: var(--color-primitive-light-blue-800);
+  --_text-dark: var(--color-primitive-light-blue-900);
+}
+
+.dads-chip-label[data-color="cyan"] {
+  --_non-text: var(--color-primitive-cyan-900);
+  --_bg: var(--color-primitive-cyan-50);
+  --_text: var(--color-primitive-cyan-900);
+  --_text-dark: var(--color-primitive-cyan-1000);
+}
+
+.dads-chip-label[data-color="green"] {
+  --_non-text: var(--color-primitive-green-800);
+  --_bg: var(--color-primitive-green-50);
+  --_text: var(--color-primitive-green-800);
+  --_text-dark: var(--color-primitive-green-900);
+}
+
+.dads-chip-label[data-color="lime"] {
+  --_non-text: var(--color-primitive-lime-900);
+  --_bg: var(--color-primitive-lime-50);
+  --_text: var(--color-primitive-lime-900);
+  --_text-dark: var(--color-primitive-lime-1000);
+}
+
+.dads-chip-label[data-color="yellow"] {
+  --_non-text: var(--color-primitive-yellow-1000);
+  --_bg: var(--color-primitive-yellow-50);
+  --_text: var(--color-primitive-yellow-1000);
+  --_text-dark: var(--color-primitive-yellow-1100);
+}
+
+.dads-chip-label[data-color="orange"] {
+  --_non-text: var(--color-primitive-orange-900);
+  --_bg: var(--color-primitive-orange-50);
+  --_text: var(--color-primitive-orange-900);
+  --_text-dark: var(--color-primitive-orange-1000);
+}
+
+.dads-chip-label[data-color="red"] {
+  --_non-text: var(--color-primitive-red-900);
+  --_bg: var(--color-primitive-red-50);
+  --_text: var(--color-primitive-red-900);
+  --_text-dark: var(--color-primitive-red-1000);
+}
+
+.dads-chip-label[data-color="magenta"] {
+  --_non-text: var(--color-primitive-magenta-800);
+  --_bg: var(--color-primitive-magenta-50);
+  --_text: var(--color-primitive-magenta-800);
+  --_text-dark: var(--color-primitive-magenta-900);
+}
+
+.dads-chip-label[data-color="purple"] {
+  --_non-text: var(--color-primitive-purple-800);
+  --_bg: var(--color-primitive-purple-50);
+  --_text: var(--color-primitive-purple-800);
+  --_text-dark: var(--color-primitive-purple-800);
+}
+
+.dads-chip-label__icon {
+  --_icon-size: calc(24 / 16 * 1rem);
+  --_offset: calc((var(--_icon-size) - 1cap) / 2);
+  position: relative;
+  top: var(--_offset);
+  margin-top: calc(-1 * var(--_offset));
+  margin-right: calc(4 / 16 * 1rem);
+  margin-bottom: var(--_offset);
+  flex-shrink: 0;
+}
+
+@media (forced-colors: active) {
+  .dads-chip-label__icon {
+    fill: CanvasText;
+  }
+}
+
+.dads-chip-label[data-style="filled-1"] .dads-chip-label__icon {
+  color: var(--_non-text, #000);
+}
+
+
+/* DADS component: form-control-label/form-control-label.css */
+.dads-form-control-label {
+  margin: 0;
+  display: grid;
+  grid-template: "label" auto "support-text" auto "field" auto / auto;
+  column-gap: calc(24 / 16 * 1rem);
+  border: 0;
+  padding: 0;
+  color: var(--color-neutral-solid-gray-800);
+  overflow-wrap: anywhere;
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.dads-form-control-label[data-size="sm"] {
+  row-gap: calc(4 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="md"] {
+  row-gap: calc(8 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="lg"] {
+  row-gap: calc(8 / 16 * 1rem);
+}
+
+@media (min-width: 48rem) {
+  .dads-form-control-label[data-direction="horizontal"] {
+    grid-template: "label field field" auto "support-text field field" 1fr / 1fr 1fr 1fr;
+    justify-content: start;
+    align-items: baseline;
+  }
+}
+
+.dads-form-control-label__legend {
+  display: contents;
+}
+
+.dads-form-control-label__label {
+  grid-area: label;
+  justify-self: start;
+  padding: 0;
+  font-weight: bold;
+}
+
+.dads-form-control-label[data-size="sm"] .dads-form-control-label__label {
+  font-size: calc(16 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="md"] .dads-form-control-label__label {
+  font-size: calc(17 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="lg"] .dads-form-control-label__label {
+  font-size: calc(18 / 16 * 1rem);
+}
+
+.dads-form-control-label__requirement {
+  margin-left: calc(4 / 16 * 1rem);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+}
+
+.dads-form-control-label__requirement[data-required="true"] {
+  color: var(--color-semantic-error-1);
+}
+
+.dads-form-control-label__requirement::before {
+  content: " ";
+}
+
+.dads-form-control-label__status {
+  margin-left: calc(4 / 16 * 1rem);
+  display: inline-block;
+  outline: 1px solid transparent;
+  border-radius: calc(8 / 16 * 1rem);
+  background-color: var(--color-neutral-solid-gray-536);
+  padding: calc(8 / 16 * 1rem);
+  color: var(--color-neutral-white);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.dads-form-control-label__support-text {
+  grid-area: support-text;
+  margin-top: 0;
+  margin-bottom: 0;
+  color: var(--color-neutral-solid-gray-600);
+}
+
+.dads-form-control-label__field .dads-form-control-label__support-text {
+  margin-bottom: calc(8 / 16 * 1rem);
+}
+
+.dads-form-control-label__field {
+  grid-area: field;
+  min-width: 0;
+}
+
+.dads-form-control-label__error-text {
+  margin-bottom: 0;
+  color: var(--color-semantic-error-1);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.dads-form-control-label[data-size="sm"] .dads-form-control-label__error-text {
+  margin-top: calc(4 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="md"] .dads-form-control-label__error-text {
+  margin-top: calc(8 / 16 * 1rem);
+}
+
+.dads-form-control-label[data-size="lg"] .dads-form-control-label__error-text {
+  margin-top: calc(8 / 16 * 1rem);
+}
+
+
+/* DADS component: select/select.css */
+.dads-select {
+  display: block;
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.dads-select__control {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dads-select__select {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  box-sizing: border-box;
+  border-radius: calc(8 / 16 * 1rem);
+  border: 1px solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  padding-right: calc(40 / 16 * 1rem);
+  padding-left: calc(16 / 16 * 1rem);
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  letter-spacing: inherit;
+  appearance: none;
+}
+
+.dads-select__select[data-size="sm"] {
+  height: calc(40 / 16 * 1rem);
+}
+
+.dads-select__select[data-size="md"] {
+  height: calc(48 / 16 * 1rem);
+}
+
+.dads-select__select[data-size="lg"] {
+  height: calc(56 / 16 * 1rem);
+}
+
+.dads-select__select:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+@media (hover: hover) {
+  .dads-select__select:hover {
+    border-color: var(--color-neutral-black);
+  }
+}
+
+.dads-select__select:is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--color-semantic-error-1);
+}
+
+@media (hover: hover) {
+  .dads-select__select:is(:user-invalid, [aria-invalid="true"]):hover {
+    border-color: var(--color-primitive-red-1000);
+  }
+}
+
+.dads-select__select:is(:disabled, [aria-disabled="true"]),
+.dads-select__select:is(:disabled, [aria-disabled="true"]):hover {
+  border: 1px solid var(--color-neutral-solid-gray-300);
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-420);
+}
+
+@media (forced-colors: active) {
+  .dads-select__select {
+    color: ButtonText;
+    border-color: ButtonText;
+  }
+
+  .dads-select__select[aria-disabled="true"],
+  .dads-select__select[aria-disabled="true"]:hover {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}
+
+.dads-select__chevron {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  right: calc(16 / 16 * 1rem);
+  bottom: 0;
+  margin-top: auto;
+  margin-bottom: auto;
+  width: calc(16 / 16 * 1rem);
+  height: calc(16 / 16 * 1rem);
+}
+
+.dads-select__select:disabled + .dads-select__chevron {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+@media (forced-colors: active) {
+  .dads-select__chevron {
+    color: ButtonText;
+  }
+
+  .dads-select__select:disabled + .dads-select__chevron {
+    color: GrayText;
+  }
+}
+
+.dads-select__error-text {
+  margin: calc(8 / 16 * 1rem) 0 0 0;
+  display: block;
+  color: var(--color-semantic-error-1);
+}
+
+/* ==========================================================================
+   dads-kpi-dashboard: Digital Agency Dashboard Practice Guidebook (2026 JSON)
+   - Page background:      #FFFFFF
+   - Visual/Card surface:  #F8F8FB (borderless, radius 12px)
+   - Control/Slicer area:  #F1F1F4 (items #FFFFFF, outline #949494)
+   - KPI value:            36px #000000, good = --dads-kpi-good, bad = --dads-kpi-bad
+   - Table:                header #F1F1F4, cells #FFFFFF, grid #E6E6E6
+   - Charts:               Horizontal bar, Vertical column, Stacked bar, SVG Line
+   ========================================================================== */
+
+body {
+  background: var(--color-neutral-white);
+}
+
+.dads-dash {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 24px 56px;
+}
+
+.dads-dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--color-key-900);
+}
+
+.dads-dash-header h1 {
+  margin: 6px 0 0;
+  font-size: clamp(var(--font-size-20), 2.4vw, var(--font-size-26));
+  line-height: var(--line-height-130);
+  font-weight: var(--font-weight-700);
+  color: var(--color-neutral-black);
+}
+
+.dads-dash-meta {
+  font-size: var(--font-size-14);
+  color: #626264;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.dads-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: #f1f1f4;
+  padding: 12px 16px;
+  border-radius: var(--border-radius-12);
+  margin-bottom: 20px;
+}
+
+.dads-control-label {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  color: var(--color-neutral-black);
+  margin-right: 4px;
+}
+
+.dads-filter-btn {
+  appearance: none;
+  border: 1px solid var(--color-neutral-solid-gray-420);
+  background: var(--color-neutral-white);
+  color: var(--color-neutral-black);
+  font-family: inherit;
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  padding: 6px 14px;
+  border-radius: var(--border-radius-6);
+  cursor: pointer;
+}
+
+.dads-filter-btn[aria-pressed='true'],
+.dads-filter-btn.is-active {
+  background: var(--color-key-900);
+  border-color: var(--color-key-900);
+  color: var(--color-neutral-white);
+}
+
+.dads-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dads-kpi-card {
+  background: #f8f8fb;
+  border-radius: var(--border-radius-12);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dads-kpi-card--highlight {
+  background: var(--color-key-50);
+}
+
+.dads-kpi-label {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  color: var(--color-neutral-black);
+}
+
+.dads-kpi-value {
+  font-size: var(--font-size-36);
+  font-weight: var(--font-weight-700);
+  line-height: var(--line-height-120);
+  color: var(--color-neutral-black);
+  font-variant-numeric: tabular-nums;
+}
+
+.dads-kpi-unit {
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-700);
+  color: #626264;
+  margin-left: 4px;
+}
+
+.dads-kpi-delta {
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.dads-kpi-delta--up {
+  color: var(--dads-kpi-good);
+}
+
+.dads-kpi-delta--down {
+  color: var(--dads-kpi-bad);
+}
+
+.dads-kpi-delta--flat {
+  color: #626264;
+}
+
+.dads-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dads-panel {
+  grid-column: span 12;
+  background: #f8f8fb;
+  border-radius: var(--border-radius-12);
+  padding: 20px 22px;
+}
+
+.dads-panel--6 {
+  grid-column: span 6;
+}
+
+.dads-panel--7 {
+  grid-column: span 7;
+}
+
+.dads-panel--5 {
+  grid-column: span 5;
+}
+
+.dads-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.dads-panel-head h2 {
+  margin: 0;
+  font-size: var(--font-size-18);
+  line-height: var(--line-height-140);
+  font-weight: var(--font-weight-700);
+  color: var(--color-neutral-black);
+}
+
+.dads-panel-note {
+  font-size: var(--font-size-14);
+  color: #626264;
+}
+
+/* 1. Horizontal Bar Chart */
+.dads-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dads-bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--font-size-14);
+}
+
+.dads-bar-label {
+  font-weight: var(--font-weight-700);
+  color: var(--color-neutral-black);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dads-bar-track {
+  height: 16px;
+  background: var(--color-neutral-solid-gray-100);
+  border-radius: var(--border-radius-4);
+  overflow: hidden;
+}
+
+.dads-bar-fill {
+  height: 100%;
+  background: var(--dads-chart-1);
+  border-radius: var(--border-radius-4);
+}
+
+.dads-bar-fill--secondary {
+  background: var(--dads-chart-3);
+}
+
+.dads-bar-fill--neutral {
+  background: var(--dads-chart-neutral);
+}
+
+.dads-bar-fill--highlight {
+  background: var(--dads-chart-6);
+}
+
+.dads-bar-val {
+  font-weight: var(--font-weight-700);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--color-neutral-black);
+}
+
+/* 2. Stacked 100% Bar Chart */
+.dads-stacked-bar {
+  display: flex;
+  height: 24px;
+  border-radius: var(--border-radius-4);
+  overflow: hidden;
+  background: var(--color-neutral-solid-gray-100);
+}
+
+.dads-stacked-seg {
+  height: 100%;
+}
+
+.dads-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 12px;
+  font-size: var(--font-size-14);
+  color: var(--color-neutral-black);
+}
+
+.dads-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dads-legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+/* 3. SVG Line / Column Chart Wrapper */
+.dads-svg-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dads-svg-chart .grid-line {
+  stroke: #e6e6e6;
+  stroke-width: 1;
+}
+
+.dads-svg-chart .axis-label {
+  fill: var(--color-neutral-black);
+  font-size: 11px;
+  font-family: var(--dads-font-sans);
+}
+
+.dads-svg-chart .series-line-1 {
+  fill: none;
+  stroke: var(--dads-chart-1);
+  stroke-width: 2.5;
+}
+
+.dads-svg-chart .series-line-2 {
+  fill: none;
+  stroke: var(--dads-chart-3);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+/* DADS tableEx styling */
+.dads-table-wrap {
+  border-radius: var(--border-radius-6);
+}
+
+.dads-dash-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-14);
+  background: var(--color-neutral-white);
+}
+
+.dads-dash-table th,
+.dads-dash-table td {
+  padding: 10px 12px;
+  border: 1px solid var(--color-neutral-solid-gray-100);
+  text-align: left;
+  color: var(--color-neutral-black);
+}
+
+.dads-dash-table thead th {
+  background: #f1f1f4;
+  font-weight: var(--font-weight-700);
+  white-space: nowrap;
+}
+
+.dads-footnote {
+  font-size: var(--font-size-14);
+  color: #626264;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .dads-panel--6,
+  .dads-panel--7,
+  .dads-panel--5 {
+    grid-column: span 12;
+  }
+}
+
+@media print {
+  body {
+    background: var(--color-neutral-white);
+  }
+  .dads-controls {
+    display: none;
+  }
+  .dads-panel,
+  .dads-kpi-card {
+    break-inside: avoid;
+  }
+}
+
+
+    </style>
+  </head>
+  <body>
+<main class="dads-dash">
+  <header class="dads-dash-header">
+    <div>
+      <h1>営業本部 月次KPI</h1>
+      <p class="dads-dash-meta" style="margin: 6px 0 0">2026年11月分・12月3日更新・金額の単位は百万円</p>
+    </div>
+  </header>
+
+  <div class="dads-controls" role="group" aria-labelledby="unit-label">
+    <span class="dads-control-label" id="unit-label">売上高のグラフの集計単位</span>
+    <button type="button" class="dads-filter-btn is-active" aria-pressed="true" data-unit="month">月次</button>
+    <button type="button" class="dads-filter-btn" aria-pressed="false" data-unit="quarter">四半期</button>
+  </div>
+
+  <section class="dads-kpi-grid" aria-label="主要指標">
+    <article class="dads-kpi-card dads-kpi-card--highlight" aria-labelledby="kpi-0">
+      <h2 class="dads-kpi-label" id="kpi-0" style="margin: 0">売上高</h2>
+      <p class="dads-kpi-value" style="margin: 0">238<span class="dads-kpi-unit">百万円</span></p>
+      <p class="dads-kpi-delta dads-kpi-delta--up" style="margin: 0">前月比 +5.3% ▲</p>
+      <div><span class="dads-chip-label" data-style="filled-1" data-color="green">計画 230 を達成</span></div>
+      <div class="dads-chart dads-chart--inline" data-chart="sparkline"><svg class="dads-chart-svg" viewBox="0 0 160 40" style="max-width:160px" role="img" aria-label="6月から11月の売上高 202、208、214、231、226、238 百万円">
+    <polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="5.0,35.0 35.0,30.0 65.0,25.0 95.0,10.8 125.0,15.0 155.0,5.0" />
+    <circle cx="155.0" cy="5.0" r="3.5" fill="var(--dads-chart-1)" />
+  </svg></div>
+    </article>
+    <article class="dads-kpi-card" aria-labelledby="kpi-1">
+      <h2 class="dads-kpi-label" id="kpi-1" style="margin: 0">新規受注</h2>
+      <p class="dads-kpi-value" style="margin: 0">8<span class="dads-kpi-unit">件</span></p>
+      <p class="dads-kpi-delta dads-kpi-delta--down" style="margin: 0">前月比 −2件 ▼</p>
+      <div><span class="dads-chip-label" data-style="filled-1" data-color="yellow">計画 11件に届かず</span></div>
+      <div class="dads-chart dads-chart--inline" data-chart="sparkline"><svg class="dads-chart-svg" viewBox="0 0 160 40" style="max-width:160px" role="img" aria-label="6月から11月の新規受注 6、7、8、6、10、8 件">
+    <polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="5.0,35.0 35.0,27.5 65.0,20.0 95.0,35.0 125.0,5.0 155.0,20.0" />
+    <circle cx="155.0" cy="20.0" r="3.5" fill="var(--dads-chart-1)" />
+  </svg></div>
+    </article>
+    <article class="dads-kpi-card" aria-labelledby="kpi-2">
+      <h2 class="dads-kpi-label" id="kpi-2" style="margin: 0">粗利率</h2>
+      <p class="dads-kpi-value" style="margin: 0">41.8<span class="dads-kpi-unit">%</span></p>
+      <p class="dads-kpi-delta dads-kpi-delta--up" style="margin: 0">前月比 +0.6pt ▲</p>
+      <div><span class="dads-chip-label" data-style="filled-1" data-color="green">目標 40% 以上を維持</span></div>
+      <div class="dads-chart dads-chart--inline" data-chart="sparkline"><svg class="dads-chart-svg" viewBox="0 0 160 40" style="max-width:160px" role="img" aria-label="6月から11月の粗利率 39.6、40.4、41.0、41.5、41.2、41.8 %">
+    <polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="5.0,35.0 35.0,24.1 65.0,15.9 95.0,9.1 125.0,13.2 155.0,5.0" />
+    <circle cx="155.0" cy="5.0" r="3.5" fill="var(--dads-chart-1)" />
+  </svg></div>
+    </article>
+    <article class="dads-kpi-card" aria-labelledby="kpi-3">
+      <h2 class="dads-kpi-label" id="kpi-3" style="margin: 0">解約率</h2>
+      <p class="dads-kpi-value" style="margin: 0">1.9<span class="dads-kpi-unit">%</span></p>
+      <p class="dads-kpi-delta dads-kpi-delta--down" style="margin: 0">前月比 +0.4pt ▲</p>
+      <div><span class="dads-chip-label" data-style="filled-1" data-color="red">上限 1.5% を超過</span></div>
+      <div class="dads-chart dads-chart--inline" data-chart="sparkline"><svg class="dads-chart-svg" viewBox="0 0 160 40" style="max-width:160px" role="img" aria-label="6月から11月の解約率 1.2、1.3、1.4、1.4、1.5、1.9 %">
+    <polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="5.0,35.0 35.0,30.7 65.0,26.4 95.0,26.4 125.0,22.1 155.0,5.0" />
+    <circle cx="155.0" cy="5.0" r="3.5" fill="var(--dads-chart-1)" />
+  </svg></div>
+    </article>
+  </section>
+
+  <section class="dads-panel-grid" aria-label="グラフ">
+    <div id="trend-month" class="dads-panel-grid" style="grid-column: 1 / -1; margin: 0" role="region" aria-label="月次">
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-panel-head"><h2>売上高は11月に半期で最高、粗利率も上向き</h2></div>
+      <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="137.2" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="96.8" x2="564" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="100.8" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="48" y1="60.4" x2="564" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="64.4" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">250</text><rect x="61.0" y="58.9" width="59.9" height="147.1" rx="3" fill="var(--dads-chart-1)" />
+            <text x="91.0" y="53.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">202</text><text x="91.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="147.0" y="54.6" width="59.9" height="151.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="177.0" y="49.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">208</text><text x="177.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="233.0" y="50.2" width="59.9" height="155.8" rx="3" fill="var(--dads-chart-1)" />
+            <text x="263.0" y="45.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">214</text><text x="263.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="319.0" y="37.8" width="59.9" height="168.2" rx="3" fill="var(--dads-chart-1)" />
+            <text x="349.0" y="32.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">231</text><text x="349.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><rect x="405.0" y="41.5" width="59.9" height="164.5" rx="3" fill="var(--dads-chart-1)" />
+            <text x="435.0" y="36.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">226</text><text x="435.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><rect x="491.0" y="32.7" width="59.9" height="173.3" rx="3" fill="var(--dads-chart-1)" />
+            <text x="521.0" y="27.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">238</text><text x="521.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">粗利率（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="粗利率（%）"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="169.6" x2="556" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="173.6" text-anchor="end" font-size="11" fill="#626266">10</text><line x1="50" y1="133.2" x2="556" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="137.2" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="96.8" x2="556" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="100.8" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="60.4" x2="556" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="64.4" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">50</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,61.9 151.2,58.9 252.4,56.8 353.6,54.9 454.8,56.0 556.0,53.8" /><circle cx="50.0" cy="61.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="50.0" y="52.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">39.6%</text><circle cx="151.2" cy="58.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="151.2" y="49.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">40.4%</text><circle cx="252.4" cy="56.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="252.4" y="47.8" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">41%</text><circle cx="353.6" cy="54.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="353.6" y="45.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">41.5%</text><circle cx="454.8" cy="56.0" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="454.8" y="47.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">41.2%</text><circle cx="556.0" cy="53.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="44.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">41.8%</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div></div>
+    </article>
+    </div>
+    <div id="trend-quarter" class="dads-panel-grid" style="grid-column: 1 / -1; margin: 0" role="region" aria-label="四半期" hidden>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-panel-head"><h2>26年度 2Q の売上高は前の期から 11% 増</h2></div>
+      <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="160.5" x2="564" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="164.5" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="115.0" x2="564" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="119.0" text-anchor="end" font-size="11" fill="#626266">400</text><line x1="48" y1="69.5" x2="564" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="73.5" text-anchor="end" font-size="11" fill="#626266">600</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">800</text><rect x="69.5" y="78.6" width="86.0" height="127.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="112.5" y="73.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">560</text><text x="112.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 3Q</text><rect x="198.5" y="69.3" width="86.0" height="136.7" rx="3" fill="var(--dads-chart-1)" />
+            <text x="241.5" y="64.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">601</text><text x="241.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 4Q</text><rect x="327.5" y="72.2" width="86.0" height="133.8" rx="3" fill="var(--dads-chart-1)" />
+            <text x="370.5" y="67.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">588</text><text x="370.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 1Q</text><rect x="456.5" y="57.4" width="86.0" height="148.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="499.5" y="52.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">653</text><text x="499.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 2Q</text></svg></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">粗利率（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="粗利率（%）"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="169.6" x2="556" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="173.6" text-anchor="end" font-size="11" fill="#626266">10</text><line x1="50" y1="133.2" x2="556" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="137.2" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="96.8" x2="556" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="100.8" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="60.4" x2="556" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="64.4" text-anchor="end" font-size="11" fill="#626266">40</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">50</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,64.4 218.7,62.2 387.3,61.1 556.0,56.8" /><circle cx="50.0" cy="64.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="50.0" y="55.4" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">38.9%</text><circle cx="218.7" cy="62.2" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="218.7" y="53.2" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">39.5%</text><circle cx="387.3" cy="61.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="387.3" y="52.1" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">39.8%</text><circle cx="556.0" cy="56.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="47.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">41%</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 3Q</text><text x="218.7" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 4Q</text><text x="387.3" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 1Q</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 2Q</text></svg></div></div>
+    </article>
+    </div>
+    <article class="dads-panel dads-panel--7">
+      <div id="mix-month" role="region" aria-label="月次"><div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">部門別の売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="部門別の売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">25</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="137.2" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="48" y1="96.8" x2="564" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="100.8" text-anchor="end" font-size="11" fill="#626266">75</text><line x1="48" y1="60.4" x2="564" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="64.4" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">125</text><rect x="61.0" y="77.9" width="18.6" height="128.1" rx="3" fill="var(--dads-chart-1)" />
+            <text x="70.4" y="72.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">88</text><rect x="81.7" y="107.0" width="18.6" height="99.0" rx="3" fill="var(--dads-chart-2)" />
+            <text x="91.0" y="102.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">68</text><rect x="102.3" y="139.0" width="18.6" height="67.0" rx="3" fill="var(--dads-chart-3)" />
+            <text x="111.6" y="134.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">46</text><text x="91.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><rect x="147.0" y="75.0" width="18.6" height="131.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="156.4" y="70.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">90</text><rect x="167.7" y="104.1" width="18.6" height="101.9" rx="3" fill="var(--dads-chart-2)" />
+            <text x="177.0" y="99.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">70</text><rect x="188.3" y="136.1" width="18.6" height="69.9" rx="3" fill="var(--dads-chart-3)" />
+            <text x="197.6" y="131.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">48</text><text x="177.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><rect x="233.0" y="70.6" width="18.6" height="135.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="242.4" y="65.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">93</text><rect x="253.7" y="101.2" width="18.6" height="104.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="263.0" y="96.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">72</text><rect x="274.3" y="134.7" width="18.6" height="71.3" rx="3" fill="var(--dads-chart-3)" />
+            <text x="283.6" y="129.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">49</text><text x="263.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><rect x="319.0" y="60.4" width="18.6" height="145.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="328.4" y="55.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">100</text><rect x="339.7" y="93.9" width="18.6" height="112.1" rx="3" fill="var(--dads-chart-2)" />
+            <text x="349.0" y="88.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">77</text><rect x="360.3" y="127.4" width="18.6" height="78.6" rx="3" fill="var(--dads-chart-3)" />
+            <text x="369.6" y="122.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">54</text><text x="349.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><rect x="405.0" y="61.9" width="18.6" height="144.1" rx="3" fill="var(--dads-chart-1)" />
+            <text x="414.4" y="56.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">99</text><rect x="425.7" y="96.8" width="18.6" height="109.2" rx="3" fill="var(--dads-chart-2)" />
+            <text x="435.0" y="91.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">75</text><rect x="446.3" y="130.3" width="18.6" height="75.7" rx="3" fill="var(--dads-chart-3)" />
+            <text x="455.6" y="125.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">52</text><text x="435.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><rect x="491.0" y="54.6" width="18.6" height="151.4" rx="3" fill="var(--dads-chart-1)" />
+            <text x="500.4" y="49.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">104</text><rect x="511.7" y="89.5" width="18.6" height="116.5" rx="3" fill="var(--dads-chart-2)" />
+            <text x="521.0" y="84.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">80</text><rect x="532.3" y="127.4" width="18.6" height="78.6" rx="3" fill="var(--dads-chart-3)" />
+            <text x="541.6" y="122.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">54</text><text x="521.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>東日本</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>西日本</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>法人</span></span></div></div></div>
+      <div id="mix-quarter" role="region" aria-label="四半期" hidden><div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">部門別の売上高（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="部門別の売上高（百万円）"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="145.3" x2="564" y2="145.3" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="149.3" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="48" y1="84.7" x2="564" y2="84.7" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="88.7" text-anchor="end" font-size="11" fill="#626266">200</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">300</text><rect x="69.5" y="57.4" width="27.3" height="148.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="83.2" y="52.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">245</text><rect x="98.8" y="91.3" width="27.3" height="114.7" rx="3" fill="var(--dads-chart-2)" />
+            <text x="112.5" y="86.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">189</text><rect x="128.2" y="129.6" width="27.3" height="76.4" rx="3" fill="var(--dads-chart-3)" />
+            <text x="141.8" y="124.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">126</text><text x="112.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 3Q</text><rect x="198.5" y="46.4" width="27.3" height="159.6" rx="3" fill="var(--dads-chart-1)" />
+            <text x="212.2" y="41.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">263</text><rect x="227.8" y="83.5" width="27.3" height="122.5" rx="3" fill="var(--dads-chart-2)" />
+            <text x="241.5" y="78.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">202</text><rect x="257.2" y="123.5" width="27.3" height="82.5" rx="3" fill="var(--dads-chart-3)" />
+            <text x="270.8" y="118.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">136</text><text x="241.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">25年度 4Q</text><rect x="327.5" y="50.1" width="27.3" height="155.9" rx="3" fill="var(--dads-chart-1)" />
+            <text x="341.2" y="45.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">257</text><rect x="356.8" y="85.9" width="27.3" height="120.1" rx="3" fill="var(--dads-chart-2)" />
+            <text x="370.5" y="80.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">198</text><rect x="386.2" y="125.3" width="27.3" height="80.7" rx="3" fill="var(--dads-chart-3)" />
+            <text x="399.8" y="120.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">133</text><text x="370.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 1Q</text><rect x="456.5" y="34.3" width="27.3" height="171.7" rx="3" fill="var(--dads-chart-1)" />
+            <text x="470.2" y="29.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">283</text><rect x="485.8" y="73.1" width="27.3" height="132.9" rx="3" fill="var(--dads-chart-2)" />
+            <text x="499.5" y="68.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">219</text><rect x="515.2" y="114.4" width="27.3" height="91.6" rx="3" fill="var(--dads-chart-3)" />
+            <text x="528.8" y="109.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">151</text><text x="499.5" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">26年度 2Q</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>東日本</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>西日本</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>法人</span></span></div></div></div>
+    </article>
+    <article class="dads-panel dads-panel--5">
+      <div class="dads-chart" data-chart="bar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">新規受注は3部門とも計画を下回った</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="新規受注は3部門とも計画を下回った"><line x1="48" y1="206.0" x2="564" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="48" y1="169.6" x2="564" y2="169.6" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="173.6" text-anchor="end" font-size="11" fill="#626266">1</text><line x1="48" y1="133.2" x2="564" y2="133.2" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="137.2" text-anchor="end" font-size="11" fill="#626266">2</text><line x1="48" y1="96.8" x2="564" y2="96.8" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="100.8" text-anchor="end" font-size="11" fill="#626266">3</text><line x1="48" y1="60.4" x2="564" y2="60.4" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="64.4" text-anchor="end" font-size="11" fill="#626266">4</text><line x1="48" y1="24.0" x2="564" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="40" y="28.0" text-anchor="end" font-size="11" fill="#626266">5</text><rect x="91.0" y="24.0" width="42.0" height="182.0" rx="3" fill="var(--dads-chart-1)" />
+            <text x="112.0" y="19.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">5</text><rect x="135.0" y="60.4" width="42.0" height="145.6" rx="3" fill="var(--dads-chart-2)" />
+            <text x="156.0" y="55.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">4</text><text x="134.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">東日本</text><rect x="263.0" y="96.8" width="42.0" height="109.2" rx="3" fill="var(--dads-chart-1)" />
+            <text x="284.0" y="91.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="307.0" y="133.2" width="42.0" height="72.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="328.0" y="128.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="306.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">西日本</text><rect x="435.0" y="96.8" width="42.0" height="109.2" rx="3" fill="var(--dads-chart-1)" />
+            <text x="456.0" y="91.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">3</text><rect x="479.0" y="133.2" width="42.0" height="72.8" rx="3" fill="var(--dads-chart-2)" />
+            <text x="500.0" y="128.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1a1a1c">2</text><text x="478.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">法人</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>計画</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>実績</span></span></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">商談化率は紹介経由が最も高い（%）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="商談化率は紹介経由が最も高い（%）"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="160.5" x2="556" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="164.5" text-anchor="end" font-size="11" fill="#626266">10</text><line x1="50" y1="115.0" x2="556" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="119.0" text-anchor="end" font-size="11" fill="#626266">20</text><line x1="50" y1="69.5" x2="556" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="73.5" text-anchor="end" font-size="11" fill="#626266">30</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">40</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,64.9 151.2,74.1 252.4,55.8 353.6,60.4 454.8,51.3 556.0,46.8" /><circle cx="50.0" cy="64.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="151.2" cy="74.1" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="252.4" cy="55.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="353.6" cy="60.4" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="454.8" cy="51.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><circle cx="556.0" cy="46.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="37.8" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">35%</text><polyline fill="none" stroke="var(--dads-chart-2)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,124.1 151.2,119.5 252.4,128.7 353.6,115.0 454.8,110.5 556.0,105.9" /><circle cx="50.0" cy="124.1" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="151.2" cy="119.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="252.4" cy="128.7" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="353.6" cy="115.0" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="454.8" cy="110.5" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><circle cx="556.0" cy="105.9" r="4" fill="#ffffff" stroke="var(--dads-chart-2)" stroke-width="2.5" /><text x="556.0" y="96.9" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">22%</text><polyline fill="none" stroke="var(--dads-chart-3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,151.4 151.2,142.3 252.4,146.8 353.6,137.8 454.8,155.9 556.0,133.2" /><circle cx="50.0" cy="151.4" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="151.2" cy="142.3" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="252.4" cy="146.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="353.6" cy="137.8" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="454.8" cy="155.9" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><circle cx="556.0" cy="133.2" r="4" fill="#ffffff" stroke="var(--dads-chart-3)" stroke-width="2.5" /><text x="556.0" y="124.2" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">16%</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div><div class="dads-chart-legend"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>紹介</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>Web問い合わせ</span></span><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>展示会</span></span></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="line" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">問い合わせは5か月続けて増加</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 580 240" role="img" aria-label="問い合わせは5か月続けて増加"><line x1="50" y1="206.0" x2="556" y2="206.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="210.0" text-anchor="end" font-size="11" fill="#626266">0</text><line x1="50" y1="160.5" x2="556" y2="160.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="164.5" text-anchor="end" font-size="11" fill="#626266">50</text><line x1="50" y1="115.0" x2="556" y2="115.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="119.0" text-anchor="end" font-size="11" fill="#626266">100</text><line x1="50" y1="69.5" x2="556" y2="69.5" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="73.5" text-anchor="end" font-size="11" fill="#626266">150</text><line x1="50" y1="24.0" x2="556" y2="24.0" stroke="#e0e0e6" stroke-width="1" />
+        <text x="42" y="28.0" text-anchor="end" font-size="11" fill="#626266">200</text><polyline fill="none" stroke="var(--dads-chart-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="50.0,96.8 151.2,85.9 252.4,89.5 353.6,69.5 454.8,59.5 556.0,51.3" /><circle cx="50.0" cy="96.8" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="50.0" y="87.8" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">120件</text><circle cx="151.2" cy="85.9" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="151.2" y="76.9" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">132件</text><circle cx="252.4" cy="89.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="252.4" y="80.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">128件</text><circle cx="353.6" cy="69.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="353.6" y="60.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">150件</text><circle cx="454.8" cy="59.5" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="454.8" y="50.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1a1a1c">161件</text><circle cx="556.0" cy="51.3" r="4" fill="#ffffff" stroke="var(--dads-chart-1)" stroke-width="2.5" /><text x="556.0" y="42.3" text-anchor="end" font-size="11" font-weight="700" fill="#1a1a1c">170件</text><text x="50.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">6月</text><text x="151.2" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">7月</text><text x="252.4" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">8月</text><text x="353.6" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">9月</text><text x="454.8" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">10月</text><text x="556.0" y="230" text-anchor="middle" font-size="11.5" fill="#4a4a4f">11月</text></svg></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="hbar" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">11月の商品別売上（百万円）</h3></div><div class="dads-chart-svg-wrap"><svg class="dads-chart-svg" viewBox="0 0 600 178" role="img" aria-label="11月の商品別売上（百万円）">
+        <text x="138" y="22" text-anchor="end" font-size="12.5" font-weight="700" fill="#1a1a1c">クラウド会計</text>
+        <rect x="148" y="10" width="360" height="18" rx="4" fill="#e8e8ee" />
+        <rect x="148" y="10" width="360.0" height="18" rx="4" fill="var(--dads-chart-1)" />
+        <text x="516" y="23" font-size="12.5" font-weight="700" fill="#1a1a1c">78</text>
+        <text x="138" y="56" text-anchor="end" font-size="12.5" font-weight="500" fill="#1a1a1c">勤怠管理</text>
+        <rect x="148" y="44" width="360" height="18" rx="4" fill="#e8e8ee" />
+        <rect x="148" y="44" width="281.5" height="18" rx="4" fill="var(--dads-chart-2)" />
+        <text x="516" y="57" font-size="12.5" font-weight="700" fill="#1a1a1c">61</text>
+        <text x="138" y="90" text-anchor="end" font-size="12.5" font-weight="500" fill="#1a1a1c">経費精算</text>
+        <rect x="148" y="78" width="360" height="18" rx="4" fill="#e8e8ee" />
+        <rect x="148" y="78" width="216.9" height="18" rx="4" fill="var(--dads-chart-2)" />
+        <text x="516" y="91" font-size="12.5" font-weight="700" fill="#1a1a1c">47</text>
+        <text x="138" y="124" text-anchor="end" font-size="12.5" font-weight="500" fill="#1a1a1c">電子契約</text>
+        <rect x="148" y="112" width="360" height="18" rx="4" fill="#e8e8ee" />
+        <rect x="148" y="112" width="147.7" height="18" rx="4" fill="var(--dads-chart-2)" />
+        <text x="516" y="125" font-size="12.5" font-weight="700" fill="#1a1a1c">32</text>
+        <text x="138" y="158" text-anchor="end" font-size="12.5" font-weight="500" fill="#1a1a1c">導入支援</text>
+        <rect x="148" y="146" width="360" height="18" rx="4" fill="#e8e8ee" />
+        <rect x="148" y="146" width="92.3" height="18" rx="4" fill="var(--dads-chart-2)" />
+        <text x="516" y="159" font-size="12.5" font-weight="700" fill="#1a1a1c">20</text></svg></div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-chart" data-chart="donut" style="margin: 0; padding: 0; border: 0; background: transparent"><div class="dads-chart-head"><h3 class="dads-chart-title">進行中の商談 96件の段階</h3></div><div class="dads-chart-donut-layout">
+    <svg class="dads-chart-svg" viewBox="0 0 180 180" style="max-width:180px;margin:0 auto" role="img" aria-label="進行中の商談 96件の段階">
+      <circle cx="90" cy="90" r="64" fill="none" stroke="#e8e8ee" stroke-width="24" />
+      <circle cx="90" cy="90" r="64" fill="none" stroke="var(--dads-chart-1)" stroke-width="24" stroke-dasharray="175.93 226.19" stroke-dashoffset="0.00" transform="rotate(-90 90 90)" /><circle cx="90" cy="90" r="64" fill="none" stroke="var(--dads-chart-2)" stroke-width="24" stroke-dasharray="117.29 284.84" stroke-dashoffset="-175.93" transform="rotate(-90 90 90)" /><circle cx="90" cy="90" r="64" fill="none" stroke="var(--dads-chart-3)" stroke-width="24" stroke-dasharray="71.21 330.91" stroke-dashoffset="-293.22" transform="rotate(-90 90 90)" /><circle cx="90" cy="90" r="64" fill="none" stroke="var(--dads-chart-4)" stroke-width="24" stroke-dasharray="37.70 364.42" stroke-dashoffset="-364.42" transform="rotate(-90 90 90)" />
+      <text x="90" y="86" text-anchor="middle" font-size="11" fill="#626266">進行中</text>
+      <text x="90" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#1a1a1c">96件</text>
+    </svg>
+    <ul class="dads-chart-donut-list"><li class="dads-chart-donut-row"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-1)"></span><span>初回面談</span></span><span class="dads-chart-donut-val">42件 (44%)</span></li><li class="dads-chart-donut-row"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-2)"></span><span>提案</span></span><span class="dads-chart-donut-val">28件 (29%)</span></li><li class="dads-chart-donut-row"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-3)"></span><span>見積</span></span><span class="dads-chart-donut-val">17件 (18%)</span></li><li class="dads-chart-donut-row"><span class="dads-chart-legend-item"><span class="dads-chart-swatch" style="background:var(--dads-chart-4)"></span><span>最終交渉</span></span><span class="dads-chart-donut-val">9件 (9%)</span></li></ul>
+  </div></div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-panel-head"><h2 style="font-size: var(--font-size-16)">年間売上目標の達成率</h2><span class="dads-chip-label" data-style="filled-1" data-color="yellow">計画を5pt下回る</span></div>
+      <div class="dads-bars">
+        <div class="dads-bar-row" style="grid-template-columns: 7.5em minmax(0, 1fr) 3em"><span class="dads-bar-label">達成率</span><div class="dads-bar-track" role="img" aria-label="達成率 62%"><div class="dads-bar-fill" style="width: 62%"></div></div><span class="dads-bar-val">62%</span></div>
+        <div class="dads-bar-row" style="grid-template-columns: 7.5em minmax(0, 1fr) 3em"><span class="dads-bar-label">11月末の計画</span><div class="dads-bar-track" role="img" aria-label="11月末の計画 67%"><div class="dads-bar-fill dads-bar-fill--neutral" style="width: 67%"></div></div><span class="dads-bar-val">67%</span></div>
+      </div>
+    </article>
+    <article class="dads-panel dads-panel--6">
+      <div class="dads-panel-head"><h2 style="font-size: var(--font-size-16)">営業担当の稼働時間（11月）</h2><span class="dads-panel-note">800時間 / 880時間</span></div>
+      <div class="dads-stacked-bar" role="img" aria-label="稼働時間 880時間のうち、商談 420時間、移動 160時間、社内事務 220時間">
+        <div class="dads-stacked-seg" style="width: 47.7%; background: var(--dads-chart-1)"></div>
+        <div class="dads-stacked-seg" style="width: 18.2%; background: var(--dads-chart-2)"></div>
+        <div class="dads-stacked-seg" style="width: 25%; background: var(--dads-chart-3)"></div>
+      </div>
+      <div class="dads-legend">
+        <span class="dads-legend-item"><span class="dads-legend-swatch" style="background: var(--dads-chart-1)"></span>商談 420時間</span>
+        <span class="dads-legend-item"><span class="dads-legend-swatch" style="background: var(--dads-chart-2)"></span>移動 160時間</span>
+        <span class="dads-legend-item"><span class="dads-legend-swatch" style="background: var(--dads-chart-3)"></span>社内事務 220時間</span>
+      </div>
+    </article>
+  </section>
+
+  <section class="dads-panel" aria-labelledby="table-title">
+    <div class="dads-panel-head" style="flex-wrap: wrap; align-items: flex-end">
+      <div>
+        <h2 id="table-title">担当者別の実績（11月）</h2>
+        <p class="dads-panel-note" id="table-count" style="margin: 4px 0 0">8人を表示しています</p>
+      </div>
+      <div class="dads-form-control-label" data-size="sm">
+        <label class="dads-form-control-label__label" for="dept">部門</label>
+        <span class="dads-select">
+          <span class="dads-select__control">
+            <select class="dads-select__select" id="dept" data-size="sm">
+              <option value="">すべて</option>
+              <option value="東日本">東日本</option>
+              <option value="西日本">西日本</option>
+              <option value="法人">法人</option>
+            </select>
+            <svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+        </span>
+      </div>
+    </div>
+    <div class="dads-table-wrap" role="region" aria-label="担当者別の実績" tabindex="0">
+      <table class="dads-dash-table" data-stack role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">担当者</th><th scope="col" role="columnheader">部門</th><th scope="col" data-num role="columnheader">売上高（百万円）</th><th scope="col" data-num role="columnheader">計画比</th><th scope="col" data-num role="columnheader">新規受注</th><th scope="col" role="columnheader">状況</th></tr>
+        </thead>
+        <tbody id="people" role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">佐藤 健</th><td role="cell" data-label="部門">東日本</td><td data-num role="cell" data-label="売上高（百万円）">38</td><td data-num role="cell" data-label="計画比">112%</td><td data-num role="cell" data-label="新規受注">2件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">達成</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">高橋 美咲</th><td role="cell" data-label="部門">東日本</td><td data-num role="cell" data-label="売上高（百万円）">35</td><td data-num role="cell" data-label="計画比">103%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">達成</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">田中 翔</th><td role="cell" data-label="部門">東日本</td><td data-num role="cell" data-label="売上高（百万円）">31</td><td data-num role="cell" data-label="計画比">97%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="yellow">注意</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">伊藤 直子</th><td role="cell" data-label="部門">西日本</td><td data-num role="cell" data-label="売上高（百万円）">29</td><td data-num role="cell" data-label="計画比">104%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">達成</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">渡辺 大輔</th><td role="cell" data-label="部門">西日本</td><td data-num role="cell" data-label="売上高（百万円）">27</td><td data-num role="cell" data-label="計画比">96%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="yellow">注意</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">山本 彩</th><td role="cell" data-label="部門">西日本</td><td data-num role="cell" data-label="売上高（百万円）">24</td><td data-num role="cell" data-label="計画比">92%</td><td data-num role="cell" data-label="新規受注">0件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="red">要対応</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">中村 拓也</th><td role="cell" data-label="部門">法人</td><td data-num role="cell" data-label="売上高（百万円）">30</td><td data-num role="cell" data-label="計画比">105%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">達成</span></td></tr>
+            <tr role="row"><th scope="row" role="rowheader" data-label="担当者">小林 優</th><td role="cell" data-label="部門">法人</td><td data-num role="cell" data-label="売上高（百万円）">24</td><td data-num role="cell" data-label="計画比">97%</td><td data-num role="cell" data-label="新規受注">1件</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="yellow">注意</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+    <script>
+(() => { const p = new URLSearchParams(location.search).get('palette'); if (p && ['blue','light-blue','cyan','green','orange','red','solid-gray'].includes(p)) { document.documentElement.setAttribute('data-palette', p); } })();
+
+// 集計単位（月次・四半期）でグラフを切り替え、担当者別の表を部門で絞り込む。通信はせず、画面の中で表示を出し入れするだけ。
+(() => {
+  const units = Array.from(document.querySelectorAll('[data-unit]'));
+  units.forEach((button) => {
+    button.addEventListener('click', () => {
+      const unit = button.getAttribute('data-unit');
+      units.forEach((other) => {
+        const active = other === button;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      ['trend', 'mix'].forEach((chart) => {
+        document.getElementById(`${chart}-month`).hidden = unit !== 'month';
+        document.getElementById(`${chart}-quarter`).hidden = unit !== 'quarter';
+      });
+    });
+  });
+
+  const select = document.getElementById('dept');
+  const rows = Array.from(document.getElementById('people').rows);
+  const count = document.getElementById('table-count');
+  select.addEventListener('change', () => {
+    const dept = select.value;
+    rows.forEach((row) => {
+      row.hidden = dept !== '' && row.cells[1].textContent.trim() !== dept;
+    });
+    const shown = rows.filter((row) => !row.hidden).length;
+    count.textContent = dept ? `${dept}の${shown}人を表示しています` : `${shown}人を表示しています`;
+  });
+})();
+
+    </script>
+  </body>
+</html>
