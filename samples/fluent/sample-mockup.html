@@ -441,6 +441,8 @@ body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:no
 [data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
 [hidden]{display:none !important}
 .fj-visually-hidden{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+.fui-Badge,.fui-Button{white-space:nowrap}
+td time{white-space:nowrap}
 .fui-Icon-filled{display:none}
 .fui-Icon-regular{display:inline}
 svg[fill="currentColor"]{flex-shrink:0}
@@ -518,7 +520,7 @@ html{print-color-adjust:exact}
 .fj-stack{display:grid;justify-items:start;gap:var(--spacingVerticalXS)}
 .fj-actions{display:flex;flex-wrap:wrap;gap:var(--spacingHorizontalS)}
 .fj-empty{padding:var(--spacingVerticalXL) var(--spacingHorizontalL);border-radius:var(--borderRadiusMedium);background-color:var(--colorNeutralBackground2);color:var(--colorNeutralForeground2)}
-.fj-body--mockup .fui-Badge{white-space:nowrap}
+.fj-body--mockup .fui-TableHeaderCell__button{white-space:nowrap}
 @media (min-width: 48.0625rem){
 .fj-shell__main{padding:var(--spacingVerticalXXL) var(--spacingHorizontalXXXL) calc(var(--spacingVerticalXXXL) * 2)}
 .fj-form__row--2{grid-template-columns:repeat(2, minmax(0, 1fr))}

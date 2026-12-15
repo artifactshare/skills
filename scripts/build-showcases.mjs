@@ -335,7 +335,13 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:var(--sc-font)
 .sc-copy:hover{background:#f7f6f3}
 .sc-dialog a:not(.sc-link-button){color:#116bb1}
 .sc-dialog a:not(.sc-link-button):hover{color:#125892}
-@media (max-width:1100px){.sc-note{display:none}}
+/* The header gives way before it cuts words: the note goes first, then the site link moves above the
+   title, and a long title wraps onto a second line rather than ending in an ellipsis. */
+@media (max-width:1399px){.sc-note{display:none}}
+@media (max-width:1100px){
+  .sc-id{flex-direction:column;align-items:flex-start;gap:0}
+  .sc-title{white-space:normal;overflow:visible;text-wrap:balance;line-height:1.25}
+}
 @media (max-width:768px){
   .sc-bar{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 0}
   .sc-id{flex-basis:100%;flex-direction:column;gap:0}

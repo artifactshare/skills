@@ -572,6 +572,12 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+/* A number column is short: its figures and its header ("Amount (¥M)") stay on one line. */
+td[data-num],
+th[data-num] {
+  white-space: nowrap;
+}
+
 .dads-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -684,6 +690,21 @@ table :is(td, th)[data-num] {
   background: var(--dads-error-bg);
   border-color: var(--dads-error-vivid);
   color: var(--dads-error);
+}
+
+/* Labels stay on one line: a chip label or a button never breaks inside its text (the DADS chip
+   label breaks anywhere by default); the row around them wraps whole chips instead.
+   Keep chip and button text to one to three words. */
+.dads-chip-label,
+.dads-button,
+.dads-filter-btn {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1886,10 +1907,10 @@ pre {
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">4件の担当と期限</caption>
         <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">内容</th><th scope="col" role="columnheader">担当</th><th scope="col" role="columnheader">期限</th><th scope="col" role="columnheader">状況</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td role="cell" data-label="担当">佐藤</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
-          <tr role="row"><td role="cell" data-label="内容">予約ルールの変更を全社に案内する</td><td role="cell" data-label="担当">伊藤</td><td role="cell" data-label="期限">12月18日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">未着手</span></td></tr>
-          <tr role="row"><td role="cell" data-label="内容">経営会議の資料を仕上げる</td><td role="cell" data-label="担当">高橋</td><td role="cell" data-label="期限">12月2日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">完了</span></td></tr>
-          <tr role="row"><td role="cell" data-label="内容">通信費補助の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限">12月11日</td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td role="cell" data-label="担当">佐藤</td><td role="cell" data-label="期限"><time datetime="2026-12-11">12月11日</time></td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">予約ルールの変更を全社に案内する</td><td role="cell" data-label="担当">伊藤</td><td role="cell" data-label="期限"><time datetime="2026-12-18">12月18日</time></td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="outlined" data-color="gray">未着手</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">経営会議の資料を仕上げる</td><td role="cell" data-label="担当">高橋</td><td role="cell" data-label="期限"><time datetime="2026-12-02">12月2日</time></td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="green">完了</span></td></tr>
+          <tr role="row"><td role="cell" data-label="内容">通信費補助の予算を確認する</td><td role="cell" data-label="担当">田中</td><td role="cell" data-label="期限"><time datetime="2026-12-11">12月11日</time></td><td role="cell" data-label="状況"><span class="dads-chip-label" data-style="filled-1" data-color="blue">対応中</span></td></tr>
         </tbody>
       </table>
     </div>

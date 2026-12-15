@@ -572,6 +572,12 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+/* A number column is short: its figures and its header ("Amount (¥M)") stay on one line. */
+td[data-num],
+th[data-num] {
+  white-space: nowrap;
+}
+
 .dads-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -684,6 +690,21 @@ table :is(td, th)[data-num] {
   background: var(--dads-error-bg);
   border-color: var(--dads-error-vivid);
   color: var(--dads-error);
+}
+
+/* Labels stay on one line: a chip label or a button never breaks inside its text (the DADS chip
+   label breaks anywhere by default); the row around them wraps whole chips instead.
+   Keep chip and button text to one to three words. */
+.dads-chip-label,
+.dads-button,
+.dads-filter-btn {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
 }
 
 /* ==========================================================================

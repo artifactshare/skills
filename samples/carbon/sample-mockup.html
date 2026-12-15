@@ -700,6 +700,9 @@ body{overflow-wrap:break-word}
 body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
 h1,h2,h3,h4,h5,h6{text-wrap:balance}
 h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
+.cds--tag,.cds--btn{white-space:nowrap}
+.cds--tag{max-inline-size:100%}
+td time{white-space:nowrap}
 .cds--data-table .cj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .cds--data-table th.cj-num .cds--table-header-label{text-align:end}
 .cds--inline-notification__title,.cds--inline-notification__subtitle,.cds--checkbox-label-text{line-height:var(--cds-body-01-line-height)}
@@ -740,7 +743,6 @@ html{print-color-adjust:exact}
 .cj-detail--narrow{max-width:40rem}
 .cj-actions{display:flex;flex-wrap:wrap;gap:var(--cds-spacing-03)}
 .cj-empty{padding:var(--cds-spacing-07) var(--cds-spacing-05);background-color:var(--cds-layer);color:var(--cds-text-secondary)}
-.cj-body--mockup .cds--tag{white-space:nowrap}
 @media (max-width: 42rem){
 .cj-body--mockup .cds--btn-set{flex-direction:column;align-items:stretch}
 .cj-body--mockup .cds--btn-set > .cds--btn{inline-size:100%;max-inline-size:none}

@@ -58,7 +58,7 @@ In doc and slides, write plain `<ul>` and `<ol>` and the bundler adds these clas
 <div class="cds--tag cds--tag--green"><span class="cds--tag__label">Approved</span></div>
 ```
 
-Colors: `red` `magenta` `purple` `blue` `cyan` `teal` `green` `gray` `cool-gray` `warm-gray` `high-contrast` `outline`. For a smaller tag, use `cds--tag--sm`. Do not convey status by Tag color alone; always include words.
+Colors: `red` `magenta` `purple` `blue` `cyan` `teal` `green` `gray` `cool-gray` `warm-gray` `high-contrast` `outline`. For a smaller tag, use `cds--tag--sm`. Do not convey status by Tag color alone; always include words. Keep the words to one to three ("In review", "Not started"). A Tag stays on one line; a long one widens its column.
 
 ## Tile
 

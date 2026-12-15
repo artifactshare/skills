@@ -72,6 +72,7 @@ Make links inside sentences `--inline` (underlined).
 - appearance: default (filled), `--tint`, `--outline`, `--ghost`. color: default (brand), `--success`, `--warning`, `--danger`, `--severe`, `--important`, `--informative`, `--subtle`. shape: default (circular), `--rounded`, `--square`. size: `--tiny` to `--extra-large`.
 - Use `--tint` for status in sentences and tables. Filled is loud; keep it for counts (CounterBadge).
 - Always include words when showing a status.
+- Keep the words to one to three ("In review", "Not started"). A Badge stays on one line; a long one widens its column.
 
 ## Card
 

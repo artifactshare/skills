@@ -99,10 +99,6 @@
   color: var(--cds-text-secondary);
 }
 
-.cj-body--mockup .cds--tag {
-  white-space: nowrap;
-}
-
 /* Carbon's button set keeps every button 12.25rem wide side by side, so three of them overflow a
    phone. On narrow screens the set stacks into full-width buttons (Carbon's stacked button set). */
 @media (max-width: 42rem) {

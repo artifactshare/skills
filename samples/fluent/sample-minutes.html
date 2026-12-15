@@ -89,6 +89,8 @@ body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:no
 :where(button, input, select, textarea){font-family:inherit}
 [data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
 [hidden]{display:none !important}
+.fui-Badge{white-space:nowrap}
+td time{white-space:nowrap}
 svg[fill="currentColor"]{flex-shrink:0}
 .fui-AccordionHeader__expandIcon > svg{transition:transform var(--durationNormal) ease-out}
 .fui-AccordionHeader__button[aria-expanded="true"] .fui-AccordionHeader__expandIcon > svg{transform:rotate(90deg)}
@@ -201,10 +203,10 @@ html{print-color-adjust:exact}
       <caption>4件の担当と期限</caption>
       <thead class="fui-TableHeader"><tr class="fui-TableRow"><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">内容</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">担当</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">期限</div></th><th class="fui-TableHeaderCell" scope="col"><div class="fui-TableHeaderCell__button">状況</div></th></tr></thead>
       <tbody class="fui-TableBody">
-        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td class="fui-TableCell" data-label="担当">佐藤</td><td class="fui-TableCell" data-label="期限">12月11日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
-        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">予約ルールの変更を全社に案内する</td><td class="fui-TableCell" data-label="担当">伊藤</td><td class="fui-TableCell" data-label="期限">12月18日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">未着手</span></td></tr>
-        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">経営会議の資料を仕上げる</td><td class="fui-TableCell" data-label="担当">高橋</td><td class="fui-TableCell" data-label="期限">12月2日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">完了</span></td></tr>
-        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">通信費補助の予算を確認する</td><td class="fui-TableCell" data-label="担当">田中</td><td class="fui-TableCell" data-label="期限">12月11日</td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">会議室の予約システムの設定変更を業者に依頼する</td><td class="fui-TableCell" data-label="担当">佐藤</td><td class="fui-TableCell" data-label="期限"><time datetime="2026-12-11">12月11日</time></td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">予約ルールの変更を全社に案内する</td><td class="fui-TableCell" data-label="担当">伊藤</td><td class="fui-TableCell" data-label="期限"><time datetime="2026-12-18">12月18日</time></td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">未着手</span></td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">経営会議の資料を仕上げる</td><td class="fui-TableCell" data-label="担当">高橋</td><td class="fui-TableCell" data-label="期限"><time datetime="2026-12-02">12月2日</time></td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">完了</span></td></tr>
+        <tr class="fui-TableRow"><td class="fui-TableCell" data-label="内容">通信費補助の予算を確認する</td><td class="fui-TableCell" data-label="担当">田中</td><td class="fui-TableCell" data-label="期限"><time datetime="2026-12-11">12月11日</time></td><td class="fui-TableCell" data-label="状況"><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">対応中</span></td></tr>
       </tbody>
     </table></div>
   </section>

@@ -572,6 +572,12 @@ table :is(td, th)[data-num] {
   word-break: normal;
 }
 
+/* A number column is short: its figures and its header ("Amount (¥M)") stay on one line. */
+td[data-num],
+th[data-num] {
+  white-space: nowrap;
+}
+
 .dads-table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -684,6 +690,21 @@ table :is(td, th)[data-num] {
   background: var(--dads-error-bg);
   border-color: var(--dads-error-vivid);
   color: var(--dads-error);
+}
+
+/* Labels stay on one line: a chip label or a button never breaks inside its text (the DADS chip
+   label breaks anywhere by default); the row around them wraps whole chips instead.
+   Keep chip and button text to one to three words. */
+.dads-chip-label,
+.dads-button,
+.dads-filter-btn {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+/* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
+td time {
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -1886,10 +1907,10 @@ pre {
         <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">Owners and due dates for 4 items</caption>
         <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Item</th><th scope="col" role="columnheader">Owner</th><th scope="col" role="columnheader">Due</th><th scope="col" role="columnheader">Status</th></tr></thead>
         <tbody role="rowgroup">
-          <tr role="row"><td role="cell" data-label="Item">Ask the vendor to change the room booking system settings</td><td role="cell" data-label="Owner">Sato</td><td role="cell" data-label="Due">Dec 11</td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="blue">In progress</span></td></tr>
-          <tr role="row"><td role="cell" data-label="Item">Announce the new booking rules company-wide</td><td role="cell" data-label="Owner">Ito</td><td role="cell" data-label="Due">Dec 18</td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="outlined" data-color="gray">Not started</span></td></tr>
-          <tr role="row"><td role="cell" data-label="Item">Finish the Executive Committee materials</td><td role="cell" data-label="Owner">Takahashi</td><td role="cell" data-label="Due">Dec 2</td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="green">Done</span></td></tr>
-          <tr role="row"><td role="cell" data-label="Item">Confirm the budget for the internet allowance</td><td role="cell" data-label="Owner">Tanaka</td><td role="cell" data-label="Due">Dec 11</td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="blue">In progress</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Item">Ask the vendor to change the room booking system settings</td><td role="cell" data-label="Owner">Sato</td><td role="cell" data-label="Due"><time datetime="2026-12-11">Dec 11</time></td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="blue">In progress</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Item">Announce the new booking rules company-wide</td><td role="cell" data-label="Owner">Ito</td><td role="cell" data-label="Due"><time datetime="2026-12-18">Dec 18</time></td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="outlined" data-color="gray">Not started</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Item">Finish the Executive Committee materials</td><td role="cell" data-label="Owner">Takahashi</td><td role="cell" data-label="Due"><time datetime="2026-12-02">Dec 2</time></td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="green">Done</span></td></tr>
+          <tr role="row"><td role="cell" data-label="Item">Confirm the budget for the internet allowance</td><td role="cell" data-label="Owner">Tanaka</td><td role="cell" data-label="Due"><time datetime="2026-12-11">Dec 11</time></td><td role="cell" data-label="Status"><span class="dads-chip-label" data-style="filled-1" data-color="blue">In progress</span></td></tr>
         </tbody>
       </table>
     </div>
