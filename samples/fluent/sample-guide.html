@@ -79,11 +79,13 @@
 .fui-AccordionHeader__expandIcon{height:100%;display:flex;align-items:center;line-height:var(--lineHeightBase500);font-size:var(--fontSizeBase500)}
 :where(.fui-AccordionHeader:not(.fui-AccordionHeader--end)) .fui-AccordionHeader__expandIcon{padding-right:var(--spacingHorizontalS)}
 .fui-AccordionPanel{margin:0 var(--spacingHorizontalM)}
-[data-fluent-theme]{--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
+[data-fluent-theme]:where(:lang(ja)){--fontFamilyBase:'Yu Gothic UI', 'Meiryo UI', Meiryo, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'MS PGothic', 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', 'Noto Sans JP', sans-serif}
 html{background-color:var(--colorNeutralBackground1);color-scheme:light}
-body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
+body{margin:0;background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);font-family:var(--fontFamilyBase);font-size:var(--fontSizeBase300);font-weight:var(--fontWeightRegular);line-height:var(--lineHeightBase300);text-align:start;overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
 :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, dd, figure, blockquote){margin:0}
-:where(h1, h2, h3, h4, h5, h6){font-feature-settings:"palt" 1;text-wrap:balance}
+:where(h1, h2, h3, h4, h5, h6){text-wrap:balance}
+:where(h1, h2, h3, h4, h5, h6):where(:lang(ja)){font-feature-settings:"palt" 1}
 :where(button, input, select, textarea){font-family:inherit}
 [data-fluent-theme] [data-fluent-theme]{background-color:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1)}
 [hidden]{display:none !important}
@@ -100,7 +102,8 @@ code,kbd,samp,pre{font-family:var(--fontFamilyMonospace)}
 .fui-Table{table-layout:auto}
 .fui-TableCell{box-sizing:border-box;padding-block:var(--spacingVerticalS)}
 .fui-TableHeaderCell{padding-block:var(--spacingVerticalXS)}
-.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;font-feature-settings:"palt" 1;text-wrap:balance}
+.fui-Table caption:not(.fj-visually-hidden){padding-block-end:var(--spacingVerticalS);caption-side:top;color:var(--colorNeutralForeground1);font-size:var(--fontSizeBase400);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightBase400);text-align:start;text-wrap:balance}
+.fui-Table caption:not(.fj-visually-hidden):where(:lang(ja)){font-feature-settings:"palt" 1}
 .fui-Table .fj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .fui-Table th.fj-num .fui-TableHeaderCell__button{justify-content:flex-end}
 .fui-TableBody :is(.fui-TableHeaderCell, th){text-align:start}
@@ -124,6 +127,8 @@ html{print-color-adjust:exact}
 .fj-doc-layout{box-sizing:border-box;max-width:76rem;margin-inline:auto;padding:var(--spacingVerticalXXXL) var(--spacingHorizontalL) calc(var(--spacingVerticalXXXL) * 2)}
 .fj-doc{min-width:0;max-width:45rem;margin-inline:auto}
 .fj-doc :where(p:not([class]), li){font-size:var(--fontSizeBase400);line-height:var(--lineHeightBase500)}
+.fj-doc:not(:lang(ja)){max-width:36rem}
+.fj-doc:not(:lang(ja)) :where(p, li){text-wrap:pretty}
 .fj-doc__header{padding-block-end:var(--spacingVerticalXXL);border-block-end:var(--strokeWidthThin) solid var(--colorNeutralStroke2);margin-block-end:var(--spacingVerticalXXXL)}
 .fj-doc__header h1{font-size:var(--fontSizeHero800);font-weight:var(--fontWeightSemibold);line-height:var(--lineHeightHero800)}
 .fj-doc__lead{margin-block-start:var(--spacingVerticalL);color:var(--colorNeutralForeground2);font-size:var(--fontSizeBase500);line-height:var(--lineHeightBase600)}
@@ -148,6 +153,7 @@ html{print-color-adjust:exact}
 .fj-doc__header:has(+ .fj-toc-accordion){margin-block-end:0;border-block-end:0}
 @media (min-width: 66rem){
 .fj-doc-layout--toc{display:grid;grid-template-columns:13rem minmax(0, 45rem);justify-content:center;gap:var(--spacingHorizontalXXXL) calc(var(--spacingHorizontalXXXL) * 2)}
+.fj-doc-layout--toc:not(:lang(ja)){grid-template-columns:13rem minmax(0, 36rem)}
 .fj-doc-layout--toc .fj-doc{margin-inline:0}
 .fj-toc{display:block}
 .fj-toc-accordion{display:none}
@@ -316,7 +322,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;

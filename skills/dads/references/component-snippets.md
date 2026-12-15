@@ -14,10 +14,10 @@ Always include `.dads-notification-banner__icon` as the first child of `.dads-no
       <circle cx="12" cy="12" r="10" fill="currentcolor" />
       <path d="M11 7h2v6h-2zm0 8h2v2h-2z" fill="#ffffff" />
     </svg>
-    <span class="dads-notification-banner__heading-text">必須項目を入力してください。</span>
+    <span class="dads-notification-banner__heading-text">Fill in the required fields.</span>
   </h2>
   <div class="dads-notification-banner__body">
-    <p>補足説明がある場合はここに記述します。</p>
+    <p>Write any additional explanation here.</p>
   </div>
 </div>
 ```
@@ -31,14 +31,14 @@ Always wrap `<select>` in `.dads-select__control` and include `.dads-select__che
 ```html
 <div class="dads-form-control-label" data-size="md">
   <label class="dads-form-control-label__label" for="dept">
-    部署
-    <span class="dads-form-control-label__requirement" data-required="true">※必須</span>
+    Department
+    <span class="dads-form-control-label__requirement" data-required="true">Required</span>
   </label>
   <span class="dads-select">
     <span class="dads-select__control">
       <select class="dads-select__select" id="dept" data-size="md">
-        <option value="dev">プロダクト開発部</option>
-        <option value="biz">事業推進部</option>
+        <option value="dev">Product Development</option>
+        <option value="biz">Business Development</option>
       </select>
       <svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" />
@@ -52,11 +52,11 @@ Always wrap `<select>` in `.dads-select__control` and include `.dads-select__che
 
 ```html
 <span class="dads-input-text">
-  <input class="dads-input-text__input" id="name" type="text" data-size="md" placeholder="入力例" />
+  <input class="dads-input-text__input" id="name" type="text" data-size="md" placeholder="Example input" />
 </span>
 
 <span class="dads-textarea">
-  <textarea class="dads-textarea__textarea" id="memo" rows="4" placeholder="詳細を入力"></textarea>
+  <textarea class="dads-textarea__textarea" id="memo" rows="4" placeholder="Enter details"></textarea>
 </span>
 ```
 
@@ -65,8 +65,8 @@ Always wrap `<select>` in `.dads-select__control` and include `.dads-select__che
 `data-type`: `solid-fill` | `outline` | `text` / `data-size`: `lg` | `md` | `sm` | `xs`
 
 ```html
-<button type="button" class="dads-button" data-size="md" data-type="outline">キャンセル</button>
-<button type="submit" class="dads-button" data-size="md" data-type="solid-fill">保存する</button>
+<button type="button" class="dads-button" data-size="md" data-type="outline">Cancel</button>
+<button type="submit" class="dads-button" data-size="md" data-type="solid-fill">Save</button>
 ```
 
 ## Checkbox (`checkbox`)
@@ -76,7 +76,7 @@ Always wrap `<select>` in `.dads-select__control` and include `.dads-select__che
   <span class="dads-checkbox__checkbox">
     <input class="dads-checkbox__input" type="checkbox" checked />
   </span>
-  <span class="dads-checkbox__label">利用規約に同意する</span>
+  <span class="dads-checkbox__label">I agree to the terms of use</span>
 </label>
 ```
 
@@ -89,20 +89,20 @@ Group the options in a `<fieldset>` and name the group with its `<legend>`. Set 
 ```html
 <fieldset class="dads-form-control-label" data-size="md">
   <legend class="dads-form-control-label__legend">
-    <span class="dads-form-control-label__label">連絡方法</span>
+    <span class="dads-form-control-label__label">Contact method</span>
   </legend>
   <div class="dads-form-control-label__field">
     <label class="dads-radio" data-size="md">
       <span class="dads-radio__radio">
         <input class="dads-radio__input" type="radio" name="contact" value="email" checked />
       </span>
-      <span class="dads-radio__label">メール</span>
+      <span class="dads-radio__label">Email</span>
     </label>
     <label class="dads-radio" data-size="md">
       <span class="dads-radio__radio">
         <input class="dads-radio__input" type="radio" name="contact" value="phone" />
       </span>
-      <span class="dads-radio__label">電話</span>
+      <span class="dads-radio__label">Phone</span>
     </label>
   </div>
 </fieldset>
@@ -113,8 +113,8 @@ Group the options in a `<fieldset>` and name the group with its `<legend>`. Set 
 Always set both `data-style` and `data-color`. Without them the chip has no border, background, or color and renders as plain text. `scripts/bundle.mjs` warns when either is missing or not one of the values below.
 
 ```html
-<span class="dads-chip-label" data-style="outlined" data-color="blue">新機能</span>
-<span class="dads-chip-label" data-style="filled-1" data-color="green">対応済み</span>
+<span class="dads-chip-label" data-style="outlined" data-color="blue">New feature</span>
+<span class="dads-chip-label" data-style="filled-1" data-color="green">Resolved</span>
 ```
 
 `data-style`: `text` | `outlined` | `filled-1` | `filled-2`
@@ -131,13 +131,13 @@ Always wrap `.dads-table__table` inside `.dads-table`. Add `data-num` on numeric
   <table class="dads-table__table" style="width: 100%" data-cell-border="bottom">
     <thead>
       <tr>
-        <th class="dads-table__col-header">項目</th>
-        <th class="dads-table__col-header" data-num>金額</th>
+        <th class="dads-table__col-header">Item</th>
+        <th class="dads-table__col-header" data-num>Amount</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <td>Team プラン</td>
+        <td>Team plan</td>
         <td data-num>¥4,950</td>
       </tr>
     </tbody>
@@ -153,10 +153,10 @@ Always wrap `.dads-table__table` inside `.dads-table`. Add `data-num` on numeric
     <span class="dads-accordion__icon" aria-hidden="true">
       <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
     </span>
-    よくある質問のタイトル
+    FAQ question title
   </summary>
   <div class="dads-accordion__content">
-    <p>回答の本文をここに記述します。</p>
+    <p>Write the answer here.</p>
   </div>
 </details>
 ```

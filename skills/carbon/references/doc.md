@@ -1,71 +1,71 @@
-# doc — 報告書・提案書・議事録・社内ガイド
+# doc — reports, proposals, meeting minutes and internal guides
 
-`--type doc` は、Carbon の 2x Grid に乗せた読み物のレイアウトを作る。本文は 16px／24px（`body-02`）で組む。
+`--type doc` builds a reading layout on Carbon's 2x Grid. Body text is set at 16px / 24px (`body-02`).
 
-## 骨組み
+## Skeleton
 
 ```html
 <main class="cj-doc">
   <header class="cj-doc__header">
-    <h1>2026年度 上期 営業活動報告書</h1>
-    <p class="cj-doc__lead">結論を 2〜3 文で書く。読み手が最初に知りたいことから書く。</p>
+    <h1>FY2026 first-half sales report</h1>
+    <p class="cj-doc__lead">State the conclusion in 2–3 sentences. Start with what the reader wants to know first.</p>
     <dl class="cj-doc__meta">
-      <div><dt>作成</dt><dd>営業企画部</dd></div>
-      <div><dt>発行日</dt><dd>2026年10月15日</dd></div>
+      <div><dt>Prepared by</dt><dd>Sales Planning</dd></div>
+      <div><dt>Issued</dt><dd>Oct 15, 2026</dd></div>
     </dl>
   </header>
 
   <section class="cj-section">
-    <h2>要約</h2>
+    <h2>Summary</h2>
     <p>…</p>
   </section>
 
-  <footer class="cj-doc__footer"><p>問い合わせ先や改訂の予定</p></footer>
+  <footer class="cj-doc__footer"><p>Contact and planned revisions</p></footer>
 </main>
 ```
 
-- `h1` は 1 つだけにする。章は `section.cj-section > h2`、節は `h3` で書く。
-- `section.cj-section` が 2 つ以上あると、バンドラーが目次を作る。幅 66rem 以上では左の列に固定の目次、それより狭い画面では見出しの下に開閉できる目次（Accordion）が入る。目次を手で書かない。
-- 本文の `<ul>` `<ol>` は、そのまま書けば Carbon のリスト（`cds--list--unordered` / `cds--list--ordered`）になる。
-- `<main class="cj-doc">` を省くと、バンドラーが本文全体を包む。
+- Use exactly one `h1`. Write chapters as `section.cj-section > h2` and sections as `h3`.
+- With two or more `section.cj-section`, the bundler builds a table of contents: a fixed contents column on the left at 66rem and wider, and a collapsible contents list (Accordion) under the heading on narrower screens. Do not write the contents by hand.
+- Plain `<ul>` and `<ol>` in the body become Carbon lists (`cds--list--unordered` / `cds--list--ordered`) as they are.
+- If you leave out `<main class="cj-doc">`, the bundler wraps the whole body.
 
-## 文書の型ごとの書き方
+## By document type
 
-| 文書 | 冒頭に置くもの | よく使う部品 |
+| Document | Put first | Common components |
 |---|---|---|
-| 報告書 | 結論のリード文、対象期間 | グラフ、表（`tfoot` に合計）、Tile |
-| 提案書 | 頼みたいこと（判断事項）を最初の章に | 費用の表、効果のグラフ、注意の Inline notification |
-| 議事録 | 決まったことを最初の章に、日時・出席者は `dl.cj-doc__meta` | 宿題の表（状況は Tag）、`cj-doc__footer` に訂正の連絡先 |
-| 社内ガイド | 誰が・いつから・何をするかをリード文に | 手順の `<ol>`、連絡先の表、よくある質問の Accordion |
+| Report | Conclusion lead, period covered | Charts, tables (totals in `tfoot`), Tile |
+| Proposal | What you are asking for (the decision) in the first chapter | Cost table, impact chart, a cautionary Inline notification |
+| Meeting minutes | Decisions in the first chapter; date, time and attendees in `dl.cj-doc__meta` | Action item table (status as a Tag), correction contact in `cj-doc__footer` |
+| Internal guide | Who does what, from when, in the lead | Steps as `<ol>`, contact table, FAQ Accordion |
 
-## 表
+## Tables
 
-素の `<table>` を書けば、バンドラーが Carbon の Data table にする。
+Write a plain `<table>` and the bundler turns it into a Carbon Data table.
 
 ```html
 <table>
-  <caption>部門別の売上高</caption>
-  <thead><tr><th>部門</th><th>売上高（百万円）</th><th>計画比</th></tr></thead>
+  <caption>Revenue by division</caption>
+  <thead><tr><th>Division</th><th>Revenue (¥M)</th><th>vs. plan</th></tr></thead>
   <tbody>
-    <tr><td>法人ソリューション部</td><td>540</td><td>106%</td></tr>
+    <tr><td>Enterprise Solutions</td><td>540</td><td>106%</td></tr>
   </tbody>
-  <tfoot><tr><td>合計</td><td>1,241</td><td>104%</td></tr></tfoot>
+  <tfoot><tr><td>Total</td><td>1,241</td><td>104%</td></tr></tfoot>
 </table>
 ```
 
-- 必ず `<thead>` と `<th>` を書く。単位は見出しに書き、セルには数字だけを書く。
-- 数字だけの列は自動で右寄せになる（`cj-num`）。
-- 見出しが 1 行で 3 列以上の表は、幅 600px 以下で 1 行ずつのカードに組み替わる。各セルには見出しが `data-label` として付く。`colspan` や `rowspan` を使う表は組み替えず、横にスクロールさせる。
-- `<caption>` は表の題として Carbon の表題の見た目で出る。題と説明を出したいときは [components.md](components.md) の Table container を使う。
+- Always write `<thead>` and `<th>`. Put units in the header and only numbers in the cells.
+- Columns of numbers only are right-aligned automatically (`cj-num`).
+- A table with a single header row and three or more columns turns into one card per row at 600px and narrower. Each cell gets its header as `data-label`. Tables that use `colspan` or `rowspan` are not rearranged; they scroll sideways.
+- `<caption>` shows as the table title in Carbon's table-title style. To show a title and a description, use the Table container in [components.md](components.md).
 
-## 注意と補足
+## Cautions and asides
 
-- 読み手に止まってほしい注意は Inline notification（`--warning` か `--error`）で 1 つの章に 1 つまでにする。色だけで伝えず、題に「〜しないでください」のように言葉で書く。
-- 補足のまとまりは `div.cds--tile` に入れる。Tile に色の帯や太い片側の線を足さない。
-- よくある質問は Accordion（[components.md](components.md)）で書く。
+- Put a caution the reader must stop at in an Inline notification (`--warning` or `--error`), at most one per chapter. Do not rely on color; say it in words in the title ("Do not …").
+- Put asides in a `div.cds--tile`. Do not add a color stripe or a thick one-sided line to a Tile.
+- Write FAQs as an Accordion ([components.md](components.md)).
 
-## バンドル
+## Bundle
 
 ```sh
-node scripts/bundle.mjs --type doc --title "2026年度 上期 営業活動報告書" --input body.html --output report.html
+node scripts/bundle.mjs --type doc --title "FY2026 first-half sales report" --lang en --input body.html --output report.html
 ```

@@ -1,11 +1,12 @@
 /**
  * Anti-slop checks every design-system skill shares (src/shared/, copied into each skill's
- * scripts/shared/): decoration that no design system here uses, status by color alone, English
- * kickers, emoji icons, tables without headers, the page title, unknown classes and icon sizes.
+ * scripts/shared/): decoration that no design system here uses, status by color alone, kickers
+ * (eyebrow labels), emoji icons, tables without headers, the page title, unknown classes and icon sizes.
  * Rules about corners, shadows and borders differ by design system and stay in each skill.
  */
 
 import { textOf, usedClasses } from './html.mjs';
+import { isJapanese } from './i18n.mjs';
 
 /** The author's CSS: inline style attributes, <style> blocks, and the behavior script. */
 export function authorCss(body, script = '') {
@@ -25,7 +26,7 @@ export function shadowBlurs(value) {
  *       components (where the classes are documented), kpiDelta (class of a KPI change line),
  *       arrow (example icon markup), iconSizes (Set of allowed widths) }
  */
-export function commonSlop(body, { type, script = '', known, ds }) {
+export function commonSlop(body, { type, script = '', known, ds, lang = 'ja' }) {
   const out = [];
   const { inline, blocks, css } = authorCss(body, script);
   if (/(?:linear|radial|conic)-gradient\s*\(/i.test(css)) out.push(`gradient: ${ds.name} surfaces are flat. Use ${ds.surfaces}`);
@@ -34,9 +35,15 @@ export function commonSlop(body, { type, script = '', known, ds }) {
     out.push(`hardcoded color: use ${ds.tokens} for UI color; chart series take their color from ${ds.palette}`);
   }
   if (/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body)) out.push(`emoji: use ${ds.icon} instead`);
-  for (const m of body.matchAll(/<(p|span|div|small)\b[^>]*>([^<]{2,40})<\/\1>\s*<h[1-3]\b/gi)) {
+  // A kicker is a short label right above a heading. In a Japanese document an English one stands
+  // out; in any other language, any label above the page title (h1) is one.
+  for (const m of body.matchAll(/<(p|span|div|small)\b[^>]*>([^<]{2,40})<\/\1>\s*<(h[1-3])\b/gi)) {
     const text = m[2].trim();
-    if (/^[\x20-\x7e]+$/.test(text) && /[A-Za-z]{2}/.test(text)) out.push(`English kicker "${text}" above a heading: write the heading in Japanese and drop the kicker`);
+    if (isJapanese(lang)) {
+      if (/^[\x20-\x7e]+$/.test(text) && /[A-Za-z]{2}/.test(text)) out.push(`English kicker "${text}" above a heading: write the heading in Japanese and drop the kicker`);
+    } else if (m[3].toLowerCase() === 'h1') {
+      out.push(`kicker "${text}" above the page title: drop the label and let the h1 speak`);
+    }
   }
   const delta = new RegExp(`<p\\b[^>]*class="[^"]*\\b${ds.kpiDelta}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/p>`, 'gi');
   for (const m of body.matchAll(delta)) {

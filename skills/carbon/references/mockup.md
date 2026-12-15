@@ -1,73 +1,73 @@
-# mockup — 業務画面のモック
+# mockup — business-app screen mockups
 
-`--type mockup` は、Carbon の UI shell（Header と Side nav）の中に業務画面を組む。画面の中だけで動き、通信はしない。部品の正確なマークアップは [components.md](components.md) を写す。
+`--type mockup` builds business screens inside Carbon's UI shell (Header and Side nav). Everything works within the page; nothing goes over the network. Copy the exact component markup from [components.md](components.md).
 
-## 骨組み
+## Skeleton
 
 ```html
-<header class="cds--header" aria-label="申請管理">
-  <a href="#main-content" class="cds--skip-to-content">本文へ移動</a>
-  <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="メニューを開く" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
-  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">総務部</span>&nbsp;<span>申請管理</span></a>
+<header class="cds--header" aria-label="Request management">
+  <a href="#main-content" class="cds--skip-to-content">Skip to main content</a>
+  <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="Open menu" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
+  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">General Affairs</span>&nbsp;<span>Request management</span></a>
   <div class="cds--header__global">
-    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="お知らせ"><svg data-icon="notification" width="20" height="20"></svg></button>
+    <button type="button" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="Notifications"><svg data-icon="notification" width="20" height="20"></svg></button>
   </div>
 </header>
 <div class="cds--side-nav__overlay"></div>
-<nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="メインメニュー">
+<nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="Main menu">
   <ul class="cds--side-nav__items">
-    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">申請一覧</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">Requests</span></a></li>
   </ul>
 </nav>
 <main id="main-content" class="cds--content">
   <div class="cj-page" id="screen-requests" data-screen="screen-requests">
     <div class="cj-page__header">
-      <h1>申請一覧</h1>
-      <p class="cj-page__description">この画面でできることを 1〜2 文で書く。</p>
+      <h1>Requests</h1>
+      <p class="cj-page__description">Say what this screen is for in 1–2 sentences.</p>
     </div>
-    <!-- Table container など -->
+    <!-- Table container and so on -->
   </div>
   <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden> … </div>
 </main>
 ```
 
-- Side nav は幅 66rem 以上で常に開き、それより狭い画面では Header のメニューボタンで重ねて開く。開閉、背景（overlay）を押して閉じる、Esc で閉じる動きは同梱の実行時スクリプトが行う。
-- パンくずリストには、いまの画面より上の階層だけを書き、`cds--breadcrumb--no-trailing-slash` を付ける。いまの画面の名前は `h1` に書く。メニューから直接開く画面には付けない。
-- Header の名前は、接頭語（`cds--header__name--prefix`）の後に `&nbsp;` を入れる（@carbon/react と同じ）。
+- The Side nav is always open at 66rem and wider; on narrower screens it opens over the content from the Header's menu button. The bundled runtime script opens and closes it, closes it when the overlay is pressed, and closes it on Esc.
+- Breadcrumbs list only the levels above the current screen and get `cds--breadcrumb--no-trailing-slash`. The current screen's name goes in the `h1`. Screens opened directly from the menu have no breadcrumbs.
+- In the Header name, put `&nbsp;` after the prefix (`cds--header__name--prefix`), as @carbon/react does.
 
-## 画面を切り替える
+## Switching screens
 
-メニューの項目ごとに画面を持つ。`main` の中に `div.cj-page` を画面の数だけ並べ、それぞれに `id` と `data-screen` を付け、最初の画面のほかは `hidden` にする。切り替えは同梱の実行時スクリプトが URL の `#` で行う。
+Each menu item has its own screen. Place one `div.cj-page` per screen inside `main`, give each an `id` and `data-screen`, and make every screen except the first `hidden`. The bundled runtime script switches screens by the URL `#`.
 
 ```html
-<li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"> … 承認待ち</a></li>
+<li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"> … Awaiting approval</a></li>
 
 <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden>
   <div class="cj-page__header">
-    <nav aria-label="パンくずリスト">
+    <nav aria-label="Breadcrumb">
       <ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash">
-        <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">申請一覧</a></li>
+        <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">Requests</a></li>
       </ol>
     </nav>
-    <h1>新規申請</h1>
+    <h1>New request</h1>
   </div>
-  <form class="cj-form" novalidate> … <a href="#screen-requests" class="cds--btn cds--btn--ghost">キャンセル</a> … </form>
+  <form class="cj-form" novalidate> … <a href="#screen-requests" class="cds--btn cds--btn--ghost">Cancel</a> … </form>
 </div>
 ```
 
-- Side nav、パンくず、Header の名前やアクション、画面を移るボタンは、行き先の画面の `id` への `<a href="#…">` で書く。見た目がボタンでも `a.cds--btn` にする（@carbon/react の Button に `href` を渡したときと同じ）。行き先のない `#` だけのリンクを置かない。
-- `data-screen` には、その画面で Side nav のどの項目を選ばれた状態にするかを書く。新規作成のように一覧から開く画面は、一覧の画面の id を書く。
-- 画面を移ると、Side nav の項目に `cds--side-nav__link--current` と `aria-current="page"` が付き、重ねて開いた Side nav が閉じ、`h1` にフォーカスが移り、ページの先頭に戻る。ブラウザーの戻る・進むでも画面が戻る。
-- スクリプトから画面を移るときは `location.hash = '#screen-requests'` と書く。画面が替わるたびに `document` に `cj-screen` イベントが届くので、前の画面のお知らせを消す、集計を数え直す、といった処理はそこに書く。
-- Side nav にある項目の画面は、すべて中身を作る。作らない項目は Side nav に置かない。
-- Tabs は、同じ画面の中で表示を切り替えるときに使う。Side nav の行き先の代わりにしない。
+- Write the Side nav, breadcrumbs, the Header name and actions, and buttons that move between screens as `<a href="#…">` to the target screen's `id`. Even when it looks like a button, make it `a.cds--btn` (as @carbon/react does when a Button gets `href`). Do not leave bare `#` links with no target.
+- In `data-screen`, write which Side nav item is selected on that screen. For a screen opened from a list, such as a new-item form, write the list screen's id.
+- When the screen changes, the Side nav item gets `cds--side-nav__link--current` and `aria-current="page"`, an overlaid Side nav closes, focus moves to the `h1`, and the page scrolls to the top. The browser's back and forward buttons also switch screens.
+- To change screens from a script, write `location.hash = '#screen-requests'`. Each screen change sends a `cj-screen` event to `document`; clear the previous screen's notices or recount totals there.
+- Build out every screen that the Side nav lists. Do not list items you do not build.
+- Use Tabs to switch views within one screen. Do not use them in place of Side nav destinations.
 
-## フォーム
+## Forms
 
-- フォームは `<form class="cj-form" novalidate>` で包む。幅は 40rem までになる。
-- 2 つの項目を横に並べるときは `div.cj-form__row.cj-form__row--2` で包む。幅 768px 以下では縦に並ぶ。
-- 必須の項目は、ラベルに「（必須）」と書く。
-- 入力の誤りは Carbon の invalid の形で示す。エラーの文と警告アイコンを最初から書いて `hidden` にしておき、スクリプトで出し入れする。エラーのあいだは、Carbon と同じく補足の文（helper text）を隠し、エラーの文だけを出す。
+- Wrap forms in `<form class="cj-form" novalidate>`. They are at most 40rem wide.
+- To put two fields side by side, wrap them in `div.cj-form__row.cj-form__row--2`. They stack at 768px and narrower.
+- Mark required fields in the label, as "(required)" (in Japanese documents, 「（必須）」).
+- Show input errors in Carbon's invalid style. Write the error text and warning icon from the start with `hidden`, and show or hide them from the script. While an error shows, hide the helper text and show only the error text, as Carbon does.
 
 ```js
 const setInvalid = (id, invalid) => {
@@ -89,21 +89,21 @@ const setInvalid = (id, invalid) => {
 };
 ```
 
-SVG 要素には `hidden` プロパティがないので、アイコンは `toggleAttribute('hidden', …)` で出し入れする。
+SVG elements have no `hidden` property, so show and hide icons with `toggleAttribute('hidden', …)`.
 
-## 動き（`--script`）
+## Behavior (`--script`)
 
-画面の動きは別の JS ファイルに書き、`--script behavior.js` で渡す。
+Write screen behavior in a separate JS file and pass it with `--script behavior.js`.
 
-- 要素を作るときは `document.createElement` と `textContent` を使う。HTML の文字列を流し込む書き方をしない。
-- 通信をしない。外部のファイルやライブラリを読み込まない。データは本文の表と、スクリプトの中の配列だけで持つ。
-- 表に行を足すときは、各セルに見出しの `data-label` を付ける（スマートフォンでカードに組み替えるため）。
-- スクリプトの中で `'cds--…'` の文字列として書いたクラスは、CSS を残す対象になる。
-- 申請の完了などは、Inline notification（`--success`、`role="status"`）を `hidden` で置いておき、出す。
-- 行ごとの操作（承認、差し戻しなど）は、最後の列に `div.cj-actions` で小さいボタン（`cds--btn--sm`）を並べる。
+- Create elements with `document.createElement` and `textContent`. Do not inject HTML strings.
+- Make no network requests. Do not load external files or libraries. Keep data only in the body's tables and in arrays inside the script.
+- When adding rows to a table, give each cell its header as `data-label` (so it turns into a card on phones).
+- Classes written as `'cds--…'` strings in the script count as used, so their CSS is kept.
+- For completion messages (such as a submitted request), place an Inline notification (`--success`, `role="status"`) with `hidden` and show it.
+- Put row actions (approve, send back and so on) in the last column as small buttons (`cds--btn--sm`) inside `div.cj-actions`.
 
-## バンドル
+## Bundle
 
 ```sh
-node scripts/bundle.mjs --type mockup --title "申請管理" --input body.html --output mockup.html --script behavior.js
+node scripts/bundle.mjs --type mockup --title "Request management" --lang en --input body.html --output mockup.html --script behavior.js
 ```

@@ -1,23 +1,24 @@
-# slides — 16:9 HTML プレゼンテーションスライドガイド
+# slides — 16:9 HTML presentation slide guide
 
-## 目的
+## Purpose
 
-外部ライブラリに依存しない 16:9 固定比率のアクセシブルな HTML スライドを生成する。キーボード操作（`←` / `→` / `Space` / `Home` / `End`）、URL ハッシュによるページ指定（`#3`）、ブラウザ印刷での 1 枚 1 スライド PDF 化を標準で備える。
+Generate accessible 16:9 fixed-ratio HTML slides with no external libraries. They come with keyboard control (`←` / `→` / `Space` / `Home` / `End`), page links by URL hash (`#3`), and one-slide-per-page PDF output through the browser's print.
 
-## スライド設計の原則（アサーション・エビデンス型）
+## Slide design principles (assertion-evidence)
 
-- **1 スライド 1 メッセージ**：見出し（`h2`）は体言止め（「背景」等）ではなく、**言い切りの主張文**にする。
-- **詰め込まない**：1 スライドあたり 2〜3 カラムの `.dads-slide-card` または簡潔な箇条書きに収める。
-- **根拠数値を大きく見せる**：重要数値は `.dads-slide-stat` を使う。
-- **構成に変化を付ける**：全スライドを同じ 3 カラムカードにせず、2 カラム対比・数値強調・表などを内容に応じて切り替える。
+- **One message per slide**: make the heading (`h2`) a **complete claim**, not a topic label. In English, write a full sentence ("Duplicate charges fell to zero after the fix", not "Background"); in Japanese, avoid noun-ending labels (体言止め, such as 「背景」) and write a statement that commits to the point.
+- **Do not cram**: keep each slide to 2–3 columns of `.dads-slide-card` or a short bulleted list.
+- **Show the evidence numbers large**: use `.dads-slide-stat` for key numbers.
+- **Vary the layout**: do not make every slide the same 3-column cards; switch between two-column contrasts, number highlights, tables and so on to suit the content.
 
-## バンドル例
+## Bundle example
 
 ```sh
 node scripts/bundle.mjs \
   --type slides \
   --palette blue \
-  --title "発表タイトル" \
+  --title "Presentation title" \
+  --lang en \
   --input body.html \
   --output output.html
 ```

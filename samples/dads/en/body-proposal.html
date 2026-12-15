@@ -1,0 +1,99 @@
+<main class="dads-doc">
+  <header class="dads-doc-header">
+    <h1>Proposal to replace the expense reimbursement system</h1>
+    <p class="dads-doc-lead">We propose moving expense reimbursement from paper and spreadsheets to a cloud expense service. At ¥6.8M up front and ¥4.2M a year, it saves finance staff and employees 3,100 hours a year and pays for itself during the second year.</p>
+    <dl class="dads-meta-grid">
+      <div><dt>For</dt><dd>Executive Committee, December 2026</dd></div>
+      <div><dt>From</dt><dd>Accounting and IT, Corporate Administration</dd></div>
+      <div><dt>Submitted</dt><dd>Dec 2, 2026</dd></div>
+    </dl>
+  </header>
+
+  <section class="dads-section">
+    <h2>Decisions requested</h2>
+    <div class="dads-callout">
+      <ol style="margin: 0">
+        <li>Whether to approve the cloud expense service (¥6.8M up front, ¥4.2M a year)</li>
+        <li>Whether to assign two Accounting staff to preparation from January, ahead of the company-wide switch in April 2027</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dads-section">
+    <h2>Current problems</h2>
+    <p>We process 2,600 expense claims a month, and each takes an average of 9 days from submission to payment. Most of the time goes into checking paper receipts and keying entries into the accounting system by hand.</p>
+    <div class="dads-chart" data-chart="hbar"><script type="application/json">{"title": "Work time per expense claim (minutes)", "unit": " min", "items": [{"label": "Checking receipts", "value": 14, "highlight": true}, {"label": "Accounting entry", "value": 11, "highlight": true}, {"label": "Preparing the claim", "value": 9}, {"label": "Handling returns", "value": 6}, {"label": "Approval", "value": 3}], "note": "Calculated from Accounting work logs (400 claims, September 2026)"}</script></div>
+    <ul>
+      <li>310 claims a month are sent back because the receipt amount does not match the claim.</li>
+      <li>To meet the Electronic Bookkeeping Act, we keep paper originals for 7 years, at a storage cost of ¥600K a year.</li>
+      <li>In Sales, where travel is frequent, staff spend about 2 hours a month on expense paperwork.</li>
+    </ul>
+  </section>
+
+  <section class="dads-section">
+    <h2>What we propose</h2>
+    <p>We will adopt a cloud expense service that reads the amount and date from a smartphone photo of the receipt and posts entries to the accounting system automatically. We compared three vendors and recommend Vendor B for its track record integrating with our accounting system and its cost.</p>
+    <h3>Work that goes away</h3>
+    <ul>
+      <li>Collecting and storing paper receipts (replaced by electronic storage)</li>
+      <li>Manual entry into the accounting system (journal entries are posted automatically)</li>
+      <li>Checking train fares (matched against route-planner data)</li>
+    </ul>
+    <div class="dads-notification-banner" data-style="standard" data-type="warning" role="note">
+      <h3 class="dads-notification-banner__heading">
+        <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Warning">
+          <path d="M12 2.5 1.5 21h21z" fill="currentcolor" />
+          <path d="M11 9h2v6h-2zm0 8h2v2h-2z" fill="#ffffff" />
+        </svg>
+        <span class="dads-notification-banner__heading-text">To settle before the switch</span>
+      </h3>
+      <div class="dads-notification-banner__body">
+        <p>The mapping between account codes and department codes must be finalized by the end of February. Any delay puts the April switch at risk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dads-section">
+    <h2>Cost</h2>
+    <p>The first year costs ¥11M, combining the up-front and annual fees. From the second year on, only the ¥4.2M annual fee applies.</p>
+    <div class="dads-table-wrap" role="region" aria-label="Implementation cost" tabindex="0">
+      <table class="dads-doc-table">
+        <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">Implementation cost (excluding tax)</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col" data-num>Up front (¥K)</th><th scope="col" data-num>Annual (¥K)</th><th scope="col">Details</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Service subscription</th><td data-num>—</td><td data-num>3,600</td><td>600 users</td></tr>
+          <tr><th scope="row">Accounting integration</th><td data-num>2,800</td><td data-num>600</td><td>Automatic journal posting and maintenance</td></tr>
+          <tr><th scope="row">Setup and migration</th><td data-num>2,500</td><td data-num>—</td><td>Account codes, approval routes, historical data</td></tr>
+          <tr><th scope="row">Staff briefings</th><td data-num>1,500</td><td data-num>—</td><td>12 sessions across all sites</td></tr>
+          <tr><th scope="row">Total</th><td data-num><strong>6,800</strong></td><td data-num><strong>4,200</strong></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dads-section">
+    <h2>Benefits</h2>
+    <p>Work time falls by 3,100 hours a year, worth ¥9.3M in staff cost. With the ¥600K paper storage cost also gone, cumulative benefits overtake cumulative cost during the second year.</p>
+    <div class="dads-chart" data-chart="line"><script type="application/json">{"title": "Cumulative cost and benefit (¥M)", "labels": ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"], "series": [{"name": "Cumulative cost", "values": [11, 15.2, 19.4, 23.6, 27.8]}, {"name": "Cumulative benefit", "values": [7.4, 17.3, 27.2, 37.1, 47]}], "note": "Year 1 benefit covers the 9 months after the switch"}</script></div>
+  </section>
+
+  <section class="dads-section">
+    <h2>Timeline</h2>
+    <div class="dads-table-wrap" role="region" aria-label="Schedule to the switch" tabindex="0">
+      <table class="dads-doc-table">
+        <caption style="caption-side: top; text-align: left; font-weight: 700; padding-bottom: 8px; color: var(--dads-text-strong)">Schedule to the April 2027 switch</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Owner</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">January 2027</th><td>Sign the contract; design account codes and approval routes</td><td>Accounting</td></tr>
+          <tr><th scope="row">February</th><td>Configure and test the accounting integration</td><td>IT</td></tr>
+          <tr><th scope="row">March</th><td>Early rollout in Sales; staff briefings</td><td>Accounting, Sales</td></tr>
+          <tr><th scope="row">April</th><td>Company-wide switch; paper claims end</td><td>Accounting</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="dads-doc-footer">
+    <p style="margin: 0">Costs are from Vendor B's quote as of November 2026. Time savings are estimated from Vendor B's customer case studies and Accounting work logs.</p>
+  </footer>
+</main>

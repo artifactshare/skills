@@ -1,80 +1,80 @@
-# dashboard — 月次 KPI ダッシュボード
+# dashboard — monthly KPI dashboard
 
-`--type dashboard` は、ページの背景を `colorNeutralBackground2` にし、その上に Fluent の Card（`colorNeutralBackground1` と `shadow4`）を 12 列のグリッドで並べる。Card の filled の見た目は、一段暗い背景の上に置く前提だからである。グラフの書き方は [charts.md](charts.md) を読む。
+`--type dashboard` sets the page background to `colorNeutralBackground2` and lays out Fluent Cards (`colorNeutralBackground1` and `shadow4`) on it in a 12-column grid. Card's filled appearance is meant to sit on a background one step darker. For charts, read [charts.md](charts.md).
 
-## 骨組み
+## Skeleton
 
 ```html
 <div class="fj-dash">
   <header class="fj-dash__header">
     <div class="fj-dash__heading">
-      <h1>営業本部 月次KPI</h1>
-      <p class="fj-dash__meta">2026年11月分・12月3日更新・金額の単位は百万円</p>
+      <h1>Sales Division monthly KPIs</h1>
+      <p class="fj-dash__meta">November 2026 · Updated Dec 3 · Amounts in ¥M</p>
     </div>
     <div class="fj-dash__toolbar">
-      <!-- TabList、Select などの絞り込み（Field で label を付ける） -->
+      <!-- Filters such as a TabList or Select (labelled with a Field) -->
     </div>
   </header>
 
   <main class="fj-dash__grid">
-    <!-- KPI の Card、グラフの Card、表の Card -->
+    <!-- KPI Cards, chart Cards, table Cards -->
   </main>
 </div>
 ```
 
-- 並べ方は Fluent 2 の Web のブレークポイントに合わせる。幅 768px 以下は 1 列、769〜1023px は KPI の Card が 2 つずつで、ほかの Card は全幅、1024px（x-large）以上で下の列の数になる。
-- 1024px 以上の列の数は Card に `fj-span-3`、`fj-span-4`、`fj-span-5`、`fj-span-6`、`fj-span-7`、`fj-span-8`、`fj-span-12` のどれかで書く。書かなければ KPI の Card（`fj-kpi`）は 3、ほかは 6 になる。1 行の合計を 12 にする。よく使う組み合わせは KPI 3+3+3+3、グラフ 6+6、4+4+4、表 12。
-- ヘッダーには、何の期間のデータか、いつ更新したか、単位を必ず書く。
+- The layout follows Fluent 2's web breakpoints. At 768px and narrower there is one column; at 769–1023px KPI Cards go two per row and other Cards are full width; at 1024px (x-large) and wider the column counts below apply.
+- Set the column count at 1024px and wider with one of `fj-span-3`, `fj-span-4`, `fj-span-5`, `fj-span-6`, `fj-span-7`, `fj-span-8` or `fj-span-12` on the Card. Without one, KPI Cards (`fj-kpi`) take 3 and other Cards 6. Make each row add up to 12. Common combinations: KPIs 3+3+3+3, charts 6+6 or 4+4+4, tables 12.
+- Always state in the header what period the data covers, when it was updated, and the units.
 
-## KPI の Card
+## KPI Card
 
 ```html
 <section class="fui-Card fui-Card--large fj-kpi" aria-labelledby="kpi-sales">
-  <h2 class="fj-kpi__label" id="kpi-sales">売上高</h2>
-  <p class="fj-kpi__value">238<span class="fj-kpi__unit">百万円</span></p>
-  <p class="fj-kpi__delta"><svg data-icon="arrow_trending" width="16"></svg>前月比 +5.3%</p>
-  <span class="fui-Badge fui-Badge--tint fui-Badge--success"><span class="fui-Badge__icon"><svg data-icon="checkmark_circle_filled" width="1em"></svg></span>計画 230 を達成</span>
-  <div data-chart="sparkline"><script type="application/json">{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "6月から11月の売上高 202、208、214、231、226、238 百万円"}</script></div>
+  <h2 class="fj-kpi__label" id="kpi-sales">Revenue</h2>
+  <p class="fj-kpi__value">238<span class="fj-kpi__unit">¥M</span></p>
+  <p class="fj-kpi__delta"><svg data-icon="arrow_trending" width="16"></svg>+5.3% vs. last month</p>
+  <span class="fui-Badge fui-Badge--tint fui-Badge--success"><span class="fui-Badge__icon"><svg data-icon="checkmark_circle_filled" width="1em"></svg></span>Plan of 230 met</span>
+  <div data-chart="sparkline"><script type="application/json">{"values": [202, 208, 214, 231, 226, 238], "ariaLabel": "Revenue Jun to Nov: 202, 208, 214, 231, 226, 238 (¥M)"}</script></div>
 </section>
 ```
 
-- 数字は `title1`（32px）、単位はそれより小さく出る。
-- 増減（`fj-kpi__delta`）には矢印のアイコン（`arrow_trending` / `arrow_trending_down`）と符号付きの数字を書く。増減の色は付けない。良い・悪いは数字の向きでは決まらない（解約率は上がると悪い）。
-- 良い・悪いは Badge（tint）で、アイコンと言葉の両方で示す。
+- The number is `title1` (32px); the unit is smaller.
+- Write the change (`fj-kpi__delta`) with an arrow icon (`arrow_trending` / `arrow_trending_down`) and a signed number. Do not color the change: whether it is good or bad does not follow from its direction (a rising churn rate is bad).
+- Show good or bad with a Badge (tint), with both an icon and words.
 
-| 状態 | Badge の色 | アイコン |
+| Status | Badge color | Icon |
 |---|---|---|
-| 達成・良好 | `fui-Badge--success` | `checkmark_circle_filled` |
-| 注意 | `fui-Badge--warning` | `warning_filled` |
-| 未達・要対応 | `fui-Badge--danger` | `error_circle_filled` |
-| 情報・未着手 | `fui-Badge--informative` | `info_filled` |
+| Met, healthy | `fui-Badge--success` | `checkmark_circle_filled` |
+| Caution | `fui-Badge--warning` | `warning_filled` |
+| Missed, action needed | `fui-Badge--danger` | `error_circle_filled` |
+| Information, not started | `fui-Badge--informative` | `info_filled` |
 
-- Sparkline は Fluent UI React Charts の Sparkline と同じ 80×20px。`ariaLabel` で値の並びを書く。
+- The Sparkline is 80×20px, the same as Fluent UI React Charts' Sparkline. Give it the series of values in `ariaLabel`.
 
-## グラフの Card
+## Chart Card
 
 ```html
 <section class="fui-Card fui-Card--large fj-span-6">
-  <div data-chart="bar"><script type="application/json">{"title": "部門別の売上高（百万円）", "level": 2, … }</script></div>
+  <div data-chart="bar"><script type="application/json">{"title": "Revenue by division (¥M)", "level": 2, … }</script></div>
 </section>
 ```
 
-- Card は `fui-Card--large`（中の余白 16px、角丸 `borderRadiusLarge`）にする。
-- グラフの題は「何が言えるか」を書く（例：「新規受注は3部門とも計画を下回った」）。ダッシュボードでは題が見出しの `h2` になる。
-- 1 つの Card にグラフを縦に 2 つ置くときは、Card に `fj-dash__stack` を足す（例：メーターと比例メーター）。
-- グラフの色は系列の数で決まる。色を指定しない。
+- Make the Card `fui-Card--large` (16px padding, `borderRadiusLarge` corners).
+- Make the chart title what it shows (for example "New orders missed plan in all three divisions"). On a dashboard the title becomes an `h2` heading.
+- To stack two charts in one Card, add `fj-dash__stack` to the Card (for example a meter and a proportional meter).
+- Chart colors are set by the number of series. Do not set colors.
 
-## 表の Card
+## Table Card
 
 ```html
 <section class="fui-Card fui-Card--large fj-span-12" aria-labelledby="table-title">
   <div class="fj-tile__header">
     <div>
-      <h2 class="fj-tile__title" id="table-title">担当者別の実績（11月）</h2>
-      <p class="fj-tile__description" id="table-count" aria-live="polite">8人を表示しています</p>
+      <h2 class="fj-tile__title" id="table-title">Results by rep (November)</h2>
+      <p class="fj-tile__description" id="table-count" aria-live="polite">Showing 8 people</p>
     </div>
     <div class="fui-Field">
-      <label class="fui-Label fui-Field__label" for="dept">部門</label>
+      <label class="fui-Label fui-Field__label" for="dept">Division</label>
       <span class="fui-Select"><select id="dept" class="fui-Select__select"> … </select><span class="fui-Select__icon"></span></span>
     </div>
   </div>
@@ -82,39 +82,39 @@
 </section>
 ```
 
-- 人の名前の列は TableCellLayout と Avatar（[components.md](components.md)）で書ける。日本語の名前の Avatar は、Fluent UI と同じく頭文字ではなく人のアイコンになる。
-- 状況の列は Badge で、言葉を必ず入れる。
+- A column of people's names can use TableCellLayout and Avatar ([components.md](components.md)). As in Fluent UI, an Avatar for a name written in Japanese shows a person icon instead of initials.
+- Show status columns with a Badge, and always include words.
 
-## 月次と四半期の切り替え
+## Switching between monthly and quarterly
 
-TabList（`fui-Tab--subtle fui-Tab--small`）の各 Tab の `aria-controls` に、切り替える panel の id を空白区切りで並べる。2 つ目以降の panel には `hidden` を付けておく。切り替えは同梱の実行時スクリプトが行い、`--script` は要らない。Fluent 2 には区切りボタン（segmented control）がないので、表示の切り替えは TabList で書く。
+In `aria-controls` on each Tab of a TabList (`fui-Tab--subtle fui-Tab--small`), list the ids of the panels it switches, separated by spaces. Put `hidden` on the second and later panels. The bundled runtime script does the switching; no `--script` is needed. Fluent 2 has no segmented control, so write view switches as a TabList.
 
-ヘッダーに置いた切り替えは、ページ全体が切り替わるように見える。一部のグラフだけを切り替えるときは、Field の label に、どのグラフが切り替わるかを書く。
+A switcher in the header looks as if it switches the whole page. When it switches only some charts, say which charts in the Field label.
 
 ```html
 <div class="fui-Field">
-  <span class="fui-Label fui-Field__label" id="unit-label">グラフの集計単位</span>
+  <span class="fui-Label fui-Field__label" id="unit-label">Charts by</span>
   <div class="fui-TabList" role="tablist" aria-labelledby="unit-label">
-    <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="true" tabindex="0" aria-controls="trend-month mix-month"><span class="fui-Tab__content">月次</span></button>
-    <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="false" tabindex="-1" aria-controls="trend-quarter mix-quarter"><span class="fui-Tab__content">四半期</span></button>
+    <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="true" tabindex="0" aria-controls="trend-month mix-month"><span class="fui-Tab__content">Month</span></button>
+    <button type="button" role="tab" class="fui-Tab fui-Tab--subtle fui-Tab--small" aria-selected="false" tabindex="-1" aria-controls="trend-quarter mix-quarter"><span class="fui-Tab__content">Quarter</span></button>
   </div>
 </div>
 …
-<div id="trend-month" role="tabpanel" aria-label="月次"> グラフ </div>
-<div id="trend-quarter" role="tabpanel" aria-label="四半期" hidden> グラフ </div>
+<div id="trend-month" role="tabpanel" aria-label="Month"> chart </div>
+<div id="trend-quarter" role="tabpanel" aria-label="Quarter" hidden> chart </div>
 ```
 
-切り替えのたびに `document` へ `cj-select` イベントが届く（`event.detail.tab` が押された Tab）。表の絞り込みなど、それ以外の動きは `--script` で足す。
+Each switch sends a `cj-select` event to `document` (`event.detail.tab` is the pressed Tab). Add any other behavior, such as table filtering, with `--script`.
 
-## バンドル
+## Bundle
 
 ```sh
-node scripts/bundle.mjs --type dashboard --title "営業本部 月次KPI" --input body.html --output dashboard.html [--theme dark] [--script filter.js]
+node scripts/bundle.mjs --type dashboard --title "Sales Division monthly KPIs" --lang en --input body.html --output dashboard.html [--theme dark] [--script filter.js]
 ```
 
-暗い画面で見せるときは `--theme dark` にする。グラフの色は DataVizPalette の暗いテーマ用の値に自動で替わる。
+For a dark screen, use `--theme dark`. Chart colors switch to the DataVizPalette's dark-theme values automatically.
 
-## Fluent に決まりがなく、このスキルで足したこと
+## What this skill adds where Fluent has no rule
 
-- ダッシュボードのページの組み方（背景、12 列のグリッド、KPI の Card の中の並び）。Fluent 2 にはダッシュボードのテンプレートがない。
-- KPI の数字・単位・増減の大きさ。どれも Fluent の型の段から選んだ。
+- The dashboard page layout (background, 12-column grid, arrangement inside KPI Cards). Fluent 2 has no dashboard template.
+- The sizes of KPI numbers, units and changes, all chosen from Fluent's type ramp.

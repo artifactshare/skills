@@ -1,0 +1,90 @@
+<main class="cj-doc">
+  <header class="cj-doc__header">
+    <h1>Proposal to replace the expense reimbursement system</h1>
+    <p class="cj-doc__lead">We propose moving expense reimbursement from paper and spreadsheets to a cloud expense service. At ¥6.8M up front and ¥4.2M a year, it saves finance staff and employees 3,100 hours a year and pays for itself during the second year.</p>
+    <dl class="cj-doc__meta">
+      <div><dt>For</dt><dd>Executive Committee, December 2026</dd></div>
+      <div><dt>From</dt><dd>Finance and IT, Corporate Administration</dd></div>
+      <div><dt>Submitted</dt><dd>Dec 2, 2026</dd></div>
+    </dl>
+  </header>
+
+  <section class="cj-section">
+    <h2>Decisions requested</h2>
+    <ol>
+      <li>Approve the cloud expense service (¥6.8M upfront, ¥4.2M a year).</li>
+      <li>Assign 2 Finance staff to preparation from January, ahead of the company-wide switch in April 2027.</li>
+    </ol>
+  </section>
+
+  <section class="cj-section">
+    <h2>Current problems</h2>
+    <p>We process 2,600 expense claims a month, and each takes 9 days on average from submission to payment. Most of the time goes into checking paper receipts and keying entries into the accounting system by hand.</p>
+    <div data-chart="bar"><script type="application/json">{"title": "Staff time per expense claim (minutes)", "horizontal": true, "labels": ["Checking receipts", "Entering into accounting", "Filling in the claim", "Handling returned claims", "Approval"], "series": [{"name": "Time", "values": [14, 11, 9, 6, 3]}], "unit": " min", "categoryTitle": "Task", "note": "Calculated from Finance work logs (400 claims, September 2026)"}</script></div>
+    <ul>
+      <li>310 claims a month are sent back because the receipt and the claimed amount do not match.</li>
+      <li>To meet Japan's Electronic Bookkeeping Act, we keep paper originals for 7 years, at a storage cost of ¥0.6M a year.</li>
+      <li>Sales staff who travel often spend about 2 hours a month on expense paperwork.</li>
+    </ul>
+  </section>
+
+  <section class="cj-section">
+    <h2>What we propose</h2>
+    <p>We will adopt a cloud expense service that reads the amount and date from a smartphone photo of the receipt and posts entries to the accounting system automatically. Of the 3 vendors we compared, we recommend Vendor B for its track record integrating with our accounting system and its cost.</p>
+    <h3>Work that goes away</h3>
+    <ul>
+      <li>Collecting and storing paper receipts (replaced by electronic storage)</li>
+      <li>Manual entry into the accounting system (journal entries post automatically)</li>
+      <li>Checking train fares by hand (matched against route-finder data)</li>
+    </ul>
+    <div role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--warning cds--inline-notification--hide-close-button">
+      <div class="cds--inline-notification__details">
+        <svg data-icon="warning--filled" width="20" height="20" class="cds--inline-notification__icon" aria-label="Warning"></svg>
+        <div class="cds--inline-notification__text-wrapper">
+          <div class="cds--inline-notification__title">Decide before the switch</div>
+          <div class="cds--inline-notification__subtitle">The mapping of account codes and department codes must be final by the end of February. Any delay puts the April switch at risk.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cj-section">
+    <h2>Cost</h2>
+    <p>The first year costs ¥11M in total, upfront plus annual fees. From the second year, only the ¥4.2M annual fee remains.</p>
+    <table>
+      <caption>Cost of adoption (excluding tax)</caption>
+      <thead><tr><th>Item</th><th>Upfront (¥M)</th><th>Annual (¥M)</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Service subscription</td><td>—</td><td>3.6</td><td>600 users</td></tr>
+        <tr><td>Accounting system integration</td><td>2.8</td><td>0.6</td><td>Automatic journal posting and maintenance</td></tr>
+        <tr><td>Setup and migration</td><td>2.5</td><td>—</td><td>Account codes, approval routes, historical data</td></tr>
+        <tr><td>Employee briefings</td><td>1.5</td><td>—</td><td>12 sessions across all sites</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>6.8</td><td>4.2</td><td></td></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="cj-section">
+    <h2>Benefits</h2>
+    <p>Staff time falls by 3,100 hours a year, worth ¥9.3M in labor cost. With the ¥0.6M paper storage cost also gone, cumulative benefits overtake cumulative costs during the second year.</p>
+    <div data-chart="line"><script type="application/json">{"title": "Cumulative cost and benefit (¥M)", "labels": ["Year 1", "Year 2", "Year 3", "Year 4", "Year 5"], "series": [{"name": "Cumulative cost", "values": [11.0, 15.2, 19.4, 23.6, 27.8]}, {"name": "Cumulative benefit", "values": [7.4, 17.3, 27.2, 37.1, 47.0]}], "decimals": 1, "yTitle": "¥M", "categoryTitle": "Year", "note": "Year 1 benefit covers the 9 months after the switch"}</script></div>
+  </section>
+
+  <section class="cj-section">
+    <h2>Timeline</h2>
+    <table>
+      <caption>Schedule to the April 2027 switch</caption>
+      <thead><tr><th>When</th><th>What</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td>January 2027</td><td>Sign the contract; design account codes and approval routes</td><td>Finance</td></tr>
+        <tr><td>February</td><td>Configure and test the accounting system integration</td><td>IT</td></tr>
+        <tr><td>March</td><td>Early rollout to Sales; employee briefings</td><td>Finance, Sales</td></tr>
+        <tr><td>April</td><td>Company-wide switch; paper claims end</td><td>Finance</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer class="cj-doc__footer">
+    <p>Costs are from Vendor B's quote as of November 2026. Time savings are estimated from Vendor B's customer case studies and Finance work logs.</p>
+  </footer>
+</main>

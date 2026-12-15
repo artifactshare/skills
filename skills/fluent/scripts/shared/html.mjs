@@ -124,9 +124,10 @@ function wrapHeaderLabels(table, label) {
 /**
  * Give every top-level <table> the design system's table classes and a keyboard-scrollable region.
  * names: { table, thead, tbody, tfoot, row, headerCell, cell, num, headerLabel, region, container, containerTitle }
- * The region is named by the table's caption, or else by the title of its table container.
+ * The region is named by the table's caption, or else by the title of its table container, or else
+ * by `fallbackLabel` (表 in Japanese).
  */
-export function processTables(html, names) {
+export function processTables(html, names, fallbackLabel = '表') {
   const wrapOpen = new RegExp(`<div\\b[^>]*class="[^"]*\\b${names.region}\\b[^"]*"[^>]*>\\s*$`);
   let out = '';
   let last = 0;
@@ -147,7 +148,7 @@ export function processTables(html, names) {
     const container = names.container ? head.lastIndexOf(names.container) : -1;
     const inContainer = container >= 0 && !head.slice(container).includes('</table>');
     const containerTitle = inContainer ? head.slice(container).match(new RegExp(`class="${names.containerTitle}"[^>]*>([\\s\\S]*?)<\\/`))?.[1] : undefined;
-    const caption = stripTags(table.match(/<caption\b[^>]*>([\s\S]*?)<\/caption>/i)?.[1] ?? containerTitle ?? '') || '表';
+    const caption = stripTags(table.match(/<caption\b[^>]*>([\s\S]*?)<\/caption>/i)?.[1] ?? containerTitle ?? '') || fallbackLabel;
     out += wrapOpen.test(before)
       ? before + table
       : `${before}<div class="${names.region}" role="region" aria-label="${escapeHtml(caption)}" tabindex="0">${table}</div>`;
@@ -199,15 +200,16 @@ export function numberSections(html, sectionClass) {
 
 /**
  * Number each `section.<p>-slide`, give it a footer (not the cover), wrap the slides in
- * `main.<p>-deck`, and add the deck controls that `nav(total)` returns.
+ * `main.<p>-deck`, and add the deck controls that `nav(total)` returns. `slideLabel` is the
+ * aria-roledescription of a slide in the page's language (スライド in Japanese).
  */
-export function layoutSlides(html, title, { prefix, nav }) {
+export function layoutSlides(html, title, { prefix, nav, slideLabel = 'スライド' }) {
   const slide = `${prefix}-slide`;
   const total = (html.match(new RegExp(`<section\\b[^>]*class="[^"]*\\b${slide}\\b`, 'gi')) ?? []).length;
   let body = mapElements(html, 'section', slide, (part, i) => {
     let open = part.match(/^<section\b[^>]*>/)[0];
     const inner = part.slice(open.length, -'</section>'.length);
-    if (!/\saria-roledescription=/.test(open)) open = open.replace(/>$/, ' aria-roledescription="スライド">');
+    if (!/\saria-roledescription=/.test(open)) open = open.replace(/>$/, ` aria-roledescription="${escapeHtml(slideLabel)}">`);
     if (!/\saria-label=/.test(open)) open = open.replace(/>$/, ` aria-label="${i + 1} / ${total}">`);
     const cover = new RegExp(`\\b${slide}--cover\\b`).test(open);
     const footer = cover ? '' : `<footer class="${slide}__footer"><span>${escapeHtml(title)}</span><span>${i + 1}</span></footer>`;

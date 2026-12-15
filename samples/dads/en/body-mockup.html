@@ -1,0 +1,301 @@
+<a href="#main-content" id="skip-link" class="dads-button" data-size="sm" data-type="solid-fill" style="position: absolute; top: 8px; left: 8px; z-index: 10; transform: translateY(-200%)">Skip to main content</a>
+<div class="dads-mock-shell">
+  <header class="dads-mock-topbar" aria-label="Requests">
+    <div class="dads-mock-brand">
+      <button type="button" class="dads-hamburger-menu-button" id="menu-open" aria-haspopup="dialog" aria-controls="side-nav">
+        <svg class="dads-hamburger-menu-button__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z" fill="currentcolor" /></svg>
+        Menu
+      </button>
+      <a href="#screen-requests" class="dads-mock-home"><span style="font-weight: 400; color: var(--color-neutral-solid-gray-600)">General Affairs</span> Requests</a>
+    </div>
+    <div style="display: flex; gap: 4px; flex-wrap: wrap">
+      <a href="#screen-approvals" class="dads-button" data-size="sm" data-type="text">Notifications</a>
+      <a href="#screen-settings" class="dads-button" data-size="sm" data-type="text">User settings</a>
+    </div>
+  </header>
+
+  <dialog id="side-nav" class="dads-drawer" data-placement="left" aria-labelledby="side-nav-title">
+    <div class="dads-drawer__header">
+      <button type="button" class="dads-hamburger-menu-button" id="menu-close">
+        <svg class="dads-hamburger-menu-button__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.4 4.9 5.6 5.7 5.6-5.7 1.5 1.5-5.7 5.6 5.7 5.6-1.5 1.5-5.6-5.7-5.6 5.7-1.5-1.5 5.7-5.6-5.7-5.6z" fill="currentcolor" /></svg>
+        Close
+      </button>
+    </div>
+    <div class="dads-drawer__body">
+      <nav aria-labelledby="side-nav-title" style="padding: 0 16px 24px">
+        <h2 id="side-nav-title" style="margin: 0 0 8px; padding: 0 16px; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">Main menu</h2>
+        <ul class="dads-menu-list">
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-requests">All requests</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-approvals">Awaiting approval</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-reports">Reports</a></li>
+          <li role="separator" style="margin: 8px 16px; border-top: 1px solid var(--color-neutral-solid-gray-420)"></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-settings">Settings</a></li>
+          <li><a class="dads-menu-list__item" data-type="standard" data-size="regular" href="#screen-help">Help</a></li>
+        </ul>
+      </nav>
+    </div>
+  </dialog>
+
+  <main id="main-content" class="dads-mock-main" tabindex="-1">
+    <div id="screen-requests" data-screen="screen-requests">
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">All requests</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">Expense, travel, equipment and approval requests in one place. If a request is returned, correct it and submit it again.</p>
+    <div class="dads-notification-banner" data-style="standard" data-type="success" id="notice" role="status" hidden style="margin-bottom: 24px">
+      <h2 class="dads-notification-banner__heading">
+        <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="currentcolor" />
+          <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+        </svg>
+        <span class="dads-notification-banner__heading-text" id="notice-title">Request submitted</span>
+      </h2>
+      <div class="dads-notification-banner__body"><p id="notice-text"></p></div>
+    </div>
+
+    <section aria-labelledby="list-title">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px">
+        <div>
+          <h2 id="list-title" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">This month's requests</h2>
+          <p id="list-count" style="margin: 4px 0 0; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">Showing 7 requests</p>
+        </div>
+        <div role="search" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+          <div class="dads-form-control-label" data-size="sm">
+            <label class="dads-form-control-label__label" for="search">Filter requests</label>
+            <span class="dads-input-text"><input class="dads-input-text__input" id="search" type="search" data-size="sm" autocomplete="off" placeholder="Subject or requester" /></span>
+          </div>
+          <a href="#screen-new" class="dads-button" data-size="sm" data-type="solid-fill">New request</a>
+        </div>
+      </div>
+      <div class="dads-table" data-size="dense" data-row-hover-highlight>
+        <table class="dads-table__table" data-width="full" data-cell-border="bottom">
+          <thead>
+            <tr><th class="dads-table__col-header" scope="col">Request no.</th><th class="dads-table__col-header" scope="col">Subject</th><th class="dads-table__col-header" scope="col">Type</th><th class="dads-table__col-header" scope="col">Requester</th><th class="dads-table__col-header" scope="col" data-num>Amount</th><th class="dads-table__col-header" scope="col">Submitted</th><th class="dads-table__col-header" scope="col">Status</th></tr>
+          </thead>
+          <tbody id="rows">
+        <tr><td>A-1023</td><td>Train fare for Osaka trip</td><td>Travel</td><td>Ken Sato</td><td data-num>¥38,420</td><td>Dec 9</td><td><span class="dads-chip-label" data-style="filled-1" data-color="blue">In review</span></td></tr>
+        <tr><td>A-1022</td><td>Monitor for meeting room</td><td>Equipment</td><td>Misaki Takahashi</td><td data-num>¥54,780</td><td>Dec 8</td><td><span class="dads-chip-label" data-style="filled-1" data-color="green">Approved</span></td></tr>
+        <tr><td>A-1021</td><td>Client dinner</td><td>Expense</td><td>Sho Tanaka</td><td data-num>¥18,600</td><td>Dec 5</td><td><span class="dads-chip-label" data-style="filled-1" data-color="red">Returned</span></td></tr>
+        <tr><td>A-1020</td><td>Contractor agreement</td><td>Approval request</td><td>Naoko Ito</td><td data-num>¥1,200,000</td><td>Dec 4</td><td><span class="dads-chip-label" data-style="filled-1" data-color="blue">In review</span></td></tr>
+        <tr><td>A-1019</td><td>Trade show booth fee</td><td>Approval request</td><td>Daisuke Watanabe</td><td data-num>¥330,000</td><td>Dec 2</td><td><span class="dads-chip-label" data-style="filled-1" data-color="green">Approved</span></td></tr>
+        <tr><td>A-1018</td><td>Books</td><td>Expense</td><td>Aya Yamamoto</td><td data-num>¥6,270</td><td>Dec 1</td><td><span class="dads-chip-label" data-style="filled-1" data-color="green">Approved</span></td></tr>
+        <tr><td>A-1017</td><td>Hotel for Fukuoka trip</td><td>Travel</td><td>Takuya Nakamura</td><td data-num>¥24,000</td><td>Nov 28</td><td><span class="dads-chip-label" data-style="outlined" data-color="gray">Draft</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+
+    <div id="screen-new" data-screen="screen-requests" hidden>
+      <nav class="dads-breadcrumb" aria-label="Breadcrumb">
+        <ol class="dads-breadcrumb__list">
+          <li class="dads-breadcrumb__item"><a class="dads-breadcrumb__link" href="#screen-requests">All requests</a></li>
+        </ol>
+      </nav>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">New request</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">When you submit, the request goes to your approver. To finish it later, save it as a draft.</p>
+    <form id="form" novalidate>
+      <div class="dads-mock-form-grid">
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="kind">Type</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" id="kind" data-size="md"><option value="Expense">Expense</option><option value="Travel">Travel</option><option value="Equipment">Equipment</option><option value="Approval request">Approval request</option></select><svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg></span></span>
+      </div>
+    </div>
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="date">Date of expense</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="date" type="date" data-size="md" /></span>
+      </div>
+    </div>
+    <div class="dads-form-control-label dads-mock-form-full" data-size="md">
+      <label class="dads-form-control-label__label" for="subject">Subject <span class="dads-form-control-label__requirement" data-required="true">Required</span></label>
+      <p class="dads-form-control-label__support-text" id="subject-support">Enter the destination or item so your approver can tell requests apart in the list</p>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="subject" type="text" data-size="md" placeholder="e.g. Train fare for Nagoya trip" aria-describedby="subject-support" /></span>
+        <p class="dads-form-control-label__error-text" id="subject-error" hidden>* Enter a subject</p>
+      </div>
+    </div>
+    <div class="dads-form-control-label" data-size="md">
+      <label class="dads-form-control-label__label" for="amount">Amount (¥) <span class="dads-form-control-label__requirement" data-required="true">Required</span></label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-input-text"><input class="dads-input-text__input" id="amount" type="text" inputmode="numeric" data-size="md" placeholder="e.g. 12800" /></span>
+        <p class="dads-form-control-label__error-text" id="amount-error" hidden>* Enter the amount using digits only</p>
+      </div>
+    </div>
+        <fieldset class="dads-form-control-label" data-size="md">
+          <legend class="dads-form-control-label__legend"><span class="dads-form-control-label__label">Payment method</span></legend>
+          <div class="dads-form-control-label__field" style="display: flex; flex-wrap: wrap; gap: 8px 24px">
+        <label class="dads-radio" data-size="md">
+          <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-self" name="pay" value="Paid personally" checked /></span>
+          <span class="dads-radio__label">Paid personally</span>
+        </label>
+        <label class="dads-radio" data-size="md">
+          <span class="dads-radio__radio"><input class="dads-radio__input" type="radio" id="pay-card" name="pay" value="Corporate card" /></span>
+          <span class="dads-radio__label">Corporate card</span>
+        </label>
+          </div>
+        </fieldset>
+    <div class="dads-form-control-label dads-mock-form-full" data-size="md">
+      <label class="dads-form-control-label__label" for="memo">Notes</label>
+      <div class="dads-form-control-label__field">
+        <span class="dads-textarea"><textarea class="dads-textarea__textarea" id="memo" rows="3" placeholder="Anything your approver should know"></textarea></span>
+      </div>
+    </div>
+        <div class="dads-mock-form-full">
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="receipt" /></span>
+            <span class="dads-checkbox__label">I have attached an image of the receipt</span>
+          </label>
+        </div>
+      </div>
+      <div class="dads-mock-actions">
+        <a href="#screen-requests" class="dads-button" data-size="md" data-type="text">Cancel</a>
+        <button type="button" class="dads-button" data-size="md" data-type="outline" id="save-draft">Save draft</button>
+        <button type="submit" class="dads-button" data-size="md" data-type="solid-fill">Submit</button>
+      </div>
+    </form>
+    </div>
+
+    <div id="screen-approvals" data-screen="screen-approvals" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">Awaiting approval</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">These requests are waiting for your approval. Check each one, then approve it or return it.</p>
+      <div class="dads-notification-banner" data-style="standard" data-type="success" id="approve-notice" role="status" hidden style="margin-bottom: 24px">
+        <h2 class="dads-notification-banner__heading">
+          <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="currentcolor" />
+            <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+          </svg>
+          <span class="dads-notification-banner__heading-text" id="approve-notice-title">Approved</span>
+        </h2>
+        <div class="dads-notification-banner__body"><p id="approve-notice-text"></p></div>
+      </div>
+      <section aria-labelledby="approve-title">
+        <div style="margin-bottom: 16px">
+          <h2 id="approve-title" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900)">Requests awaiting approval</h2>
+          <p id="approve-count" style="margin: 4px 0 0; font-size: var(--font-size-14); color: var(--color-neutral-solid-gray-600)">3 requests</p>
+        </div>
+        <div class="dads-table" data-size="dense" data-row-hover-highlight>
+          <table class="dads-table__table" data-width="full" data-cell-border="bottom">
+            <thead><tr><th class="dads-table__col-header" scope="col">Request no.</th><th class="dads-table__col-header" scope="col">Subject</th><th class="dads-table__col-header" scope="col">Requester</th><th class="dads-table__col-header" scope="col" data-num>Amount</th><th class="dads-table__col-header" scope="col">Submitted</th><th class="dads-table__col-header" scope="col">Actions</th></tr></thead>
+            <tbody id="approve-rows">
+            <tr data-id="A-1023"><td>A-1023</td><td>Train fare for Osaka trip</td><td>Ken Sato</td><td data-num>¥38,420</td><td>Dec 9</td><td><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>Approve</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>Return</button></div></td></tr>
+            <tr data-id="A-1020"><td>A-1020</td><td>Contractor agreement</td><td>Naoko Ito</td><td data-num>¥1,200,000</td><td>Dec 4</td><td><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>Approve</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>Return</button></div></td></tr>
+            <tr data-id="A-1016"><td>A-1016</td><td>Laptops for new hires</td><td>Yu Kobayashi</td><td data-num>¥264,000</td><td>Nov 27</td><td><div class="dads-mock-row-actions"><button type="button" class="dads-button" data-size="xs" data-type="outline" data-approve>Approve</button><button type="button" class="dads-button" data-size="xs" data-type="text" data-reject>Return</button></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="approve-empty" hidden style="margin: 0; padding: 24px; border-radius: 8px; background: var(--color-neutral-solid-gray-50); color: var(--color-neutral-solid-gray-700)">No requests are waiting for approval.</p>
+      </section>
+    </div>
+
+    <div id="screen-reports" data-screen="screen-reports" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">Reports</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">This month's requests, totaled by type and by status. Drafts are not included.</p>
+      <section aria-labelledby="report-kind" style="max-width: 40rem; margin-bottom: 32px">
+        <h2 id="report-kind" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900); margin-bottom: 16px">By type</h2>
+        <div class="dads-table" data-size="dense">
+          <table class="dads-table__table" data-width="full" data-cell-border="bottom">
+            <thead><tr><th class="dads-table__col-header" scope="col">Type</th><th class="dads-table__col-header" scope="col" data-num>Count</th><th class="dads-table__col-header" scope="col" data-num>Amount</th></tr></thead>
+            <tbody id="report-kind-rows">
+            <tr><td>Expense</td><td data-num>2</td><td data-num>¥24,870</td></tr>
+            <tr><td>Travel</td><td data-num>1</td><td data-num>¥38,420</td></tr>
+            <tr><td>Equipment</td><td data-num>1</td><td data-num>¥54,780</td></tr>
+            <tr><td>Approval request</td><td data-num>2</td><td data-num>¥1,530,000</td></tr>
+            <tr><td>Total</td><td data-num>6</td><td data-num>¥1,648,070</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section aria-labelledby="report-state" style="max-width: 40rem; margin-bottom: 32px">
+        <h2 id="report-state" style="margin: 0; font-size: var(--font-size-20); color: var(--color-neutral-solid-gray-900); margin-bottom: 16px">By status</h2>
+        <div class="dads-table" data-size="dense">
+          <table class="dads-table__table" data-width="full" data-cell-border="bottom">
+            <thead><tr><th class="dads-table__col-header" scope="col">Status</th><th class="dads-table__col-header" scope="col" data-num>Count</th><th class="dads-table__col-header" scope="col" data-num>Amount</th></tr></thead>
+            <tbody id="report-state-rows">
+            <tr><td>In review</td><td data-num>2</td><td data-num>¥1,238,420</td></tr>
+            <tr><td>Approved</td><td data-num>3</td><td data-num>¥391,050</td></tr>
+            <tr><td>Returned</td><td data-num>1</td><td data-num>¥18,600</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div id="screen-settings" data-screen="screen-settings" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">Settings</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">Choose how you receive notifications and who approves your requests.</p>
+      <div class="dads-notification-banner" data-style="standard" data-type="success" id="settings-notice" role="status" hidden style="margin-bottom: 24px">
+        <h2 class="dads-notification-banner__heading">
+          <svg class="dads-notification-banner__icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" fill="currentcolor" />
+            <path d="m10.3 16.2-4.1-4.1 1.4-1.4 2.7 2.7 6.1-6.1 1.4 1.4z" fill="#ffffff" />
+          </svg>
+          <span class="dads-notification-banner__heading-text" id="settings-notice-title">Settings saved</span>
+        </h2>
+        <div class="dads-notification-banner__body"><p id="settings-notice-text"></p></div>
+      </div>
+      <form id="settings-form" novalidate style="display: grid; gap: 24px; max-width: 40rem">
+        <fieldset class="dads-form-control-label" data-size="md">
+          <legend class="dads-form-control-label__legend"><span class="dads-form-control-label__label">Notifications</span></legend>
+          <div class="dads-form-control-label__field" style="display: grid; gap: 8px">
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="mail-result" checked /></span>
+            <span class="dads-checkbox__label">Email me when a request is decided</span>
+          </label>
+          <label class="dads-checkbox" data-size="md">
+            <span class="dads-checkbox__checkbox"><input class="dads-checkbox__input" type="checkbox" id="mail-daily" /></span>
+            <span class="dads-checkbox__label">Email me a list of requests awaiting approval every morning at 9:00</span>
+          </label>
+          </div>
+        </fieldset>
+        <div class="dads-form-control-label" data-size="md">
+          <label class="dads-form-control-label__label" for="approver">Default approver</label>
+          <p class="dads-form-control-label__support-text" id="approver-support">New requests go to this approver.</p>
+          <div class="dads-form-control-label__field">
+            <span class="dads-select"><span class="dads-select__control"><select class="dads-select__select" id="approver" data-size="md" aria-describedby="approver-support"><option value="Makoto Kimura">Makoto Kimura (Sales Director)</option><option value="Megumi Matsumoto">Megumi Matsumoto (Sales Manager)</option></select><svg class="dads-select__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg></span></span>
+          </div>
+        </div>
+        <div class="dads-mock-actions">
+          <button type="submit" class="dads-button" data-size="md" data-type="solid-fill">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="screen-help" data-screen="screen-help" hidden>
+      <h1 style="margin: 12px 0 8px; font-size: clamp(var(--font-size-24), 2.5vw, var(--font-size-32)); line-height: var(--line-height-140); color: var(--color-neutral-solid-gray-900)">Help</h1>
+      <p style="margin: 0 0 24px; max-width: 46em; color: var(--color-neutral-solid-gray-700)">Frequently asked questions. For anything else, contact General Affairs (ext. 2100).</p>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          How do I withdraw a request?
+        </summary>
+        <div class="dads-accordion__content">
+          <p>You cannot withdraw a request that is in review. Ask your approver to return it to you.</p>
+        </div>
+      </details>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          What if I lost the receipt?
+        </summary>
+        <div class="dads-accordion__content">
+          <p>Attach something that shows you paid, such as a card statement. If you have nothing like that, explain the situation in the notes and submit.</p>
+        </div>
+      </details>
+      <details class="dads-accordion">
+        <summary class="dads-accordion__summary">
+          <span class="dads-accordion__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 17.1 3 8l1.4-1.4 7.6 7.6 7.6-7.6L21 8z" fill="currentcolor" /></svg>
+          </span>
+          How long does approval take?
+        </summary>
+        <div class="dads-accordion__content">
+          <p>About 3 business days for expense and travel requests, and 5 business days for equipment and approval requests.</p>
+        </div>
+      </details>
+    </div>
+  </main>
+</div>

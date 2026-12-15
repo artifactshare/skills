@@ -8,11 +8,12 @@
 <meta name="description" content="デジタル庁デザインシステム スキルで AI が作った、報告書・提案書・議事録・手引き・ダッシュボード・スライド・業務画面の作例。行政の標準に沿った、デジタル庁のデザインシステムの見た目です。" />
 <meta property="og:title" content="デジタル庁デザインシステム の作例 | Artifact Share 公式スキル" />
 <meta property="og:description" content="デジタル庁デザインシステム スキルで AI が作った、報告書・提案書・議事録・手引き・ダッシュボード・スライド・業務画面の作例。行政の標準に沿った、デジタル庁のデザインシステムの見た目です。" />
-
-<style>
+<link rel="alternate" hreflang="ja" href="https://gf9ldfzkjq.artifactshare.link/" />
+<link rel="alternate" hreflang="en" href="https://404zdk0982.artifactshare.link/" />
+<style>:root{--sc-font:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:var(--sc-font);font-size:14px;line-height:1.5;-webkit-text-size-adjust:100%}
 .sc-shell{display:flex;flex-direction:column;height:100dvh}
 .sc-chrome{flex:none;position:relative;z-index:2;background:#fbfaf8;border-bottom:1px solid rgba(55,53,47,.12)}
 .sc-bar{display:flex;align-items:center;gap:16px;padding:10px 20px 0;min-width:0}
@@ -26,6 +27,12 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
 .sc-switch a,.sc-switch span{display:block;padding:4px 10px;border-radius:6px;font-size:12px;line-height:20px;color:rgba(55,53,47,.86);text-decoration:none;white-space:nowrap}
 .sc-switch a:hover{background:rgba(55,53,47,.08);color:#37352f}
 .sc-switch [aria-current]{background:#fff;color:#37352f;font-weight:650;box-shadow:0 0 0 1px rgba(55,53,47,.12)}
+/* The language switch is quieter than the skill switch beside it: text on the bar, set off by a rule. */
+.sc-lang{flex:none;background:none;padding:0 0 0 8px;border-left:1px solid rgba(55,53,47,.16);border-radius:0}
+.sc-lang a,.sc-lang span{padding:4px 8px}
+.sc-lang [aria-current]{background:none;box-shadow:none}
+.sc-lang a{color:rgba(55,53,47,.72);text-decoration:underline;text-decoration-color:rgba(55,53,47,.3);text-underline-offset:3px}
+.sc-lang a:hover{background:none;text-decoration-color:currentColor}
 .sc-use{appearance:none;border:0;border-radius:6px;padding:6px 12px;background:#1766ad;color:#fff;font:inherit;font-size:13px;font-weight:650;line-height:20px;cursor:pointer;white-space:nowrap}
 .sc-use:hover{background:#125892}
 .sc-tabs{display:flex;gap:4px;padding:6px 14px 0;overflow-x:auto;scrollbar-width:none;width:100%;max-width:100%;min-width:0}
@@ -66,6 +73,14 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
   .sc-bar{flex-wrap:wrap;gap:8px 12px;padding:10px 16px 0}
   .sc-id{flex-basis:100%;flex-direction:column;gap:0}
   .sc-actions{flex:1;justify-content:space-between;min-width:0}
+  /* On a phone the language switch shares the first line with the site link, so it costs no row. */
+  .sc-bar:has(.sc-lang){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:0}
+  .sc-bar:has(.sc-lang) .sc-id{display:contents}
+  .sc-bar:has(.sc-lang) .sc-eyebrow{grid-area:1/1;align-self:center}
+  .sc-bar:has(.sc-lang) .sc-title{grid-column:1/-1}
+  .sc-bar:has(.sc-lang) .sc-actions{grid-column:1/-1;margin-top:8px}
+  .sc-lang{grid-area:1/2;border-left:0;padding:0;margin-block:-4px}
+  .sc-lang a,.sc-lang span{padding:2px 6px;font-size:12px}
   .sc-tabs{padding:4px 8px 0}
   .sc-tab{padding:8px 8px 9px}
 }
@@ -536,6 +551,7 @@ body{overflow:hidden;background:#fbfaf8;color:#37352f;font-family:"Hiragino Sans
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -2062,6 +2078,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -3770,6 +3787,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -4471,6 +4489,9 @@ table :is(td, th)[data-num]{
   color: var(--dads-text-strong);
 }.dads-section p{
   margin: 0 0 14px;
+}.dads-doc:not(:lang(ja)) :where(p, li){
+  max-inline-size: 34em;
+  text-wrap: pretty;
 }.dads-section ul,
 .dads-section ol{
   margin: 0 0 14px;
@@ -5063,6 +5084,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -5956,6 +5978,9 @@ table :is(td, th)[data-num]{
   color: var(--dads-text-strong);
 }.dads-section p{
   margin: 0 0 14px;
+}.dads-doc:not(:lang(ja)) :where(p, li){
+  max-inline-size: 34em;
+  text-wrap: pretty;
 }.dads-section ul,
 .dads-section ol{
   margin: 0 0 14px;
@@ -6548,6 +6573,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -7348,6 +7374,9 @@ table :is(td, th)[data-num]{
   color: var(--dads-text-strong);
 }.dads-section p{
   margin: 0 0 14px;
+}.dads-doc:not(:lang(ja)) :where(p, li){
+  max-inline-size: 34em;
+  text-wrap: pretty;
 }.dads-section ul,
 .dads-section ol{
   margin: 0 0 14px;
@@ -7940,6 +7969,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -8931,6 +8961,9 @@ table :is(td, th)[data-num]{
   color: var(--dads-text-strong);
 }.dads-section p{
   margin: 0 0 14px;
+}.dads-doc:not(:lang(ja)) :where(p, li){
+  max-inline-size: 34em;
+  text-wrap: pretty;
 }.dads-section ul,
 .dads-section ol{
   margin: 0 0 14px;
@@ -9523,6 +9556,7 @@ table :is(td, th)[data-num]{
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+}:where(.sc-body):where(:lang(ja)){
   letter-spacing: 0.02em;
   font-feature-settings: 'palt' 1;
   line-break: strict;
@@ -11694,9 +11728,10 @@ table :is(td, th)[data-num]{
       <p class="sc-note">同じ 7 つの文書を、スキルごとに AI が作り分けた作例です</p>
     </div>
     <div class="sc-actions">
-      <nav class="sc-switch" aria-label="ほかのスキルの作例"><a href="https://yigcljr4gc.artifactshare.link/" data-sc-skill-link="https://yigcljr4gc.artifactshare.link/">Carbon</a><a href="https://27rkyva7v2.artifactshare.link/" data-sc-skill-link="https://27rkyva7v2.artifactshare.link/">Fluent 2</a><span aria-current="page">デジタル庁</span></nav>
+      <nav class="sc-switch" aria-label="ほかのスキルの作例"><a href="https://yigcljr4gc.artifactshare.link/" data-sc-link="https://yigcljr4gc.artifactshare.link/">Carbon</a><a href="https://27rkyva7v2.artifactshare.link/" data-sc-link="https://27rkyva7v2.artifactshare.link/">Fluent 2</a><span aria-current="page">デジタル庁</span></nav>
       <button type="button" class="sc-use" aria-haspopup="dialog">このスキルを使う</button>
     </div>
+    <nav class="sc-switch sc-lang" aria-label="言語"><span aria-current="true">日本語</span><a href="https://404zdk0982.artifactshare.link/" data-sc-link="https://404zdk0982.artifactshare.link/" lang="en" hreflang="en">English</a></nav>
   </div>
   <div class="sc-tabs" role="tablist" aria-label="文書の種類"><button type="button" role="tab" class="sc-tab" id="sc-tab-dashboard" data-sc-tab="dashboard" aria-controls="sc-panel-dashboard" aria-selected="true" tabindex="0">ダッシュボード</button><button type="button" role="tab" class="sc-tab" id="sc-tab-slides" data-sc-tab="slides" aria-controls="sc-panel-slides" aria-selected="false" tabindex="-1">スライド</button><button type="button" role="tab" class="sc-tab" id="sc-tab-report" data-sc-tab="report" aria-controls="sc-panel-report" aria-selected="false" tabindex="-1">報告書</button><button type="button" role="tab" class="sc-tab" id="sc-tab-proposal" data-sc-tab="proposal" aria-controls="sc-panel-proposal" aria-selected="false" tabindex="-1">提案書</button><button type="button" role="tab" class="sc-tab" id="sc-tab-minutes" data-sc-tab="minutes" aria-controls="sc-panel-minutes" aria-selected="false" tabindex="-1">議事録</button><button type="button" role="tab" class="sc-tab" id="sc-tab-guide" data-sc-tab="guide" aria-controls="sc-panel-guide" aria-selected="false" tabindex="-1">手引き</button><button type="button" role="tab" class="sc-tab" id="sc-tab-mockup" data-sc-tab="mockup" aria-controls="sc-panel-mockup" aria-selected="false" tabindex="-1">業務画面</button></div>
 </header>
@@ -11709,13 +11744,13 @@ table :is(td, th)[data-num]{
     <p>このスキルを使うと、AI が作る文書やダッシュボード、スライドが、ここに並んだ作例と同じ見た目になります。</p>
     <section class="sc-way">
       <h3>Artifact Share で使う</h3>
-      <p>設定の「自分の既定スキル」で デジタル庁デザインシステム を選ぶと、Artifact Share に共有する文書を AI がこのスキルで作ります。</p>
-      <p><a class="sc-link-button" href="https://artifactshare.com/settings/skills" target="_blank" rel="noopener">設定を開く</a></p>
+      <p>Artifact Share で デジタル庁デザインシステム を既定のスキルに選ぶと、Artifact Share に共有する文書を AI がこのスキルで作ります。</p>
+      <p><a class="sc-link-button" href="https://artifactshare.com/skills/use" target="_blank" rel="noopener">Artifact Share で開く</a></p>
     </section>
     <section class="sc-way">
       <h3>手元の AI エージェントで使う</h3>
       <p>Claude Code や Codex などに、次のコマンドで入れられます。</p>
-      <div class="sc-cmd"><code id="sc-install">npx skills add artifactshare/skills@dads</code><button type="button" class="sc-copy" data-sc-copy="sc-install">コピー</button></div>
+      <div class="sc-cmd"><code id="sc-install">npx skills add artifactshare/skills@dads</code><button type="button" class="sc-copy" data-sc-copy="sc-install" data-sc-copy-label="コピー" data-sc-copied="コピーしました" data-sc-copy-failed="コピーできませんでした">コピー</button></div>
     </section>
     <section class="sc-way">
       <p><a href="https://github.com/artifactshare/skills/tree/main/skills/dads" target="_blank" rel="noopener">GitHub でスキルの中身を見る</a></p>
@@ -13272,12 +13307,13 @@ table :is(td, th)[data-num]{
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -13285,7 +13321,7 @@ table :is(td, th)[data-num]{
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);
@@ -13399,12 +13435,13 @@ table :is(td, th)[data-num]{
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -13412,7 +13449,7 @@ table :is(td, th)[data-num]{
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);
@@ -13526,12 +13563,13 @@ table :is(td, th)[data-num]{
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -13539,7 +13577,7 @@ table :is(td, th)[data-num]{
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);
@@ -13653,12 +13691,13 @@ table :is(td, th)[data-num]{
   doc.parentNode.insertBefore(wrapper, doc);
   wrapper.appendChild(doc);
 
+  const ja = (document.documentElement.lang || 'ja').toLowerCase().startsWith('ja');
   const aside = document.createElement('aside');
   aside.className = 'dads-toc';
-  aside.setAttribute('aria-label', '目次');
+  aside.setAttribute('aria-label', ja ? '目次' : 'Contents');
   const title = document.createElement('p');
   title.className = 'dads-toc-title';
-  title.textContent = '目次';
+  title.textContent = ja ? '目次' : 'Contents';
   aside.appendChild(title);
   aside.appendChild(buildList());
   wrapper.appendChild(aside);
@@ -13666,7 +13705,7 @@ table :is(td, th)[data-num]{
   const mobile = document.createElement('details');
   mobile.className = 'dads-toc-mobile';
   const summary = document.createElement('summary');
-  summary.textContent = '目次を開く';
+  summary.textContent = ja ? '目次を開く' : 'Show contents';
   const mobileBody = document.createElement('div');
   mobileBody.appendChild(buildList());
   mobile.appendChild(summary);
@@ -14034,7 +14073,7 @@ table :is(td, th)[data-num]{
 (() => {
   const panels = window.__scPanels;
   const tabs = Array.from(document.querySelectorAll('.sc-tab'));
-  const switches = Array.from(document.querySelectorAll('[data-sc-skill-link]'));
+  const switches = Array.from(document.querySelectorAll('[data-sc-link]'));
   const shell = document.querySelector('.sc-shell');
   const chrome = document.querySelector('.sc-chrome');
 
@@ -14066,7 +14105,7 @@ table :is(td, th)[data-num]{
     window.__scSyncUrl();
     const tail = location.hash;
     switches.forEach((a) => {
-      a.href = a.dataset.scSkillLink + tail;
+      a.href = a.dataset.scLink + tail;
     });
   };
 
@@ -14117,12 +14156,12 @@ table :is(td, th)[data-num]{
       const text = document.getElementById(button.getAttribute('data-sc-copy')).textContent;
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = 'コピーしました';
+        button.textContent = button.dataset.scCopied;
       } catch {
-        button.textContent = 'コピーできませんでした';
+        button.textContent = button.dataset.scCopyFailed;
       }
       setTimeout(() => {
-        button.textContent = 'コピー';
+        button.textContent = button.dataset.scCopyLabel;
       }, 2000);
     });
   });

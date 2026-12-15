@@ -1,6 +1,6 @@
 /*
  * cj: what Carbon does not specify for Japanese business documents, built from Carbon tokens only.
- * Japanese line breaking, the IBM Plex Sans JP font stack, the phone layout of data tables,
+ * Japanese line breaking (on a Japanese page), the IBM Plex Sans JP font stack, the phone layout of data tables,
  * and the layout around static charts. Every color, size and space is a --cds-* token.
  */
 
@@ -29,9 +29,14 @@ samp {
 }
 
 body {
+  overflow-wrap: break-word;
+}
+
+/* Japanese line breaking and proportional kana in headings apply to a Japanese page only
+   (<html lang="ja">); :where() keeps the selectors' weight as it was. */
+body:where(:lang(ja)) {
   line-break: strict;
   word-break: auto-phrase;
-  overflow-wrap: break-word;
   text-autospace: normal;
 }
 
@@ -42,8 +47,17 @@ h4,
 h5,
 h6,
 .title {
-  font-feature-settings: "liga" 1, "palt" 1;
   text-wrap: balance;
+}
+
+h1:where(:lang(ja)),
+h2:where(:lang(ja)),
+h3:where(:lang(ja)),
+h4:where(:lang(ja)),
+h5:where(:lang(ja)),
+h6:where(:lang(ja)),
+.title:where(:lang(ja)) {
+  font-feature-settings: "liga" 1, "palt" 1;
 }
 
 /* Carbon data table: numbers right-aligned in tabular figures; phone layout stacks rows. */
@@ -55,6 +69,15 @@ h6,
 
 .cds--data-table th.cj-num .cds--table-header-label {
   text-align: end;
+}
+
+/* Carbon's compact 18px leading is for one-line text. A doc table cell, a notification and a
+   checkbox label often wrap onto a second line, so they take body-01's 20px leading. */
+.cj-body--doc .cds--data-table td,
+.cds--inline-notification__title,
+.cds--inline-notification__subtitle,
+.cds--checkbox-label-text {
+  line-height: var(--cds-body-01-line-height);
 }
 
 /* Carbon's data table has no footer row; a total row reads as part of the table, in primary text. */

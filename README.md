@@ -2,6 +2,8 @@
 
 [Artifact Share](https://artifactshare.com) が公開している Agent Skills です。
 
+*English: see [English](#english) below.*
+
 収録しているのは、公式のデザインシステムに沿って作るスタイルのスキル 3 つです。1 つのスキルが 1 つのスタイルを受け持ち、どれも文書、グラフ入りのダッシュボード、16:9 スライド、業務画面の UI モックを、外部依存のない単一 HTML で作ります。
 
 | スキル | スタイル |
@@ -17,6 +19,8 @@
 `fluent` スキルは、Microsoft の Fluent 2 デザインシステムの公式アセット（`@fluentui/tokens` のトークン、Fluent UI React v9 の部品のスタイル、`@fluentui/react-charts` の DataVizPalette、`@fluentui/svg-icons`）を使い、同じ 4 種類の文書を、Word・PowerPoint・Teams と並べて違和感のない単一 HTML として生成します。トークンは FluentProvider と同じ名前の CSS 変数（`--colorNeutralForeground1` など）で、ライトとダークの 2 つのテーマがあります。部品のクラスは Fluent UI React が出す `fui-` の名前で、CSS は公式のスタイルを訳したもののうち、本文で使った部品の分だけを入れます。グラフは Fluent UI React Charts の形と DataVizPalette の色の順に沿った静的な SVG で描き、データ表を添えます。Segoe UI は配布できないため Web フォントは読み込まず、Yu Gothic UI・Meiryo UI など端末の字形で表示します。
 
 装飾目的のグラデーションや過剰なシャドウ、英語の eyebrow 見出し、片側太線のカードといった AI 生成物にありがちな装飾を避けるルールをスキルに組み込んでいます。
+
+どのスキルも、依頼と同じ言語（日本語または英語）で文書を書きます。日本語の文書には日本語の組版（禁則、文節での改行、和欧間の空き）が入り、英語の文書は英語の書き方（文頭だけ大文字の見出し、`Dec 3, 2026` のような日付）で書きます。スキルの手順書（`SKILL.md` と `references/`）は英語です。各ショーケースには、同じ 7 つの文書の英語版もあります。
 
 ## ライブデモ
 
@@ -126,3 +130,30 @@ npm run verify:ui       # Playwright で PC と 390px のレイアウト、全�
 `fluent` スキルは Artifact Share が公開する独立したサードパーティ製スキルで、Microsoft が提供・承認・後援するものではありません。Microsoft、Microsoft 365、Fluent、Segoe は Microsoft グループの商標です。
 
 本リポジトリ独自のコード・ドキュメント・スキル定義は **MIT License**（[LICENSE](LICENSE)）で公開しています。
+
+## English
+
+Agent Skills published by [Artifact Share](https://artifactshare.com). The repository holds three style skills, each built on an official design system. Each skill makes the same four kinds of output as dependency-free single HTML files: documents (reports, proposals, meeting minutes, internal guides), KPI dashboards with charts, 16:9 slides, and working business-app UI mockups.
+
+| Skill | Style |
+|---|---|
+| `carbon` | IBM's Carbon Design System |
+| `fluent` | Microsoft's Fluent 2 |
+| `dads` | Japan's Digital Agency Design System (DADS) |
+
+**Japanese and English.** Every skill writes the document in the language of the request: ask in English and you get an English document, ask in Japanese and you get a Japanese one. The bundlers take `--lang` (default `ja`) and write it to `<html lang>`. Japanese documents get Japanese typesetting (no punctuation at line starts, phrase-based line breaks, spacing between Japanese and Latin text); English documents follow English conventions (sentence-case headings, dates such as `Dec 3, 2026`). The skill instructions (`SKILL.md` and `references/`) are in English.
+
+**Showcases.** Each skill has a showcase with the same seven documents (dashboard, slides, report, proposal, minutes, guide, mockup), in Japanese and in English. Use the language switch on a showcase page to move between the two versions of the same document; the links are in the Japanese "ライブデモ" section above.
+
+**Install.**
+
+```sh
+npx skills add artifactshare/skills          # all skills
+npx skills add artifactshare/skills@carbon   # or one skill: @carbon, @fluent, @dads
+```
+
+In Claude Code you can also run `/plugin marketplace add artifactshare/skills`. For web and cloud AIs that cannot run scripts (`gemini.google.com`, Gemini in Chrome, Claude.ai), download `carbon-web.zip`, `fluent-web.zip` or `dads-web.zip` from [GitHub Releases](https://github.com/artifactshare/skills/releases/latest); they hold finished HTML templates instead of the bundler.
+
+**What the skills avoid.** The skills carry rules against common AI-generated decoration: decorative gradients, heavy shadows, English eyebrow labels above headings, and cards with a thick one-sided stripe. Colors, components, icons and chart palettes come only from each design system's official assets.
+
+**Licenses.** The skills bundle the design systems' public assets under their own licenses (DADS assets under MIT, Carbon under Apache-2.0, Fluent UI under MIT), with their LICENSE files kept intact; details are in the Japanese "出典・ライセンス" section above. Each skill is an independent third-party project by Artifact Share and is not affiliated with, sponsored by, or endorsed by Japan's Digital Agency, IBM or Microsoft. The repository's own code, documents and skill definitions are released under the **MIT License** ([LICENSE](LICENSE)).

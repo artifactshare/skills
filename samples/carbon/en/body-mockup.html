@@ -1,0 +1,295 @@
+<header class="cds--header" aria-label="Requests">
+  <a href="#main-content" class="cds--skip-to-content">Skip to main content</a>
+  <button type="button" class="cds--header__action cds--header__menu-trigger cds--header__menu-toggle cds--header__menu-toggle__hidden" aria-label="Open menu" aria-controls="side-nav" aria-expanded="false"><svg data-icon="menu" width="20" height="20"></svg></button>
+  <a href="#screen-requests" class="cds--header__name"><span class="cds--header__name--prefix">General Affairs</span>&nbsp;<span>Requests</span></a>
+  <div class="cds--header__global">
+    <a href="#screen-approvals" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="Notifications (requests awaiting approval)"><svg data-icon="notification" width="20" height="20"></svg></a>
+    <a href="#screen-settings" class="cds--header__action cds--btn cds--btn--lg cds--btn--ghost cds--btn--icon-only" aria-label="User settings"><svg data-icon="user--avatar" width="20" height="20"></svg></a>
+  </div>
+</header>
+<div class="cds--side-nav__overlay"></div>
+<nav id="side-nav" class="cds--side-nav__navigation cds--side-nav cds--side-nav--ux" aria-label="Main menu">
+  <ul class="cds--side-nav__items">
+    <li class="cds--side-nav__item"><a href="#screen-requests" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="document" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">All requests</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-approvals" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="task" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">Awaiting approval</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-reports" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="report" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">Reports</span></a></li>
+    <li class="cds--side-nav__divider"><hr /></li>
+    <li class="cds--side-nav__item"><a href="#screen-settings" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="settings" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">Settings</span></a></li>
+    <li class="cds--side-nav__item"><a href="#screen-help" class="cds--side-nav__link"><div class="cds--side-nav__icon cds--side-nav__icon--small"><svg data-icon="help" width="16" height="16"></svg></div><span class="cds--side-nav__link-text">Help</span></a></li>
+  </ul>
+</nav>
+<main id="main-content" class="cds--content">
+  <div class="cj-page" id="screen-requests" data-screen="screen-requests">
+    <div class="cj-page__header">
+      <h1>All requests</h1>
+      <p class="cj-page__description">Expense claims, business trips, equipment purchases and approval requests in one place. If a request is returned, correct it and submit it again.</p>
+    </div>
+    <div class="cj-detail">
+      <div id="notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+        <div class="cds--inline-notification__details">
+          <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
+          <div class="cds--inline-notification__text-wrapper">
+            <div class="cds--inline-notification__title" id="notice-title">Request submitted</div>
+            <div class="cds--inline-notification__subtitle" id="notice-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="cds--data-table-container" aria-labelledby="list-title">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="list-title">This month's requests</h2>
+            <p class="cds--data-table-header__description" id="list-count">Showing 7 requests</p>
+          </div>
+        </div>
+        <section role="group" aria-label="Table actions" class="cds--table-toolbar">
+          <div class="cds--toolbar-content">
+            <div role="search" class="cds--search cds--search--lg cds--toolbar-search-container-persistent">
+              <div class="cds--search-magnifier" tabindex="-1"><svg data-icon="search" width="16" height="16" class="cds--search-magnifier-icon"></svg></div>
+              <label for="search" class="cds--label">Filter requests</label>
+              <input autocomplete="off" class="cds--search-input" id="search" placeholder="Filter by subject or requester" type="search" />
+            </div>
+            <a href="#screen-new" class="cds--btn cds--btn--primary">New request<svg data-icon="add" width="16" height="16" class="cds--btn__icon"></svg></a>
+          </div>
+        </section>
+        <table class="cds--data-table--lg">
+          <thead>
+            <tr><th>Request no.</th><th>Subject</th><th>Type</th><th>Requester</th><th>Amount</th><th>Submitted</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rows">
+            <tr><td>A-1023</td><td>Train fare for Osaka trip</td><td>Business trip</td><td>Ken Sato</td><td>¥38,420</td><td>Dec 9</td><td><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In review</span></div></td></tr>
+            <tr><td>A-1022</td><td>Meeting room monitor</td><td>Equipment</td><td>Misaki Takahashi</td><td>¥54,780</td><td>Dec 8</td><td><div class="cds--tag cds--tag--green"><span class="cds--tag__label">Approved</span></div></td></tr>
+            <tr><td>A-1021</td><td>Client dinner</td><td>Expense claim</td><td>Sho Tanaka</td><td>¥18,600</td><td>Dec 5</td><td><div class="cds--tag cds--tag--red"><span class="cds--tag__label">Returned</span></div></td></tr>
+            <tr><td>A-1020</td><td>Contractor agreement</td><td>Approval request</td><td>Naoko Ito</td><td>¥1,200,000</td><td>Dec 4</td><td><div class="cds--tag cds--tag--blue"><span class="cds--tag__label">In review</span></div></td></tr>
+            <tr><td>A-1019</td><td>Trade show booth fee</td><td>Approval request</td><td>Daisuke Watanabe</td><td>¥330,000</td><td>Dec 2</td><td><div class="cds--tag cds--tag--green"><span class="cds--tag__label">Approved</span></div></td></tr>
+            <tr><td>A-1018</td><td>Books</td><td>Expense claim</td><td>Aya Yamamoto</td><td>¥6,270</td><td>Dec 1</td><td><div class="cds--tag cds--tag--green"><span class="cds--tag__label">Approved</span></div></td></tr>
+            <tr><td>A-1017</td><td>Hotel for Fukuoka trip</td><td>Business trip</td><td>Takuya Nakamura</td><td>¥24,000</td><td>Nov 28</td><td><div class="cds--tag cds--tag--gray"><span class="cds--tag__label">Draft</span></div></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-new" data-screen="screen-requests" hidden>
+    <div class="cj-page__header">
+      <nav aria-label="Breadcrumb">
+        <ol class="cds--breadcrumb cds--breadcrumb--no-trailing-slash">
+          <li class="cds--breadcrumb-item"><a class="cds--link" href="#screen-requests">All requests</a></li>
+        </ol>
+      </nav>
+      <h1>New request</h1>
+      <p class="cj-page__description">When you submit, the request goes to your approver. To finish it later, save it as a draft.</p>
+    </div>
+    <form class="cj-form" id="form" novalidate>
+      <div class="cj-form__row cj-form__row--2">
+        <div class="cds--form-item">
+          <div class="cds--select">
+            <label for="kind" class="cds--label">Type</label>
+            <div class="cds--select-input__wrapper">
+              <select id="kind" class="cds--select-input">
+                <option class="cds--select-option" value="Expense claim">Expense claim</option>
+                <option class="cds--select-option" value="Business trip">Business trip</option>
+                <option class="cds--select-option" value="Equipment">Equipment</option>
+                <option class="cds--select-option" value="Approval request">Approval request</option>
+              </select>
+              <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
+            </div>
+          </div>
+        </div>
+        <div class="cds--form-item">
+          <div class="cds--date-picker cds--date-picker--simple">
+            <div class="cds--date-picker-container">
+              <label for="date" class="cds--label">Date of expense</label>
+              <div class="cds--date-picker-input__wrapper"><span><input id="date" placeholder="yyyy/mm/dd" type="text" class="cds--date-picker__input cds--date-picker__input--md" /></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="subject" class="cds--label">Subject (required)</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="subject-wrapper">
+            <input id="subject" type="text" class="cds--text-input" placeholder="e.g. Train fare for Nagoya trip" aria-describedby="subject-helper" />
+            <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
+          </div>
+          <div class="cds--form-requirement" id="subject-error" hidden>Enter a subject</div>
+          <div id="subject-helper" class="cds--form__helper-text">Include the destination or item so your approver can tell requests apart</div>
+        </div>
+      </div>
+      <div class="cds--form-item cds--text-input-wrapper">
+        <div class="cds--text-input__label-wrapper"><label for="amount" class="cds--label">Amount in yen (required)</label></div>
+        <div class="cds--text-input__field-outer-wrapper">
+          <div class="cds--text-input__field-wrapper" id="amount-wrapper">
+            <input id="amount" type="text" inputmode="numeric" class="cds--text-input" placeholder="e.g. 12800" />
+            <svg data-icon="warning--filled" width="16" height="16" class="cds--text-input__invalid-icon" hidden></svg>
+          </div>
+          <div class="cds--form-requirement" id="amount-error" hidden>Enter the amount in digits only</div>
+        </div>
+      </div>
+      <div class="cds--form-item">
+        <fieldset class="cds--radio-button-group cds--radio-button-group--label-right">
+          <legend class="cds--label">Payment method</legend>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-self" name="pay" value="Paid personally" checked /><label for="pay-self" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Paid personally</span></label></div>
+          <div class="cds--radio-button-wrapper"><input type="radio" class="cds--radio-button" id="pay-card" name="pay" value="Corporate card" /><label for="pay-card" class="cds--radio-button__label"><span class="cds--radio-button__appearance"></span><span class="cds--radio-button__label-text">Corporate card</span></label></div>
+        </fieldset>
+      </div>
+      <div class="cds--form-item">
+        <div class="cds--text-area__label-wrapper"><label for="memo" class="cds--label">Notes</label></div>
+        <div class="cds--text-area__wrapper"><textarea id="memo" class="cds--text-area" rows="3" placeholder="Anything your approver should know"></textarea></div>
+      </div>
+      <div class="cds--form-item cds--checkbox-wrapper">
+        <input type="checkbox" class="cds--checkbox" id="receipt" />
+        <label for="receipt" class="cds--checkbox-label"><div class="cds--checkbox-label-text">I have attached a photo of the receipt</div></label>
+      </div>
+      <div class="cds--btn-set">
+        <a href="#screen-requests" class="cds--btn cds--btn--ghost">Cancel</a>
+        <button type="button" class="cds--btn cds--btn--secondary" id="save-draft">Save draft</button>
+        <button type="submit" class="cds--btn cds--btn--primary">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-approvals" data-screen="screen-approvals" hidden>
+    <div class="cj-page__header">
+      <h1>Awaiting approval</h1>
+      <p class="cj-page__description">These requests are waiting for your decision. Check each one, then approve it or return it.</p>
+    </div>
+    <div class="cj-detail">
+      <div id="approve-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+        <div class="cds--inline-notification__details">
+          <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
+          <div class="cds--inline-notification__text-wrapper">
+            <div class="cds--inline-notification__title" id="approve-notice-title">Approved</div>
+            <div class="cds--inline-notification__subtitle" id="approve-notice-text"></div>
+          </div>
+        </div>
+      </div>
+      <section class="cds--data-table-container" aria-labelledby="approve-title">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="approve-title">Requests awaiting approval</h2>
+            <p class="cds--data-table-header__description" id="approve-count">3 requests</p>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead>
+            <tr><th>Request no.</th><th>Subject</th><th>Requester</th><th>Amount</th><th>Submitted</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="approve-rows">
+            <tr data-id="A-1023"><td>A-1023</td><td>Train fare for Osaka trip</td><td>Ken Sato</td><td>¥38,420</td><td>Dec 9</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>Approve</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>Return</button></div></td></tr>
+            <tr data-id="A-1020"><td>A-1020</td><td>Contractor agreement</td><td>Naoko Ito</td><td>¥1,200,000</td><td>Dec 4</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>Approve</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>Return</button></div></td></tr>
+            <tr data-id="A-1016"><td>A-1016</td><td>Laptop for new hire</td><td>Yu Kobayashi</td><td>¥264,000</td><td>Nov 27</td><td><div class="cj-actions"><button type="button" class="cds--btn cds--btn--sm cds--btn--tertiary" data-approve>Approve</button><button type="button" class="cds--btn cds--btn--sm cds--btn--ghost" data-reject>Return</button></div></td></tr>
+          </tbody>
+        </table>
+        <p class="cj-empty" id="approve-empty" hidden>No requests are waiting for approval.</p>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-reports" data-screen="screen-reports" hidden>
+    <div class="cj-page__header">
+      <h1>Reports</h1>
+      <p class="cj-page__description">This month's requests totaled by type and by status. Drafts are not included.</p>
+    </div>
+    <div class="cj-detail cj-detail--narrow">
+      <section class="cds--data-table-container" aria-labelledby="report-kind">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-kind">By type</h2>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead><tr><th>Type</th><th>Requests</th><th>Amount</th></tr></thead>
+          <tbody id="report-kind-rows">
+            <tr><td>Expense claim</td><td>2</td><td>¥24,870</td></tr>
+            <tr><td>Business trip</td><td>1</td><td>¥38,420</td></tr>
+            <tr><td>Equipment</td><td>1</td><td>¥54,780</td></tr>
+            <tr><td>Approval request</td><td>2</td><td>¥1,530,000</td></tr>
+            <tr><td>Total</td><td>6</td><td>¥1,648,070</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="cds--data-table-container" aria-labelledby="report-state">
+        <div class="cds--data-table-header">
+          <div class="cds--data-table-header__content">
+            <h2 class="cds--data-table-header__title" id="report-state">By status</h2>
+          </div>
+        </div>
+        <table class="cds--data-table--lg">
+          <thead><tr><th>Status</th><th>Requests</th><th>Amount</th></tr></thead>
+          <tbody id="report-state-rows">
+            <tr><td>In review</td><td>2</td><td>¥1,238,420</td></tr>
+            <tr><td>Approved</td><td>3</td><td>¥391,050</td></tr>
+            <tr><td>Returned</td><td>1</td><td>¥18,600</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </div>
+
+  <div class="cj-page" id="screen-settings" data-screen="screen-settings" hidden>
+    <div class="cj-page__header">
+      <h1>Settings</h1>
+      <p class="cj-page__description">Choose how you get notifications and who approves your requests.</p>
+    </div>
+    <div id="settings-notice" role="status" class="cds--inline-notification cds--inline-notification--low-contrast cds--inline-notification--success cds--inline-notification--hide-close-button" hidden>
+      <div class="cds--inline-notification__details">
+        <svg data-icon="checkmark--filled" width="20" height="20" class="cds--inline-notification__icon"></svg>
+        <div class="cds--inline-notification__text-wrapper">
+          <div class="cds--inline-notification__title" id="settings-notice-title">Settings saved</div>
+          <div class="cds--inline-notification__subtitle" id="settings-notice-text"></div>
+        </div>
+      </div>
+    </div>
+    <form class="cj-form" id="settings-form" novalidate>
+      <fieldset class="cds--fieldset">
+        <legend class="cds--label">Notifications</legend>
+        <div class="cds--form-item cds--checkbox-wrapper">
+          <input type="checkbox" class="cds--checkbox" id="mail-result" checked />
+          <label for="mail-result" class="cds--checkbox-label"><div class="cds--checkbox-label-text">Email me when a request is decided</div></label>
+        </div>
+        <div class="cds--form-item cds--checkbox-wrapper">
+          <input type="checkbox" class="cds--checkbox" id="mail-daily" />
+          <label for="mail-daily" class="cds--checkbox-label"><div class="cds--checkbox-label-text">Email me a list of requests awaiting approval every morning at 9:00</div></label>
+        </div>
+      </fieldset>
+      <div class="cds--form-item">
+        <div class="cds--select">
+          <label for="approver" class="cds--label">Default approver</label>
+          <div class="cds--select-input__wrapper">
+            <select id="approver" class="cds--select-input" aria-describedby="approver-helper">
+              <option class="cds--select-option" value="Makoto Kimura">Makoto Kimura (Head of Sales)</option>
+              <option class="cds--select-option" value="Megumi Matsumoto">Megumi Matsumoto (Sales Manager)</option>
+            </select>
+            <svg data-icon="chevron--down" width="16" height="16" class="cds--select__arrow"></svg>
+          </div>
+          <div class="cds--form__helper-text" id="approver-helper">New requests go to this approver.</div>
+        </div>
+      </div>
+      <div class="cds--btn-set">
+        <button type="submit" class="cds--btn cds--btn--primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="cj-page" id="screen-help" data-screen="screen-help" hidden>
+    <div class="cj-page__header">
+      <h1>Help</h1>
+      <p class="cj-page__description">Common questions. For anything else, contact General Affairs (ext. 2100).</p>
+    </div>
+    <ul class="cds--accordion cds--accordion--end">
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-1"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">How do I withdraw a request?</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-1" class="cds--accordion__content"><p>You can't withdraw a request that is in review. Ask your approver to return it to you.</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-2"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">What if I lost the receipt?</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-2" class="cds--accordion__content"><p>Attach other proof of payment, such as a card statement. If you have none, explain the situation in the notes when you submit.</p></div></div>
+      </li>
+      <li class="cds--accordion__item">
+        <button type="button" class="cds--accordion__heading" aria-expanded="false" aria-controls="help-3"><svg data-icon="chevron--right" width="16" height="16" class="cds--accordion__arrow"></svg><div class="cds--accordion__title">How long does approval take?</div></button>
+        <div class="cds--accordion__wrapper"><div id="help-3" class="cds--accordion__content"><p>About 3 business days for expense claims and business trips, and 5 business days for equipment and approval requests.</p></div></div>
+      </li>
+    </ul>
+  </div>
+</main>

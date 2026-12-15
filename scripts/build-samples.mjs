@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { samplePlan } from './sample-plan.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -129,91 +130,10 @@ bundle('dads', [
   mockupOut,
 ]);
 
-// carbon: one sample per document pattern, white theme, plus the dashboard in g100.
-// Each samples/carbon/body-<body>.html becomes samples/carbon/sample-<name>.html.
-const CARBON_SAMPLES = [
-  { name: 'report', type: 'doc', title: '2026年度 上期 営業活動報告書' },
-  { name: 'proposal', type: 'doc', title: '経費精算システムの刷新についてのご提案' },
-  { name: 'minutes', type: 'doc', title: '第12回 業務改善委員会 議事録' },
-  { name: 'guide', type: 'doc', title: '在宅勤務の手引き（2026年版）' },
-  { name: 'dashboard', type: 'dashboard', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
-  { name: 'dashboard-g100', body: 'dashboard', type: 'dashboard', theme: 'g100', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
-  { name: 'slides', type: 'slides', title: '下期の営業施策と追加投資のお願い' },
-  { name: 'mockup', type: 'mockup', title: '経費・稟議の申請（業務画面モック）', script: 'mockup-behavior.js' },
-];
-const carbonDir = path.join(rootDir, 'samples', 'carbon');
-for (const sample of CARBON_SAMPLES) {
-  bundle('carbon', [
-    '--type',
-    sample.type,
-    '--theme',
-    sample.theme ?? 'white',
-    '--title',
-    sample.title,
-    '--input',
-    path.join(carbonDir, `body-${sample.body ?? sample.name}.html`),
-    ...(sample.script ? ['--script', path.join(carbonDir, sample.script)] : []),
-    '--output',
-    path.join(carbonDir, `sample-${sample.name}.html`),
-  ]);
-}
-
-// fluent: the same seven documents in the Fluent 2 light theme, plus the dashboard in the dark theme.
-// Each samples/fluent/body-<body>.html becomes samples/fluent/sample-<name>.html.
-const FLUENT_SAMPLES = [
-  { name: 'report', type: 'doc', title: '2026年度 上期 営業活動報告書' },
-  { name: 'proposal', type: 'doc', title: '経費精算システムの刷新についてのご提案' },
-  { name: 'minutes', type: 'doc', title: '第12回 業務改善委員会 議事録' },
-  { name: 'guide', type: 'doc', title: '在宅勤務の手引き（2026年版）' },
-  { name: 'dashboard', type: 'dashboard', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
-  { name: 'dashboard-dark', body: 'dashboard', type: 'dashboard', theme: 'dark', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
-  { name: 'slides', type: 'slides', title: '下期の営業施策と追加投資のお願い' },
-  { name: 'mockup', type: 'mockup', title: '経費・稟議の申請（業務画面モック）', script: 'mockup-behavior.js' },
-];
-const fluentDir = path.join(rootDir, 'samples', 'fluent');
-for (const sample of FLUENT_SAMPLES) {
-  bundle('fluent', [
-    '--type',
-    sample.type,
-    '--theme',
-    sample.theme ?? 'light',
-    '--title',
-    sample.title,
-    '--input',
-    path.join(fluentDir, `body-${sample.body ?? sample.name}.html`),
-    ...(sample.script ? ['--script', path.join(fluentDir, sample.script)] : []),
-    '--output',
-    path.join(fluentDir, `sample-${sample.name}.html`),
-  ]);
-}
-
-// dads: the same seven documents as carbon and fluent, in the DADS blue palette.
-// Each samples/dads/body-<name>.html becomes samples/dads/sample-<name>.html.
-const DADS_SAMPLES = [
-  { name: 'report', type: 'doc', title: '2026年度 上期 営業活動報告書' },
-  { name: 'proposal', type: 'doc', title: '経費精算システムの刷新についてのご提案' },
-  { name: 'minutes', type: 'doc', title: '第12回 業務改善委員会 議事録' },
-  { name: 'guide', type: 'doc', title: '在宅勤務の手引き（2026年版）' },
-  { name: 'dashboard', type: 'dashboard', title: '営業本部 月次KPI（2026年11月）', script: 'dashboard-filter.js' },
-  { name: 'slides', type: 'slides', title: '下期の営業施策と追加投資のお願い' },
-  { name: 'mockup', type: 'mockup', title: '経費・稟議の申請（業務画面モック）', script: 'mockup-behavior.js' },
-];
-const dadsDir = path.join(rootDir, 'samples', 'dads');
-for (const sample of DADS_SAMPLES) {
-  bundle('dads', [
-    '--type',
-    sample.type,
-    '--palette',
-    'blue',
-    '--title',
-    sample.title,
-    '--input',
-    path.join(dadsDir, `body-${sample.name}.html`),
-    ...(sample.script ? ['--script', path.join(dadsDir, sample.script)] : []),
-    '--output',
-    path.join(dadsDir, `sample-${sample.name}.html`),
-  ]);
-}
+// The seven showcase documents of carbon, fluent and dads, in Japanese and English (scripts/sample-plan.mjs).
+const { runs, skipped } = samplePlan();
+for (const run of runs) bundle(run.skill, run.args);
+if (skipped.length) console.log(`Skipped ${skipped.length} English samples whose body is not written yet: ${skipped.join(', ')}`);
 
 // Assemble single-page (no-iframe, CSP-safe) showcase in samples/showcase/dist/index.html
 const showcaseDist = path.join(rootDir, 'samples', 'showcase', 'dist');

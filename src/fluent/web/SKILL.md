@@ -1,43 +1,50 @@
 ---
 name: fluent
-description: Microsoft の Fluent 2 デザインシステムの公式アセット（@fluentui/tokens、Fluent UI React v9 の部品のスタイル、Fluent UI React Charts の DataVizPalette、Fluent System Icons。いずれも MIT）から作ったテンプレートで、日本語の報告書・提案書・議事録・社内ガイド、月次 KPI ダッシュボード、16:9 の会議スライド、業務画面のモックを、Word・PowerPoint・Teams と並べて違和感のない単一 HTML で生成する独立サードパーティ製スキル（Web / クラウド AI 版、スクリプト不要）。
+description: Independent third-party skill that generates business documents as single HTML files that sit naturally next to Word, PowerPoint and Teams, from templates built with the official assets of Microsoft's Fluent 2 design system (@fluentui/tokens, the Fluent UI React v9 component styles, the Fluent UI React Charts DataVizPalette and Fluent System Icons, all MIT) - reports, proposals, meeting minutes and internal guides, monthly KPI dashboards, 16:9 meeting slides and business-app screen mockups (web / cloud AI edition, no scripts needed). Writes the document in the language of the request, Japanese or English (報告書・提案書・議事録・社内ガイド・KPI ダッシュボード・スライド・業務画面のモック).
 license: MIT
 compatibility: gemini, gemini-in-chrome, claude-web
 ---
 
-# fluent — Fluent 2 で日本語の業務文書を作る（Web / クラウド AI 版）
+# fluent — business documents with Fluent 2 (web / cloud AI edition)
 
 > Independent third-party skill maintained by Artifact Share. Not affiliated with, sponsored by, or endorsed by Microsoft. The templates contain MIT-licensed tokens, component styles, chart colors and icons from Fluent UI (`@fluentui/tokens`, the Fluent UI React v9 component styles, `@fluentui/react-charts`, `@fluentui/svg-icons`); their LICENSE files are in `LICENSES/`. Microsoft, Microsoft 365, Fluent and Segoe are trademarks of the Microsoft group of companies. Segoe UI is not bundled.
 > 本スキルは Artifact Share が公開する独立したサードパーティ製スキルで、Microsoft が提供・承認したものではありません。Microsoft、Microsoft 365、Fluent、Segoe は Microsoft グループの商標です。Segoe UI は同梱していません。
 
-この版はスクリプトを実行できない Web の AI 向けで、ローカル版のバンドラーの代わりに、出来上がった HTML のテンプレートを使う。テーマはライト（`webLightTheme`）だけ。スライドの表紙だけは暗いテーマの区画（`data-fluent-theme="dark"`）にできる。
+This edition is for web AIs that cannot run scripts. Instead of the local edition's bundler, it uses finished HTML templates. The only theme is light (`webLightTheme`). Only a slide cover can be a dark theme zone (`data-fluent-theme="dark"`).
 
-## 1. 文書の種類を選ぶ
+## Language
 
-| 依頼の例 | 使うテンプレート |
+- Write the document in the language the user writes in, or in the language they ask for. A Japanese request gets a Japanese document; an English request gets an English document.
+- Set `lang` on the template's `<html>` to match: keep `lang="ja"` for Japanese, change it to `lang="en"` for English. Change nothing else in `<head>`.
+- Rules about Japanese typesetting apply only to Japanese documents. The finished examples in the templates and in `charts.md` are in Japanese; for an English document, keep their structure and write the text in English.
+- In an English document, write headings in sentence case, numbers with comma separators (`1,241`), dates as `Dec 3, 2026` and months as `Jun` or `November 2026`. Keep the currency of the source figures (for yen, `¥238M` or `JPY 238 million`). The data table button's label and the screen reader labels in the examples are Japanese; write them in English too.
+
+## 1. Choose the document type
+
+| Request examples | Template |
 |---|---|
-| 報告書、提案書、議事録、社内ガイド、手順書 | `references/template-doc.md` |
-| 月次・週次の KPI、売上や進捗のダッシュボード | `references/template-dashboard.md` |
-| 経営会議・定例会議・提案のスライド（16:9） | `references/template-slides.md` |
-| 申請・承認、一覧と入力フォームなど業務画面のモック | `references/template-mockup.md` |
+| Report, proposal, meeting minutes, internal guide, procedure | `references/template-doc.md` |
+| Monthly or weekly KPIs, sales or progress dashboard | `references/template-dashboard.md` |
+| Slides for an executive meeting, a regular meeting or a proposal (16:9) | `references/template-slides.md` |
+| Business screen mockups such as request and approval, lists and input forms | `references/template-mockup.md` |
 
-- グラフは `references/charts.md` の完成形を写し、値と座標だけを替える。
-- アイコンは `references/icons.md` の `<svg>` をそのまま写す。
-- 部品のマークアップは `references/components.md` のとおりに書く。
+- For charts, copy a finished chart from `references/charts.md` and change only the values and coordinates.
+- For icons, copy the `<svg>` in `references/icons.md` as it is.
+- Write component markup as in `references/components.md`.
 
-## 2. 生成の手順
+## 2. Steps
 
-1. 上の表から、テンプレートを 1 つ読む。
-2. テンプレートの `<head>`、`<style>`、`<script>` は、省いたり書き換えたりせずにそのまま使う。
-3. `{{TITLE}}` を文書の題に、`<!-- CONTENT_HERE -->` を本文に置き換え、完全な単一 HTML ファイルを出力する。本文は、テンプレートの「本文の完成形の例」と同じ形で書く（表のクラス、`data-label`、目次、Select の矢印、MessageBar のアイコンなど、ローカル版のバンドラーが入れるものも書く）。
-4. Gemini の Canvas や Claude の Artifacts が使えるときは、そのままプレビューできる単一 HTML として出す。
+1. Read one template from the table above.
+2. Use the template's `<head>`, `<style>` and `<script>` as they are, without leaving anything out or rewriting it (only `lang` on `<html>` may change).
+3. Replace `{{TITLE}}` with the document title and `<!-- CONTENT_HERE -->` with the body, and output a complete single HTML file. Write the body in the same shape as the template's finished body example, including what the local edition's bundler would add (table classes, `data-label`, the table of contents, the Select arrow, MessageBar icons and so on).
+4. Where Gemini's Canvas or Claude's Artifacts are available, output it as a single HTML file that previews as it is.
 
-## 3. 守ること
+## 3. Rules
 
-- クラス名を作らない。テンプレートの CSS にあるクラスだけを使う。`style` 属性で色・影・角丸・グラデーションを足さない。
-- 色をじかに書かない。グラフの色は `charts.md` の DataVizPalette の順に使う。
-- 状態（達成・注意・未達）は色だけで示さず、Badge に言葉とアイコンを入れて示す。KPI の増減には矢印のアイコン（`arrow_trending`、`arrow_trending_down`）を付ける。
-- primary の Button は 1 つの画面に 1 つにし、ほかのボタンと並べるときは primary を先（左）に置く。
-- 見出しの上に英語の小見出しを置かない。絵文字を使わない。Web フォントを読み込まない（端末の Yu Gothic UI、Meiryo UI、Segoe UI などで表示する）。
-- 表には `<thead>` を付け、数字の列は右寄せ（`fj-num`）にする。`h1` は 1 つにする（スライドは表紙だけ）。
-- 実在の顧客名や個人の連絡先を例に使わない。
+- Do not invent class names. Use only classes in the template's CSS. Do not add colors, shadows, rounded corners or gradients with `style` attributes.
+- No hard-coded colors. Use chart colors in the DataVizPalette order given in `charts.md`.
+- Do not show a status (met, caution, missed) by color alone; show it with a Badge containing words and an icon. Put an arrow icon (`arrow_trending`, `arrow_trending_down`) on KPI changes.
+- One primary Button per screen; when it sits with other buttons, put the primary first (on the left).
+- No small label above a heading (eyebrow) in either language: in English, no label above the `h1`; in Japanese, no English label above any heading. No emoji. Do not load web fonts (the page shows in the device's Yu Gothic UI, Meiryo UI, Segoe UI and so on).
+- Every table has a `<thead>`, and numeric columns are right-aligned (`fj-num`). Use one `h1` (in slides, only on the cover).
+- Do not use real customer names or personal contact details in examples.

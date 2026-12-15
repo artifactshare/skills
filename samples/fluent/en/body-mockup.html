@@ -1,0 +1,254 @@
+<div class="fj-shell">
+  <a href="#main-content" class="fui-Button fui-Button--primary fj-shell__skip">Skip to main content</a>
+  <header class="fj-shell__header">
+    <button type="button" class="fui-Button fui-Button--subtle fj-shell__menu" aria-label="Open menu" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button>
+    <p class="fj-shell__title"><a href="#screen-requests" class="fj-shell__home">Requests</a><span class="fj-shell__org">General Affairs</span></p>
+    <div class="fj-shell__actions">
+      <a href="#screen-approvals" class="fui-Button fui-Button--subtle" aria-label="Notifications (requests awaiting approval)"><span class="fui-Button__icon"><svg data-icon="alert" width="20"></svg></span></a>
+      <span class="fui-Avatar fui-Avatar--28 fui-Avatar--colorful" aria-label="Ichiro Suzuki"></span>
+    </div>
+  </header>
+  <div class="fj-shell__body">
+    <nav id="side-nav" class="fui-NavDrawer fj-shell__nav" aria-label="Main menu">
+      <div class="fui-NavDrawerHeader fj-shell__close"><button type="button" class="fui-Button fui-Button--subtle" aria-label="Close menu" aria-controls="side-nav" aria-expanded="false" data-nav-toggle><span class="fui-Button__icon"><svg data-icon="navigation" width="20"></svg></span></button></div>
+      <div class="fui-NavDrawerBody">
+          <a href="#screen-requests" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="document" width="20"></svg></span>All requests</a>
+          <a href="#screen-approvals" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="clipboard_task" width="20"></svg></span>Awaiting approval</a>
+          <a href="#screen-reports" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="data_bar_vertical" width="20"></svg></span>Reports</a>
+        <div class="fui-Divider fui-NavDivider" role="separator"></div>
+          <a href="#screen-settings" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="settings" width="20"></svg></span>Settings</a>
+          <a href="#screen-help" class="fui-NavItem"><span class="fui-NavItem__icon"><svg data-icon="question_circle" width="20"></svg></span>Help</a>
+      </div>
+    </nav>
+    <div class="fj-shell__backdrop"></div>
+    <main id="main-content" class="fj-shell__main">
+      <div class="fj-page" id="screen-requests" data-screen="screen-requests">
+        <div class="fj-page__header">
+          <h1>All requests</h1>
+          <p class="fj-page__description">Expense claims, travel, equipment purchases and approval requests in one place. If a request is returned, correct it and submit it again.</p>
+        </div>
+
+      <div id="notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+        <span class="fui-MessageBar__icon"></span>
+        <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="notice-title">Request submitted</span><span id="notice-text"></span></div>
+      </div>
+
+      <section class="fj-panel" aria-labelledby="list-title">
+        <div class="fj-section__header">
+          <h2 id="list-title">Requests this month</h2>
+          <p class="fj-section__count" id="list-count" aria-live="polite">Showing 7 requests</p>
+        </div>
+        <div role="toolbar" class="fui-Toolbar" aria-label="List actions">
+          <div class="fj-toolbar__search">
+            <label for="search" class="fj-visually-hidden">Filter requests</label>
+            <span class="fui-Input">
+              <span class="fui-Input__contentBefore"><svg data-icon="search" width="20"></svg></span>
+              <input id="search" class="fui-Input__input" type="search" autocomplete="off" placeholder="Filter by subject or requester" />
+            </span>
+          </div>
+          <a href="#screen-new" class="fui-Button fui-Button--primary fj-toolbar__end"><span class="fui-Button__icon"><svg data-icon="add" width="20"></svg></span>New request</a>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Request no.</th><th>Subject</th><th>Type</th><th>Requester</th><th>Amount</th><th>Submitted</th><th>Status</th></tr>
+          </thead>
+          <tbody id="rows">
+        <tr><td>A-1023</td><td>Train fare for Osaka trip</td><td>Travel</td><td>Ken Sato</td><td>¥38,420</td><td>Dec 9</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">In review</span></td></tr>
+        <tr><td>A-1022</td><td>Monitor for meeting room</td><td>Equipment</td><td>Misaki Takahashi</td><td>¥54,780</td><td>Dec 8</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">Approved</span></td></tr>
+        <tr><td>A-1021</td><td>Client dinner</td><td>Expense</td><td>Sho Tanaka</td><td>¥18,600</td><td>Dec 5</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--danger">Returned</span></td></tr>
+        <tr><td>A-1020</td><td>Contractor agreement</td><td>Approval request</td><td>Naoko Ito</td><td>¥1,200,000</td><td>Dec 4</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded">In review</span></td></tr>
+        <tr><td>A-1019</td><td>Trade show booth fee</td><td>Approval request</td><td>Daisuke Watanabe</td><td>¥330,000</td><td>Dec 2</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">Approved</span></td></tr>
+        <tr><td>A-1018</td><td>Books</td><td>Expense</td><td>Aya Yamamoto</td><td>¥6,270</td><td>Dec 1</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--success">Approved</span></td></tr>
+        <tr><td>A-1017</td><td>Hotel for Fukuoka trip</td><td>Travel</td><td>Takuya Nakamura</td><td>¥24,000</td><td>Nov 28</td><td><span class="fui-Badge fui-Badge--tint fui-Badge--rounded fui-Badge--informative">Draft</span></td></tr>
+          </tbody>
+        </table>
+        <div id="list-empty" class="fui-MessageBar" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle">No matching requests</span>Search by request number, subject, type or requester.</div>
+          <div class="fui-MessageBarActions"><button type="button" class="fui-Button fui-Button--small" id="clear-search">Clear filter</button></div>
+        </div>
+      </section>
+      </div>
+
+      <div class="fj-page" id="screen-new" data-screen="screen-requests" hidden>
+        <div class="fj-page__header">
+          <nav aria-label="Breadcrumb">
+            <ol class="fui-Breadcrumb__list">
+              <li class="fui-BreadcrumbItem"><a href="#screen-requests" class="fui-Button fui-Button--subtle fui-BreadcrumbButton">All requests</a></li>
+            </ol>
+          </nav>
+          <h1>New request</h1>
+          <p class="fj-page__description">When you submit, the request goes to your approver. To finish it later, save it as a draft.</p>
+        </div>
+      <form class="fj-form" id="form" novalidate>
+        <div class="fj-form__row fj-form__row--2">
+          <div class="fui-Field">
+            <label for="kind" class="fui-Label fui-Field__label">Type</label>
+            <span class="fui-Select">
+              <select id="kind" class="fui-Select__select">
+                <option value="Expense">Expense</option>
+                <option value="Travel">Travel</option>
+                <option value="Equipment">Equipment</option>
+                <option value="Approval request">Approval request</option>
+              </select>
+              <span class="fui-Select__icon"></span>
+            </span>
+          </div>
+          <div class="fui-Field">
+            <label for="date" class="fui-Label fui-Field__label">Date of expense</label>
+            <span class="fui-Input">
+              <input id="date" class="fui-Input__input" type="text" placeholder="e.g. 2026/12/14" />
+              <span class="fui-Input__contentAfter"><svg data-icon="calendar_ltr" width="20"></svg></span>
+            </span>
+          </div>
+        </div>
+        <div class="fui-Field" id="subject-field">
+          <label for="subject" class="fui-Label fui-Field__label">Subject<span class="fui-Label__required" aria-hidden="true">*</span></label>
+          <span class="fui-Input">
+            <input id="subject" class="fui-Input__input" type="text" required aria-required="true" placeholder="e.g. Train fare for Nagoya trip" aria-describedby="subject-hint" />
+          </span>
+          <div class="fui-Field__validationMessage" id="subject-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>Enter a subject</div>
+          <div class="fui-Field__hint" id="subject-hint">Include the destination or item so your approver can tell requests apart</div>
+        </div>
+        <div class="fui-Field" id="amount-field">
+          <label for="amount" class="fui-Label fui-Field__label">Amount (¥)<span class="fui-Label__required" aria-hidden="true">*</span></label>
+          <span class="fui-Input">
+            <span class="fui-Input__contentBefore">¥</span>
+            <input id="amount" class="fui-Input__input" type="text" inputmode="numeric" required aria-required="true" placeholder="e.g. 12800" />
+          </span>
+          <div class="fui-Field__validationMessage" id="amount-error" hidden><span class="fui-Field__validationMessageIcon"><svg data-icon="diamond_dismiss_filled" width="12"></svg></span>Enter the amount in numbers (e.g. 12800)</div>
+        </div>
+        <div class="fui-Field">
+          <span class="fui-Label fui-Field__label" id="pay-label">Payment method</span>
+          <div class="fui-RadioGroup fui-RadioGroup--horizontal" role="radiogroup" aria-labelledby="pay-label">
+            <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-self" name="pay" value="Paid personally" checked /><span class="fui-Radio__indicator"></span><label for="pay-self" class="fui-Label fui-Radio__label">Paid personally</label></span>
+            <span class="fui-Radio"><input type="radio" class="fui-Radio__input" id="pay-card" name="pay" value="Corporate card" /><span class="fui-Radio__indicator"></span><label for="pay-card" class="fui-Label fui-Radio__label">Corporate card</label></span>
+          </div>
+        </div>
+        <div class="fui-Field">
+          <label for="memo" class="fui-Label fui-Field__label">Notes</label>
+          <span class="fui-Textarea"><textarea id="memo" class="fui-Textarea__textarea" rows="3" placeholder="Anything your approver should know"></textarea></span>
+        </div>
+        <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="receipt" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="receipt" class="fui-Label fui-Checkbox__label">I have attached an image of the receipt</label></span>
+        <div class="fj-form__actions">
+          <button type="submit" class="fui-Button fui-Button--primary">Submit</button>
+          <button type="button" class="fui-Button" id="save-draft">Save draft</button>
+          <a href="#screen-requests" class="fui-Button fui-Button--subtle">Cancel</a>
+        </div>
+      </form>
+      </div>
+
+      <div class="fj-page" id="screen-approvals" data-screen="screen-approvals" hidden>
+        <div class="fj-page__header">
+          <h1>Awaiting approval</h1>
+          <p class="fj-page__description">These requests are waiting for you. Review each one, then approve it or return it.</p>
+        </div>
+        <div id="approve-notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="approve-notice-title">Approved</span><span id="approve-notice-text"></span></div>
+        </div>
+        <section class="fj-panel" aria-labelledby="approve-title">
+          <div class="fj-section__header">
+            <h2 id="approve-title">Requests awaiting approval</h2>
+            <p class="fj-section__count" id="approve-count" aria-live="polite">3 requests</p>
+          </div>
+          <table>
+            <thead><tr><th>Request no.</th><th>Subject</th><th>Requester</th><th>Amount</th><th>Submitted</th><th>Actions</th></tr></thead>
+            <tbody id="approve-rows">
+              <tr data-id="A-1023"><td>A-1023</td><td>Train fare for Osaka trip</td><td>Ken Sato</td><td>¥38,420</td><td>Dec 9</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>Approve</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>Return</button></div></td></tr>
+              <tr data-id="A-1020"><td>A-1020</td><td>Contractor agreement</td><td>Naoko Ito</td><td>¥1,200,000</td><td>Dec 4</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>Approve</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>Return</button></div></td></tr>
+              <tr data-id="A-1016"><td>A-1016</td><td>Laptops for new hires</td><td>Yu Kobayashi</td><td>¥264,000</td><td>Nov 27</td><td><div class="fj-actions"><button type="button" class="fui-Button fui-Button--small" data-approve>Approve</button><button type="button" class="fui-Button fui-Button--small fui-Button--subtle" data-reject>Return</button></div></td></tr>
+            </tbody>
+          </table>
+          <p class="fj-empty" id="approve-empty" hidden>No requests are waiting for approval.</p>
+        </section>
+      </div>
+
+      <div class="fj-page" id="screen-reports" data-screen="screen-reports" hidden>
+        <div class="fj-page__header">
+          <h1>Reports</h1>
+          <p class="fj-page__description">This month's requests, totaled by type and by status. Drafts are not included.</p>
+        </div>
+        <section class="fj-panel fj-panel--narrow" aria-labelledby="report-kind">
+          <div class="fj-section__header"><h2 id="report-kind">By type</h2></div>
+          <table>
+            <thead><tr><th>Type</th><th>Requests</th><th>Amount</th></tr></thead>
+            <tbody id="report-kind-rows">
+              <tr><td>Expense</td><td>2</td><td>¥24,870</td></tr>
+              <tr><td>Travel</td><td>1</td><td>¥38,420</td></tr>
+              <tr><td>Equipment</td><td>1</td><td>¥54,780</td></tr>
+              <tr><td>Approval request</td><td>2</td><td>¥1,530,000</td></tr>
+              <tr><td>Total</td><td>6</td><td>¥1,648,070</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="fj-panel fj-panel--narrow" aria-labelledby="report-state">
+          <div class="fj-section__header"><h2 id="report-state">By status</h2></div>
+          <table>
+            <thead><tr><th>Status</th><th>Requests</th><th>Amount</th></tr></thead>
+            <tbody id="report-state-rows">
+              <tr><td>In review</td><td>2</td><td>¥1,238,420</td></tr>
+              <tr><td>Approved</td><td>3</td><td>¥391,050</td></tr>
+              <tr><td>Returned</td><td>1</td><td>¥18,600</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <div class="fj-page" id="screen-settings" data-screen="screen-settings" hidden>
+        <div class="fj-page__header">
+          <h1>Settings</h1>
+          <p class="fj-page__description">Choose how you get notifications and who approves your requests.</p>
+        </div>
+        <div id="settings-notice" role="status" class="fui-MessageBar fui-MessageBar--success" hidden>
+          <span class="fui-MessageBar__icon"></span>
+          <div class="fui-MessageBarBody"><span class="fui-MessageBarTitle" id="settings-notice-title">Settings saved</span><span id="settings-notice-text"></span></div>
+        </div>
+        <form class="fj-form" id="settings-form" novalidate>
+          <div class="fui-Field">
+            <span class="fui-Label fui-Field__label" id="mail-label">Notifications</span>
+            <div class="fj-stack" role="group" aria-labelledby="mail-label">
+              <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="mail-result" checked /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="mail-result" class="fui-Label fui-Checkbox__label">Email me when my requests are decided</label></span>
+              <span class="fui-Checkbox"><input type="checkbox" class="fui-Checkbox__input" id="mail-daily" /><span class="fui-Checkbox__indicator" aria-hidden="true"></span><label for="mail-daily" class="fui-Label fui-Checkbox__label">Email me a list of requests awaiting approval every morning at 9:00</label></span>
+            </div>
+          </div>
+          <div class="fui-Field">
+            <label for="approver" class="fui-Label fui-Field__label">Default approver</label>
+            <span class="fui-Select">
+              <select id="approver" class="fui-Select__select" aria-describedby="approver-hint">
+                <option value="Makoto Kimura">Makoto Kimura (Head of Sales)</option>
+                <option value="Megumi Matsumoto">Megumi Matsumoto (Sales Manager)</option>
+              </select>
+              <span class="fui-Select__icon"></span>
+            </span>
+            <div class="fui-Field__hint" id="approver-hint">New requests go to this approver.</div>
+          </div>
+          <div class="fj-form__actions">
+            <button type="submit" class="fui-Button fui-Button--primary">Save</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="fj-page" id="screen-help" data-screen="screen-help" hidden>
+        <div class="fj-page__header">
+          <h1>Help</h1>
+          <p class="fj-page__description">Answers to common questions. For anything else, contact General Affairs (ext. 2100).</p>
+        </div>
+        <div class="fui-Accordion">
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-1"><span class="fui-AccordionHeader__expandIcon"></span>How do I withdraw a request?</button></h2>
+            <div class="fui-AccordionPanel" id="help-1" role="region" hidden><p>You cannot withdraw a request that is in review. Ask your approver to return it to you.</p></div>
+          </div>
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-2"><span class="fui-AccordionHeader__expandIcon"></span>What if I lost the receipt?</button></h2>
+            <div class="fui-AccordionPanel" id="help-2" role="region" hidden><p>Attach other proof of payment, such as a card statement. If you have none, explain the situation in Notes and submit.</p></div>
+          </div>
+          <div class="fui-AccordionItem">
+            <h2 class="fui-AccordionHeader fui-AccordionHeader--large"><button type="button" class="fui-AccordionHeader__button" aria-expanded="false" aria-controls="help-3"><span class="fui-AccordionHeader__expandIcon"></span>How long does approval take?</button></h2>
+            <div class="fui-AccordionPanel" id="help-3" role="region" hidden><p>About 3 business days for expenses and travel, and 5 business days for equipment and approval requests.</p></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

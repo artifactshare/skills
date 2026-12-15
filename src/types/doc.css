@@ -180,6 +180,14 @@
   margin: 0 0 14px;
 }
 
+/* The 840px column holds about 100 Latin characters a line. In a page in any other language than
+   Japanese, running text keeps to about 70 characters (tables, charts and callouts keep the full
+   width) and avoids a lone last word. */
+.dads-doc:not(:lang(ja)) :where(p, li) {
+  max-inline-size: 34em;
+  text-wrap: pretty;
+}
+
 .dads-section ul,
 .dads-section ol {
   margin: 0 0 14px;

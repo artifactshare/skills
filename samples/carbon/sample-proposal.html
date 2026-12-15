@@ -302,10 +302,13 @@ div.cds--cc--legend div.legend-item p{font-size:12px;fill:var(--cds-text-seconda
 body,input[type=number]{font-family:var(--cj-font-sans)}
 code,pre,kbd,samp{font-family:var(--cj-font-mono)}
 [hidden]{display:none !important}
-body{line-break:strict;word-break:auto-phrase;overflow-wrap:break-word;text-autospace:normal}
-h1,h2,h3,h4,h5,h6,.title{font-feature-settings:"liga" 1, "palt" 1;text-wrap:balance}
+body{overflow-wrap:break-word}
+body:where(:lang(ja)){line-break:strict;word-break:auto-phrase;text-autospace:normal}
+h1,h2,h3,h4,h5,h6,.title{text-wrap:balance}
+h1:where(:lang(ja)),h2:where(:lang(ja)),h3:where(:lang(ja)),h4:where(:lang(ja)),h5:where(:lang(ja)),h6:where(:lang(ja)),.title:where(:lang(ja)){font-feature-settings:"liga" 1, "palt" 1}
 .cds--data-table .cj-num{font-variant-numeric:tabular-nums;text-align:end;white-space:nowrap}
 .cds--data-table th.cj-num .cds--table-header-label{text-align:end}
+.cj-body--doc .cds--data-table td,.cds--inline-notification__title,.cds--inline-notification__subtitle{line-height:var(--cds-body-01-line-height)}
 .cds--data-table tfoot :is(td, th){border-block-start:1px solid var(--cds-border-strong);background-color:var(--cds-layer);color:var(--cds-text-primary);font-weight:600}
 .cds--data-table caption:not(.cds--visually-hidden){padding:var(--cds-spacing-05) var(--cds-spacing-05) var(--cds-spacing-06);background-color:var(--cds-layer);caption-side:top;color:var(--cds-text-primary);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height);text-align:start}
 .cds--data-table-content:focus-visible{outline:2px solid var(--cds-focus);outline-offset:-2px}
@@ -344,6 +347,7 @@ html{print-color-adjust:exact}
 }
 .cds--data-table tbody th{background-color:inherit;font-weight:inherit}
 .cj-doc :where(p:not([class*="cds--"]):not(.cds--chart-holder p)),.cj-doc .cds--list__item{font-size:var(--cds-body-02-font-size);font-weight:var(--cds-body-02-font-weight);letter-spacing:var(--cds-body-02-letter-spacing);line-height:var(--cds-body-02-line-height)}
+.cj-doc:not(:lang(ja)) :where(p:not([class*="cds--"]):not(.cds--chart-holder p), .cds--list__item, .cj-doc__lead){max-inline-size:34em;text-wrap:pretty}
 .cj-doc-grid{padding-block:var(--cds-spacing-09) var(--cds-spacing-12)}
 .cj-doc{min-width:0}
 .cj-doc__header{padding-block-end:var(--cds-spacing-07);border-block-end:1px solid var(--cds-border-subtle);margin-block-end:var(--cds-spacing-09)}
@@ -352,7 +356,7 @@ html{print-color-adjust:exact}
 .cj-doc__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-spacing-03) var(--cds-spacing-07);margin-block-start:var(--cds-spacing-06)}
 .cj-doc__meta > div{display:flex;align-items:baseline;gap:var(--cds-spacing-03)}
 .cj-doc__meta dt{color:var(--cds-text-secondary);font-size:var(--cds-label-01-font-size);line-height:var(--cds-label-01-line-height)}
-.cj-doc__meta dd{font-size:var(--cds-body-compact-01-font-size);line-height:var(--cds-body-compact-01-line-height)}
+.cj-doc__meta dd{font-size:var(--cds-body-01-font-size);line-height:var(--cds-body-01-line-height)}
 .cj-section + .cj-section{margin-block-start:var(--cds-spacing-10)}
 .cj-section > h2{margin-block-end:var(--cds-spacing-06);font-size:var(--cds-heading-03-font-size);font-weight:var(--cds-heading-03-font-weight);line-height:var(--cds-heading-03-line-height);scroll-margin-block-start:var(--cds-spacing-07)}
 .cj-doc h3{margin-block:var(--cds-spacing-08) var(--cds-spacing-04);font-size:var(--cds-heading-02-font-size);font-weight:var(--cds-heading-02-font-weight);line-height:var(--cds-heading-02-line-height)}
@@ -536,7 +540,7 @@ function cjDisclosure(c) {
     const scale = parent.height / table.offsetParent.offsetHeight || 1;
     const at = button.getBoundingClientRect();
     const chart = (button.closest('figure') || button).getBoundingClientRect();
-    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"], [aria-roledescription="slide"]') || document.body).getBoundingClientRect();
     const need = table.getBoundingClientRect().width + 24 * scale;
     const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
     const px = (v) => `${v / scale}px`;
