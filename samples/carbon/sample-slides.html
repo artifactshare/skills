@@ -326,8 +326,14 @@ html,.cj-body--slides{overflow:visible;height:auto}
 .cj-slide{position:relative;display:flex;width:1280px;height:720px;break-after:page;inset:auto;transform:none}
 .cj-deck__nav{display:none}
 }
-.cj-slide .cj-chart:has(.cj-chart__toggle[aria-expanded="true"]) .cds--cc--chart-wrapper > :not(.cj-chart__header, .cj-chart__table){display:none}
-.cj-slide .cj-chart__table{max-height:22rem;overflow:auto}
+@media (min-width: 48.0625rem){
+.cj-slide .cds--cc--chart-wrapper{position:relative}
+.cj-slide .cj-chart__table:not(.cds--visually-hidden){position:absolute;z-index:2;inset-block-start:calc(var(--cj-chart-header-h, 2.5rem) + var(--cds-spacing-02));inset-inline-end:0;inline-size:max-content;max-inline-size:min(28rem, 100%);background-color:var(--cds-layer);box-shadow:0 2px 6px rgb(0 0 0 / 0.2)}
+.cj-slide .cj-chart__table .cds--data-table-content{max-height:18rem}
+}
+@media print{
+.cj-slide .cj-chart__table{display:none}
+}
 </style>
 </head>
 <body class="cj-body cj-body--slides">
@@ -515,13 +521,50 @@ function cjDisclosure(c) {
     });
   });
 
+  // The data table opens in the flow, or, where the skill's CSS lifts it out (a slide), as a popover
+  // under its button: then Escape and a click outside close it, as with any popover.
+  const tables = [];
+  const setOpen = (button, table, open) => {
+    button.setAttribute('aria-expanded', String(open));
+    table.classList.toggle(c.visuallyHidden, !open);
+    if (open && getComputedStyle(table).position === 'absolute' && table.offsetParent) place(button, table);
+  };
+  // Beside the chart, level with its button, on whichever side of the slide has room, so the whole
+  // plot stays in view; otherwise under the button. The slide may be scaled to fit, so positions
+  // are converted back to its own units.
+  const place = (button, table) => {
+    const parent = table.offsetParent.getBoundingClientRect();
+    const scale = parent.height / table.offsetParent.offsetHeight || 1;
+    const at = button.getBoundingClientRect();
+    const chart = (button.closest('figure') || button).getBoundingClientRect();
+    const slide = (button.closest('[aria-roledescription="スライド"]') || document.body).getBoundingClientRect();
+    const need = table.getBoundingClientRect().width + 24 * scale;
+    const side = slide.right - chart.right > need ? 'right' : chart.left - slide.left > need ? 'left' : '';
+    const px = (v) => `${v / scale}px`;
+    table.style.insetBlockStart = px(side ? at.top - parent.top : at.bottom - parent.top + 4 * scale);
+    table.style.insetInlineStart = side === 'right' ? px(chart.right - parent.left + 8 * scale) : 'auto';
+    table.style.insetInlineEnd = side === 'left' ? px(parent.right - chart.left + 8 * scale) : side ? 'auto' : '0px';
+    table.style.maxInlineSize = side ? 'none' : '';
+  };
+  const isPopover = (table) => !table.classList.contains(c.visuallyHidden) && getComputedStyle(table).position === 'absolute';
   document.querySelectorAll('[data-table-toggle]').forEach((button) => {
     const table = document.getElementById(button.getAttribute('aria-controls') || '');
     if (!table) return;
-    button.addEventListener('click', () => {
-      const open = button.getAttribute('aria-expanded') !== 'true';
-      button.setAttribute('aria-expanded', String(open));
-      table.classList.toggle(c.visuallyHidden, !open);
+    tables.push([button, table]);
+    button.addEventListener('click', () => setOpen(button, table, button.getAttribute('aria-expanded') !== 'true'));
+  });
+  if (!tables.length) return;
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    tables.forEach(([button, table]) => {
+      if (!isPopover(table)) return;
+      setOpen(button, table, false);
+      if (table.contains(document.activeElement)) button.focus();
+    });
+  });
+  document.addEventListener('click', (e) => {
+    tables.forEach(([button, table]) => {
+      if (isPopover(table) && !button.contains(e.target) && !table.contains(e.target)) setOpen(button, table, false);
     });
   });
 }

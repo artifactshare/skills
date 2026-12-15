@@ -449,7 +449,8 @@ async function auditShowcase(browser, sc) {
     }
 
     if (!options.isMobile) {
-      // A slide's data table takes the chart's place inside the slide.
+      // A slide's data table opens as a popover beside its chart: inside the slide, clear of the
+      // plot it describes, and closed again by Escape.
       await page.click('[data-sc-tab="slides"]');
       for (let i = 1; ; i += 1) {
         await page.evaluate((n) => {
@@ -459,13 +460,20 @@ async function auditShowcase(browser, sc) {
         const toggles = page.locator('[data-sc-panel="slides"] [data-table-toggle]:visible');
         for (let k = 0; k < (await toggles.count()); k += 1) {
           await toggles.nth(k).click();
-          const out = await page.evaluate(() => {
+          const problem = await page.evaluate((k) => {
             const slide = [...document.querySelectorAll('[data-sc-panel="slides"] :is(.cj-slide, .fj-slide, .dads-slide)')].find((s) => s.checkVisibility());
+            const button = [...slide.querySelectorAll('[data-table-toggle]')].filter((b) => b.checkVisibility())[k];
+            const table = document.getElementById(button.getAttribute('aria-controls')).getBoundingClientRect();
             const box = slide.getBoundingClientRect();
-            return [...slide.querySelectorAll('td, th')].filter((c) => c.checkVisibility() && c.getBoundingClientRect().bottom > box.bottom + 1).length;
-          });
-          assertCheck(out === 0, `${tag}: slide ${i} data table ${k + 1} runs past the slide (${out} cells)`);
-          await toggles.nth(k).click();
+            const plot = button.closest('figure').querySelector('.cj-chart__plot, .fj-chart__plot')?.getBoundingClientRect();
+            if (table.bottom > box.bottom + 1 || table.right > box.right + 1 || table.left < box.left - 1) return 'runs past the slide';
+            if (plot && table.left < plot.right - 1 && table.right > plot.left + 1 && table.top < plot.bottom - 1 && table.bottom > plot.top + 1) return 'covers its chart';
+            return '';
+          }, k);
+          assertCheck(!problem, `${tag}: slide ${i} data table ${k + 1} ${problem}`);
+          await page.keyboard.press('Escape');
+          const closed = await toggles.nth(k).getAttribute('aria-expanded');
+          assertCheck(closed === 'false', `${tag}: slide ${i} data table ${k + 1} does not close on Escape`);
         }
         const total = Number((await counter()).split('/')[1]);
         if (i >= total) break;
