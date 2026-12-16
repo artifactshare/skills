@@ -8,8 +8,8 @@
 
 | スキル | スタイル |
 |---|---|
-| `carbon` | IBM の Carbon Design System |
 | `fluent` | Microsoft の Fluent 2 |
+| `carbon` | IBM の Carbon Design System |
 | `dads` | デジタル庁デザインシステム（DADS） |
 
 `dads` スキルは、デジタル庁デザインシステム（DADS）の公開アセット（デザイントークン `@digital-go-jp/design-tokens@2.1.0`、HTML コンポーネント全 43 種、「ダッシュボードデザインの実践ガイドブック」の 7 色パレット）を使い、日本語の実務ドキュメント、KPI ダッシュボード、16:9 スライド、動く業務画面 UI モックを、外部依存のない単一 HTML として生成します。
@@ -26,8 +26,8 @@
 
 同じ 7 つの文書（ダッシュボード / スライド / 報告書 / 提案書 / 議事録 / 手引き / 業務画面）を、スキルごとに作り分けた作例です。上のスイッチで別のスキルの同じ文書に移れるので、見た目の違いを比べられます。
 
-- **Carbon Design System**：https://yigcljr4gc.artifactshare.link/
 - **Fluent 2 Design System**：https://27rkyva7v2.artifactshare.link/
+- **Carbon Design System**：https://yigcljr4gc.artifactshare.link/
 - **デジタル庁デザインシステム**：https://gf9ldfzkjq.artifactshare.link/
 
 - **DADS スキル ショーケース**：https://c3t9kij22u.artifactshare.link/
@@ -44,9 +44,9 @@ npx skills add artifactshare/skills
 特定のスキルだけ導入する場合：
 
 ```sh
-npx skills add artifactshare/skills@dads
-npx skills add artifactshare/skills@carbon
 npx skills add artifactshare/skills@fluent
+npx skills add artifactshare/skills@carbon
+npx skills add artifactshare/skills@dads
 ```
 
 - **Claude Code Plugin Marketplace**：`/plugin marketplace add artifactshare/skills`
@@ -137,8 +137,8 @@ Agent Skills published by [Artifact Share](https://artifactshare.com). The repos
 
 | Skill | Style |
 |---|---|
-| `carbon` | IBM's Carbon Design System |
 | `fluent` | Microsoft's Fluent 2 |
+| `carbon` | IBM's Carbon Design System |
 | `dads` | Japan's Digital Agency Design System (DADS) |
 
 **Japanese and English.** Every skill writes the document in the language of the request: ask in English and you get an English document, ask in Japanese and you get a Japanese one. The bundlers take `--lang` (default `ja`) and write it to `<html lang>`. Japanese documents get Japanese typesetting (no punctuation at line starts, phrase-based line breaks, spacing between Japanese and Latin text); English documents follow English conventions (sentence-case headings, dates such as `Dec 3, 2026`). The skill instructions (`SKILL.md` and `references/`) are in English.
@@ -149,7 +149,7 @@ Agent Skills published by [Artifact Share](https://artifactshare.com). The repos
 
 ```sh
 npx skills add artifactshare/skills          # all skills
-npx skills add artifactshare/skills@carbon   # or one skill: @carbon, @fluent, @dads
+npx skills add artifactshare/skills@carbon   # or one skill: @fluent, @carbon, @dads
 ```
 
 In Claude Code you can also run `/plugin marketplace add artifactshare/skills`. For web and cloud AIs that cannot run scripts (`gemini.google.com`, Gemini in Chrome, Claude.ai), download `carbon-web.zip`, `fluent-web.zip` or `dads-web.zip` from [GitHub Releases](https://github.com/artifactshare/skills/releases/latest); they hold finished HTML templates instead of the bundler.

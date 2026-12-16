@@ -30,14 +30,14 @@ const DOCS = [
 
 export const SKILLS = [
   {
-    id: 'carbon',
-    ja: { name: 'Carbon', title: 'Carbon Design System', blurb: '数字と表が読みやすい、IBM のデザインシステムの見た目' },
-    en: { name: 'Carbon', title: 'Carbon Design System', blurb: "IBM's design system, with figures and tables that are easy to read" },
-  },
-  {
     id: 'fluent',
     ja: { name: 'Fluent 2', title: 'Fluent 2 Design System', blurb: 'Microsoft 365 になじむ、Microsoft のデザインシステムの見た目' },
     en: { name: 'Fluent 2', title: 'Fluent 2 Design System', blurb: "Microsoft's design system, at home next to Microsoft 365" },
+  },
+  {
+    id: 'carbon',
+    ja: { name: 'Carbon', title: 'Carbon Design System', blurb: '数字と表が読みやすい、IBM のデザインシステムの見た目' },
+    en: { name: 'Carbon', title: 'Carbon Design System', blurb: "IBM's design system, with figures and tables that are easy to read" },
   },
   {
     id: 'dads',
