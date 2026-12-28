@@ -371,8 +371,43 @@ test('bundler warns about an English kicker in Japanese and about any label abov
   };
   try {
     assert.match(kickers('<h1>報告書</h1><p>OVERVIEW</p><h2>概要</h2>', 'ja').join('\n'), /English kicker "OVERVIEW"/);
-    assert.match(kickers('<p>Quarterly review</p><h1>Sales report</h1>', 'en').join('\n'), /Kicker "Quarterly review" above the page title/);
+    assert.match(kickers('<p>Quarterly review</p><h1>Sales report</h1>', 'en').join('\n'), /kicker "Quarterly review" above the page title/);
     assert.deepEqual(kickers('<h1>Sales report</h1><p>Summary</p><h2>Overview</h2>', 'en'), []);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('bundler warns when a page is styled by its own CSS instead of DADS parts, and stays quiet for token overrides', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-own-css-'));
+  const warnings = (body, theme, type = 'doc') => {
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), body);
+    fs.writeFileSync(path.join(tmpDir, 'theme.css'), theme);
+    const { status, stderr } = spawnSync(
+      'node',
+      [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', type, '--theme', 'theme.css', '--input', 'body.html', '--output', 'out.html'],
+      { cwd: tmpDir, encoding: 'utf8' },
+    );
+    assert.equal(status, 0, stderr);
+    return stderr.split('\n').filter((line) => line.startsWith('[anti-slop]')).join('\n');
+  };
+  const page = '<main class="dads-doc"><h1>報告書</h1><section class="dads-section"><h2>概要</h2><p>本文</p></section></main>';
+  try {
+    assert.equal(warnings(page, ':root { --color-primitive-blue-900: #0b3d91; } .dads-doc { --dads-text-muted: #555; }'), '');
+
+    const handmade = warnings(
+      '<div class="wrap"><h1>報告書</h1><h1>別冊</h1><p style="color: #c00">🚀 開始</p><table><tr><td>a</td></tr></table><p class="dads-lead-box">x</p></div>',
+      '.wrap { max-width: 900px } .hero { background: linear-gradient(red, blue) } .note { border-left: 6px solid red }',
+    );
+    for (const expected of [/no \.dads-doc element/, /own classes in the page CSS: wrap, hero, note/, /gradient:/, /border-left: 6px/, /hardcoded color/, /emoji/, /without <thead>/, /2 <h1> elements/, /unknown class: dads-lead-box/]) {
+      assert.match(handmade, expected);
+    }
+
+    assert.match(warnings(page, '.wrap { color: red'), /own classes in the page CSS: wrap/, 'broken theme CSS still builds');
+
+    const screens = (last) => `<div class="dads-mock-shell"><div data-screen="a"><h1>一覧</h1></div><div data-screen="b" hidden>${last}</div></div>`;
+    assert.equal(warnings(screens('<h1>詳細</h1>'), '', 'mockup'), '');
+    assert.match(warnings(screens('<p>詳細</p>'), '', 'mockup'), /1 <h1> elements for 2 screens/);
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
@@ -381,7 +416,7 @@ test('bundler warns about an English kicker in Japanese and about any label abov
 test('bundler warns once per component whose root element lacks a required attribute value', () => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dads-required-'));
   const warnings = (body) => {
-    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-mock-shell">${body}</main>`);
+    fs.writeFileSync(path.join(tmpDir, 'body.html'), `<main class="dads-mock-shell"><h1>設定</h1>${body}</main>`);
     const { stderr } = spawnSync(
       'node',
       [path.join(rootDir, 'skills', 'dads', 'scripts', 'bundle.mjs'), '--type', 'mockup', '--input', 'body.html', '--output', 'out.html'],

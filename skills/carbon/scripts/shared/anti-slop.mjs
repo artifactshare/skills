@@ -23,8 +23,9 @@ export function shadowBlurs(value) {
 /**
  * ds: { name, tokens (e.g. "--cds-* tokens"), icon (e.g. 'a Carbon icon (<svg data-icon="…">)'),
  *       palette (where chart colors come from), prefixes (RegExp of the skill's class prefixes),
- *       components (where the classes are documented), kpiDelta (class of a KPI change line),
- *       arrow (example icon markup), iconSizes (Set of allowed widths) }
+ *       components (where the classes are documented), iconSizes (Set of allowed widths),
+ *       kpiDelta (class of a KPI change line) and arrow (example icon markup), both left out when
+ *       changes carry a text sign instead of an icon }
  */
 export function commonSlop(body, { type, script = '', known, ds, lang = 'ja' }) {
   const out = [];
@@ -45,8 +46,8 @@ export function commonSlop(body, { type, script = '', known, ds, lang = 'ja' }) 
       out.push(`kicker "${text}" above the page title: drop the label and let the h1 speak`);
     }
   }
-  const delta = new RegExp(`<p\\b[^>]*class="[^"]*\\b${ds.kpiDelta}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/p>`, 'gi');
-  for (const m of body.matchAll(delta)) {
+  const delta = ds.kpiDelta && new RegExp(`<p\\b[^>]*class="[^"]*\\b${ds.kpiDelta}\\b[^"]*"[^>]*>([\\s\\S]*?)<\\/p>`, 'gi');
+  for (const m of delta ? body.matchAll(delta) : []) {
     if (!/data-icon=/.test(m[1])) out.push(`KPI change "${textOf(m[1])}" has no arrow icon: add ${ds.arrow}`);
   }
   for (const m of body.matchAll(/<table\b[\s\S]*?<\/table>/gi)) {
@@ -54,7 +55,10 @@ export function commonSlop(body, { type, script = '', known, ds, lang = 'ja' }) 
   }
   if (type !== 'slides') {
     const h1 = (body.match(/<h1\b/gi) ?? []).length;
-    if (h1 !== 1) out.push(`${h1} <h1> elements: a ${type} has exactly one page title`);
+    const screens = (body.match(/<[^>]*\sdata-screen="/gi) ?? []).length;
+    if (screens > 1) {
+      if (h1 !== screens) out.push(`${h1} <h1> elements for ${screens} screens: each data-screen has exactly one title`);
+    } else if (h1 !== 1) out.push(`${h1} <h1> elements: a ${type} has exactly one page title`);
   }
   const unknown = [...usedClasses(body)].filter((name) => ds.prefixes.test(name) && !known.has(name));
   if (unknown.length) out.push(`unknown class: ${unknown.join(', ')} (${ds.components})`);

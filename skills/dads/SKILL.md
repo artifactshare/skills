@@ -35,7 +35,7 @@ For more DADS components, see [references/components-catalog.md](references/comp
 ## 2. Shared design and anti-slop rules
 
 - **7-color palette (`--palette`)**: `blue` (default, standard), `light-blue` (light), `cyan` (technology, analysis), `green` (growth, health), `orange` (sales, campaigns), `red` (incidents, caution), `solid-gray` (neutral comparison).
-- **Project theme**: if the project has its own CSS (for example `.artifactshare/theme.css`), override with `--theme`.
+- **Project theme**: if the project has its own CSS (for example `.artifactshare/theme.css`), override with `--theme`. Use it to set tokens (`--color-*`, `--dads-*`) such as the brand color. Do not write your own page layout, classes, gradients or table widths in it: build the page from the DADS parts, or the bundler warns.
 - **No over-decoration (AI slop)**:
   - No decorative gradients, purple neon color schemes or heavy shadows.
   - Avoid eyebrow or kicker labels above headings (`01 / OVERVIEW` and the like: in English, no label above the `h1`; in Japanese, no English label above any heading) and heavy use of emoji icons, in either language.
