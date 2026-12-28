@@ -152,6 +152,10 @@ function dadsFiles() {
   const requirements = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'component-requirements.json'), 'utf8'));
   return [
     { dest: 'scripts/bundle.mjs', src: path.join(rootDir, 'src', 'bundle.mjs') },
+    ...['anti-slop.mjs', 'html.mjs', 'i18n.mjs'].map((name) => ({
+      dest: `scripts/shared/${name}`,
+      src: path.join(rootDir, 'src', 'shared', name),
+    })),
     { dest: 'assets/tokens.css', src: path.join(rootDir, 'vendor', 'dads-design-tokens', 'dist', 'tokens.css') },
     { dest: 'assets/dads-semantic.css', src: path.join(rootDir, 'src', 'dads-semantic.css') },
     { dest: 'assets/dads-viz.css', src: path.join(rootDir, 'src', 'dads-viz.css') },
@@ -244,7 +248,7 @@ function fluentFiles() {
 // Generated skills. `managed` folders are written only by this build: they are cleared before a build
 // and `--check` reports any file in them that the build would not write.
 export const SKILLS = [
-  { name: 'dads', managed: ['assets'], files: dadsFiles },
+  { name: 'dads', managed: ['assets', 'scripts'], files: dadsFiles },
   { name: 'carbon', managed: ['assets', 'scripts', 'references'], files: carbonFiles },
   { name: 'fluent', managed: ['assets', 'scripts', 'references'], files: fluentFiles },
 ];

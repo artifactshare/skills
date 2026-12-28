@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { authorCss, commonSlop } from './shared/anti-slop.mjs';
+import { usedClasses } from './shared/html.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -32,6 +34,8 @@ const VALID_PALETTES = new Set([
 ]);
 
 const ASSET_DIR = path.resolve(__dirname, '..', 'assets');
+
+const readAsset = (name) => fs.readFileSync(path.join(ASSET_DIR, name), 'utf8');
 
 function parseArgs(argv) {
   const args = {
@@ -88,30 +92,48 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-function checkAntiSlop(bodyHtml, components, lang = 'ja') {
-  const warnings = [];
-  if (/border-(left|right|top)\s*:\s*[3-9]\d*px/i.test(bodyHtml)) {
-    warnings.push(
-      'Inline thick accent border (side-tab / border-accent-on-rounded) detected; use DADS uniform border or highlight surface instead.',
-    );
+const DS = {
+  name: 'DADS',
+  surfaces: 'the --dads-bg-* and --color-* tokens',
+  tokens: '--dads-* and --color-* tokens',
+  palette: 'the --palette theme',
+  icon: 'text or an inline <svg>',
+  prefixes: /^dads-/,
+  components: 'not in the DADS assets; see references/components-catalog.md',
+  iconSizes: new Set(['16', '20', '24', '32']),
+};
+
+// The page element each type's layout CSS hangs from. Without it the page has no width, spacing or contents.
+const ROOT_CLASS = { doc: 'dads-doc', dashboard: 'dads-dash', slides: 'dads-deck', mockup: 'dads-mock-shell' };
+
+// Reads selectors only, and any text without failing: a broken --theme must not stop the build.
+function cssClasses(css) {
+  const selectors = [...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{};]*)\{/g)].map((m) => m[1]);
+  return [...selectors.join('\n').matchAll(/\.([a-z_][\w-]*)/gi)].map((m) => m[1]);
+}
+
+function knownClasses(components) {
+  const layers = ['dads-semantic.css', 'dads-viz.css', ...[...VALID_TYPES].map((type) => `type-${type}.css`)].map(readAsset);
+  const css = [...layers, ...components.flatMap((component) => component.css.map(({ text }) => text))].join('\n');
+  return new Set([...components.flatMap((component) => component.classes), ...cssClasses(css)]);
+}
+
+function checkAntiSlop(bodyHtml, { type, components, lang, themeCss, script }) {
+  const known = knownClasses(components);
+  const { blocks, css } = authorCss(bodyHtml, `${script}\n${themeCss}`);
+  const warnings = commonSlop(bodyHtml, { type, script: `${script}\n${themeCss}`, known, ds: DS, lang });
+  for (const m of css.matchAll(/(?<![-\w])border-(?:left|right|top|inline-start)(?:-width)?\s*:[^;}\n]*?(\d+(?:\.\d+)?)px/gi)) {
+    if (Number(m[1]) >= 3) warnings.push(`thick one-side border (${m[0]}): use a uniform DADS border or a highlight surface instead`);
   }
-  if (/linear-gradient\s*\(/i.test(bodyHtml)) {
-    warnings.push('Inline linear-gradient detected; avoid decorative gradients in DADS output.');
+  const own = [...new Set(cssClasses([themeCss, ...blocks].join('\n')))].filter((name) => !known.has(name));
+  if (own.length) {
+    const names = own.length > 8 ? `${own.slice(0, 8).join(', ')}, … (${own.length} in all)` : own.join(', ');
+    warnings.push(`own classes in the page CSS: ${names}. Build the page from DADS parts (references/components-catalog.md) and keep --theme to token overrides`);
   }
-  if (/class="[^"]*dads-slide-kicker[^"]*"/i.test(bodyHtml)) {
-    warnings.push('Eyebrow/kicker label above heading detected; let the heading speak without a kicker.');
-  }
-  // A short label right above a heading: in a Japanese document an English one, in any other
-  // language any label above the page title (h1).
-  for (const m of bodyHtml.matchAll(/<(p|span|div|small)\b[^>]*>([^<]{2,40})<\/\1>\s*<(h[1-3])\b/gi)) {
-    const text = m[2].trim();
-    if (/^ja\b/i.test(lang)) {
-      if (/^[\x20-\x7e]+$/.test(text) && /[A-Za-z]{2}/.test(text)) {
-        warnings.push(`English kicker "${text}" above a heading; write the heading in Japanese and drop the kicker.`);
-      }
-    } else if (m[3].toLowerCase() === 'h1') {
-      warnings.push(`Kicker "${text}" above the page title; drop the label and let the h1 speak.`);
-    }
+  const used = usedClasses(bodyHtml);
+  if (used.has('dads-slide-kicker')) warnings.push('.dads-slide-kicker above a heading: let the heading speak without a kicker');
+  if (!used.has(ROOT_CLASS[type])) {
+    warnings.push(`no .${ROOT_CLASS[type]} element: a ${type} starts from it, and its layout CSS does nothing without it`);
   }
   if (
     bodyHtml.includes('dads-notification-banner') &&
@@ -856,7 +878,6 @@ function main() {
     process.exit(1);
   }
 
-  const readAsset = (name) => fs.readFileSync(path.join(ASSET_DIR, name), 'utf8');
   const officialTokensCss = readAsset('tokens.css');
   const semanticCss = readAsset('dads-semantic.css');
   const vizCss = readAsset('dads-viz.css');
@@ -874,7 +895,7 @@ function main() {
     comp.css.map(({ file, text }) => `/* DADS component: ${comp.name}/${file} */\n${text}`),
   );
 
-  for (const w of checkAntiSlop(bodyHtml, components, args.lang)) {
+  for (const w of checkAntiSlop(rawBodyHtml, { type: args.type, components, lang: args.lang, themeCss, script: extraJs })) {
     console.warn(`[anti-slop] ${w}`);
   }
 

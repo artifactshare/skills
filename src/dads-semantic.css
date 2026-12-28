@@ -351,6 +351,8 @@ th[data-num] {
 @media (max-width: 600px) {
   table[data-stack] {
     display: block;
+    /* A min-width for the desktop columns, inline or in --theme, would cut the cards off. */
+    min-width: 0 !important;
     background: none;
   }
 
