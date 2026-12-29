@@ -3318,6 +3318,16 @@ body {
   margin-bottom: 0;
 }
 
+/* The box already pads its content; a heading or paragraph margin at the edge would push the text
+   off the step number. */
+.dads-section :is(.dads-callout, .dads-steps > li) > h3:first-child {
+  margin-top: 0;
+}
+
+.dads-section .dads-steps > li > p:last-child {
+  margin-bottom: 0;
+}
+
 .dads-table-wrap {
   margin: 16px 0;
 }
@@ -3353,7 +3363,8 @@ body {
   background: var(--color-key-50);
 }
 
-.dads-steps {
+.dads-steps,
+.dads-section .dads-steps {
   list-style: none;
   padding: 0;
   margin: 16px 0;
