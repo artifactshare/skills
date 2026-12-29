@@ -337,6 +337,8 @@ pre {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+  /* A flex item is at least as wide as its longest word; `anywhere` lets a long URL break. */
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1080px) {
