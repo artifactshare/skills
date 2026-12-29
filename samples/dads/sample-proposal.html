@@ -502,6 +502,7 @@ body {
   background: var(--dads-bg-page);
   font-size: var(--font-size-16);
   line-height: var(--line-height-170);
+  overflow-wrap: break-word;
 }
 
 /* Japanese typography (tracking, proportional kana, line breaking) applies to a Japanese page only
@@ -702,6 +703,12 @@ th[data-num] {
 .dads-filter-btn {
   white-space: nowrap;
   overflow-wrap: normal;
+}
+
+/* The banner is a grid, whose columns are at least as wide as their longest word; `anywhere` lets a
+   long URL break. */
+.dads-notification-banner {
+  overflow-wrap: anywhere;
 }
 
 /* A date in a table cell ("Dec 11", "12月11日") stays on one line. */
@@ -1964,6 +1971,8 @@ pre {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
+  /* A flex item is at least as wide as its longest word; `anywhere` lets a long URL break. */
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1080px) {
