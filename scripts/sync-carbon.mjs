@@ -19,9 +19,9 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const vendorDir = path.join(rootDir, 'vendor');
 
 const PACKAGES = {
-  styles: { name: '@carbon/styles', version: '1.121.0' },
+  styles: { name: '@carbon/styles', version: '1.122.0' },
   charts: { name: '@carbon/charts', version: '1.27.28' },
-  icons: { name: '@carbon/icons', version: '11.93.0' },
+  icons: { name: '@carbon/icons', version: '11.94.0' },
 };
 
 // Icons the skill references and the bundler can inline with <svg data-icon="name">.
